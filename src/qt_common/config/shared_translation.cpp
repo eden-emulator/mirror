@@ -318,6 +318,7 @@ std::unique_ptr<TranslationMap> InitializeTranslations(QObject* parent) {
 
     INSERT(Settings, vertex_input_dynamic_state, tr("Vertex Input Dynamic State"),
            tr("Enables vertex input dynamic state feature for better quality and performance."));
+    INSERT(Settings, enable_descriptor_buffer, QString(), QString());
 
     INSERT(
         Settings, sample_shading, tr("Sample Shading"),

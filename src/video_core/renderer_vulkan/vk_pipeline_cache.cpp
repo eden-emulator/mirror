@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <span>
 #include <thread>
@@ -388,6 +389,10 @@ PipelineCache::PipelineCache(Tegra::MaxwellDeviceMemoryManager& device_memory_,
             device.IsUniformAndStorageBuffer16BitAccessSupported(),
         .support_storage_buffer_16bit = device.IsStorageBuffer16BitAccessSupported(),
         .support_int64 = device.IsShaderInt64Supported(),
+        // Off in the shared profile: each pipeline gets the table path only once it binds an
+        // oversized buffer (CurrentGraphicsPipeline / CurrentComputePipeline). Devices with a
+        // 4 GiB storage buffer range never do, so they never compile it.
+        .support_large_storage_buffers = false,
         .support_vertex_instance_id = false,
         .support_float_controls = device.IsKhrShaderFloatControlsSupported(),
         .support_separate_denorm_behavior =
@@ -468,6 +473,14 @@ PipelineCache::PipelineCache(Tegra::MaxwellDeviceMemoryManager& device_memory_,
         .max_user_clip_distances = device.GetMaxUserClipDistances()
     };
 
+    // Oversized binds need buffer device address + Int64; a device whose storage buffer range
+    // covers every 32-bit guest size never has one (AMD's Windows driver lost the device in
+    // Xenoblade 2 with the table compiled into every shader).
+    large_storage_capable = device.IsBufferDeviceAddressSupported() &&
+                            device.IsShaderInt64Supported() &&
+                            device.GetMaxStorageBufferRange() < (std::numeric_limits<u32>::max)();
+    large_profile = profile;
+    large_profile.support_large_storage_buffers = true;
     host_info = Shader::HostTranslateInfo{
         .min_ssbo_alignment = device.GetStorageBufferAlignment(),
         .max_per_stage_descriptor_sampled_images = device.GetMaxPerStageDescriptorSampledImages(),
@@ -577,10 +590,35 @@ GraphicsPipeline* PipelineCache::CurrentGraphicsPipeline() {
         GraphicsPipeline* const next{current_pipeline->Next(graphics_key)};
         if (next) {
             current_pipeline = next;
-            return BuiltPipeline(current_pipeline);
+            return LargeStorageVariant(BuiltPipeline(current_pipeline));
         }
     }
-    return CurrentGraphicsPipelineSlowPath();
+    return LargeStorageVariant(CurrentGraphicsPipelineSlowPath());
+}
+
+GraphicsPipeline* PipelineCache::LargeStorageVariant(GraphicsPipeline* pipeline) {
+    if (!pipeline || !large_storage_capable || !pipeline->WantsLargeStorage()) {
+        return pipeline;
+    }
+    // The table-less pipeline bound a buffer larger than the device's storage buffer range (that
+    // draw was clamped): from now on its key uses a variant built with the table. Not written to
+    // the disk cache; built again the first time it is needed in a session.
+    auto& variant{large_graphics_variants[pipeline]};
+    if (!variant) {
+        LOG_INFO(Render_Vulkan, "Pipeline {:#016x}: oversized storage buffer, building the large "
+                                "storage variant",
+                 graphics_key.Hash());
+        GraphicsEnvironments environments;
+        GetGraphicsEnvironments(environments, graphics_key.unique_hashes);
+        main_pools.ReleaseContents();
+        variant = CreateGraphicsPipeline(main_pools, graphics_key, environments.Span(), nullptr,
+                                         true, true);
+        if (!variant) {
+            return pipeline;
+        }
+    }
+    GraphicsPipeline* const built{BuiltPipeline(variant.get())};
+    return built ? built : pipeline;
 }
 
 ComputePipeline* PipelineCache::CurrentComputePipeline() {
@@ -597,11 +635,28 @@ ComputePipeline* PipelineCache::CurrentComputePipeline() {
     };
     const auto [pair, is_new]{compute_cache.try_emplace(key)};
     auto& pipeline{pair->second};
-    if (!is_new) {
+    if (is_new) {
+        pipeline = CreateComputePipeline(key, shader);
+    }
+    if (!pipeline || !large_storage_capable || !pipeline->WantsLargeStorage()) {
         return pipeline.get();
     }
-    pipeline = CreateComputePipeline(key, shader);
-    return pipeline.get();
+    // Same as LargeStorageVariant for graphics: a table variant once an oversized buffer was bound
+    auto& variant{large_compute_variants[key]};
+    if (!variant) {
+        LOG_INFO(Render_Vulkan, "Compute pipeline {:#016x}: oversized storage buffer, building the "
+                                "large storage variant",
+                 key.Hash());
+        const GPUVAddr program_base{kepler_compute->regs.code_loc.Address()};
+        ComputeEnvironment env{*kepler_compute, *gpu_memory, program_base, qmd.program_start};
+        env.SetCachedSize(shader->size_bytes);
+        main_pools.ReleaseContents();
+        variant = CreateComputePipeline(main_pools, key, env, nullptr, true, true);
+        if (!variant) {
+            return pipeline.get();
+        }
+    }
+    return variant.get();
 }
 
 void PipelineCache::LoadDiskResources(u64 title_id, std::stop_token stop_loading,
@@ -824,7 +879,7 @@ GraphicsPipeline* PipelineCache::BuiltPipeline(GraphicsPipeline* pipeline) const
 std::unique_ptr<GraphicsPipeline> PipelineCache::CreateGraphicsPipeline(
     ShaderPools& pools, const GraphicsPipelineCacheKey& key,
     std::span<Shader::Environment* const> envs, PipelineStatistics* statistics,
-    bool build_in_parallel) try {
+    bool build_in_parallel, bool large_storage) try {
     auto hash = key.Hash();
     LOG_DEBUG(Render_Vulkan, "{:#016x}", hash);
     size_t env_index{0};
@@ -895,7 +950,8 @@ std::unique_ptr<GraphicsPipeline> PipelineCache::CreateGraphicsPipeline(
 
         const auto runtime_info{MakeRuntimeInfo(programs, key, program, previous_stage, device)};
         ConvertLegacyToGeneric(program, runtime_info);
-        const std::vector<u32> code{EmitSPIRV(profile, runtime_info, program, binding)};
+        const std::vector<u32> code{EmitSPIRV(large_storage ? large_profile : profile, runtime_info,
+                                              program, binding)};
         device.SaveShader(code);
         modules[stage_index] = BuildShader(device, code);
 
@@ -924,10 +980,12 @@ std::unique_ptr<GraphicsPipeline> PipelineCache::CreateGraphicsPipeline(
         previous_stage = &program;
     }
     Common::ThreadWorker* const thread_worker{build_in_parallel ? &workers : nullptr};
-    return std::make_unique<GraphicsPipeline>(
+    auto pipeline = std::make_unique<GraphicsPipeline>(
         scheduler, buffer_cache, texture_cache, vulkan_pipeline_cache, &shader_notify, device,
         descriptor_pool, guest_descriptor_queue, descriptor_buffer_ring, thread_worker, statistics,
         render_pass_cache, key, std::move(modules), infos);
+    pipeline->SetLargeStorage(large_storage);
+    return pipeline;
 
 } catch (const Shader::Exception& exception) {
     auto hash = key.Hash();
@@ -993,7 +1051,7 @@ std::unique_ptr<ComputePipeline> PipelineCache::CreateComputePipeline(
 
 std::unique_ptr<ComputePipeline> PipelineCache::CreateComputePipeline(
     ShaderPools& pools, const ComputePipelineCacheKey& key, Shader::Environment& env,
-    PipelineStatistics* statistics, bool build_in_parallel) try {
+    PipelineStatistics* statistics, bool build_in_parallel, bool large_storage) try {
     auto hash = key.Hash();
     if (device.HasBrokenCompute()) {
         LOG_ERROR(Render_Vulkan, "Skipping {:#016x}", hash);
@@ -1023,7 +1081,7 @@ std::unique_ptr<ComputePipeline> PipelineCache::CreateComputePipeline(
                     max_shared_memory / 1024);
         program.shared_memory_size = max_shared_memory;
     }
-    const std::vector<u32> code{EmitSPIRV(profile, program)};
+    const std::vector<u32> code{EmitSPIRV(large_storage ? large_profile : profile, program)};
     device.SaveShader(code);
     vk::ShaderModule spv_module{BuildShader(device, code)};
 
@@ -1048,11 +1106,13 @@ std::unique_ptr<ComputePipeline> PipelineCache::CreateComputePipeline(
         spv_module.SetObjectNameEXT(name.c_str());
     }
     Common::ThreadWorker* const thread_worker{build_in_parallel ? &workers : nullptr};
-    return std::make_unique<ComputePipeline>(device, scheduler, vulkan_pipeline_cache, descriptor_pool,
+    auto pipeline = std::make_unique<ComputePipeline>(device, scheduler, vulkan_pipeline_cache, descriptor_pool,
                                              guest_descriptor_queue, descriptor_buffer_ring,
                                              thread_worker, statistics,
                                              &shader_notify, program.info, std::move(spv_module),
                                              key.unique_hash);
+    pipeline->SetLargeStorage(large_storage);
+    return pipeline;
 
 } catch (const Shader::Exception& exception) {
     LOG_ERROR(Render_Vulkan, "{}", exception.what());

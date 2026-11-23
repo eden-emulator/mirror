@@ -148,7 +148,18 @@ public:
         gpu_memory = gpu_memory_;
     }
 
+    /// Large storage buffers: built with the per-binding address table (only once a draw of the
+    /// table-less pipeline bound a buffer larger than the device's storage buffer range).
+    void SetLargeStorage(bool value) noexcept {
+        uses_large_storage = value;
+    }
+    [[nodiscard]] bool WantsLargeStorage() const noexcept {
+        return wants_large_storage && !uses_large_storage;
+    }
+
 private:
+    bool uses_large_storage{};
+    bool wants_large_storage{};
     template <typename Spec>
     bool ConfigureImpl(bool is_indexed);
 

@@ -120,12 +120,14 @@ private:
 
     [[nodiscard]] GraphicsPipeline* BuiltPipeline(GraphicsPipeline* pipeline) const noexcept;
 
+    [[nodiscard]] GraphicsPipeline* LargeStorageVariant(GraphicsPipeline* pipeline);
+
     std::unique_ptr<GraphicsPipeline> CreateGraphicsPipeline();
 
     std::unique_ptr<GraphicsPipeline> CreateGraphicsPipeline(
         ShaderPools& pools, const GraphicsPipelineCacheKey& key,
         std::span<Shader::Environment* const> envs, PipelineStatistics* statistics,
-        bool build_in_parallel);
+        bool build_in_parallel, bool large_storage = false);
 
     std::unique_ptr<ComputePipeline> CreateComputePipeline(const ComputePipelineCacheKey& key,
                                                            const ShaderInfo* shader);
@@ -134,7 +136,8 @@ private:
                                                            const ComputePipelineCacheKey& key,
                                                            Shader::Environment& env,
                                                            PipelineStatistics* statistics,
-                                                           bool build_in_parallel);
+                                                           bool build_in_parallel,
+                                                           bool large_storage = false);
 
     void SerializeVulkanPipelineCache(const std::filesystem::path& filename,
                                       const vk::PipelineCache& pipeline_cache, u32 cache_version);
@@ -165,6 +168,12 @@ private:
     ShaderPools main_pools;
 
     Shader::Profile profile;
+    Shader::Profile large_profile;
+    bool large_storage_capable{};
+    ::Common::unordered_map<ComputePipelineCacheKey, std::unique_ptr<ComputePipeline>>
+        large_compute_variants;
+    ::Common::unordered_map<GraphicsPipeline*, std::unique_ptr<GraphicsPipeline>>
+        large_graphics_variants;
     Shader::HostTranslateInfo host_info;
 
     std::filesystem::path pipeline_cache_filename;
