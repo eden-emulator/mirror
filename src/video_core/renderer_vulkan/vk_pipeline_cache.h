@@ -175,6 +175,7 @@ private:
     ::Common::unordered_map<GraphicsPipeline*, std::unique_ptr<GraphicsPipeline>>
         large_graphics_variants;
     Shader::HostTranslateInfo host_info;
+    Shader::HostTranslateInfo graphics_host_info;
 
     std::filesystem::path pipeline_cache_filename;
 
