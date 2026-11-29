@@ -720,23 +720,16 @@ bool BufferCache<P>::IsRegionGpuModified(DAddr addr, size_t size) {
 
 template <class P>
 bool BufferCache<P>::IsRegionRegistered(DAddr addr, size_t size) {
-    const DAddr end_addr = addr + size;
-    const u64 page_end = Common::DivCeil(end_addr, CACHING_PAGESIZE);
-    for (u64 page = addr >> CACHING_PAGEBITS; page < page_end;) {
-        const BufferId buffer_id = page_table[page];
-        if (!buffer_id) {
-            ++page;
-            continue;
-        }
-        Buffer& buffer = slot_buffers[buffer_id];
-        const DAddr buf_start_addr = buffer.CpuAddr();
-        const DAddr buf_end_addr = buf_start_addr + buffer.SizeBytes();
-        if (buf_start_addr < end_addr && addr < buf_end_addr) {
-            return true;
-        }
-        page = Common::DivCeil(end_addr, CACHING_PAGESIZE);
+    const BufferId buffer_id = LookupBuffer(addr);
+    if (buffer_id && size != 0 && slot_buffers[buffer_id].IsInBounds(addr, 1)) {
+        return true;
     }
-    return false;
+    bool registered = false;
+    ForEachBufferInRange(addr, size, [&](BufferId, Buffer&) {
+        registered = true;
+        return true;
+    });
+    return registered;
 }
 
 template <class P>
@@ -1325,7 +1318,7 @@ void BufferCache<P>::UpdateIndexBuffer() {
     flags[Dirty::IndexBuffer] = false;
     if (!draw_state.inline_index_draw_indexes.empty()) [[unlikely]] {
         auto inline_index_size = static_cast<u32>(draw_state.inline_index_draw_indexes.size());
-        u32 buffer_size = Common::AlignUp(inline_index_size, CACHING_PAGESIZE);
+        u32 buffer_size = Common::AlignUp(inline_index_size, Core::DEVICE_PAGESIZE);
         if (inline_buffer_id == NULL_BUFFER_ID) [[unlikely]] {
             inline_buffer_id = CreateBuffer(0, buffer_size, false);
         }
@@ -1540,12 +1533,21 @@ void BufferCache<P>::MarkWrittenBuffer(BufferId buffer_id, DAddr device_addr, u3
 }
 
 template <class P>
+BufferId BufferCache<P>::LookupBuffer(DAddr device_addr) const {
+    const BufferId page_id = page_table[device_addr >> CACHING_PAGEBITS];
+    if (page_id && (page_id.index & BufferId::TAGGED_VALUE)) {
+        return boundary_pages[BufferId{page_id.Value()}]
+                             [(device_addr % CACHING_PAGESIZE) >> Core::DEVICE_PAGEBITS];
+    }
+    return page_id;
+}
+
+template <class P>
 BufferId BufferCache<P>::FindBuffer(DAddr device_addr, u32 size, bool sparse_compatible) {
     if (device_addr == 0) {
         return NULL_BUFFER_ID;
     }
-    const u64 page = device_addr >> CACHING_PAGEBITS;
-    const BufferId buffer_id = page_table[page];
+    const BufferId buffer_id = LookupBuffer(device_addr);
     if (buffer_id) {
         Buffer& buffer = slot_buffers[buffer_id];
         if (buffer.IsInBounds(device_addr, size)) {
@@ -1587,22 +1589,20 @@ typename BufferCache<P>::OverlapResult BufferCache<P>::ResolveOverlaps(DAddr dev
     int stream_score = 0;
     bool has_stream_leap = false;
     auto expand_begin = [&](DAddr add_value) {
-        static constexpr DAddr min_page = CACHING_PAGESIZE + Core::DEVICE_PAGESIZE;
-        if (add_value > begin - min_page) {
-            begin = min_page;
-            device_addr = Core::DEVICE_PAGESIZE;
-            return;
-        }
-        begin -= add_value;
-        device_addr = begin - CACHING_PAGESIZE;
+        DAddr new_begin = begin - (std::min)(add_value, begin - Core::DEVICE_PAGESIZE);
+        ForEachBufferInRange(new_begin, begin - new_begin, [&](BufferId, Buffer& neighbor) {
+            new_begin = (std::max)(new_begin, neighbor.CpuAddr() + neighbor.SizeBytes());
+        });
+        begin = new_begin;
     };
     auto expand_end = [&](DAddr add_value) {
         static constexpr DAddr max_page = 1ULL << Tegra::MaxwellDeviceMemoryManager::AS_BITS;
-        if (add_value > max_page - end) {
-            end = max_page;
-            return;
-        }
-        end += add_value;
+        DAddr new_end = end + (std::min)(add_value, max_page - end);
+        ForEachBufferInRange(end, new_end - end, [&](BufferId, Buffer& neighbor) {
+            new_end = (std::min)(new_end, neighbor.CpuAddr());
+            return true;
+        });
+        end = new_end;
     };
     if (begin == 0) {
         return OverlapResult{
@@ -1612,15 +1612,10 @@ typename BufferCache<P>::OverlapResult BufferCache<P>::ResolveOverlaps(DAddr dev
             .has_stream_leap = has_stream_leap,
         };
     }
-    for (; device_addr >> CACHING_PAGEBITS < Common::DivCeil(end, CACHING_PAGESIZE);
-         device_addr += CACHING_PAGESIZE) {
-        const BufferId overlap_id = page_table[device_addr >> CACHING_PAGEBITS];
-        if (!overlap_id) {
-            continue;
-        }
-        Buffer& overlap = slot_buffers[overlap_id];
+    // Growth stops at other owners, so the original range contains every owner we must join.
+    ForEachBufferInRange(begin, wanted_size, [&](BufferId overlap_id, Buffer& overlap) {
         if (overlap.IsPicked()) {
-            continue;
+            return;
         }
         overlap_ids.push_back(overlap_id);
         overlap.Pick();
@@ -1646,7 +1641,7 @@ typename BufferCache<P>::OverlapResult BufferCache<P>::ResolveOverlaps(DAddr dev
                 expand_end(CACHING_PAGESIZE * 128);
             }
         }
-    }
+    });
     return OverlapResult{
         .ids = std::move(overlap_ids),
         .begin = begin,
@@ -1682,8 +1677,8 @@ void BufferCache<P>::JoinOverlap(BufferId new_buffer_id, BufferId overlap_id,
 template <class P>
 BufferId BufferCache<P>::CreateBuffer(DAddr device_addr, u32 wanted_size,
                                       bool sparse_compatible) {
-    DAddr device_addr_end = Common::AlignUp(device_addr + wanted_size, CACHING_PAGESIZE);
-    device_addr = Common::AlignDown(device_addr, CACHING_PAGESIZE);
+    DAddr device_addr_end = Common::AlignUp(device_addr + wanted_size, Core::DEVICE_PAGESIZE);
+    device_addr = Common::AlignDown(device_addr, Core::DEVICE_PAGESIZE);
     wanted_size = static_cast<u32>(device_addr_end - device_addr);
     const OverlapResult overlap = ResolveOverlaps(device_addr, wanted_size);
     const u32 size = static_cast<u32>(overlap.end - overlap.begin);
@@ -1723,15 +1718,74 @@ void BufferCache<P>::ChangeRegister(BufferId buffer_id) {
         total_used_memory -= Common::AlignUp(size, 1024);
         lru_cache.Free(buffer.getLRUID());
     }
-    const DAddr device_addr_begin = buffer.CpuAddr();
-    const DAddr device_addr_end = device_addr_begin + size;
-    const u64 page_begin = device_addr_begin / CACHING_PAGESIZE;
-    const u64 page_end = Common::DivCeil(device_addr_end, CACHING_PAGESIZE);
-    for (u64 page = page_begin; page != page_end; ++page) {
-        if constexpr (insert) {
-            page_table[page] = buffer_id;
-        } else {
-            page_table[page] = BufferId{};
+    ASSERT(!(buffer_id.index & BufferId::TAGGED_VALUE));
+    const DAddr begin = buffer.CpuAddr();
+    const DAddr end = begin + size;
+    if (begin == 0) {
+        // Inline indices do not own guest memory.
+        return;
+    }
+    const u64 page_end = Common::DivCeil(end, CACHING_PAGESIZE);
+    for (u64 page = begin >> CACHING_PAGEBITS; page < page_end; ++page) {
+        auto& page_id = page_table[page];
+        const DAddr page_begin = page << CACHING_PAGEBITS;
+        if (!page_id || !(page_id.index & BufferId::TAGGED_VALUE)) {
+            if constexpr (insert) {
+                if (!page_id || page_id == buffer_id) {
+                    page_id = buffer_id;
+                    continue;
+                }
+                const BufferId old_id = page_id;
+                const Buffer& old = slot_buffers[old_id];
+                ASSERT(old.CpuAddr() + old.SizeBytes() <= begin || end <= old.CpuAddr());
+                const BufferId split_id = boundary_pages.insert(BoundaryPage{});
+                ASSERT(!(split_id.index & BufferId::TAGGED_VALUE));
+                auto& slots = boundary_pages[split_id];
+                const auto old_first =
+                    ((std::max)(old.CpuAddr(), page_begin) - page_begin) >> Core::DEVICE_PAGEBITS;
+                const auto old_last =
+                    ((std::min)(old.CpuAddr() + old.SizeBytes(), page_begin + CACHING_PAGESIZE) -
+                     page_begin) >>
+                    Core::DEVICE_PAGEBITS;
+                std::fill(slots.begin() + old_first, slots.begin() + old_last, old_id);
+                page_id = BufferId{split_id.index | BufferId::TAGGED_VALUE};
+            } else {
+                ASSERT(page_id == buffer_id);
+                page_id = BufferId{};
+                continue;
+            }
+        }
+        const BufferId split_id{page_id.Value()};
+        auto& slots = boundary_pages[split_id];
+        const auto first = ((std::max)(begin, page_begin) - page_begin) >> Core::DEVICE_PAGEBITS;
+        const auto last =
+            ((std::min)(end, page_begin + CACHING_PAGESIZE) - page_begin) >> Core::DEVICE_PAGEBITS;
+        for (auto slot = first; slot < last; ++slot) {
+            if constexpr (insert) {
+                ASSERT(!slots[slot] || slots[slot] == buffer_id);
+                slots[slot] = buffer_id;
+            } else {
+                ASSERT(slots[slot] == buffer_id);
+                slots[slot] = BufferId{};
+            }
+        }
+        if constexpr (!insert) {
+            BufferId remaining;
+            bool mixed = false;
+            for (const BufferId id : slots) {
+                if (!id) {
+                    continue;
+                }
+                if (remaining && remaining != id) {
+                    mixed = true;
+                    break;
+                }
+                remaining = id;
+            }
+            if (!mixed) {
+                page_id = remaining;
+                boundary_pages.erase(split_id);
+            }
         }
     }
 }
