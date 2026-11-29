@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
+#include <bit>
 #include <utility>
 #include <vector>
 
@@ -222,6 +223,14 @@ StagingBufferRef StagingBufferPool::CreateStagingBuffer(size_t size, MemoryUsage
     if (device.IsBufferDeviceAddressSupported()) {
         buffer_ci.usage |= VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT;
     }
+    // Reuse is tried first; reclaim completed oversized uploads before allocating more staging.
+    for (u64 levels = oversized_upload_levels; levels != 0; levels &= levels - 1) {
+        const auto level = std::countr_zero(levels);
+        ReleaseLevel(upload_cache, level);
+        if (upload_cache[level].entries.empty()) {
+            oversized_upload_levels &= ~(u64{1} << level);
+        }
+    }
     vk::Buffer buffer = memory_allocator.CreateBuffer(buffer_ci, usage);
     if (device.HasDebuggingToolAttached()) {
         ++buffer_index;
@@ -243,6 +252,9 @@ StagingBufferRef StagingBufferPool::CreateStagingBuffer(size_t size, MemoryUsage
         .tick = deferred ? (std::numeric_limits<u64>::max)() : scheduler.CurrentTick(),
         .deferred = deferred,
     });
+    if (usage == MemoryUsage::Upload && buffer_ci.size > MAX_STREAM_BUFFER_SIZE) {
+        oversized_upload_levels |= u64{1} << log2_size;
+    }
     return entry.Ref();
 }
 
@@ -271,7 +283,7 @@ void StagingBufferPool::ReleaseLevel(StagingBuffersCache& cache, size_t log2) {
     const size_t old_size = entries.size();
 
     const auto is_deletable = [this](const StagingBuffer& entry) {
-        return scheduler.IsFree(entry.tick);
+        return !entry.deferred && scheduler.IsFree(entry.tick);
     };
     const size_t begin_offset = staging.delete_index;
     const size_t end_offset = (std::min)(begin_offset + deletions_per_tick, old_size);
