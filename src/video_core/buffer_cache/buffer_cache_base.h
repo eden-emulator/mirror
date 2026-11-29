@@ -14,6 +14,7 @@
 #include <mutex>
 #include <numeric>
 #include <span>
+#include <type_traits>
 #include <vector>
 
 #include "common/container/unordered_map.h"
@@ -178,6 +179,10 @@ class BufferCache : public VideoCommon::ChannelSetupCaches<BufferCacheChannelInf
     static constexpr u32 CACHING_PAGEBITS = 16;
 #endif
     static constexpr u64 CACHING_PAGESIZE = u64{1} << CACHING_PAGEBITS;
+
+    static constexpr size_t SUBPAGES_PER_CACHE_PAGE =
+        size_t{1} << (CACHING_PAGEBITS - Core::DEVICE_PAGEBITS);
+    using BoundaryPage = std::array<BufferId, SUBPAGES_PER_CACHE_PAGE>;
 
     static constexpr bool IS_OPENGL = P::IS_OPENGL;
     static constexpr bool HAS_PERSISTENT_UNIFORM_BUFFER_BINDINGS =
@@ -372,18 +377,38 @@ private:
 
     template <typename Func>
     void ForEachBufferInRange(DAddr device_addr, u64 size, Func&& func) {
-        const u64 page_end = Common::DivCeil(device_addr + size, CACHING_PAGESIZE);
-        for (u64 page = device_addr >> CACHING_PAGEBITS; page < page_end;) {
-            const BufferId buffer_id = page_table[page];
+        static constexpr bool RETURNS_BOOL =
+            std::is_same_v<std::invoke_result_t<Func, BufferId, Buffer&>, bool>;
+        const DAddr end = device_addr + size;
+        for (DAddr addr = device_addr; addr < end;) {
+            const BufferId page_id = page_table[addr >> CACHING_PAGEBITS];
+            const bool split = page_id && (page_id.index & BufferId::TAGGED_VALUE);
+            const BufferId buffer_id =
+                split ? boundary_pages[BufferId{page_id.Value()}]
+                                      [(addr % CACHING_PAGESIZE) >> Core::DEVICE_PAGEBITS]
+                      : page_id;
             if (!buffer_id) {
-                ++page;
+                const u64 step = split ? Core::DEVICE_PAGESIZE : CACHING_PAGESIZE;
+                addr = Common::AlignDown(addr, step) + step;
                 continue;
             }
             Buffer& buffer = slot_buffers[buffer_id];
-            func(buffer_id, buffer);
-
-            const DAddr end_addr = buffer.CpuAddr() + buffer.SizeBytes();
-            page = Common::DivCeil(end_addr, CACHING_PAGESIZE);
+            const DAddr buffer_end = buffer.CpuAddr() + buffer.SizeBytes();
+            if (addr < buffer_end) {
+                if (buffer.CpuAddr() < end) {
+                    if constexpr (RETURNS_BOOL) {
+                        if (func(buffer_id, buffer)) {
+                            return;
+                        }
+                    } else {
+                        func(buffer_id, buffer);
+                    }
+                }
+                addr = buffer_end;
+            } else {
+                // A direct entry can own only part of this coarse page.
+                addr = Common::AlignDown(addr, CACHING_PAGESIZE) + CACHING_PAGESIZE;
+            }
         }
     }
 
@@ -449,6 +474,8 @@ private:
     void MarkWrittenBuffer(BufferId buffer_id, DAddr device_addr, u32 size, bool needs_sync = false);
 
     [[nodiscard]] BufferId FindBuffer(DAddr device_addr, u32 size, bool sparse_compatible);
+
+    [[nodiscard]] BufferId LookupBuffer(DAddr device_addr) const;
 
     void SynchronizeBufferWrites(Buffer& buffer);
 
@@ -561,6 +588,7 @@ private:
 #endif
 
     std::array<BufferId, ((1ULL << 34) >> CACHING_PAGEBITS)> page_table;
+    Common::SlotVector<BoundaryPage> boundary_pages;
     Common::ScratchBuffer<u8> tmp_buffer;
 };
 
