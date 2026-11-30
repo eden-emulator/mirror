@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <random>
-#include <frozen/string.h>
+
 #include "common/settings.h"
 #include "common/random.h"
 #include "settings_generator.h"
@@ -17,8 +17,17 @@ void GenerateSettings() {
     std::uniform_int_distribution<u32> distribution(1, (std::numeric_limits<u32>::max)());
     if (Settings::values.serial_unit.GetValue() == 0)
         Settings::values.serial_unit.SetValue(distribution(gen));
+
     if (Settings::values.serial_battery.GetValue() == 0)
         Settings::values.serial_battery.SetValue(distribution(gen));
+
+    // Disable NCE if it's selected but not actually enabled
+
+#ifndef HAS_NCE
+    if (Settings::values.cpu_backend.GetValue() > Settings::CpuBackend::Dynarmic) {
+        Settings::values.cpu_backend.SetValue(Settings::CpuBackend::Dynarmic);
+    }
+#endif
 }
 
 }
