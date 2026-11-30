@@ -149,6 +149,12 @@
         "source_subdir": "build/cmake",
         "version": "v1.11.0"
     },
+    "macos-llvm-rt": {
+        "artifact": "libclang_rt.osx.a.tar.zst",
+        "hash": "3b7e735ba7d1a4810e073a68da3b26e5a2621baebdca4e6498359ac74f667ce8bd396a0cfa6e1b6f4f289737d3a74fe540e06cf4b4f3888aba0305f79fbfde78",
+        "repo": "eden-emulator/macos-llvm-rt",
+        "version": "23.1.6"
+    },
     "moltenvk": {
         "artifact": "MoltenVK-macOS.tar",
         "bundled": true,

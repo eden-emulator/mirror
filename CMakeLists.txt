@@ -642,7 +642,6 @@ if (ENABLE_QT)
             if(TARGET Qt6::${exe})
                 message(STATUS "Target: ${exe}")
                 get_target_property(${exe}_path Qt6::${exe} IMPORTED_LOCATION)
-                message(STATUS "  Before: ${${exe}_path}")
 
                 set(libexec_path "${QT_HOST_PATH}/libexec/${exe}")
                 set(bin_path "${QT_HOST_PATH}/libexec/${exe}")
@@ -665,7 +664,7 @@ if (ENABLE_QT)
                 endif()
 
                 get_target_property(${exe}_path Qt6::${exe} IMPORTED_LOCATION)
-                message(STATUS "  After: ${${exe}_path}")
+                message(STATUS "  Path: ${${exe}_path}")
             endif()
         endforeach()
     endif()
@@ -729,6 +728,19 @@ if (MSVC AND CXX_CLANG)
         IMPORTED_LOCATION "${LIB_PATH}")
 
     link_libraries(llvm-mingw-runtime)
+endif()
+
+# Adjustments for macOS cross-comp
+if (APPLE AND CMAKE_CROSSCOMPILING)
+    AddJsonPackage(macos-llvm-rt)
+    set(LIB_PATH "${macos-llvm-rt_SOURCE_DIR}/libclang_rt.osx.a")
+
+    add_library(macos-llvm-rt STATIC IMPORTED)
+    set_target_properties(macos-llvm-rt PROPERTIES
+        IMPORTED_LOCATION "${LIB_PATH}")
+
+    link_libraries(macos-llvm-rt)
+
 endif()
 
 add_subdirectory(src)

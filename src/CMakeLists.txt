@@ -202,7 +202,7 @@ else()
         endif()
     endif()
 
-    if (APPLE AND CXX_CLANG)
+    if (APPLE AND CXX_CLANG AND NOT CMAKE_CROSSCOMPILING)
         add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:-stdlib=libc++>)
     endif()
 

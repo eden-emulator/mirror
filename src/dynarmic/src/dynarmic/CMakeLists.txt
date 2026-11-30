@@ -340,6 +340,7 @@ elseif (APPLE)
                 -header "${CMAKE_CURRENT_SOURCE_DIR}/backend/x64/mig/mach_exc_user.h"
                 -server "${CMAKE_CURRENT_SOURCE_DIR}/backend/x64/mig/mach_exc_server.c"
                 -sheader "${CMAKE_CURRENT_SOURCE_DIR}/backend/x64/mig/mach_exc_server.h"
+                -isysroot ${CMAKE_OSX_SYSROOT}
                 "${MACH_EXC_DEFS_DIR}/mach/mach_exc.defs"
             COMMAND_ERROR_IS_FATAL ANY
         )
@@ -353,6 +354,7 @@ elseif (APPLE)
                 -header "${CMAKE_CURRENT_SOURCE_DIR}/backend/arm64/mig/mach_exc_user.h"
                 -server "${CMAKE_CURRENT_SOURCE_DIR}/backend/arm64/mig/mach_exc_server.c"
                 -sheader "${CMAKE_CURRENT_SOURCE_DIR}/backend/arm64/mig/mach_exc_server.h"
+                -isysroot ${CMAKE_OSX_SYSROOT}
                 "${MACH_EXC_DEFS_DIR}/mach/mach_exc.defs"
             COMMAND_ERROR_IS_FATAL ANY
         )

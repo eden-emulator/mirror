@@ -478,6 +478,7 @@ function(fetch_package)
     echo("Downloaded ${base_filename}")
 
     # Extract
+    # TODO: support for raw files
     echo("Extracting ${file}...")
     file(ARCHIVE_EXTRACT
         INPUT ${file}
