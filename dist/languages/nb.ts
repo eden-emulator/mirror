@@ -9232,37 +9232,37 @@ If you wish to clean up the files which were left in the old data location, you 
 <context>
     <name>MultiplayerState</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="91"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="100"/>
         <source>Current connection status</source>
         <translation>Gjeldende tilkoblingsstatus</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="118"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="127"/>
         <source>Not Connected. Click here to find a room!</source>
         <translation>Ikke tilkoblet. Klikk her for å finne et rom!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="124"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="133"/>
         <source>Not Connected</source>
         <translation>Ikke tilkoblet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="130"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="139"/>
         <source>Connected</source>
         <translation>Tilkoblet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="137"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="146"/>
         <source>New Messages Received</source>
         <translation>Nye meldinger mottatt</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="208"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="217"/>
         <source>Error</source>
         <translation>Feil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="209"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="218"/>
         <source>Failed to update the room information. Please check your Internet connection and try hosting the room again.
 Debug Message: </source>
         <translation>Kunne ikke oppdatere rominformasjonen. Kontroller Internett-tilkoblingen din og prøv å være vert for rommet på nytt.

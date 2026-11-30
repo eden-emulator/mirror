@@ -9260,37 +9260,37 @@ If you wish to clean up the files which were left in the old data location, you 
 <context>
     <name>MultiplayerState</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="91"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="100"/>
         <source>Current connection status</source>
         <translation>Anlık bağlantı durumu</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="118"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="127"/>
         <source>Not Connected. Click here to find a room!</source>
         <translation>Bağlantı Yok. Oda bulmak için buraya basın!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="124"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="133"/>
         <source>Not Connected</source>
         <translation>Bağlantı Yok</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="130"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="139"/>
         <source>Connected</source>
         <translation>Bağlandı</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="137"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="146"/>
         <source>New Messages Received</source>
         <translation>Yeni Mesaj Alındı</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="208"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="217"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="209"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="218"/>
         <source>Failed to update the room information. Please check your Internet connection and try hosting the room again.
 Debug Message: </source>
         <translation>Oda bilgisi güncellenemedi. Lütfen İnternet bağlantınızı kontrol edin ve yeniden bir oda açmayı deneyin.

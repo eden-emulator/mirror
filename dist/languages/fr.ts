@@ -9295,37 +9295,37 @@ Si vous souhaitez supprimer les fichiers qui ont été laissés dans l&apos;anci
 <context>
     <name>MultiplayerState</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="91"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="100"/>
         <source>Current connection status</source>
         <translation>État actuel de la connexion</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="118"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="127"/>
         <source>Not Connected. Click here to find a room!</source>
         <translation>Pas connecté. Cliquez ici pour trouver un salon !</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="124"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="133"/>
         <source>Not Connected</source>
         <translation>Non Connecté</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="130"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="139"/>
         <source>Connected</source>
         <translation>Connecté</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="137"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="146"/>
         <source>New Messages Received</source>
         <translation>Nouveaux messages reçus</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="208"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="217"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="209"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="218"/>
         <source>Failed to update the room information. Please check your Internet connection and try hosting the room again.
 Debug Message: </source>
         <translation>Impossible de mettre à jour les informations du salon. Veuillez vérifier votre connexion internet et d&apos;héberger le salon à nouveau.

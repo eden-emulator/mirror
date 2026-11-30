@@ -38,7 +38,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <location filename="../../src/yuzu/aboutdialog.ui" line="131"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://eden-emu.dev/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Website&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Source Code&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev/eden-emu/eden/activity/contributors&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Contributors&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://discord.gg/HstXbPch7X&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Discord&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://stt.gg/qKgFEAbH&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Stoat&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://x.com/edenemuofficial&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Twitter&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/LICENSE.txt&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;License&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://eden-emu.dev/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;网站&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;源代码&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev/eden-emu/eden/activity/contributors&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;贡献者&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://discord.gg/HstXbPch7X&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Discord&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://stt.gg/qKgFEAbH&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Stoat&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://x.com/edenemuofficial&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Twitter&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/LICENSE.txt&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;许可&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/aboutdialog.ui" line="147"/>
@@ -8221,7 +8221,7 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="784"/>
         <source>Message</source>
-        <translation type="unfinished"/>
+        <translation>消息</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="907"/>
@@ -9330,37 +9330,37 @@ If you wish to clean up the files which were left in the old data location, you 
 <context>
     <name>MultiplayerState</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="91"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="100"/>
         <source>Current connection status</source>
         <translation>当前的连接状态</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="118"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="127"/>
         <source>Not Connected. Click here to find a room!</source>
         <translation>未连接。点击此处查找一个房间！</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="124"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="133"/>
         <source>Not Connected</source>
         <translation>未连接</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="130"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="139"/>
         <source>Connected</source>
         <translation>已连接</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="137"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="146"/>
         <source>New Messages Received</source>
         <translation>收到了新消息</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="208"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="217"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/state.cpp" line="209"/>
+        <location filename="../../src/yuzu/multiplayer/state.cpp" line="218"/>
         <source>Failed to update the room information. Please check your Internet connection and try hosting the room again.
 Debug Message: </source>
         <translation>更新房间信息时失败。请检查网络连接并尝试重开房间。
@@ -11212,121 +11212,123 @@ Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</sourc
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="57"/>
         <source>Failed to initialize crypto context</source>
-        <translation type="unfinished"/>
+        <translation>初始化加密上下文失败</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="58"/>
         <source>OpenSSL failed to initialize its crypto context. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>OpenSSL 初始化它的加密上下文失败。请稍后再试。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="66"/>
         <source>Failed to initialize SHA256 hash context</source>
-        <translation type="unfinished"/>
+        <translation>初始化 SHA256 哈希上下文失败</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="67"/>
         <source>OpenSSL failed to initialize its SHA256 hash context. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>OpenSSL 初始化它的 SHA256 哈希上下文失败。请稍后再试。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="94"/>
         <location filename="../../src/qt_common/util/net.cpp" line="211"/>
         <source>Failed to save file</source>
-        <translation type="unfinished"/>
+        <translation>保存文件失败</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="95"/>
         <source>Could not write to file %1.
 OS returned error: %2</source>
-        <translation type="unfinished"/>
+        <translation>无法写入到文件 %1。
+OS 返回了错误: %2</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="114"/>
         <source>Failed to open file</source>
-        <translation type="unfinished"/>
+        <translation>打开文件失败</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="115"/>
         <source>Failed to open file %1 for writing. Ensure you have the necessary permissions and try again.</source>
-        <translation type="unfinished"/>
+        <translation>无法打开文件 %1 进行写入。请确认您是否具有必要的权限然后再试一次。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="169"/>
         <source>Download cancelled</source>
-        <translation type="unfinished"/>
+        <translation>已取消下载</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="170"/>
         <source>Download was cancelled by the user.</source>
-        <translation type="unfinished"/>
+        <translation>下载已被用户取消。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="212"/>
         <source>Could not commit to file %1.
 OS returned error: %2</source>
-        <translation type="unfinished"/>
+        <translation>无法提交到文件 %1.
+OS 返回了错误: %2</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="258"/>
         <source>No max attempts configured</source>
-        <translation type="unfinished"/>
+        <translation>未配置最大尝试次数</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="259"/>
         <source>A function attempted to call QtCommon::Net::downloadFile, but set the max attempts to zero. This is a no-op and should be reported upstream.</source>
-        <translation type="unfinished"/>
+        <translation>一个函数尝试调用 QtCommon::Net::downloadFile, 但是设置的最大尝试次数为零。这是一个无操作且应该向上游报告。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="268"/>
         <location filename="../../src/qt_common/util/net.cpp" line="341"/>
         <source>Downloading...</source>
-        <translation type="unfinished"/>
+        <translation>正在下载...</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="281"/>
         <source>Retrying (%1/%2)...</source>
-        <translation type="unfinished"/>
+        <translation>正在重试 (%1/%2)...</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="298"/>
         <source>Verification failed</source>
-        <translation type="unfinished"/>
+        <translation>校验失败</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="299"/>
         <source>File was successfully downloaded, but did not match the expected sha256 hash. Check your logs for more information.</source>
-        <translation type="unfinished"/>
+        <translation>已成功下载文件,但是它与期待的 sha256 哈希不匹配。请检查您的日志获取更详细的信息。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="303"/>
         <source>Network Error</source>
-        <translation type="unfinished"/>
+        <translation>网络错误</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="304"/>
         <source>A network error occurred during download. Check your logs for more information.</source>
-        <translation type="unfinished"/>
+        <translation>下载期间发生了一次网络错误。请检查您的日志获取更详细的信息。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="341"/>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>取消</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="375"/>
         <source>Download Complete</source>
-        <translation type="unfinished"/>
+        <translation>下载完成</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="376"/>
         <source>Would you like to keep the old version of Eden in a separate folder (%1)?</source>
-        <translation type="unfinished"/>
+        <translation>您要将旧版的 Eden 保留在一个单独的文件夹 (%1) 中吗?</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="390"/>
         <source>Failed to create staging directory</source>
-        <translation type="unfinished"/>
+        <translation>创建暂存目录失败</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="391"/>
@@ -11335,38 +11337,42 @@ OS returned error: %2</source>
 OS returned error: %2
 
 Ensure you have write permissions in the current app directory, or try manually updating.</source>
-        <translation type="unfinished"/>
+        <translation>无法创建暂存目录 %1.
+
+OS 返回了错误: %2
+
+请确认您是否对当前 app 目录具有足够的权限, 或尝试手动更新。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="407"/>
         <source>Extracting...</source>
-        <translation type="unfinished"/>
+        <translation>正在解压缩...</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="421"/>
         <source>Extraction cancelled</source>
-        <translation type="unfinished"/>
+        <translation>已取消解压缩</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="422"/>
         <source>Extraction was cancelled by the user.</source>
-        <translation type="unfinished"/>
+        <translation>用户已取消解压缩。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="442"/>
         <source>Failed to extract downloaded file</source>
-        <translation type="unfinished"/>
+        <translation>解压下载的文件失败</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="443"/>
         <source>No valid files were successfully extracted from %1.</source>
-        <translation type="unfinished"/>
+        <translation>未从 %1 成功解压出有效的文件。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="468"/>
         <location filename="../../src/qt_common/util/net.cpp" line="492"/>
         <source>Failed to run updater</source>
-        <translation type="unfinished"/>
+        <translation>运行更新器失败</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="469"/>
@@ -11374,14 +11380,19 @@ Ensure you have write permissions in the current app directory, or try manually 
 OS returned error: %3
 
 The new release is extracted in %4.</source>
-        <translation type="unfinished"/>
+        <translation>无法将更新器可执行文件 (%1) 复制到本地缓存目录 (%2) 中。
+OS 返回了错误: %3
+
+新的版本被解压到了 %4 中。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="493"/>
         <source>Could not run the updater executable (%1)
 
 The new release is extracted in %4.</source>
-        <translation type="unfinished"/>
+        <translation>无法运行更新器可执行文件 (%1)
+
+新的版本被解压到了 %4 中。</translation>
     </message>
 </context>
 <context>

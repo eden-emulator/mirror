@@ -4,7 +4,7 @@
     <string name="app_disclaimer">سيعمل هذا البرنامج على تشغيل ألعاب جهاز Nintendo Switch. لا يتضمن البرنامج أي ألعاب أو مفاتيح تفعيل.<br /><br /> قبل البدء، يرجى تحديد موقع ملف <![CDATA[<b> prod.keys</b> ]]> على وحدة التخزين بجهازك.<br /><br /><![CDATA[<a href=\"https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/QuickStart.md\">مزيد من المعلومات</a>]]></string>
     <string name="notice_notification_channel_name">الإشعارات والأخطاء</string>
     <string name="notice_notification_channel_description">عرض الإشعارات عند حدوث خطأ ما.</string>
-    <string name="notification_permission_not_granted">لم يتم منح إذن الإشعار!</string>
+    <string name="notification_permission_not_granted">لم يتم منح إذن الإشعارات!</string>
     <string name="app_notification_channel_description">إشعارات محاكي Eden Switch</string>
     <string name="app_notification_running">Eden قيد التشغيل</string>
     <string name="seconds">ثواني</string>
@@ -32,16 +32,27 @@
     <string name="overlay_color_section_create_use">إنشاء/استخدام الطبقات</string>
     <string name="overlay_color_section_manage_files">إدارة ملفات الطبقة</string>
     <string name="overlay_import_color_config">استيراد إعدادات الألوان</string>
+    <string name="overlay_import_color_config_summary">تحميل تصميم لون الطبقة محفوظ في ملف edenovl</string>
     <string name="overlay_export_color_config">تصدير إعدادات الألوان</string>
+    <string name="overlay_export_color_config_summary">حفظ تصميم لون الطبقة مخصص في ملف edenovl</string>
     <string name="overlay_color_app_theme">سمة التطبيق</string>
     <string name="overlay_color_default">أصلي</string>
+    <string name="overlay_color_hex">لون سداسي عشري</string>
     <string name="overlay_color_presets">الإعدادات المسبقة</string>
+    <string name="overlay_color_presets_summary">استخدم تصميمًا جاهزًا أو تصفح التصاميم المخصصة التي قمت بحفظها</string>
+    <string name="overlay_color_builtin_header">قوالب جاهزة</string>
+    <string name="overlay_color_save_preset_hint">حفظ تصميمك المخصص</string>
     <string name="overlay_color_create_template">تصميم مخصص</string>
+    <string name="overlay_color_create_template_summary">قم بتعيين اللون الأساسي لون كل زر</string>
     <string name="overlay_color_base">اللون الأساسي</string>
     <string name="overlay_color_buttons">الأزرار</string>
-    <string name="overlay_color_left_stick">العصا اليسرى</string>
-    <string name="overlay_color_right_stick">العصا اليمنى</string>
+    <string name="overlay_color_left_stick">عصا التحكم اليسرى</string>
+    <string name="overlay_color_right_stick">عصا التحكم اليمنى</string>
+    <string name="overlay_color_match_base">استخدم اللون الأساسي</string>
+    <string name="overlay_color_using_base">باستخدام اللون الأساسي</string>
+    <string name="overlay_preset_applied">تم تطبيق ”%1$s“ الإعداد المسبق</string>
     <string name="overlay_preset_eden">Eden</string>
+    <string name="overlay_preset_joycon">جوي-كون</string>
     <string name="overlay_preset_super_famicom">Super Famicom</string>
     <string name="overlay_preset_snes">Super NES</string>
     <string name="overlay_preset_gamecube">GameCube</string>
@@ -50,35 +61,43 @@
     <string name="overlay_preset_saved">تم الحفظ %1$s</string>
     <string name="overlay_preset_saved_header">تم الحفظ</string>
     <string name="overlay_preset_imported_one">مطبق %1$s</string>
+    <string name="overlay_import_pick_one">اختر تصميمًا للاستيراد</string>
+    <string name="overlay_export_pick_one">اختر تصميمًا لتصديره</string>
     <string name="overlay_export_current">الألوان المعروضة حاليًا على الشاشة</string>
+    <string name="overlay_export_none">لا يوجد ما يمكن تصديره. احفظ تصميمًا مخصصًا أولاً، أو غيّر الألوان بعيدًا عن الإعدادات المسبقة المدمجة.</string>
+    <string name="overlay_preset_same_as_builtin">هذه الألوان متطابقة بالفعل %1$s. استخدم الإعدادات المسبقة بدلاً من حفظ نسخة.</string>
+    <string name="overlay_preset_name_taken">هذا الاسم مطابق لإعداد مسبق مدمج. اختر اسمًا آخر.</string>
+    <string name="overlay_preset_overwrite">هل تريد استبدال التصميم المحفوظ؟</string>
+    <string name="overlay_preset_overwrite_message">يوجد تصميم باسم ”%1$s“ محفوظ بالفعل. هل تريد استبداله بهذا التصميم؟</string>
     <string name="overlay_preset_overwrite_confirm">استبدال</string>
-    <string name="overlay_preset_import_failed">فشل الاستيراد، يرجى التحقق من صحة بناء الجملة في الملف بحثًا عن أخطاء</string>
+    <string name="overlay_preset_exported">تم تصدير التصميم</string>
+    <string name="overlay_preset_import_failed">فشل الاستيراد، يرجى التحقق من تركيب الملف بحثًا عن أخطاء</string>
     <string name="overlay_import_edenovl_only">يمكن استيراد ملفات edenovl فقط</string>
     <string name="overlay_preset_delete">حذف الإعداد المسبق</string>
     <string name="overlay_preset_delete_message">حذف %1$s؟ تظل الألوان على الشاشة كما هي.</string>
     <string name="overlay_preset_nes">NES</string>
     <string name="overlay_preset_famicom">Famicom</string>
-    <string name="overlay_stick_left_press">النقر على العصا اليسرى</string>
-    <string name="overlay_stick_right_press">النقر على العصا اليمنى</string>
+    <string name="overlay_stick_left_press">ضغط عصا التحكم اليسرى</string>
+    <string name="overlay_stick_right_press">ضغط عصا التحكم اليمنى</string>
     <string name="overlay_auto_hide">إخفاء الطبقة تلقائيًا</string>
-    <string name="overlay_auto_hide_description">إخفاء طبقة ذراع التحكم باللمس تلقائيًا بعد مرور الوقت المحدد من عدم النشاط.</string>
+    <string name="overlay_auto_hide_description">إخفاء طبقة التحكم باللمس تلقائيًا بعد مرور الوقت المحدد من عدم النشاط.</string>
     <string name="enable_input_overlay_auto_hide">تفعيل إخفاء الطبقة تلقائيًا</string>
-    <string name="hide_overlay_on_controller_input">إخفاء الطبقة عند إدخال ذراع التحكم</string>
-    <string name="hide_overlay_on_controller_input_description">إخفاء تلقائي لطبقة عناصر التحكم باللمس عند استخدام ذراع تحكم فعلية. تظهر الطبقة مرة أخرى عند فصل ذراع التحكم.</string>
-    <string name="invert_confirm_back_controller_buttons">عكس أزرار التأكيد/الرجوع في وحدة التحكم</string>
-    <string name="invert_confirm_back_controller_buttons_description">تبديل طريقة التعامل مع زري «تأكيد» و«رجوع» في نظام Android لتتوافق مع أنماط أجهزة Switch وXbox أثناء استخدام واجهة المستخدم الخاصة بالتطبيق.</string>
+    <string name="hide_overlay_on_controller_input">إخفاء الطبقة لحظة مدخلات يد التحكم</string>
+    <string name="hide_overlay_on_controller_input_description">إخفاء تلقائي لطبقة عناصر التحكم باللمس عند استخدام يد تحكم. تظهر الطبقة مرة أخرى عند فصل ذراع التحكم.</string>
+    <string name="invert_confirm_back_controller_buttons">عكس أزرار التأكيد/الرجوع في يد التحكم</string>
+    <string name="invert_confirm_back_controller_buttons_description">تبديل طريقة التعامل مع زري \'تأكيد\' و \'رجوع\' في نظام أندرويد لتتوافق مع أنماط أجهزة Switch وXbox أثناء استخدام واجهة المستخدم الخاصة بالتطبيق.</string>
 
     <string name="input_overlay_options">طبقة الإدخال</string>
-    <string name="input_overlay_options_description">ضبط ذراع التحكم على الشاشة</string>
-    <string name="edit_overlay_layout">تعديل تخطيط الطبقات</string>
+    <string name="input_overlay_options_description">ضبط عناصر التحكم على الشاشة</string>
+    <string name="edit_overlay_layout">تعديل مخطط الطبقة</string>
     <string name="edit_overlay_layout_description">ضبط موضع وحجم عناصر التحكم التي تظهر على الشاشة</string>
 
 
     <!-- Stats Overlay settings -->
     <string name="process_ram">Process RAM: %1$d MB</string>
     <string name="shaders_prefix">بناء</string>
-    <string name="shaders_suffix">تظليل(ات)</string>
-    <string name="charging">(يشحن)</string>
+    <string name="shaders_suffix">Shader(s)</string>
+    <string name="charging">(جاري الشحن)</string>
 
     <string name="system_info_label">النظام:</string>
     <string name="show_stats_overlay">عرض طبقة إحصائيات الأداء</string>
