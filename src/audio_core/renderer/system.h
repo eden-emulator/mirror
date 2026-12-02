@@ -178,7 +178,7 @@ public:
      * Prepare and generate a list of commands for the AudioRenderer based on current state,
      * signalling the buffer event when all processed.
      */
-    void SendCommandToDsp();
+    void SendCommandToDsp(bool render);
 
     /**
      * Generate a list of commands for the AudioRenderer based on current state.

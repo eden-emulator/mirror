@@ -80,6 +80,29 @@ void AudioRenderer::Wait() {
     PostDSPClearCommandBuffer();
 }
 
+void AudioRenderer::SetSystemPaused(bool is_paused) {
+    {
+        std::scoped_lock lk{render_mutex};
+        system_paused = is_paused;
+    }
+    render_cv.notify_one();
+}
+
+void AudioRenderer::NotifySessionStopped() {
+    {
+        std::scoped_lock lk{render_mutex};
+        session_stopped = true;
+    }
+    render_cv.notify_one();
+}
+
+bool AudioRenderer::WaitForRenderWork(std::stop_token stop_token) {
+    std::unique_lock lk{render_mutex};
+    render_cv.wait(lk, stop_token, [this] { return !system_paused || session_stopped; });
+    session_stopped = false;
+    return !system_paused;
+}
+
 void AudioRenderer::Send(Direction dir, u32 message) {
     mailbox.Send(dir, std::move(message));
 }

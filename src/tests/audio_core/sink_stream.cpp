@@ -9,6 +9,8 @@
 #include <future>
 #include <thread>
 
+#include "audio_core/adsp/apps/audio_renderer/audio_renderer.h"
+#include "audio_core/sink/null_sink.h"
 #include "audio_core/sink/sink_stream.h"
 #include "core/core.h"
 
@@ -146,4 +148,40 @@ TEST_CASE("SinkStream emulation pause releases a blocked audio producer", "[audi
     stream.SetSystemPaused(true);
     REQUIRE(completion.wait_for(1s) == std::future_status::ready);
     REQUIRE_FALSE(stream.running);
+}
+
+TEST_CASE("Audio renderer stops producing commands while emulation is paused", "[audio_core]") {
+    using namespace std::chrono_literals;
+    Core::System system;
+    AudioCore::Sink::NullSink sink{"auto"};
+    AudioCore::ADSP::AudioRenderer::AudioRenderer renderer{system, sink};
+    renderer.SetSystemPaused(true);
+
+    std::promise<void> entered;
+    std::promise<bool> work;
+    auto result = work.get_future();
+    std::jthread producer{[&](std::stop_token stop_token) {
+        entered.set_value();
+        work.set_value(renderer.WaitForRenderWork(stop_token));
+    }};
+    entered.get_future().wait();
+    REQUIRE(result.wait_for(20ms) == std::future_status::timeout);
+
+    SECTION("Resume permits fresh commands") {
+        renderer.SetSystemPaused(false);
+        REQUIRE(result.wait_for(1s) == std::future_status::ready);
+        REQUIRE(result.get());
+    }
+
+    SECTION("A stopped session allows cleanup without rendering") {
+        renderer.NotifySessionStopped();
+        REQUIRE(result.wait_for(1s) == std::future_status::ready);
+        REQUIRE_FALSE(result.get());
+    }
+
+    SECTION("Shutdown interrupts the wait") {
+        producer.request_stop();
+        REQUIRE(result.wait_for(1s) == std::future_status::ready);
+        REQUIRE_FALSE(result.get());
+    }
 }

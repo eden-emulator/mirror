@@ -444,6 +444,7 @@ void System::Stop() {
     }
 
     if (execution_mode == ExecutionMode::Auto) {
+        audio_renderer.NotifySessionStopped();
         terminate_event.Wait();
     }
 }
@@ -585,11 +586,14 @@ bool System::IsActive() const {
     return active;
 }
 
-void System::SendCommandToDsp() {
+void System::SendCommandToDsp(bool render) {
     std::scoped_lock l{lock};
 
     if (initialized) {
         if (active) {
+            if (!render) {
+                return;
+            }
             terminate_event.Reset();
             const auto remaining_command_count{audio_renderer.GetRemainCommandCount(session_id)};
             u64 command_size{0};
