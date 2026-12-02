@@ -26,7 +26,7 @@ foreach(EFFECT_FILE IN LISTS EFFECT_FILES)
 endforeach()
 
 get_filename_component(OUTPUT_DIR ${HEADER_FILE} DIRECTORY)
-make_directory(${OUTPUT_DIR})
+file(MAKE_DIRECTORY ${OUTPUT_DIR})
 
 file(WRITE ${HEADER_FILE}
 "// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project

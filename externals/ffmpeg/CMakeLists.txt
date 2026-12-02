@@ -224,7 +224,7 @@ else()
     set(FFmpeg_PREFIX ${ffmpeg_SOURCE_DIR})
     set(FFmpeg_BUILD_DIR ${ffmpeg_BINARY_DIR})
     set(FFmpeg_MAKEFILE ${FFmpeg_BUILD_DIR}/Makefile)
-    make_directory(${FFmpeg_BUILD_DIR})
+    file(MAKE_DIRECTORY ${FFmpeg_BUILD_DIR})
 
     # Read version string from external
     file(READ ${FFmpeg_PREFIX}/RELEASE FFmpeg_VERSION)
