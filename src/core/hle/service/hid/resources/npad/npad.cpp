@@ -182,14 +182,16 @@ void NPad::ControllerUpdate(Kernel::KernelCore& kernel, Core::HID::ControllerTri
         switch (type) {
         case Core::HID::ControllerTriggerType::Connected:
         case Core::HID::ControllerTriggerType::Disconnected:
+            // Skip only this applet resource: the overlay applet never connected the controller,
+            // and stopping here kept a disconnect from reaching the application after it
             if (is_connected == controller.is_connected) {
-                return;
+                continue;
             }
             UpdateControllerAt(kernel, data->aruid, npad_type, npad_id, is_connected);
             break;
         case Core::HID::ControllerTriggerType::Battery: {
             if (!controller.device->IsConnected()) {
-                return;
+                continue;
             }
             if (auto* shared_memory = controller.shared_memory; shared_memory) {
                 const auto& battery_level = controller.device->GetBattery();
