@@ -14,9 +14,9 @@ namespace AudioCore {
 AudioCore::AudioCore(Core::System& system) {
     audio_manager.emplace();
     CreateSinks();
+    SetSystemPaused(system.IsPaused());
     // Must be created after the sinks
     adsp.emplace(system, *output_sink);
-    SetSystemPaused(system.IsPaused());
 }
 
 AudioCore ::~AudioCore() {
@@ -37,14 +37,8 @@ void AudioCore::Shutdown() {
 }
 
 void AudioCore::SetSystemPaused(bool is_paused) {
-    if (is_paused) {
-        adsp->AudioRenderer().SetSystemPaused(true);
-    }
     output_sink->SetSystemPaused(is_paused);
     input_sink->SetSystemPaused(is_paused);
-    if (!is_paused) {
-        adsp->AudioRenderer().SetSystemPaused(false);
-    }
 }
 
 AudioManager& AudioCore::GetAudioManager() {

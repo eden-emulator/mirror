@@ -30,19 +30,13 @@ void SystemManager::InitializeUnsafe() {
             Common::SetCurrentThreadName("AudioRenderSystemManager");
             Common::SetCurrentThreadPriority(Common::ThreadPriority::High);
             while (active && !stop_token.stop_requested()) {
-                const bool render = audio_renderer.WaitForRenderWork(stop_token);
-                if (stop_token.stop_requested()) {
-                    break;
-                }
                 {
                     std::scoped_lock l{mutex1};
                     for (auto system : systems)
-                        system->SendCommandToDsp(render);
+                        system->SendCommandToDsp();
                 }
-                if (render) {
-                    audio_renderer.Signal();
-                    audio_renderer.Wait();
-                }
+                audio_renderer.Signal();
+                audio_renderer.Wait();
             }
         });
     }

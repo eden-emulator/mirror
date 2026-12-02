@@ -7,9 +7,7 @@
 #pragma once
 
 #include <array>
-#include <condition_variable>
 #include <memory>
-#include <mutex>
 #include <thread>
 
 #include "audio_core/adsp/apps/audio_renderer/command_buffer.h"
@@ -73,11 +71,6 @@ public:
     void Signal();
     void Wait();
 
-    void SetSystemPaused(bool is_paused);
-    void NotifySessionStopped();
-    // A stopped session still needs a cleanup pass while rendering is paused.
-    bool WaitForRenderWork(std::stop_token stop_token);
-
     void Send(Direction dir, u32 message);
     u32 Receive(Direction dir);
 
@@ -111,10 +104,6 @@ private:
     std::jthread main_thread{};
     /// The current state
     std::atomic<bool> running{};
-    std::mutex render_mutex;
-    std::condition_variable_any render_cv;
-    bool system_paused{};
-    bool session_stopped{};
     /// Shared memory of input command buffers, set by host, read by DSP
     std::array<CommandBuffer, MaxRendererSessions> command_buffers{};
     /// The command lists to process
