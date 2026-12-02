@@ -43,12 +43,24 @@ void SinkStream::SetSystemPaused(bool is_paused) {
     if (system_paused == is_paused) {
         return;
     }
-    system_paused = is_paused;
     if (is_paused) {
+        {
+            std::scoped_lock rlk{release_mutex};
+            system_paused = true;
+            release_producer_once = true;
+        }
+        release_cv.notify_all();
         resume_on_system_resume = !paused;
         SetPaused(true);
-    } else if (resume_on_system_resume) {
-        SetPaused(false);
+    } else {
+        if (resume_on_system_resume) {
+            SetPaused(false);
+        }
+        {
+            std::scoped_lock rlk{release_mutex};
+            system_paused = false;
+        }
+        release_cv.notify_all();
     }
 }
 
@@ -276,15 +288,27 @@ u64 SinkStream::GetExpectedPlayedSampleCount() {
 void SinkStream::WaitFreeSpace(std::stop_token stop_token) {
     std::unique_lock lk{release_mutex};
 
+    // While the emulation is paused the host device is stopped and nothing consumes buffers, which
+    // is the same situation as a running device that is silenced by a paused system. The producer
+    // must stay throttled by the queue size, otherwise it keeps rendering without limit and floods
+    // the queue and ring buffer. Only a stream stopped by the guest releases the producer.
     auto can_continue = [this]() {
-        return paused || queued_buffers < max_queue_size;
+        return release_producer_once || (paused && !system_paused) ||
+               queued_buffers < max_queue_size;
     };
 
     release_cv.wait_for(lk, std::chrono::milliseconds(7), can_continue);
 
     if (queued_buffers > max_queue_size + 3) {
-        release_cv.wait(lk, stop_token, can_continue);
+        // Poll instead of blocking forever: with the device stopped during a pause there is no
+        // audio callback that could wake us up on shutdown.
+        while (!stop_token.stop_requested() && !system.IsShuttingDown() &&
+               !release_cv.wait_for(lk, std::chrono::milliseconds(100), can_continue)) {
+        }
     }
+
+    // A pause releases a blocked producer once, not for as long as the pause lasts.
+    release_producer_once = false;
 }
 
 void SinkStream::SignalPause() {

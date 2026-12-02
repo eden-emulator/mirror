@@ -245,8 +245,12 @@ private:
     void SetPaused(bool is_paused);
 
     std::mutex state_mutex;
-    bool system_paused{};
+    /// Emulation is paused, so the host device is stopped. Written under release_mutex.
+    std::atomic<bool> system_paused{};
     bool resume_on_system_resume{};
+    /// Lets a producer that is blocked when the emulation pauses finish its render pass once.
+    /// Written under release_mutex.
+    std::atomic<bool> release_producer_once{};
 
     /// Ring buffer of the samples waiting to be played or consumed
     Common::RingBuffer<s16, 0x10000> samples_buffer;

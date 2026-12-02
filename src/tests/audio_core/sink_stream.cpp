@@ -5,6 +5,7 @@
 #include <catch2/generators/catch_generators.hpp>
 
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <future>
 #include <thread>
@@ -146,4 +147,37 @@ TEST_CASE("SinkStream emulation pause releases a blocked audio producer", "[audi
     stream.SetSystemPaused(true);
     REQUIRE(completion.wait_for(1s) == std::future_status::ready);
     REQUIRE_FALSE(stream.running);
+}
+
+TEST_CASE("SinkStream keeps a producer throttled while emulation is paused", "[audio_core]") {
+    using namespace std::chrono_literals;
+    Core::System system;
+    RecordingSinkStream stream{system, AudioCore::Sink::StreamType::Render};
+    stream.Start();
+    AudioCore::Sink::SinkBuffer buffer{.frames = 1};
+    std::array<s16, 2> samples{};
+    for (int i = 0; i < 4; ++i) {
+        stream.AppendBuffer(buffer, samples);
+    }
+
+    std::atomic<int> waits_finished{0};
+    std::jthread producer{[&](std::stop_token stop_token) {
+        while (!stop_token.stop_requested()) {
+            stream.WaitFreeSpace(stop_token);
+            ++waits_finished;
+        }
+    }};
+    std::this_thread::sleep_for(50ms);
+    REQUIRE(waits_finished == 0);
+
+    // The wait blocked at the time of the pause is released once, so the in-flight render ends.
+    stream.SetSystemPaused(true);
+    std::this_thread::sleep_for(300ms);
+    REQUIRE(waits_finished == 1);
+
+    // Nothing consumes buffers during the pause, so the producer must not keep rendering. Without
+    // this the queue and ring buffer overflow and the audio is broken after resuming.
+    stream.SetSystemPaused(false);
+    std::this_thread::sleep_for(300ms);
+    REQUIRE(waits_finished == 1);
 }
