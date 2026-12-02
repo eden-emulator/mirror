@@ -73,7 +73,6 @@ Hit "Configure Project", then wait for CMake to finish configuring (may take a w
 > - You must install **[Ninja](https://ninja-build.org/)**
 > - You must load the **Visual C++ development environment**. This can be done by searching "x64 dev tools" in the start menu.
 
-
 Available build types:
 
 - `Release` (default)

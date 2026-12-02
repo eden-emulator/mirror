@@ -13,7 +13,7 @@ pkgs.mkShellNoCC {
     # libraries
     openssl boost lz4 zlib zstd
     enet vulkan-headers vulkan-utility-libraries
-    spirv-tools spirv-headers vulkan-loader unzip
+    spirv-headers vulkan-loader unzip
     glslang python3 ffmpeg-headless
     libusb1 cubeb
     # eden
