@@ -72,7 +72,7 @@ void Block::Reset(LocationDescriptor location_) noexcept {
     ASSERT(instructions.size() == 0);
 }
 
-static std::string TerminalToString(const Term::Terminal& terminal_variant) noexcept {
+static std::string TerminalToString(const Term::Terminal& /*terminal_variant*/) noexcept {
     // struct : boost::static_visitor<std::string> {
     //     std::string operator()(const std::monostate&) const {
     //         return "<invalid>";
