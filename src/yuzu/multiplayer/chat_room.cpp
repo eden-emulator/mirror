@@ -24,8 +24,9 @@
 #include "qt_common/game_list/game_list_p.h"
 #include "yuzu/multiplayer/chat_room.h"
 #include "yuzu/multiplayer/message.h"
+
 #ifdef ENABLE_WEB_SERVICE
-#include "web_service/web_backend.h"
+import web_service;
 #endif
 
 class ChatMessage {

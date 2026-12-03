@@ -11,12 +11,12 @@
 #include "ui_qt_amiibo_settings.h"
 #include "common/web_result.h"
 
-#ifdef ENABLE_WEB_SERVICE
-#include "web_service/web_backend.h"
-#endif
-
 #include "yuzu/applets/qt_amiibo_settings.h"
 #include "yuzu/main_window.h"
+
+#ifdef ENABLE_WEB_SERVICE
+import web_service;
+#endif
 
 import jacinth;
 

@@ -6,10 +6,11 @@
 
 add_library(web_service STATIC
     announce_room_json.cpp
-    announce_room_json.h
-    web_backend.cpp
-    web_backend.h
-)
+    web_backend.cpp)
+
+target_sources(web_service PUBLIC
+    FILE_SET web_service_modules TYPE CXX_MODULES
+    FILES announce_room_json.ixx web_backend.ixx module.ixx)
 
 create_target_directory_groups(web_service)
 target_link_libraries(web_service PRIVATE common hydro::carbon jacinth::jacinth)

@@ -4,6 +4,8 @@
 // SPDX-FileCopyrightText: 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <array>
 #include <chrono>
 #include <format>
@@ -16,10 +18,13 @@
 #endif
 
 #include "common/logging.h"
-#include "web_service/web_backend.h"
 #include "common/web_result.h"
 
 import hydrocarbon;
+
+module web_service;
+
+import :backend;
 
 namespace WebService {
 

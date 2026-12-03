@@ -4,17 +4,21 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#pragma once
+module;
 
 #include <thread>
 #include <vector>
 #include <functional>
 #include <memory>
 #include <string>
-#include "common/announce_multiplayer_room.h"
-#include "web_service/web_backend.h"
 
-namespace WebService {
+#include "common/announce_multiplayer_room.h"
+
+export module web_service:announce;
+
+import :backend;
+
+export namespace WebService {
 
 /**
  * Implementation of AnnounceMultiplayerRoom::Backend that (de)serializes room information into/from

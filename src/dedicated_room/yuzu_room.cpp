@@ -37,7 +37,7 @@
 #include "network/room.h"
 
 #ifdef ENABLE_WEB_SERVICE
-#include "web_service/announce_room_json.h"
+import web_service;
 #endif
 
 #undef _UNICODE

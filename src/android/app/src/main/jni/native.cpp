@@ -103,8 +103,9 @@ extern "C" {
 #include "video_core/vulkan_common/vulkan_surface.h"
 #include "video_core/shader_notify.h"
 #include "network/announce_multiplayer_session.h"
+
 #ifdef ENABLE_WEB_SERVICE
-#include "web_service/announce_room_json.h"
+import web_service;
 #endif
 
 #define jconst [[maybe_unused]] const auto

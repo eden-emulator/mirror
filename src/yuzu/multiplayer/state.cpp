@@ -21,7 +21,7 @@
 #include "yuzu/util/clickable_label.h"
 
 #ifdef ENABLE_WEB_SERVICE
-#include "web_service/announce_room_json.h"
+import web_service;
 #endif
 
 MultiplayerState::MultiplayerState(QWidget* parent, GameListModel* game_list_model_,
