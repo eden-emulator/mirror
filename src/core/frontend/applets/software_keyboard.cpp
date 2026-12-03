@@ -4,6 +4,7 @@
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <string>
 #include <thread>
 
 #include "common/logging.h"
@@ -68,7 +69,8 @@ void DefaultSoftwareKeyboardApplet::ShowNormalKeyboard() const {
     LOG_WARNING(Service_AM,
                 "(STUBBED) called, backend requested to show the normal software keyboard.");
 
-    SubmitNormalText(u"Eden");
+    using namespace std::string_literals;
+    SubmitNormalText(u"Eden"s);
 }
 
 void DefaultSoftwareKeyboardApplet::ShowTextCheckDialog(

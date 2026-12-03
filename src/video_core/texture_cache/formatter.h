@@ -10,28 +10,7 @@
 
 #include <format>
 
-#include "video_core/surface.h"
 #include "video_core/texture_cache/types.h"
-
-template <>
-struct std::formatter<VideoCore::Surface::PixelFormat> : std::formatter<std::string_view> {
-    template <typename FormatContext>
-    auto format(VideoCore::Surface::PixelFormat format, FormatContext& ctx) const {
-        using VideoCore::Surface::PixelFormat;
-        const string_view name = [format] {
-            switch (format) {
-#define PIXEL_FORMAT_ELEM(NAME, ...) case PixelFormat::NAME: return #NAME;
-    PIXEL_FORMAT_LIST
-#undef PIXEL_FORMAT_ELEM
-            case PixelFormat::MaxDepthStencilFormat:
-            case PixelFormat::Invalid:
-                return "Invalid";
-            }
-            return "Invalid";
-        }();
-        return formatter<string_view>::format(name, ctx);
-    }
-};
 
 template <>
 struct std::formatter<VideoCommon::ImageType> : std::formatter<std::string_view> {

@@ -8,6 +8,8 @@
 #undef PIXEL_FORMAT_LIST
 
 #include <climits>
+#include <format>
+#include <string_view>
 #include <utility>
 #include "common/assert.h"
 #include "common/common_types.h"
@@ -146,6 +148,30 @@ enum class PixelFormat : u32 {
     Invalid = 255,
 };
 constexpr std::size_t MaxPixelFormat = std::size_t(PixelFormat::Max);
+
+} // namespace VideoCore::Surface
+
+template <>
+struct std::formatter<VideoCore::Surface::PixelFormat> : std::formatter<std::string_view> {
+    template <typename FormatContext>
+    auto format(VideoCore::Surface::PixelFormat format, FormatContext& ctx) const {
+        using VideoCore::Surface::PixelFormat;
+        const string_view name = [format] {
+            switch (format) {
+#define PIXEL_FORMAT_ELEM(name, ...) case PixelFormat::name: return #name;
+                PIXEL_FORMAT_LIST
+#undef PIXEL_FORMAT_ELEM
+            case PixelFormat::MaxDepthStencilFormat:
+            case PixelFormat::Invalid:
+                return "Invalid";
+            }
+            return "Invalid";
+        }();
+        return formatter<string_view>::format(name, ctx);
+    }
+};
+
+namespace VideoCore::Surface {
 
 enum class SurfaceType {
     ColorTexture = 0,

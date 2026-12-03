@@ -2136,13 +2136,13 @@ bool Image::UploadSwizzledFromBuffer(VkBuffer buffer, VkDeviceSize offset) {
     if (ENABLE_MSAA_RESOLVE_CONSUME) {
         runtime->InvalidateResolveShadow(Handle());
     }
-    auto [linear_buffer, copies] =
+    auto [linear_buffer, swizzle_copies] =
         runtime->bl2d_buffer_unswizzle_pass->Unswizzle(*this, buffer, offset);
     const VkImage vk_image = *original_image;
     const VkImageAspectFlags vk_aspect_mask = aspect_mask;
     const bool was_initialized = std::exchange(initialized, true);
     scheduler->Record([linear_buffer, vk_image, vk_aspect_mask, was_initialized,
-                       copies = std::move(copies)](vk::CommandBuffer cmdbuf) {
+                       copies = std::move(swizzle_copies)](vk::CommandBuffer cmdbuf) {
         CopyBufferToImage(cmdbuf, linear_buffer, vk_image, vk_aspect_mask, was_initialized, copies);
     });
     return true;

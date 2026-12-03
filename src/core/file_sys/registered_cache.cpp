@@ -1136,10 +1136,10 @@ bool RegisteredCache::RawInstallYuzuMeta(const CNMT& cnmt) {
         }
     }
     Refresh();
-    return std::find_if(yuzu_meta.begin(), yuzu_meta.end(), [&cnmt](const std::pair<u64, CNMT>& kv) {
-        return kv.second.GetType() == cnmt.GetType() && kv.second.GetTitleID() == cnmt.GetTitleID() &&
-               kv.second.GetPlatform() == cnmt.GetPlatform();
-    }) != yuzu_meta.end();
+
+    const auto it = yuzu_meta.find(cnmt.GetTitleID());
+    return it != yuzu_meta.end() && it->second.GetType() == cnmt.GetType() &&
+           it->second.GetPlatform() == cnmt.GetPlatform();
 }
 
 ContentProviderUnion::~ContentProviderUnion() = default;
