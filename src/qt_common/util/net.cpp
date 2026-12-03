@@ -225,8 +225,9 @@ static DownloadStatus downloadFileOnce(const std::string& url, std::string* writ
         EVP_DigestFinal_ex(ctx.get(), hash, &hash_len);
 
         for (unsigned int i = 0; i < hash_len; i++) {
-            sprintf(output + (i * 2), "%02x", hash[i]);
+            snprintf(output + (i * 2), 3, "%02x", hash[i]);
         }
+
         output[hash_len * 2] = '\0';
 
         // TODO: sha512 support
