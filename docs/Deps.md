@@ -260,7 +260,7 @@ FreeBSD 15 or later is required.
 For NetBSD +10.1:
 
 ```sh
-pkgin install git cmake boost SDL3 catch2 spirv-headers ffmpeg7 libva jq libopus qt6-qtbase qt6-qtcharts qt6-qtmultimedia qt6-qttools lz4 vulkan-headers nasm autoconf enet pkg-config libusb1 libcxx frozen
+pkgin install git cmake boost SDL3 catch2 spirv-headers ffmpeg7 libva jq libopus qt6-qtbase qt6-qtcharts qt6-qtmultimedia qt6-qttools lz4 vulkan-headers nasm autoconf enet pkg-config libusb1 libcxx
 ```
 
 [Caveats](./Caveats.md#netbsd).

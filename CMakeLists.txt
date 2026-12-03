@@ -550,7 +550,6 @@ if (NOT YUZU_STATIC_ROOM)
     find_package(SimpleIni)
     find_package(sirit)
     find_package(gamemode)
-    find_package(frozen)
 
     if (ARCHITECTURE_riscv64)
         find_package(biscuit)
