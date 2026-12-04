@@ -45,6 +45,8 @@ enum class ImageFlagBits : u32 {
 
     AsynchronousDecode = 1 << 16,
     IsDecoding = 1 << 17, ///< Is currently being decoded asynchronously.
+    ReadProtected = 1 << 19, ///< CPU reads of this image's pages are blocked until it is flushed.
+    GpuWritten = 1 << 20, ///< Written by the GPU since the last flush.
 };
 DECLARE_ENUM_FLAG_OPERATORS(ImageFlagBits)
 

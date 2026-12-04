@@ -400,6 +400,8 @@ private:
     /// Queue an asynchronous download of an image the CPU reads back after GPU modifications
     void QueuePreemptiveDownload(ImageId image_id);
 
+    void ReconcileReadProtect(ImageBase& image, bool force_release = false);
+
     /// Synchronize image aliases, copying data if needed
     void SynchronizeAliases(ImageId image_id);
 

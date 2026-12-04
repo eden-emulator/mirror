@@ -645,14 +645,26 @@ bool TextureCache<P>::IsDownloadable(const ImageBase& image) const noexcept {
 template <class P>
 void TextureCache<P>::DownloadMemory(DAddr cpu_addr, size_t size) {
     boost::container::small_vector<ImageId, 16> images;
-    ForEachImageInRegion(cpu_addr, size, [this, &images](ImageId image_id, ImageBase& image) {
-        if (!IsDownloadable(image)) {
-            return;
+    boost::container::small_vector<ImageId, 16> region_images;
+    ForEachImageInRegion(cpu_addr, size,
+                         [this, &images, &region_images](ImageId image_id, ImageBase& image) {
+                             region_images.push_back(image_id);
+                             if (!IsDownloadable(image)) {
+                                 return;
+                             }
+                             image.flags &= ~ImageFlagBits::GpuModified;
+                             images.push_back(image_id);
+                         });
+    const auto reconcile_region = [this, &images, &region_images] {
+        for (const ImageId image_id : images) {
+            slot_images[image_id].flags &= ~ImageFlagBits::GpuWritten;
         }
-        image.flags &= ~ImageFlagBits::GpuModified;
-        images.push_back(image_id);
-    });
+        for (const ImageId image_id : region_images) {
+            ReconcileReadProtect(slot_images[image_id]);
+        }
+    };
     if (images.empty()) {
+        reconcile_region();
         return;
     }
     std::ranges::sort(images, [this](ImageId lhs, ImageId rhs) {
@@ -667,6 +679,7 @@ void TextureCache<P>::DownloadMemory(DAddr cpu_addr, size_t size) {
         SwizzleImage(*gpu_memory, image.gpu_addr, image.info, copies, map.mapped_span,
                      swizzle_data_buffer);
     }
+    reconcile_region();
 }
 
 template <class P>
@@ -2322,6 +2335,7 @@ void TextureCache<P>::TrackImage(ImageBase& image, ImageId image_id) {
         if (image.cpu_addr < ~(1ULL << 40)) {
             device_memory.UpdatePagesCachedCount(image.cpu_addr, image.guest_size_bytes, 1);
         }
+        ReconcileReadProtect(image);
         return;
     }
     if (True(image.flags & ImageFlagBits::Registered)) {
@@ -2346,6 +2360,7 @@ template <class P>
 void TextureCache<P>::UntrackImage(ImageBase& image, ImageId image_id) {
     ASSERT(True(image.flags & ImageFlagBits::Tracked));
     image.flags &= ~ImageFlagBits::Tracked;
+    ReconcileReadProtect(image);
     if (False(image.flags & ImageFlagBits::Sparse)) {
         if (image.cpu_addr < ~(1ULL << 40)) {
             device_memory.UpdatePagesCachedCount(image.cpu_addr, image.guest_size_bytes, -1);
@@ -2367,6 +2382,7 @@ void TextureCache<P>::UntrackImage(ImageBase& image, ImageId image_id) {
 template <class P>
 void TextureCache<P>::DeleteImage(ImageId image_id, bool immediate_delete) {
     ImageBase& image = slot_images[image_id];
+    ReconcileReadProtect(image, true);
     if (image.HasScaled()) {
         total_used_memory -= GetScaledImageSizeBytes(image);
     }
@@ -2496,6 +2512,41 @@ template <class P>
 void TextureCache<P>::MarkModification(ImageBase& image) noexcept {
     image.flags |= ImageFlagBits::GpuModified;
     image.modification_tick = ++modification_tick;
+    ReconcileReadProtect(image);
+}
+
+template <class P>
+void TextureCache<P>::ReconcileReadProtect(ImageBase& image, bool force_release) {
+    if (True(image.flags & ImageFlagBits::GpuModified)) {
+        image.flags |= ImageFlagBits::GpuWritten;
+    }
+    const bool have = True(image.flags & ImageFlagBits::ReadProtected);
+    if (!force_release) {
+        if (have) {
+            if (True(image.flags & ImageFlagBits::GpuWritten) && !image.info.forced_flushed &&
+                True(image.flags & ImageFlagBits::Tracked)) {
+                return;
+            }
+        } else if (False(image.flags & ImageFlagBits::GpuWritten) || image.info.forced_flushed ||
+                   False(image.flags & ImageFlagBits::Tracked)) {
+            return;
+        }
+    }
+    const bool want = !force_release && !Settings::IsOpenGL() &&
+                      True(image.flags & ImageFlagBits::Tracked) &&
+                      True(image.flags & ImageFlagBits::GpuWritten) &&
+                      False(image.flags & ImageFlagBits::Sparse) && !image.info.forced_flushed &&
+                      image.cpu_addr < ~(1ULL << 40);
+    if (want == have) {
+        return;
+    }
+    if (want) {
+        image.flags |= ImageFlagBits::ReadProtected;
+    } else {
+        image.flags &= ~ImageFlagBits::ReadProtected;
+    }
+    device_memory.UpdatePagesReadProtectCount(image.cpu_addr, image.guest_size_bytes,
+                                              want ? 1 : -1);
 }
 
 template <class P>
@@ -2528,6 +2579,7 @@ void TextureCache<P>::SynchronizeAliases(ImageId image_id) {
     image.modification_tick = most_recent_tick;
     if (any_modified) {
         image.flags |= ImageFlagBits::GpuModified;
+        ReconcileReadProtect(image);
     }
     std::ranges::sort(aliased_images, [this](const AliasedImage* lhs, const AliasedImage* rhs) {
         const ImageBase& lhs_image = slot_images[lhs->id];
@@ -2559,6 +2611,7 @@ void TextureCache<P>::PrepareImage(ImageId image_id, bool is_modification, bool 
         if (False(image.flags & ImageFlagBits::Tracked)) {
             TrackImage(image, image_id);
         }
+        ReconcileReadProtect(image);
     } else {
         RefreshContents(image, image_id);
         if (!image.aliased_images.empty()) {
