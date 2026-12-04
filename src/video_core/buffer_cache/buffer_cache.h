@@ -128,6 +128,7 @@ void BufferCache<P>::WriteMemory(DAddr device_addr, u64 size) {
     if (IsRegionGpuModified(device_addr, size)) {
         ClearDownload(device_addr, size);
         gpu_modified_ranges.Subtract(device_addr, size);
+        LazyRelease(device_addr, size);
     }
     const DAddr page_start = Common::AlignDown(device_addr, DEVICE_PAGESIZE);
     memory_tracker.MarkRegionAsCpuModified(device_addr, size,IsRegionGpuModified(page_start, Common::AlignUp(device_addr + size, DEVICE_PAGESIZE) - page_start));
@@ -248,6 +249,7 @@ bool BufferCache<P>::DMACopy(GPUVAddr src_address, GPUVAddr dest_address, u64 am
     for (const auto& pair : tmp_intervals) {
         gpu_modified_ranges.Add(pair.first, pair.second);
     }
+    LazyRelease(*cpu_dest_address, amount);
     const auto& copy = copies[0];
     src_buffer.MarkUsage(copy.src_offset, copy.size);
     dest_buffer.MarkUsage(copy.dst_offset, copy.size);
@@ -280,6 +282,7 @@ bool BufferCache<P>::DMAClear(GPUVAddr dst_address, u64 amount, u32 value) {
     const size_t size = amount * sizeof(u32);
     ClearDownload(*cpu_dst_address, size);
     gpu_modified_ranges.Subtract(*cpu_dst_address, size);
+    LazyRelease(*cpu_dst_address, size);
 
     const BufferId buffer = FindBuffer(*cpu_dst_address, static_cast<u32>(size), false);
     Buffer& dest_buffer = slot_buffers[buffer];
@@ -322,6 +325,7 @@ std::pair<typename P::Buffer*, u32> BufferCache<P>::ObtainCPUBuffer(
     case ObtainBufferOperation::DiscardWrite: {
         ClearDownload(device_addr, size);
         gpu_modified_ranges.Subtract(device_addr, size);
+        LazyRelease(device_addr, size);
         break;
     }
     default:
@@ -596,17 +600,40 @@ void BufferCache<P>::CommitAsyncFlushesHigh() {
         return;
     }
 
-    auto it = committed_gpu_modified_ranges.begin();
-    while (it != committed_gpu_modified_ranges.end()) {
-        auto& current_intervals = *it;
-        auto next_it = std::next(it);
-        while (next_it != committed_gpu_modified_ranges.end()) {
-            next_it->ForEach([&current_intervals](DAddr start, DAddr end) {
-                current_intervals.Subtract(start, end - start);
+    if constexpr (!IS_OPENGL) {
+        std::vector<u64> pages;
+        for (const Common::RangeSet<DAddr>& range_set : committed_gpu_modified_ranges) {
+            range_set.ForEach([&](DAddr start, DAddr end) {
+                gpu_modified_ranges.ForEachInRange(start, end - start, [&](DAddr s, DAddr e) {
+                    if (e <= s) {
+                        return;
+                    }
+                    for (u64 page = s >> Core::DEVICE_PAGEBITS;
+                         page <= (e - 1) >> Core::DEVICE_PAGEBITS; ++page) {
+                        if (lazy_pages.insert(page).second) {
+                            pages.push_back(page);
+                        }
+                    }
+                });
             });
-            next_it++;
         }
-        it++;
+        LazyUpdateProtect(pages, 1);
+        committed_gpu_modified_ranges.clear();
+        async_buffers.emplace_back(std::optional<Async_Buffer>{});
+        return;
+    } else {
+        auto it = committed_gpu_modified_ranges.begin();
+        while (it != committed_gpu_modified_ranges.end()) {
+            auto& current_intervals = *it;
+            auto next_it = std::next(it);
+            while (next_it != committed_gpu_modified_ranges.end()) {
+                next_it->ForEach([&current_intervals](DAddr start, DAddr end) {
+                    current_intervals.Subtract(start, end - start);
+                });
+                next_it++;
+            }
+            it++;
+        }
     }
 
     boost::container::small_vector<std::pair<BufferCopy, BufferId>, 16> downloads;
@@ -1953,6 +1980,7 @@ void BufferCache<P>::InlineMemoryImplementation(DAddr dest_address, size_t copy_
                                                 std::span<const u8> inlined_buffer) {
     ClearDownload(dest_address, copy_size);
     gpu_modified_ranges.Subtract(dest_address, copy_size);
+    LazyRelease(dest_address, copy_size);
 
     BufferId buffer_id = FindBuffer(dest_address, static_cast<u32>(copy_size), false);
     auto& buffer = slot_buffers[buffer_id];
@@ -1981,6 +2009,9 @@ void BufferCache<P>::DownloadBufferMemory(Buffer& buffer) {
 
 template <class P>
 void BufferCache<P>::DownloadBufferMemory(Buffer& buffer, DAddr device_addr, u64 size) {
+    SCOPE_EXIT {
+        LazyRelease(device_addr, size);
+    };
     boost::container::small_vector<BufferCopy, 1> copies;
     u64 total_size_bytes = 0;
     u64 largest_copy = 0;
@@ -2036,6 +2067,78 @@ void BufferCache<P>::DownloadBufferMemory(Buffer& buffer, DAddr device_addr, u64
             device_memory.WriteBlockUnsafe(copy_device_addr, immediate_buffer.data(), copy.size);
         }
     }
+}
+
+template <class P>
+bool BufferCache<P>::HasLazyReadback(DAddr device_addr, u64 size) {
+    if (lazy_pages.empty() || size == 0) {
+        return false;
+    }
+    const u64 first = device_addr >> Core::DEVICE_PAGEBITS;
+    const u64 last = (device_addr + size - 1) >> Core::DEVICE_PAGEBITS;
+    for (u64 page = first; page <= last; ++page) {
+        if (!lazy_pages.contains(page)) {
+            continue;
+        }
+        return true;
+    }
+    return false;
+}
+
+template <class P>
+void BufferCache<P>::LazyUpdateProtect(std::vector<u64>& pages, s32 delta) {
+    if (pages.empty()) {
+        return;
+    }
+    std::sort(pages.begin(), pages.end());
+    u64 run_begin = pages[0];
+    u64 run_pages = 1;
+    const auto flush = [&] {
+        device_memory.UpdatePagesReadProtectCount(run_begin << Core::DEVICE_PAGEBITS,
+                                                  run_pages << Core::DEVICE_PAGEBITS, delta);
+    };
+    for (size_t i = 1; i < pages.size(); ++i) {
+        if (pages[i] == run_begin + run_pages) {
+            ++run_pages;
+            continue;
+        }
+        flush();
+        run_begin = pages[i];
+        run_pages = 1;
+    }
+    flush();
+}
+
+template <class P>
+void BufferCache<P>::LazyRelease(DAddr device_addr, u64 size) {
+    if (lazy_pages.empty() || size == 0) {
+        return;
+    }
+    const u64 first = device_addr >> Core::DEVICE_PAGEBITS;
+    const u64 last = (device_addr + size - 1) >> Core::DEVICE_PAGEBITS;
+    std::vector<u64> pages;
+    const auto check = [&](u64 page) {
+        if (!IsRegionGpuModified(page << Core::DEVICE_PAGEBITS, Core::DEVICE_PAGESIZE)) {
+            pages.push_back(page);
+        }
+    };
+    if (last - first + 1 > lazy_pages.size()) {
+        for (const u64 page : lazy_pages) {
+            if (page >= first && page <= last) {
+                check(page);
+            }
+        }
+    } else {
+        for (u64 page = first; page <= last; ++page) {
+            if (lazy_pages.contains(page)) {
+                check(page);
+            }
+        }
+    }
+    for (const u64 page : pages) {
+        lazy_pages.erase(page);
+    }
+    LazyUpdateProtect(pages, -1);
 }
 
 template <class P>
