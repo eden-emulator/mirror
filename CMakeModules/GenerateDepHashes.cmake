@@ -21,8 +21,8 @@ list(LENGTH NAMES DEPS_LENGTH)
 list(JOIN NAMES "\",\n\t\"" DEP_NAME_DIRTY)
 set(DEP_NAMES "\t\"${DEP_NAME_DIRTY}\"")
 
-list(JOIN SHAS "\",\n\t\"" DEP_SHAS_DIRTY)
-set(DEP_SHAS "\t\"${DEP_SHAS_DIRTY}\"")
+list(JOIN VERSIONS "\",\n\t\"" DEP_VERSIONS_DIRTY)
+set(DEP_VERSIONS "\t\"${DEP_VERSIONS_DIRTY}\"")
 
 list(JOIN URLS "\",\n\t\"" DEP_URLS_DIRTY)
 set(DEP_URLS "\t\"${DEP_URLS_DIRTY}\"")
