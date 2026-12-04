@@ -176,6 +176,7 @@ DeviceMemoryManager<Traits>::DeviceMemoryManager(const u8* backing_base)
 {
     impl = std::make_unique<DeviceMemoryManagerAllocator<Traits>>();
     cached_pages = std::make_unique<CachedPages>();
+    read_protect_pages = std::make_unique<CachedPages>();
 }
 
 template <typename Traits>
@@ -618,6 +619,73 @@ template <typename Traits>
 void DeviceMemoryManager<Traits>::UpdatePagesCachedCount(DAddr addr, size_t size, s32 delta) {
     Common::ScopedRangeLock lk(counter_guard, addr, size);
     UpdatePagesCachedCountNoLock(addr, size, delta);
+}
+
+template <typename Traits>
+void DeviceMemoryManager<Traits>::UpdatePagesReadProtectCount(DAddr addr, size_t size, s32 delta) {
+    if (size == 0) {
+        return;
+    }
+    Common::ScopedRangeLock lk(counter_guard, addr, size);
+
+    const bool protect = delta > 0;
+    u64 run_begin = 0;
+    u64 run_bytes = 0;
+
+    const size_t page_end = Common::DivCeil(addr + size, Memory::YUZU_PAGESIZE);
+    size_t page = addr >> Memory::YUZU_PAGEBITS;
+    auto [first_asid, base_vaddress] = ExtractCPUBacking(page);
+    size_t current_asid = first_asid.id;
+    auto* memory_device_inter = registered_processes[current_asid];
+
+    const auto release_pending = [&] {
+        if (run_bytes > 0 && memory_device_inter != nullptr) {
+            memory_device_inter->RasterizerSetReadProtect(run_begin << Memory::YUZU_PAGEBITS,
+                                                          run_bytes, protect);
+        }
+        run_bytes = 0;
+    };
+
+    size_t old_vpage = (base_vaddress >> Memory::YUZU_PAGEBITS) - 1;
+    for (; page != page_end; ++page) {
+        CounterAtomicType& count = read_protect_pages->at(page >> subentries_shift).Count(page);
+        auto [asid_2, vpage] = ExtractCPUBacking(page);
+        vpage >>= Memory::YUZU_PAGEBITS;
+
+        if (vpage == 0) [[unlikely]] {
+            release_pending();
+            continue;
+        }
+        if (asid_2.id != current_asid) [[unlikely]] {
+            release_pending();
+            current_asid = asid_2.id;
+            memory_device_inter = registered_processes[current_asid];
+        }
+        if (vpage != old_vpage + 1) [[unlikely]] {
+            release_pending();
+        }
+        old_vpage = vpage;
+
+        const CounterType current = count.load(std::memory_order_relaxed);
+        if ((delta < 0 && current == 0) ||
+            (delta > 0 && current == std::numeric_limits<CounterType>::max())) {
+            release_pending();
+            continue;
+        }
+        const CounterType next = static_cast<CounterType>(current + delta);
+        count.store(next, std::memory_order_release);
+
+        const bool transition = protect ? (current == 0) : (next == 0);
+        if (transition) {
+            if (run_bytes == 0) {
+                run_begin = vpage;
+            }
+            run_bytes += Memory::YUZU_PAGESIZE;
+        } else {
+            release_pending();
+        }
+    }
+    release_pending();
 }
 
 template <typename Traits>
