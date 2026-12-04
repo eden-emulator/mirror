@@ -38,6 +38,8 @@ public:
     virtual void Write32(Common::ProcessAddress addr, u32 data) = 0;
     virtual void RasterizerMarkRegionCached(Common::ProcessAddress vaddr, u64 size,
                                             bool cached) = 0;
+    virtual void RasterizerSetReadProtect(Common::ProcessAddress vaddr, u64 size,
+                                          bool protect) = 0;
 
 protected:
     ~GuestMemoryAccess() = default;

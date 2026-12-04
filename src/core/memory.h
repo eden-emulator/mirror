@@ -479,6 +479,8 @@ public:
      */
     void RasterizerMarkRegionCached(Common::ProcessAddress vaddr, u64 size, bool cached) override;
 
+    void RasterizerSetReadProtect(Common::ProcessAddress vaddr, u64 size, bool protect) override;
+
     /**
      * Marks each page within the specified address range as debug or non-debug.
      * Debug addresses are not accessible from fastmem pointers.
