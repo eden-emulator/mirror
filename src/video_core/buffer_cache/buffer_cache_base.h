@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "common/container/unordered_map.h"
+#include "common/container/unordered_set.h"
 #include <boost/container/static_vector.hpp>
 #include <boost/container/small_vector.hpp>
 
@@ -241,6 +242,8 @@ public:
     void DownloadMemory(DAddr device_addr, u64 size);
 
     std::optional<VideoCore::RasterizerDownloadArea> GetFlushArea(DAddr device_addr, u64 size);
+
+    [[nodiscard]] bool HasLazyReadback(DAddr device_addr, u64 size);
 
     bool InlineMemory(DAddr dest_address, size_t copy_size, std::span<const u8> inlined_buffer);
 
@@ -531,6 +534,12 @@ private:
     Common::RangeSet<DAddr> uncommitted_gpu_modified_ranges;
     Common::RangeSet<DAddr> gpu_modified_ranges;
     std::deque<Common::RangeSet<DAddr>> committed_gpu_modified_ranges;
+
+    void LazyProtectCommitted();
+    void LazyRelease(DAddr device_addr, u64 size);
+    void LazyUpdateProtect(std::vector<u64>& pages, s32 delta);
+    Common::unordered_set<u64> lazy_pages;
+    Common::unordered_set<u64> lazy_hot_pages;
 
     // Async Buffers
     Common::OverlapRangeSet<DAddr> async_downloads;

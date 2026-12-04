@@ -850,6 +850,16 @@ VideoCore::RasterizerDownloadArea RasterizerVulkan::GetFlushArea(DAddr addr, u64
             return *area;
         }
     }
+    {
+        std::scoped_lock lock{buffer_cache.mutex};
+        if (buffer_cache.HasLazyReadback(addr, size)) {
+            return VideoCore::RasterizerDownloadArea{
+                .start_address = Common::AlignDown(addr, Core::DEVICE_PAGESIZE),
+                .end_address = Common::AlignUp(addr + size, Core::DEVICE_PAGESIZE),
+                .preemtive = false,
+            };
+        }
+    }
     VideoCore::RasterizerDownloadArea new_area{
         .start_address = Common::AlignDown(addr, Core::DEVICE_PAGESIZE),
         .end_address = Common::AlignUp(addr + size, Core::DEVICE_PAGESIZE),

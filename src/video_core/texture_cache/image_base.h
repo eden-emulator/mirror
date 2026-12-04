@@ -36,7 +36,7 @@ enum class ImageFlagBits : u32 {
                           ///< garbage collection priority
     Alias = 1 << 11,      ///< This image has aliases and has priority on garbage
                           ///< collection
-    CostlyLoad = 1 << 12, ///< Protected from low-tier GC as it is costly to load back.
+    CostlyLoad = 1 << 12, ///< Protected from low-tier GC as it is costly to load back
 
     // Rescaler
     Rescaled = 1 << 13,
@@ -45,6 +45,8 @@ enum class ImageFlagBits : u32 {
 
     AsynchronousDecode = 1 << 16,
     IsDecoding = 1 << 17, ///< Is currently being decoded asynchronously.
+    ReadProtected = 1 << 19, ///< CPU reads of this image's pages are blocked until it is flushed.
+    GpuWritten = 1 << 20, ///< Written by the GPU since the last flush.
 };
 DECLARE_ENUM_FLAG_OPERATORS(ImageFlagBits)
 
