@@ -7,10 +7,12 @@
 #ifdef _WIN32
 
 #include <iterator>
+#include <limits>
 #include "common/container/unordered_map.h"
 #include <boost/icl/separate_interval_set.hpp>
 #include <windows.h>
 #include "common/dynamic_library.h"
+#include "common/range_map.h"
 
 #else // ^^^ Windows ^^^ vvv POSIX vvv
 
@@ -127,7 +129,9 @@ public:
         , virtual_size{virtual_size_}
         , process{GetCurrentProcess()}
         , kernelbase_dll("Kernelbase")
-    {}
+    {
+        protections.Map(0, virtual_size, PAGE_NOACCESS);
+    }
 
     bool Init() {
         if (!kernelbase_dll.IsOpen()) {
@@ -194,11 +198,15 @@ public:
         ASSERT(placeholders.find({virtual_offset, virtual_offset + length}) == placeholders.end());
         TrackPlaceholder(virtual_offset, host_offset, length);
 
+        protections.Map(virtual_offset, virtual_offset + length,
+                        GetProtection(True(perms & MemoryPermission::Read),
+                                      True(perms & MemoryPermission::Write)));
         MapView(virtual_offset, host_offset, length);
     }
 
     void Unmap(size_t virtual_offset, size_t length) {
         std::scoped_lock lock{placeholder_mutex};
+        protections.Map(virtual_offset, virtual_offset + length, PAGE_NOACCESS);
 
         // Unmap until there are no more placeholders
         while (UnmapOnePlaceholder(virtual_offset, length)) {
@@ -206,27 +214,15 @@ public:
     }
 
     void Protect(size_t virtual_offset, size_t length, bool read, bool write, bool execute) {
-        DWORD new_flags{};
-        if (read && write) {
-            new_flags = PAGE_READWRITE;
-        } else if (read && !write) {
-            new_flags = PAGE_READONLY;
-        } else if (!read && !write) {
-            new_flags = PAGE_NOACCESS;
-        } else {
-            UNIMPLEMENTED_MSG("Protection flag combination read={} write={}", read, write);
-        }
         const size_t virtual_end = virtual_offset + length;
 
         std::scoped_lock lock{placeholder_mutex};
+        protections.Map(virtual_offset, virtual_end, GetProtection(read, write));
         auto [it, end] = placeholders.equal_range({virtual_offset, virtual_end});
         while (it != end) {
             const size_t offset = (std::max)(it->lower(), virtual_offset);
             const size_t protect_length = (std::min)(it->upper(), virtual_end) - offset;
-            DWORD old_flags{};
-            if (!VirtualProtect(virtual_base + offset, protect_length, new_flags, &old_flags)) {
-                LOG_CRITICAL(HW_Memory, "Failed to change virtual memory protect rules");
-            }
+            ApplyProtection(offset, protect_length);
             ++it;
         }
     }
@@ -243,6 +239,33 @@ public:
     u8* virtual_base{};
 
 private:
+    static DWORD GetProtection(bool read, bool write) {
+        if (read && write) {
+            return PAGE_READWRITE;
+        }
+        if (read) {
+            return PAGE_READONLY;
+        }
+        if (!write) {
+            return PAGE_NOACCESS;
+        }
+        UNREACHABLE_MSG("Windows does not support write-only memory");
+    }
+
+    void ApplyProtection(size_t offset, size_t length) {
+        const size_t end = offset + length;
+        while (offset < end) {
+            const size_t size = (std::min)(end - offset, protections.GetContinuousSizeFrom(offset));
+            DWORD old_flags{};
+            if (!VirtualProtect(virtual_base + offset, size, protections.GetValueAt(offset),
+                                &old_flags)) {
+                LOG_CRITICAL(HW_Memory, "Failed to change virtual memory protect rules: {}",
+                             GetLastError());
+            }
+            offset += size;
+        }
+    }
+
     /// Release all resources in the object
     void Release() {
         if (!placeholders.empty()) {
@@ -349,7 +372,9 @@ private:
         if (!pfn_MapViewOfFile3(backing_handle, process, virtual_base + virtual_offset, host_offset,
                                 length, MEM_REPLACE_PLACEHOLDER, PAGE_READWRITE, nullptr, 0)) {
             LOG_CRITICAL(HW_Memory, "Failed to map placeholder");
+            return;
         }
+        ApplyProtection(virtual_offset, length);
     }
 
     void Split(size_t virtual_offset, size_t length) {
@@ -399,6 +424,7 @@ private:
     std::mutex placeholder_mutex;                                 ///< Mutex for placeholders
     boost::icl::separate_interval_set<size_t> placeholders;       ///< Mapped placeholders
     ::Common::unordered_map<size_t, size_t> placeholder_host_pointers; ///< Placeholder backing offset
+    Common::RangeMap<size_t, DWORD> protections{0};
 };
 
 #elif defined(__OPENORBIS__) || defined(__managarm__)
@@ -432,9 +458,8 @@ static void* ChooseVirtualBase(size_t virtual_size) {
 
         // Try to map.
         // Note: we may be able to take advantage of MAP_FIXED_NOREPLACE here.
-        void* map_pointer =
-            mmap(reinterpret_cast<void*>(hint_address), virtual_size, PROT_READ | PROT_WRITE,
-                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_NOCORE, -1, 0);
+        void* map_pointer = mmap(reinterpret_cast<void*>(hint_address), virtual_size, PROT_NONE,
+                                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_NOCORE, -1, 0);
 
         // If we successfully mapped, we're done.
         if (reinterpret_cast<uintptr_t>(map_pointer) == hint_address) {
@@ -454,11 +479,14 @@ static void* ChooseVirtualBase(size_t virtual_size) {
 
 static void* ChooseVirtualBase(size_t virtual_size) {
 #if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__OpenBSD__) || defined(__sun__) || defined(__HAIKU__) || defined(__managarm__) || defined(__AIX__)
-    void* virtual_base = mmap(nullptr, virtual_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_ALIGNED_SUPER | MAP_NOCORE, -1, 0);
+    void* virtual_base =
+        mmap(nullptr, virtual_size, PROT_NONE,
+             MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_ALIGNED_SUPER | MAP_NOCORE, -1, 0);
     if (virtual_base != MAP_FAILED)
         return virtual_base;
 #endif
-    return mmap(nullptr, virtual_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_NOCORE, -1, 0);
+    return mmap(nullptr, virtual_size, PROT_NONE,
+                MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_NOCORE, -1, 0);
 }
 
 #endif
