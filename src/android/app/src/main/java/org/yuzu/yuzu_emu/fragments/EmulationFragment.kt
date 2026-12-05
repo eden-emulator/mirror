@@ -1242,6 +1242,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
     private fun addQuickSettings() {
         binding.quickSettingsSheet.apply {
             val container = binding.quickSettingsSheet.findViewById<ViewGroup>(R.id.quick_settings_container)
+            container.isSaveFromParentEnabled = false
             val isSharpnessFilterSelected = isSharpnessScalingFilterSelected()
 
             container.removeAllViews()
