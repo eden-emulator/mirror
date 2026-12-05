@@ -1146,9 +1146,11 @@ Result KServerSession::ReceiveRequest(KernelCore& kernel, uintptr_t server_messa
         *out_context =
             std::make_shared<Service::HLERequestContext>(kernel, memory, this, client_thread);
         (*out_context)->SetSessionRequestManager(manager);
-        (*out_context)->PopulateFromIncomingCommandBuffer(cmd_buf);
-        // We succeeded.
-        R_SUCCEED();
+        result = (*out_context)->PopulateFromIncomingCommandBuffer(cmd_buf);
+        if (R_SUCCEEDED(result)) {
+            R_SUCCEED();
+        }
+        out_context->reset();
     } else {
         result = ReceiveMessage(kernel, recv_list_broken, server_message, server_buffer_size,
                                 server_message_paddr, *client_thread, client_message,
