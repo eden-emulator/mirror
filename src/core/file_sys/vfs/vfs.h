@@ -98,6 +98,8 @@ public:
     virtual std::size_t GetSize() const = 0;
     // Resizes the file to new_size. Returns whether or not the operation was successful.
     virtual bool Resize(std::size_t new_size) = 0;
+    // Flushes buffered writes. Implementations without buffering need no action.
+    virtual bool Flush();
     // Gets a pointer to the directory containing this file, returning nullptr if there is none.
     virtual VirtualDir GetContainingDirectory() const = 0;
 
@@ -220,6 +222,12 @@ public:
     // directory with name.
     virtual VirtualDir GetSubdirectory(std::string_view name) const;
 
+    // Whether a backing entry is a symbolic link (or an unsafe host reparse point).
+    virtual bool IsSymlink(std::string_view name) const;
+
+    // Canonical host backing identity, when available, for detecting overlapping trees.
+    virtual std::optional<std::string> GetCanonicalHostPath() const;
+
     // Returns whether or not the directory can be written to.
     virtual bool IsWritable() const = 0;
     // Returns whether of not the directory can be read from.
@@ -276,6 +284,15 @@ public:
 
     // Returns whether or not this directory was renamed to name.
     virtual bool Rename(std::string_view name) = 0;
+
+    // Atomically moves an entry within this tree. File replacement is supported where possible.
+    // Failure must leave both names unchanged. The default supports same-directory moves only.
+    virtual bool RenameFile(std::string_view src, std::string_view dest);
+    virtual bool RenameDirectory(std::string_view src, std::string_view dest);
+
+    // A virtual tree may need to handle filesystem renames before the service's legacy fallback.
+    virtual std::optional<bool> RenameEntry(std::string_view src, std::string_view dest,
+                                          VfsEntryType type);
 
     // Returns whether or not the file with name src was successfully copied to a new file with name
     // dest.

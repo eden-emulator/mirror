@@ -23,6 +23,8 @@ public:
 
     VirtualDir Open() const;
 
+    VirtualDir CreateSessionOverlay(const VirtualFile& rom) const;
+
     VirtualDir GetSDMCModificationLoadRoot(u64 title_id) const;
     VirtualDir GetSDMCContentDirectory() const;
 

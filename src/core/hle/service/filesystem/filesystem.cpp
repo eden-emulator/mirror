@@ -181,6 +181,9 @@ Result VfsDirectoryServiceWrapper::CleanDirectoryRecursively(const std::string& 
 
 Result VfsDirectoryServiceWrapper::RenameFile(const std::string& src_path_,
                                               const std::string& dest_path_) const {
+    if (const auto renamed = backing->RenameEntry(src_path_, dest_path_, FileSys::VfsEntryType::File)) {
+        return *renamed ? ResultSuccess : ResultUnknown;
+    }
     std::string src_path(Common::FS::SanitizePath(src_path_));
     std::string dest_path(Common::FS::SanitizePath(dest_path_));
     auto src = backing->GetFileRelative(src_path);
@@ -224,6 +227,10 @@ Result VfsDirectoryServiceWrapper::RenameFile(const std::string& src_path_,
 
 Result VfsDirectoryServiceWrapper::RenameDirectory(const std::string& src_path_,
                                                    const std::string& dest_path_) const {
+    if (const auto renamed =
+            backing->RenameEntry(src_path_, dest_path_, FileSys::VfsEntryType::Directory)) {
+        return *renamed ? ResultSuccess : ResultUnknown;
+    }
     std::string src_path(Common::FS::SanitizePath(src_path_));
     std::string dest_path(Common::FS::SanitizePath(dest_path_));
     auto src = GetDirectoryRelativeWrapped(backing, src_path);
@@ -396,11 +403,11 @@ std::shared_ptr<FileSys::SaveDataFactory> FileSystemController::CreateSaveDataFa
 Result FileSystemController::OpenSDMC(FileSys::VirtualDir* out_sdmc) const {
     LOG_TRACE(Service_FS, "Opening SDMC");
 
-    if (sdmc_factory == nullptr) {
+    if (!session_sdmc && !sdmc_factory) {
         return FileSys::ResultPortSdCardNoDevice;
     }
 
-    auto sdmc = sdmc_factory->Open();
+    auto sdmc = session_sdmc ? session_sdmc : sdmc_factory->Open();
     if (sdmc == nullptr) {
         return FileSys::ResultPortSdCardNoDevice;
     }
@@ -797,6 +804,18 @@ void FileSystemController::InitTempStorage() {
 void FileSystemController::Reset() {
     std::scoped_lock lk{registration_lock};
     registrations.clear();
+    if (session_sdmc) {
+        LOG_DEBUG(Service_FS, "Released SDMC session overlay");
+        session_sdmc.reset();
+    }
+}
+
+void FileSystemController::SetSDMCSessionOverlay(const FileSys::VirtualFile& rom) {
+    session_sdmc.reset();
+    if (!sdmc_factory) {
+        CreateFactories(*system.GetFilesystem(), false);
+    }
+    session_sdmc = sdmc_factory->CreateSessionOverlay(rom);
 }
 
 void LoopProcess(Core::System& system) {

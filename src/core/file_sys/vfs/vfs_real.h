@@ -89,7 +89,9 @@ public:
 
     std::string GetName() const override;
     std::size_t GetSize() const override;
+    std::string GetFullPath() const override;
     bool Resize(std::size_t new_size) override;
+    bool Flush() override;
     VirtualDir GetContainingDirectory() const override;
     bool IsWritable() const override;
     bool IsReadable() const override;
@@ -121,6 +123,8 @@ public:
     VirtualDir GetDirectoryRelative(std::string_view relative_path) const override;
     VirtualFile GetFile(std::string_view name) const override;
     VirtualDir GetSubdirectory(std::string_view name) const override;
+    bool IsSymlink(std::string_view name) const override;
+    std::optional<std::string> GetCanonicalHostPath() const override;
     VirtualFile CreateFileRelative(std::string_view relative_path) override;
     VirtualDir CreateDirectoryRelative(std::string_view relative_path) override;
     bool DeleteSubdirectoryRecursive(std::string_view name) override;
@@ -136,6 +140,8 @@ public:
     bool DeleteSubdirectory(std::string_view name) override;
     bool DeleteFile(std::string_view name) override;
     bool Rename(std::string_view name) override;
+    bool RenameFile(std::string_view src, std::string_view dest) override;
+    bool RenameDirectory(std::string_view src, std::string_view dest) override;
     std::string GetFullPath() const override;
     std::map<std::string, VfsEntryType, std::less<>> GetEntries() const override;
 
