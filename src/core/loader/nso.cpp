@@ -76,8 +76,6 @@ std::optional<VAddr> AppLoader_NSO::LoadModule(Kernel::KProcess& process, Core::
         return std::nullopt;
     if (nso_header.magic != Common::MakeMagic('N', 'S', 'O', '0'))
         return std::nullopt;
-    if (nso_header.segments.empty())
-        return std::nullopt;
 
     // Allocate some space at the beginning if we are patching in PreText mode.
     const size_t module_start = [&]() -> size_t {

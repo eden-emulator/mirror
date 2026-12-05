@@ -328,9 +328,7 @@ struct KernelCore::Impl {
 
         // Setup the slab managers.
         KDynamicPageManager* const app_dynamic_page_manager = nullptr;
-        KDynamicPageManager* const sys_dynamic_page_manager =
-            /*KTargetSystem::IsDynamicResourceLimitsEnabled()*/ true
-            ? std::addressof(*resource_manager_page_manager) : nullptr;
+        KDynamicPageManager* const sys_dynamic_page_manager = std::addressof(*resource_manager_page_manager);
         app_memory_block_manager.emplace();
         sys_memory_block_manager.emplace();
         app_block_info_manager.emplace();
@@ -484,9 +482,7 @@ struct KernelCore::Impl {
         constexpr KVirtualAddress kernel_region_start =
             Common::AlignDown(GetInteger(code_start_virt_addr), KernelRegionAlign);
         size_t kernel_region_size = KernelRegionSize;
-        if (!(kernel_region_start + KernelRegionSize - 1 <= KernelVirtualAddressSpaceLast)) {
-            kernel_region_size = KernelVirtualAddressSpaceEnd - GetInteger(kernel_region_start);
-        }
+
         ASSERT(memory_layout->GetVirtualMemoryRegionTree().Insert(
             GetInteger(kernel_region_start), kernel_region_size, KMemoryRegionType_Kernel));
 

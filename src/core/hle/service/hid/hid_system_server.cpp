@@ -503,10 +503,6 @@ void IHidSystemServer::GetUniquePadsFromNpad(HLERequestContext& ctx) {
 
     const std::vector<Core::HID::UniquePadId> unique_pads{};
 
-    if (!unique_pads.empty()) {
-        ctx.WriteBuffer(unique_pads);
-    }
-
     IPC::ResponseBuilder rb{ctx, 3};
     rb.Push(ResultSuccess);
     rb.Push(static_cast<u32>(unique_pads.size()));

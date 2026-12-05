@@ -960,272 +960,218 @@ Converter* ConverterFactory::BuildConverter(RenderTargetFormat format) {
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32B32A32_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32G32B32A32_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32B32A32_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32G32B32A32_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32B32A32_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32G32B32X32_FLOAT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32B32X32_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32G32B32X32_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32B32X32_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32G32B32X32_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32B32X32_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16B16A16_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16B16A16_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16B16A16_SNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16B16A16_SNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16B16A16_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16B16A16_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16B16A16_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16B16A16_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16B16A16_FLOAT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16B16A16_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32G32_FLOAT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32G32_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32G32_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32G32_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16B16X16_FLOAT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16B16X16_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A8R8G8B8_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A8R8G8B8_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A8R8G8B8_SRGB:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A8R8G8B8_SRGBTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A2B10G10R10_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A2B10G10R10_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A2B10G10R10_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A2B10G10R10_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A2R10G10B10_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A2R10G10B10_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A8B8G8R8_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A8B8G8R8_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A8B8G8R8_SRGB:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A8B8G8R8_SRGBTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A8B8G8R8_SNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A8B8G8R8_SNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A8B8G8R8_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A8B8G8R8_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A8B8G8R8_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A8B8G8R8_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16_SNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16_SNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16G16_FLOAT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16G16_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::B10G11R11_FLOAT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<B10G11R11_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R32_FLOAT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R32_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::X8R8G8B8_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<X8R8G8B8_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::X8R8G8B8_SRGB:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<X8R8G8B8_SRGBTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R5G6B5_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R5G6B5_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::A1R5G5B5_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<A1R5G5B5_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R8G8_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R8G8_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R8G8_SNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R8G8_SNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R8G8_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R8G8_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R8G8_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R8G8_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16_SNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16_SNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R16_FLOAT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R16_FLOATTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R8_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R8_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R8_SNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R8_SNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R8_SINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R8_SINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::R8_UINT:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<R8_UINTTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::X1R5G5B5_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<X1R5G5B5_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::X8B8G8R8_UNORM:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<X8B8G8R8_UNORMTraits>>())
             .first->second.get();
-        break;
     case RenderTargetFormat::X8B8G8R8_SRGB:
         return impl->converters_cache
             .emplace(format, std::make_unique<ConverterImpl<X8B8G8R8_SRGBTraits>>())
             .first->second.get();
-        break;
     default: {
         UNIMPLEMENTED_MSG("This format {} converter is not implemented", format);
         return impl->converters_cache.emplace(format, std::make_unique<NullConverter>())

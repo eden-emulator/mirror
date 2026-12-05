@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -14,13 +17,13 @@ namespace Network {
 
 #ifndef htonll
 static u64 htonll(u64 x) {
-    return ((1 == htonl(1)) ? (x) : ((uint64_t)htonl((x)&0xFFFFFFFF) << 32) | htonl((x) >> 32));
+    return ((uint64_t)htonl((x)&0xFFFFFFFF) << 32) | htonl((x) >> 32);
 }
 #endif
 
 #ifndef ntohll
 static u64 ntohll(u64 x) {
-    return ((1 == ntohl(1)) ? (x) : ((uint64_t)ntohl((x)&0xFFFFFFFF) << 32) | ntohl((x) >> 32));
+    return ((uint64_t)ntohl((x)&0xFFFFFFFF) << 32) | ntohl((x) >> 32);
 }
 #endif
 

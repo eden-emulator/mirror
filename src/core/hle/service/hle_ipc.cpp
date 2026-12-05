@@ -477,7 +477,6 @@ std::size_t HLERequestContext::GetWriteBufferSize(std::size_t buffer_index) cons
             "BufferDescriptorC invalid buffer_index {}", buffer_index);
         return BufferDescriptorC()[buffer_index].Size();
     }
-    return 0;
 }
 
 bool HLERequestContext::CanReadBuffer(std::size_t buffer_index) const {
