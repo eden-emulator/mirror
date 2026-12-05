@@ -76,6 +76,7 @@ else()
         -Wcast-qual
         -pedantic
         -Wno-missing-braces
+        -Wno-return-type
         -fno-rtti
         #-fno-exceptions
     )
@@ -87,7 +88,7 @@ else()
         # Reg64, but GCC doesn't know that.
         list(APPEND DYNARMIC_CXX_FLAGS
             -Wno-array-bounds
-            -Wstack-usage=4096)
+            -Wstack-usage=16386)
     endif()
     if (CXX_CLANG)
         list(APPEND DYNARMIC_CXX_FLAGS
