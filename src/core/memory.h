@@ -131,6 +131,9 @@ public:
      */
     [[nodiscard]] bool IsValidVirtualAddressRange(Common::ProcessAddress base, u64 size) const;
 
+    [[nodiscard]] std::optional<Common::MemoryAccessFault>
+    GetMemoryAccessFault(u64 address, u64 size, Common::MemoryPermission permission) const;
+
     /**
      * Gets a pointer to the given address.
      *

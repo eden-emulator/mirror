@@ -8,15 +8,22 @@ module;
 
 #include <atomic>
 #include <bit>
+#include <optional>
 #include <tuple>
 
 export module common.memory:page_table;
 
 import common.types;
 
+import :host_memory;
 import :sparse_large_vector;
 
 export namespace Common {
+
+struct MemoryAccessFault {
+    u64 address;
+    bool permission_fault;
+};
 
 enum class PageType : u8 {
     /// Page is unmapped and should cause an access error.
@@ -146,6 +153,11 @@ struct PageTable {
      */
     void Resize(std::size_t address_space_width_in_bits, std::size_t page_size_in_bits);
 
+    void SetMemoryPermission(u64 address, u64 size, MemoryPermission permission);
+    MemoryPermission GetMemoryPermission(u64 address) const;
+    std::optional<MemoryAccessFault> GetMemoryAccessFault(u64 address, u64 size,
+                                                        MemoryPermission permission) const;
+
     std::size_t GetAddressSpaceBits() const {
         return current_address_space_width_in_bits;
     }
@@ -154,6 +166,8 @@ struct PageTable {
     /// corresponding attribute element is of type `Memory`.
     SparseLargeVector<PageEntryData> entries;
     static_assert(sizeof(PageEntryData) == 8);
+
+    SparseLargeVector<std::atomic<u8>> permissions;
 
     u8* fastmem_arena{};
     std::size_t current_address_space_width_in_bits{};
