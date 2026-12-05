@@ -32,8 +32,7 @@ import org.yuzu.yuzu_emu.network.NetPlayManager
 import org.yuzu.yuzu_emu.applets.web.WebBrowser
 
 /**
- * Class which contains methods that interact
- * with the native side of the Yuzu code.
+ * Class which contains methods that interact with the native side of the Yuzu code.
  */
 object NativeLibrary {
     @Keep
