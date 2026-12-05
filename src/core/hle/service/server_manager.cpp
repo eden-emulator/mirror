@@ -358,6 +358,12 @@ Result ServerManager::OnSessionEvent(Session* session) {
     auto* server_session = static_cast<Kernel::KServerSession*>(session->GetNativeHandle());
     res = server_session->ReceiveRequestHLE(m_system.Kernel(), &session->GetContext(), session->GetManager());
 
+    // A rejected request has already been replied to by the kernel.
+    if (res == Kernel::ResultNotFound) {
+        this->LinkToDeferredList(session);
+        R_SUCCEED();
+    }
+
     // If the session has been closed, we're done.
     if (res == Kernel::ResultSessionClosed) {
         this->DestroySession(session);
