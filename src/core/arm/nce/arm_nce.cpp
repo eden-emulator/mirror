@@ -41,6 +41,23 @@ fpsimd_context* GetFloatingPointState(mcontext_t& host_ctx) {
     return reinterpret_cast<fpsimd_context*>(header);
 }
 
+u32 GetFaultSyndrome(const mcontext_t& context) {
+    const auto* cursor = reinterpret_cast<const u8*>(context.__reserved);
+    const auto* const end = cursor + sizeof(context.__reserved);
+    while (static_cast<size_t>(end - cursor) >= sizeof(_aarch64_ctx)) {
+        const auto* header = reinterpret_cast<const _aarch64_ctx*>(cursor);
+        if (header->size < sizeof(_aarch64_ctx) ||
+            header->size > static_cast<size_t>(end - cursor)) {
+            break;
+        }
+        if (header->magic == ESR_MAGIC && header->size >= sizeof(esr_context)) {
+            return static_cast<u32>(reinterpret_cast<const esr_context*>(cursor)->esr);
+        }
+        cursor += header->size;
+    }
+    return 0;
+}
+
 using namespace Common::Literals;
 constexpr u32 StackSize = 128_KiB;
 
@@ -111,22 +128,26 @@ void ArmNce::SaveGuestContext(GuestContext* guest_ctx, void* raw_context) {
     host_ctx.regs[0] = guest_ctx->esr_el1.exchange(0);
 }
 
-bool ArmNce::HandleFailedGuestFault(GuestContext* guest_ctx, void* raw_info, void* raw_context) {
+bool ArmNce::HandleFailedGuestFault(GuestContext* guest_ctx, void* raw_info, void* raw_context,
+                                    std::optional<MemoryFault> fault) {
     auto& host_ctx = static_cast<ucontext_t*>(raw_context)->uc_mcontext;
     auto* info = static_cast<siginfo_t*>(raw_info);
 
     // We can't handle the access, so determine why we crashed.
     const bool is_prefetch_abort = host_ctx.pc == reinterpret_cast<u64>(info->si_addr);
 
-    // For data aborts, skip the instruction and return to guest code.
-    // This will allow games to continue in many scenarios where they would otherwise crash.
-    if (!is_prefetch_abort) {
-        host_ctx.pc += 4;
-        return true;
+    if (!fault) {
+        auto syndrome = GetFaultSyndrome(host_ctx);
+        const u64 address = reinterpret_cast<u64>(info->si_addr);
+        if (syndrome == 0) {
+            syndrome = is_prefetch_abort ? MemoryFault::InstructionAbort(address, false).syndrome
+                                         : MemoryFault::DataAbort(address, false, false).syndrome;
+        }
+        fault = MemoryFault{address, syndrome};
     }
-
-    // This is a prefetch abort.
-    guest_ctx->esr_el1.fetch_or(static_cast<u64>(HaltReason::PrefetchAbort));
+    guest_ctx->parent->SetMemoryFault(*fault);
+    guest_ctx->esr_el1.fetch_or(
+        static_cast<u64>(is_prefetch_abort ? HaltReason::PrefetchAbort : HaltReason::DataAbort));
 
     // Forcibly mark the context as locked. We are still running.
     // We may race with SignalInterrupt here:
@@ -145,26 +166,48 @@ bool ArmNce::HandleGuestAlignmentFault(GuestContext* guest_ctx, void* raw_info, 
     auto& host_ctx = static_cast<ucontext_t*>(raw_context)->uc_mcontext;
     auto* fpctx = GetFloatingPointState(host_ctx);
     auto& memory = guest_ctx->parent->m_running_thread->GetOwnerProcess()->GetMemory();
+    const u32 exception_class = GetFaultSyndrome(host_ctx) >> 26;
+    if (exception_class == 0x22 || exception_class == 0x26) {
+        return HandleFailedGuestFault(guest_ctx, raw_info, raw_context);
+    }
 
     // Match and execute an instruction.
-    auto next_pc = MatchAndExecuteOneInstruction(memory, &host_ctx, fpctx);
+    std::optional<MemoryFault> fault;
+    auto next_pc = MatchAndExecuteOneInstruction(memory, &host_ctx, fpctx, fault);
     if (next_pc) {
         host_ctx.pc = *next_pc;
         return true;
     }
 
     // We couldn't handle the access.
-    return HandleFailedGuestFault(guest_ctx, raw_info, raw_context);
+    return HandleFailedGuestFault(guest_ctx, raw_info, raw_context, fault);
 }
 
 bool ArmNce::HandleGuestAccessFault(GuestContext* guest_ctx, void* raw_info, void* raw_context) {
     auto* info = static_cast<siginfo_t*>(raw_info);
+    const auto& host_ctx = static_cast<ucontext_t*>(raw_context)->uc_mcontext;
+    auto& memory = guest_ctx->parent->m_running_thread->GetOwnerProcess()->GetMemory();
+    const u32 syndrome = GetFaultSyndrome(host_ctx);
+    const bool instruction = host_ctx.pc == reinterpret_cast<u64>(info->si_addr);
+    if (!instruction && syndrome == 0) {
+        return HandleGuestAlignmentFault(guest_ctx, raw_info, raw_context);
+    }
+    const bool write = (syndrome & (1U << 6)) != 0;
+    const auto permission = instruction ? Common::MemoryPermission::Execute
+                            : write     ? Common::MemoryPermission::Write
+                                        : Common::MemoryPermission::Read;
+    if (const auto fault =
+            memory.GetMemoryAccessFault(reinterpret_cast<u64>(info->si_addr), 1, permission)) {
+        const auto guest_fault =
+            instruction ? MemoryFault::InstructionAbort(fault->address, fault->permission_fault)
+                        : MemoryFault::DataAbort(fault->address, write, fault->permission_fault);
+        return HandleFailedGuestFault(guest_ctx, raw_info, raw_context, guest_fault);
+    }
 
     // Try to handle an invalid access.
     // TODO: handle accesses which split a page?
     const Common::ProcessAddress addr =
         (reinterpret_cast<u64>(info->si_addr) & ~Memory::YUZU_PAGEMASK);
-    auto& memory = guest_ctx->parent->m_running_thread->GetOwnerProcess()->GetMemory();
     const auto result = memory.InvalidateNCE(addr, Memory::YUZU_PAGESIZE);
     if (result == Memory::NCEAccessFaultAction::Retry) {
         return true;

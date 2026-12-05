@@ -2511,7 +2511,9 @@ void Call(Core::System& system, u32 imm) {
         Call32(system, imm, args);
     }
     //kernel.ExitSVCProfile();
-    kernel.CurrentPhysicalCore().LoadSvcArguments(process, args);
+    if (imm != static_cast<u32>(SvcId::ReturnFromException)) {
+        kernel.CurrentPhysicalCore().LoadSvcArguments(process, args);
+    }
 }
 
 } // namespace Kernel::Svc

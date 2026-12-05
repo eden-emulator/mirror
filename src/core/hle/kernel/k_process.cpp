@@ -4,6 +4,9 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
+#include <array>
+#include <cstddef>
 #include <random>
 #include "common/scope_exit.h"
 #include "common/settings.h"
@@ -28,6 +31,55 @@
 namespace Kernel {
 
 namespace {
+
+enum class UserExceptionType : u32 {
+    InstructionAbort = 0x100,
+    DataAbort = 0x101,
+    UnalignedInstruction = 0x102,
+    UnalignedData = 0x103,
+};
+
+struct UserExceptionInfo64 {
+    static constexpr u32 PstateMask = 0xF0000000;
+    static constexpr u64 Offset = 0x148;
+
+    std::array<u64, 9> r;
+    u64 lr;
+    u64 sp;
+    u64 pc;
+    u32 pstate;
+    u32 afsr0;
+    u32 afsr1;
+    u32 esr;
+    u64 far;
+};
+static_assert(sizeof(UserExceptionInfo64) == 0x78);
+static_assert(offsetof(UserExceptionInfo64, pstate) == 0x60);
+static_assert(offsetof(UserExceptionInfo64, esr) == 0x6C);
+static_assert(offsetof(UserExceptionInfo64, far) == 0x70);
+
+struct UserExceptionInfo32 {
+    static constexpr u32 PstateMask = 0xFE0FFE20;
+    static constexpr u64 Offset = 0x178;
+
+    std::array<u32, 8> r;
+    u32 sp;
+    u32 lr;
+    u32 pc;
+    u32 flags;
+    u32 pstate;
+    u32 afsr0;
+    u32 afsr1;
+    u32 esr;
+    u32 far;
+    u32 padding;
+};
+static_assert(sizeof(UserExceptionInfo32) == 0x48);
+static_assert(offsetof(UserExceptionInfo32, pstate) == 0x30);
+static_assert(offsetof(UserExceptionInfo32, esr) == 0x3C);
+static_assert(offsetof(UserExceptionInfo32, far) == 0x40);
+static_assert(UserExceptionInfo64::Offset + sizeof(UserExceptionInfo64) == 0x1C0);
+static_assert(UserExceptionInfo32::Offset + sizeof(UserExceptionInfo32) == 0x1C0);
 
 Result TerminateChildren(KernelCore& kernel, KProcess* process, const KThread* thread_to_not_terminate) {
     // Request that all children threads terminate.
@@ -767,6 +819,132 @@ void KProcess::DecrementRunningThreadCount(KernelCore& kernel) {
     if (const auto prev = m_num_running_threads--; prev == 1) {
         this->Terminate(kernel);
     }
+}
+
+bool KProcess::HandleUserException(KernelCore& kernel, Core::MemoryFault fault) {
+    auto* thread = GetCurrentThreadPointer(kernel);
+    if (thread->IsTerminationRequested() || GetInteger(m_plr_address) == 0 ||
+        m_memory.GetMemoryAccessFault(GetInteger(m_plr_address), Svc::ThreadLocalRegionSize,
+                                      Common::MemoryPermission::ReadWrite) ||
+        m_memory.GetMemoryAccessFault(GetInteger(this->GetEntryPoint()), sizeof(u32),
+                                      Common::MemoryPermission::Execute)) {
+        return false;
+    }
+
+    Svc::ThreadContext context{};
+    this->GetArmInterface(GetCurrentCoreId(kernel))->GetContext(context);
+    if (!this->Is64Bit() && (context.pstate & 0x20) != 0) {
+        const bool wide = m_memory.Read16(context.pc) >= 0xE800;
+        fault.syndrome = (fault.syndrome & ~(1U << 25)) | (wide ? 1U << 25 : 0U);
+    }
+    if (!this->EnterUserException(kernel)) {
+        return false;
+    }
+
+    const u32 exception_class = fault.syndrome >> 26;
+    auto type = UserExceptionType::InstructionAbort;
+    switch (exception_class) {
+    case 0x22:
+        type = UserExceptionType::UnalignedInstruction;
+        break;
+    case 0x24:
+        type = (fault.syndrome & 0x3F) == 0x21 ? UserExceptionType::UnalignedData
+                                               : UserExceptionType::DataAbort;
+        break;
+    case 0x26:
+        type = UserExceptionType::UnalignedData;
+        break;
+    }
+    if (fault.address >= (1ULL << 39) && (exception_class == 0x20 || exception_class == 0x24)) {
+        fault.syndrome = (fault.syndrome & ~0x3FU) | 4U;
+    }
+    const u64 plr = GetInteger(m_plr_address);
+    if (this->Is64Bit()) {
+        UserExceptionInfo64 info{};
+        std::copy_n(context.r.begin(), info.r.size(), info.r.begin());
+        info.lr = context.lr;
+        info.sp = context.sp;
+        info.pc = context.pc;
+        info.pstate = context.pstate & UserExceptionInfo64::PstateMask;
+        info.esr = fault.syndrome;
+        info.far = fault.address;
+        if (!m_memory.WriteBlock(plr + UserExceptionInfo64::Offset, std::addressof(info),
+                                 sizeof(info))) {
+            this->LeaveUserException(kernel);
+            return false;
+        }
+        context.r[1] = plr + UserExceptionInfo64::Offset;
+        context.sp = Common::AlignDown(plr + UserExceptionInfo64::Offset, u64{16});
+        context.pstate = 0;
+    } else {
+        UserExceptionInfo32 info{};
+        std::transform(context.r.begin(), context.r.begin() + info.r.size(), info.r.begin(),
+                       [](u64 value) { return static_cast<u32>(value); });
+        info.sp = static_cast<u32>(context.r[13]);
+        info.lr = static_cast<u32>(context.r[14]);
+        info.pc = static_cast<u32>(context.pc);
+        info.flags = 1;
+        info.pstate = context.pstate & UserExceptionInfo32::PstateMask;
+        info.esr = fault.syndrome;
+        info.far = static_cast<u32>(fault.address);
+        if (!m_memory.WriteBlock(plr + UserExceptionInfo32::Offset, std::addressof(info),
+                                 sizeof(info))) {
+            this->LeaveUserException(kernel);
+            return false;
+        }
+        context.r[1] = plr + UserExceptionInfo32::Offset;
+        context.r[13] = Common::AlignDown(plr + UserExceptionInfo32::Offset, u64{8});
+        context.sp = context.r[13];
+        context.r[15] = GetInteger(this->GetEntryPoint());
+        context.pstate = 0x10;
+    }
+    context.r[0] = static_cast<u32>(type);
+    context.pc = GetInteger(this->GetEntryPoint());
+    thread->GetContext() = context;
+    this->GetArmInterface(GetCurrentCoreId(kernel))->SetContext(context);
+    return true;
+}
+
+bool KProcess::ReturnFromUserException(KernelCore& kernel) {
+    auto* thread = GetCurrentThreadPointer(kernel);
+    if (m_exception_thread != thread) {
+        return false;
+    }
+    Svc::ThreadContext context{};
+    this->GetArmInterface(GetCurrentCoreId(kernel))->GetContext(context);
+    const u64 plr = GetInteger(m_plr_address);
+    // Copy the frame before releasing ownership: the next exception may reuse the PLR.
+    if (this->Is64Bit()) {
+        UserExceptionInfo64 info{};
+        if (!m_memory.ReadBlock(plr + UserExceptionInfo64::Offset, std::addressof(info),
+                                sizeof(info))) {
+            return false;
+        }
+        std::copy(info.r.begin(), info.r.end(), context.r.begin());
+        context.lr = info.lr;
+        context.sp = info.sp;
+        context.pc = info.pc;
+        context.pstate = (context.pstate & ~UserExceptionInfo64::PstateMask) |
+                         (info.pstate & UserExceptionInfo64::PstateMask);
+    } else {
+        UserExceptionInfo32 info{};
+        if (!m_memory.ReadBlock(plr + UserExceptionInfo32::Offset, std::addressof(info),
+                                sizeof(info))) {
+            return false;
+        }
+        std::copy(info.r.begin(), info.r.end(), context.r.begin());
+        context.r[13] = info.sp;
+        context.r[14] = info.lr;
+        context.r[15] = info.pc;
+        context.sp = info.sp;
+        context.lr = info.lr;
+        context.pc = info.pc;
+        context.pstate = (context.pstate & ~UserExceptionInfo32::PstateMask) |
+                         (info.pstate & UserExceptionInfo32::PstateMask);
+    }
+    thread->GetContext() = context;
+    this->GetArmInterface(GetCurrentCoreId(kernel))->SetContext(context);
+    return this->LeaveUserException(kernel);
 }
 
 bool KProcess::EnterUserException(KernelCore& kernel) {

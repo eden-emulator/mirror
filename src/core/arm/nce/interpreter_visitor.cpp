@@ -12,6 +12,36 @@
 
 namespace Core {
 
+void InterpreterVisitor::ReadMemory(u64 address, void* data, size_t size) {
+    if (m_memory_fault) {
+        std::memset(data, 0, size);
+        return;
+    }
+    if (const auto fault =
+            m_memory.GetMemoryAccessFault(address, size, Common::MemoryPermission::Read)) {
+        m_memory_fault = MemoryFault::DataAbort(fault->address, false, fault->permission_fault);
+        std::memset(data, 0, size);
+        return;
+    }
+    if (!m_memory.ReadBlock(address, data, size)) {
+        m_memory_fault = MemoryFault::DataAbort(address, false, false);
+    }
+}
+
+void InterpreterVisitor::WriteMemory(u64 address, const void* data, size_t size) {
+    if (m_memory_fault) {
+        return;
+    }
+    if (const auto fault =
+            m_memory.GetMemoryAccessFault(address, size, Common::MemoryPermission::Write)) {
+        m_memory_fault = MemoryFault::DataAbort(fault->address, true, fault->permission_fault);
+        return;
+    }
+    if (!m_memory.WriteBlock(address, data, size)) {
+        m_memory_fault = MemoryFault::DataAbort(address, true, false);
+    }
+}
+
 namespace {
 // Prefetch tuning parameters
 [[maybe_unused]] constexpr size_t CACHE_LINE_SIZE = 64;
@@ -219,7 +249,7 @@ size_t InterpreterVisitor::StoreMultipleStructures(bool Q, Imm<4> opcode, Imm<2>
         }
     }
     const u64 address = Rn == Reg::SP ? this->GetSp() : this->GetReg(Rn);
-    m_memory.WriteBlock(address, data.data(), offset);
+    WriteMemory(address, data.data(), offset);
     return offset;
 }
 
@@ -234,13 +264,13 @@ bool InterpreterVisitor::Ordered(size_t size, bool L, bool o0, Reg Rn, Reg Rt) {
     case MemOp::Store: {
         std::atomic_thread_fence(std::memory_order_seq_cst);
         u64 value = this->GetReg(Rt);
-        m_memory.WriteBlock(address, &value, dbytes);
+        WriteMemory(address, &value, dbytes);
         std::atomic_thread_fence(std::memory_order_seq_cst);
         break;
     }
     case MemOp::Load: {
         u64 value = 0;
-        m_memory.ReadBlock(address, &value, dbytes);
+        ReadMemory(address, &value, dbytes);
         this->SetReg(Rt, value);
         std::atomic_thread_fence(std::memory_order_seq_cst);
         break;
@@ -285,7 +315,7 @@ bool InterpreterVisitor::LDR_lit_gen(bool opc_0, Imm<19> imm19, Reg Rt) {
     const u64 address = this->GetPc() + offset;
 
     u64 data = 0;
-    m_memory.ReadBlock(address, &data, size);
+    ReadMemory(address, &data, size);
 
     this->SetReg(Rt, data);
     return true;
@@ -303,7 +333,7 @@ bool InterpreterVisitor::LDR_lit_fpsimd(Imm<2> opc, Imm<19> imm19, Vec Vt) {
     const u64 address = this->GetPc() + offset;
 
     u128 data{};
-    m_memory.ReadBlock(address, &data, size);
+    ReadMemory(address, &data, size);
     this->SetVec(Vt, data);
     return true;
 }
@@ -351,14 +381,14 @@ bool InterpreterVisitor::STP_LDP_gen(Imm<2> opc, bool not_postindex, bool wback,
     case MemOp::Store: {
         u64 data1 = this->GetReg(Rt);
         u64 data2 = this->GetReg(Rt2);
-        m_memory.WriteBlock(address, &data1, dbytes);
-        m_memory.WriteBlock(address + dbytes, &data2, dbytes);
+        WriteMemory(address, &data1, dbytes);
+        WriteMemory(address + dbytes, &data2, dbytes);
         break;
     }
     case MemOp::Load: {
         u64 data1 = 0, data2 = 0;
-        m_memory.ReadBlock(address, &data1, dbytes);
-        m_memory.ReadBlock(address + dbytes, &data2, dbytes);
+        ReadMemory(address, &data1, dbytes);
+        ReadMemory(address + dbytes, &data2, dbytes);
         if (signed_) {
             this->SetReg(Rt, SignExtend(data1, datasize, 64));
             this->SetReg(Rt2, SignExtend(data2, datasize, 64));
@@ -421,14 +451,14 @@ bool InterpreterVisitor::STP_LDP_fpsimd(Imm<2> opc, bool not_postindex, bool wba
     case MemOp::Store: {
         u128 data1 = VectorGetElement(this->GetVec(Vt), datasize);
         u128 data2 = VectorGetElement(this->GetVec(Vt2), datasize);
-        m_memory.WriteBlock(address, &data1, dbytes);
-        m_memory.WriteBlock(address + dbytes, &data2, dbytes);
+        WriteMemory(address, &data1, dbytes);
+        WriteMemory(address + dbytes, &data2, dbytes);
         break;
     }
     case MemOp::Load: {
         u128 data1{}, data2{};
-        m_memory.ReadBlock(address, &data1, dbytes);
-        m_memory.ReadBlock(address + dbytes, &data2, dbytes);
+        ReadMemory(address, &data1, dbytes);
+        ReadMemory(address + dbytes, &data2, dbytes);
         this->SetVec(Vt, data1);
         this->SetVec(Vt2, data2);
         break;
@@ -479,12 +509,12 @@ bool InterpreterVisitor::RegisterImmediate(bool wback, bool postindex, size_t sc
     switch (memop) {
     case MemOp::Store: {
         u64 data = this->GetReg(Rt);
-        m_memory.WriteBlock(address, &data, datasize / 8);
+        WriteMemory(address, &data, datasize / 8);
         break;
     }
     case MemOp::Load: {
         u64 data = 0;
-        m_memory.ReadBlock(address, &data, datasize / 8);
+        ReadMemory(address, &data, datasize / 8);
         if (signed_) {
             this->SetReg(Rt, SignExtend(data, datasize, regsize));
         } else {
@@ -545,12 +575,12 @@ bool InterpreterVisitor::SIMDImmediate(bool wback, bool postindex, size_t scale,
     switch (memop) {
     case MemOp::Store: {
         u128 data = VectorGetElement(this->GetVec(Vt), datasize);
-        m_memory.WriteBlock(address, &data, datasize / 8);
+        WriteMemory(address, &data, datasize / 8);
         break;
     }
     case MemOp::Load: {
         u128 data{};
-        m_memory.ReadBlock(address, &data, datasize / 8);
+        ReadMemory(address, &data, datasize / 8);
         this->SetVec(Vt, data);
         break;
     }
@@ -699,12 +729,12 @@ bool InterpreterVisitor::RegisterOffset(size_t scale, u8 shift, Imm<2> size, Imm
     switch (memop) {
     case MemOp::Store: {
         u64 data = this->GetReg(Rt);
-        m_memory.WriteBlock(address, &data, datasize / 8);
+        WriteMemory(address, &data, datasize / 8);
         break;
     }
     case MemOp::Load: {
         u64 data = 0;
-        m_memory.ReadBlock(address, &data, datasize / 8);
+        ReadMemory(address, &data, datasize / 8);
         if (signed_) {
             this->SetReg(Rt, SignExtend(data, datasize, regsize));
         } else {
@@ -762,12 +792,12 @@ bool InterpreterVisitor::SIMDOffset(size_t scale, u8 shift, Imm<1> opc_0, Reg Rm
     switch (memop) {
     case MemOp::Store: {
         u128 data = VectorGetElement(this->GetVec(Vt), datasize);
-        m_memory.WriteBlock(address, &data, datasize / 8);
+        WriteMemory(address, &data, datasize / 8);
         break;
     }
     case MemOp::Load: {
         u128 data{};
-        m_memory.ReadBlock(address, &data, datasize / 8);
+        ReadMemory(address, &data, datasize / 8);
         this->SetVec(Vt, data);
         break;
     }
@@ -810,11 +840,15 @@ bool InterpreterVisitor::LDR_reg_fpsimd(Imm<2> size, Imm<1> opc_1, Reg Rm, Imm<3
     return this->SIMDOffset(scale, shift, opc_0, Rm, option, Rn, Vt);
 }
 
-std::optional<u64> MatchAndExecuteOneInstruction(Core::Memory::Memory& memory, mcontext_t* context, fpsimd_context* fpsimd_context) {
-    std::span<u64, 31> regs(reinterpret_cast<u64*>(context->regs), 31);
-    std::span<u128, 32> vregs(reinterpret_cast<u128*>(fpsimd_context->vregs), 32);
-    u64 sp = u64(context->sp);
-    const u64 pc = u64(context->pc);
+std::optional<u64> MatchAndExecuteOneInstruction(Core::Memory::Memory& memory, mcontext_t* context,
+                                                 fpsimd_context* fpsimd_context,
+                                                 std::optional<MemoryFault>& fault) {
+    std::array<u64, 31> regs;
+    std::array<u128, 32> vregs;
+    std::memcpy(regs.data(), context->regs, sizeof(regs));
+    std::memcpy(vregs.data(), fpsimd_context->vregs, sizeof(vregs));
+    u64 sp = context->sp;
+    const u64 pc = context->pc;
 
     InterpreterVisitor visitor(memory, regs, vregs, sp, pc);
     u32 instruction = memory.Read32(pc);
@@ -826,10 +860,14 @@ std::optional<u64> MatchAndExecuteOneInstruction(Core::Memory::Memory& memory, m
     } else {
         was_executed = false;
     }
-
-    // writeback sp
+    fault = visitor.GetMemoryFault();
+    if (!was_executed || fault) {
+        return std::nullopt;
+    }
+    std::memcpy(context->regs, regs.data(), sizeof(regs));
+    std::memcpy(fpsimd_context->vregs, vregs.data(), sizeof(vregs));
     context->sp = sp;
-    return was_executed ? std::optional<u64>(pc + 4) : std::nullopt;
+    return pc + 4;
 }
 
 } // namespace Core

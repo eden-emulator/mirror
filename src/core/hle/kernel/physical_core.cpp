@@ -95,7 +95,8 @@ void PhysicalCore::RunThread(KernelCore& kernel, Kernel::KThread* thread) {
             if (thread->GetStepState() == StepState::StepPending) {
                 hr = interface->StepThread(thread);
 
-                if (True(hr & Core::HaltReason::StepThread)) {
+                if (True(hr & Core::HaltReason::StepThread) &&
+                    !True(hr & (Core::HaltReason::DataAbort | Core::HaltReason::PrefetchAbort))) {
                     thread->SetStepState(StepState::StepPerformed);
                 }
             } else {
@@ -104,6 +105,7 @@ void PhysicalCore::RunThread(KernelCore& kernel, Kernel::KThread* thread) {
 
             ExitContext();
         }
+        const auto memory_fault = interface->TakeMemoryFault();
 
         // Determine why we stopped.
         // If a step completed successfully, skip other halt reason handlers
@@ -117,13 +119,33 @@ void PhysicalCore::RunThread(KernelCore& kernel, Kernel::KThread* thread) {
         const bool data_abort = !step_completed && True(hr & Core::HaltReason::DataAbort);
         const bool interrupt = !step_completed && True(hr & Core::HaltReason::BreakLoop);
 
+        if (memory_fault && (data_abort || prefetch_abort)) {
+            if (prefetch_abort) {
+                Svc::ThreadContext context{};
+                interface->GetContext(context);
+                context.pc = memory_fault->address;
+                if (!process->Is64Bit()) {
+                    context.r[15] = context.pc;
+                }
+                interface->SetContext(context);
+            }
+            interface->GetContext(thread->GetContext());
+            if (process->HandleUserException(kernel, *memory_fault)) {
+                if (thread->GetStepState() == StepState::StepPending) {
+                    thread->SetStepState(StepState::StepPerformed);
+                }
+                return;
+            }
+            interface = process->GetArmInterface(GetCurrentCoreId(kernel));
+        }
+
         // Since scheduling may occur here, we cannot use any cached
         // state after returning from calls we make.
 
         // Notify the debugger and go to sleep if a breakpoint was hit,
         // or if the thread is unable to continue for any reason.
-        if (breakpoint || prefetch_abort) {
-            if (breakpoint) {
+        if (breakpoint || prefetch_abort || (data_abort && memory_fault)) {
+            if (breakpoint && !memory_fault) {
                 interface->RewindBreakpointInstruction();
                 // RewindBreakpointInstruction sets the JIT state to the
                 // saved breakpoint context. Update the thread context to
