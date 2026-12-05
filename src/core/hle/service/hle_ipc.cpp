@@ -21,6 +21,7 @@
 #include "core/hle/kernel/k_server_session.h"
 #include "core/hle/kernel/k_thread.h"
 #include "core/hle/kernel/kernel.h"
+#include "core/hle/kernel/svc_results.h"
 #include "core/hle/service/hle_ipc.h"
 #include "core/hle/service/ipc_helpers.h"
 #include "core/memory.h"
@@ -263,6 +264,21 @@ Result HLERequestContext::PopulateFromIncomingCommandBuffer(u32_le* src_cmdbuf) 
         // Close does not populate the rest of the IPC header
         return ResultSuccess;
     }
+
+    const auto validate_buffers = [&](const auto& descriptors,
+                                      Common::MemoryPermission permission) -> Result {
+        for (const auto& descriptor : descriptors) {
+            R_UNLESS(
+                !memory.GetMemoryAccessFault(descriptor.Address(), descriptor.Size(), permission),
+                Kernel::ResultInvalidCurrentMemory);
+        }
+        R_SUCCEED();
+    };
+    R_TRY(validate_buffers(buffer_x_descriptors, Common::MemoryPermission::Read));
+    R_TRY(validate_buffers(buffer_a_descriptors, Common::MemoryPermission::Read));
+    R_TRY(validate_buffers(buffer_b_descriptors, Common::MemoryPermission::ReadWrite));
+    R_TRY(validate_buffers(buffer_w_descriptors, Common::MemoryPermission::ReadWrite));
+    R_TRY(validate_buffers(buffer_c_descriptors, Common::MemoryPermission::Write));
 
     std::copy_n(src_cmdbuf, IPC::COMMAND_BUFFER_LENGTH, cmd_buf.begin());
 
