@@ -119,7 +119,15 @@ void Break(Core::System& system, BreakReason reason, u64 info1, u64 info2) {
 }
 
 void ReturnFromException(Core::System& system, Result result) {
-    UNIMPLEMENTED();
+    auto& kernel = system.Kernel();
+    auto& process = GetCurrentProcess(kernel);
+    const bool restored = process.ReturnFromUserException(kernel);
+    if (restored && result.IsSuccess()) {
+        return;
+    }
+    LOG_ERROR(Kernel_SVC, "User exception could not be handled: pid={} result={:#x} restored={}",
+              process.GetProcessId(), result.raw, restored);
+    process.Exit(kernel);
 }
 
 void Break64(Core::System& system, BreakReason break_reason, uint64_t arg, uint64_t size) {

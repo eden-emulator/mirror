@@ -13,6 +13,7 @@
 #include <span>
 
 #include "core/hle/kernel/k_thread.h"
+#include "core/arm/arm_interface.h"
 #include "core/memory.h"
 #include "common/logging.h"
 #include "core/arm/nce/visitor_base.h"
@@ -44,6 +45,10 @@ public:
     void SetVec(Vec v, u128 value);
     void SetReg(Reg r, u64 value);
     void SetSp(u64 value);
+
+    std::optional<MemoryFault> GetMemoryFault() const {
+        return m_memory_fault;
+    }
 
     u64 ExtendReg(size_t bitsize, Reg reg, Imm<3> option, u8 shift);
 
@@ -103,15 +108,19 @@ public:
     bool STx_mult_2(bool Q, Reg Rm, Imm<4> opcode, Imm<2> size, Reg Rn, Vec Vt) override;
 
 private:
+    void ReadMemory(u64 address, void* data, size_t size);
+    void WriteMemory(u64 address, const void* data, size_t size);
     size_t StoreMultipleStructures(bool Q, Imm<4> opcode, Imm<2> size, Reg Rn, Vec Vt);
     Core::Memory::Memory& m_memory;
     std::span<u64, 31> m_regs;
     std::span<u128, 32> m_fpsimd_regs;
     u64& m_sp;
     const u64& m_pc;
+    std::optional<MemoryFault> m_memory_fault;
 };
 
 std::optional<u64> MatchAndExecuteOneInstruction(Core::Memory::Memory& memory, mcontext_t* context,
-                                                 fpsimd_context* fpsimd_context);
+                                                 fpsimd_context* fpsimd_context,
+                                                 std::optional<MemoryFault>& fault);
 
 } // namespace Core

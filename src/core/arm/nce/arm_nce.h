@@ -75,7 +75,8 @@ private:
     // C++ implementation functions for assembly definitions.
     static void* RestoreGuestContext(void* raw_context);
     static void SaveGuestContext(GuestContext* ctx, void* raw_context);
-    static bool HandleFailedGuestFault(GuestContext* ctx, void* info, void* raw_context);
+    static bool HandleFailedGuestFault(GuestContext* ctx, void* info, void* raw_context,
+                                       std::optional<MemoryFault> fault = std::nullopt);
     static bool HandleGuestAlignmentFault(GuestContext* ctx, void* info, void* raw_context);
     static bool HandleGuestAccessFault(GuestContext* ctx, void* info, void* raw_context);
     static void HandleHostAlignmentFault(int sig, void* info, void* raw_context);

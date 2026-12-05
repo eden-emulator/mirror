@@ -131,6 +131,12 @@ LinkTarget ExclusiveWriteMemoryLinkTarget(std::size_t bitsize) {
     UNREACHABLE();
 }
 
+void EmitCallbackMemoryAbort(oaknut::CodeGenerator& code, EmitContext& ctx, IR::Inst* inst) {
+    oaknut::Label end;
+    ctx.conf.emit_check_memory_abort(code, ctx, inst, end);
+    code.l(end);
+}
+
 template<std::size_t bitsize>
 void CallbackOnlyEmitReadMemory(oaknut::CodeGenerator& code, EmitContext& ctx, IR::Inst* inst) {
     auto args = ctx.reg_alloc.GetArgumentInfo(inst);
@@ -148,6 +154,7 @@ void CallbackOnlyEmitReadMemory(oaknut::CodeGenerator& code, EmitContext& ctx, I
     } else {
         ctx.reg_alloc.DefineAsRegister(inst, X0);
     }
+    EmitCallbackMemoryAbort(code, ctx, inst);
 }
 
 template<std::size_t bitsize>
@@ -169,6 +176,7 @@ void CallbackOnlyEmitExclusiveReadMemory(oaknut::CodeGenerator& code, EmitContex
     } else {
         ctx.reg_alloc.DefineAsRegister(inst, X0);
     }
+    EmitCallbackMemoryAbort(code, ctx, inst);
 }
 
 template<std::size_t bitsize>
@@ -184,6 +192,7 @@ void CallbackOnlyEmitWriteMemory(oaknut::CodeGenerator& code, EmitContext& ctx, 
     if (ordered) {
         code.DMB(oaknut::BarrierOp::ISH);
     }
+    EmitCallbackMemoryAbort(code, ctx, inst);
 }
 
 template<std::size_t bitsize>
@@ -207,6 +216,7 @@ void CallbackOnlyEmitExclusiveWriteMemory(oaknut::CodeGenerator& code, EmitConte
     }
     code.l(end);
     ctx.reg_alloc.DefineAsRegister(inst, X0);
+    EmitCallbackMemoryAbort(code, ctx, inst);
 }
 
 constexpr std::size_t page_table_const_bits = 12;

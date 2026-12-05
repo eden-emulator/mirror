@@ -23,13 +23,17 @@ namespace Core {
 using namespace Common::Literals;
 
 DynarmicCallbacks64::DynarmicCallbacks64(ArmDynarmic64& parent, Kernel::KProcess* process)
-    : m_parent{parent}, m_memory(process->GetMemory())
-    , m_process(process), m_debugger_enabled{parent.m_system.DebuggerEnabled()}
-    , m_check_memory_access{m_debugger_enabled || !Settings::values.cpuopt_ignore_memory_aborts.GetValue()}
-{}
+    : m_parent{parent}, m_memory(process->GetMemory()), m_process(process),
+      m_debugger_enabled{parent.m_system.DebuggerEnabled()},
+      m_check_memory_access{m_debugger_enabled ||
+                            Settings::values.cpu_accuracy.GetValue() !=
+                                Settings::CpuAccuracy::Debugging ||
+                            !Settings::values.cpuopt_ignore_memory_aborts.GetValue()} {}
 
 u64 DynarmicCallbacks64::MemoryRead(u64 vaddr, size_t size) {
-    CheckMemoryAccess(vaddr, size, Kernel::DebugWatchpointType::Read);
+    if (!CheckMemoryAccess(vaddr, size, Kernel::DebugWatchpointType::Read)) {
+        return 0;
+    }
     switch (size) {
     case sizeof(u64): return m_memory.Read64(vaddr);
     case sizeof(u32): return m_memory.Read32(vaddr);
@@ -39,12 +43,14 @@ u64 DynarmicCallbacks64::MemoryRead(u64 vaddr, size_t size) {
     }
 }
 Dynarmic::A64::Vector DynarmicCallbacks64::MemoryRead128(u64 vaddr) {
-    CheckMemoryAccess(vaddr, 16, Kernel::DebugWatchpointType::Read);
+    if (!CheckMemoryAccess(vaddr, 16, Kernel::DebugWatchpointType::Read)) {
+        return {};
+    }
     return {m_memory.Read64(vaddr), m_memory.Read64(vaddr + 8)};
 }
 
 std::optional<u32> DynarmicCallbacks64::MemoryReadCode(u64 vaddr) {
-    if (!m_memory.IsValidVirtualAddressRange(vaddr, sizeof(u32)))
+    if (m_memory.GetMemoryAccessFault(vaddr, sizeof(u32), Common::MemoryPermission::Execute))
         return std::nullopt;
     auto const aligned_vaddr = vaddr & ~Core::Memory::YUZU_PAGEMASK;
     if (last_code_addr != aligned_vaddr) {
@@ -82,7 +88,7 @@ bool DynarmicCallbacks64::MemoryWriteExclusive16(u64 vaddr, std::uint16_t value,
 }
 bool DynarmicCallbacks64::MemoryWriteExclusive32(u64 vaddr, std::uint32_t value, std::uint32_t expected) {
     return CheckMemoryAccess(vaddr, 4, Kernel::DebugWatchpointType::Write) &&
-            m_memory.WriteExclusive32(vaddr, value, expected);
+           m_memory.WriteExclusive32(vaddr, value, expected);
 }
 bool DynarmicCallbacks64::MemoryWriteExclusive64(u64 vaddr, std::uint64_t value, std::uint64_t expected) {
     return CheckMemoryAccess(vaddr, 8, Kernel::DebugWatchpointType::Write) &&
@@ -123,8 +129,19 @@ void DynarmicCallbacks64::ExceptionRaised(u64 pc, Dynarmic::A64::Exception excep
         LOG_TRACE(Core_ARM, "ExceptionRaised(exception = {}, pc = {:08X}, code = {:08X}, cached = {:08X})", std::size_t(exception), pc, m_memory.Read32(pc), MemoryReadCode(pc).value_or(0));
         return;
     case Dynarmic::A64::Exception::NoExecuteFault:
-        LOG_CRITICAL(Core_ARM, "Cannot execute instruction at unmapped address {:#016x}", pc);
+        m_parent.SetMemoryFault(
+            MemoryFault::InstructionAbort(pc, m_memory.IsValidVirtualAddress(pc)));
         ReturnException(pc, PrefetchAbort);
+        return;
+    case Dynarmic::A64::Exception::UnallocatedEncoding:
+    case Dynarmic::A64::Exception::ReservedValue:
+        if (m_debugger_enabled) {
+            ReturnException(pc, InstructionBreakpoint);
+        } else {
+            // Undefined instructions have ESR.EC = 0 and a 32-bit instruction length.
+            m_parent.SetMemoryFault({pc, 1U << 25});
+            ReturnException(pc, PrefetchAbort);
+        }
         return;
     default:
         if (m_debugger_enabled) {
@@ -167,11 +184,13 @@ bool DynarmicCallbacks64::CheckMemoryAccess(u64 addr, u64 size, Kernel::DebugWat
     if (!m_check_memory_access) {
         return true;
     }
-
-    if (!m_memory.IsValidVirtualAddressRange(addr, size)) {
-        LOG_CRITICAL(Core_ARM, "Stopping execution due to unmapped memory access at {:#x}",
-                        addr);
-        m_parent.m_jit->HaltExecution(PrefetchAbort);
+    const bool write = type == Kernel::DebugWatchpointType::Write;
+    const auto permission =
+        write ? Common::MemoryPermission::Write : Common::MemoryPermission::Read;
+    if (const auto fault = m_memory.GetMemoryAccessFault(addr, size, permission)) {
+        m_parent.SetMemoryFault(
+            MemoryFault::DataAbort(fault->address, write, fault->permission_fault));
+        m_parent.m_jit->HaltExecution(DataAbort);
         return false;
     }
 
@@ -256,10 +275,7 @@ void ArmDynarmic64::MakeJit(Common::PageTable* page_table, std::size_t address_s
     config.code_cache_size = std::uint32_t(512_MiB);
 #endif
 
-    // Allow memory fault handling to work
-    if (m_system.DebuggerEnabled()) {
-        config.check_halt_on_memory_access = true;
-    }
+    config.check_halt_on_memory_access = m_cb->m_check_memory_access;
 
     // null_jit
     if (!page_table) {
@@ -304,9 +320,6 @@ void ArmDynarmic64::MakeJit(Common::PageTable* page_table, std::size_t address_s
         if (!Settings::values.cpuopt_recompile_exclusives) {
             config.recompile_on_exclusive_fastmem_failure = false;
         }
-        if (!Settings::values.cpuopt_ignore_memory_aborts) {
-            config.check_halt_on_memory_access = true;
-        }
         break;
     // Unsafe optimizations
     case Settings::CpuAccuracy::Unsafe:
@@ -350,6 +363,12 @@ void ArmDynarmic64::MakeJit(Common::PageTable* page_table, std::size_t address_s
     if (!Settings::IsFastmemEnabled()) {
         config.fastmem_pointer = std::nullopt;
         config.fastmem_exclusive_access = false;
+    }
+    if (config.check_halt_on_memory_access) {
+        // The pointer table cannot distinguish guest permissions from GPU/debug protection.
+        config.page_table = nullptr;
+        config.fastmem_address_space_bits = static_cast<u32>(address_space_bits);
+        config.silently_mirror_fastmem = false;
     }
     m_jit.emplace(config);
 }
