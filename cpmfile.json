@@ -47,10 +47,10 @@
     },
     "discord-rpc": {
         "find_args": "MODULE",
-        "hash": "8d680b3a16d6f6bf292ad823cf8635595ff986f2a49f758e3009f505b540a9d75194a8cf44cddea75736a8c3e3b5160166e716a0939ce3f18cc463cf648753fe",
+        "hash": "7efa4068ba89cce86db8dabea76e05dce53d1ad03925351f492b0cef79dd9d7229917dfed47e42c966805be108c6a5caaa6347f3e4f81d39caa92c108fc3d02c",
         "package": "DiscordRPC",
         "repo": "eden-emulator/discord-rpc",
-        "version": "76616d8675"
+        "version": "2f5ef314a8"
     },
     "enet": {
         "find_args": "MODULE",

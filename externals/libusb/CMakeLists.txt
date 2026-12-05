@@ -124,6 +124,10 @@ elseif(WIN32)
     )
 endif()
 
+if (NOT CXX_CL)
+    target_compile_options(usb PRIVATE $<$<COMPILE_LANGUAGE:C,CXX>:-w>)
+endif()
+
 if(UNIX)
     set(PLATFORM_POSIX TRUE)
 else()
@@ -157,7 +161,6 @@ else()
 endif()
 
 check_include_files(sys/timerfd.h USBI_TIMERFD_AVAILABLE)
-
 
 configure_file(config.h.in config.h)
 

@@ -434,6 +434,10 @@ if (Boost_ADDED)
             $<$<COMPILE_LANGUAGE:C,CXX>:-Wno-conversion>
             $<$<COMPILE_LANGUAGE:C,CXX>:-Wno-implicit-fallthrough>)
     endif()
+
+    if (NOT CXX_CL)
+        target_compile_options(boost_process PRIVATE $<$<COMPILE_LANGUAGE:C,CXX>:-w>)
+    endif()
 endif()
 
 # lz4
@@ -449,6 +453,10 @@ AddJsonPackage(zstd)
 if (zstd_ADDED)
     add_library(zstd::zstd ALIAS libzstd_static)
     add_library(zstd::libzstd ALIAS libzstd_static)
+
+    if (NOT CXX_CL)
+        target_compile_options(libzstd_static PRIVATE $<$<COMPILE_LANGUAGE:C,CXX>:-w>)
+    endif()
 endif()
 
 if (NOT YUZU_STATIC_ROOM)
@@ -467,6 +475,10 @@ if (NOT YUZU_STATIC_ROOM)
             target_compile_options(opus PRIVATE
                 $<$<COMPILE_LANGUAGE:C,CXX>:-Wno-implicit-function-declaration>
             )
+        endif()
+
+        if (NOT CXX_CL)
+            target_compile_options(opus PRIVATE $<$<COMPILE_LANGUAGE:C,CXX>:-w>)
         endif()
     endif()
 

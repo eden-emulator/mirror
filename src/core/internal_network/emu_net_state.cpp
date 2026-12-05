@@ -7,7 +7,6 @@
 #include "core/internal_network/network_interface.h"
 
 #ifdef _WIN32
-#define NOMINMAX
 #include <windows.h>
 #include <wlanapi.h>
 #ifdef _MSC_VER
