@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "common/guest_memory_access.h"
+#include "common/page_table.h"
 #include "common/scratch_buffer.h"
 #include "common/typed_address.h"
 #include "common/guest_memory.h"
@@ -135,6 +136,9 @@ public:
      * @returns True if all bytes in the given range are valid, false otherwise.
      */
     [[nodiscard]] bool IsValidVirtualAddressRange(Common::ProcessAddress base, u64 size) const;
+
+    [[nodiscard]] std::optional<Common::MemoryAccessFault>
+    GetMemoryAccessFault(u64 address, u64 size, Common::MemoryPermission permission) const;
 
     /**
      * Gets a pointer to the given address.

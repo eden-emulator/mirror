@@ -8,9 +8,11 @@
 #include <algorithm>
 #include <cstring>
 #include <mutex>
+#include <shared_mutex>
 #include <span>
 #include <thread>
 #include <type_traits>
+#include <unordered_set>
 #include <vector>
 
 #include "common/assert.h"
@@ -73,9 +75,16 @@ struct Memory::Impl {
                    GetInteger(target));
         MapPages(page_table, base / YUZU_PAGESIZE, size / YUZU_PAGESIZE, target,
                  Common::PageType::Memory);
+        page_table.SetMemoryPermission(GetInteger(base), size, perms);
 
         if (current_page_table->fastmem_arena) {
-            host_buffer->Map(GetInteger(base), GetInteger(target) - DramMemoryMap::Base, size, perms, separate_heap);
+            auto host_permission = perms;
+#ifndef HAS_NCE
+            host_permission &= ~Common::MemoryPermission::Execute;
+#endif
+            host_buffer->Map(GetInteger(base), GetInteger(target) - DramMemoryMap::Base, size,
+                             host_permission, separate_heap);
+            RefreshHostMemoryPermissions(GetInteger(base), size);
         }
     }
 
@@ -83,6 +92,7 @@ struct Memory::Impl {
                      bool separate_heap) {
         ASSERT_MSG((size & YUZU_PAGEMASK) == 0, "non-page aligned size: {:016X}", size);
         ASSERT_MSG((base & YUZU_PAGEMASK) == 0, "non-page aligned base: {:016X}", GetInteger(base));
+        page_table.SetMemoryPermission(GetInteger(base), size, Common::MemoryPermission{});
         MapPages(page_table, base / YUZU_PAGESIZE, size / YUZU_PAGESIZE, 0,
                  Common::PageType::Unmapped);
 
@@ -96,32 +106,43 @@ struct Memory::Impl {
         ASSERT_MSG((size & YUZU_PAGEMASK) == 0, "non-page aligned size: {:016X}", size);
         ASSERT_MSG((vaddr & YUZU_PAGEMASK) == 0, "non-page aligned base: {:016X}", vaddr);
 
-        if (!current_page_table->fastmem_arena) {
+        page_table.SetMemoryPermission(vaddr, size, perms);
+        RefreshHostMemoryPermissions(vaddr, size);
+    }
+
+    void RefreshHostMemoryPermissions(u64 vaddr, u64 size) {
+        if (!current_page_table->fastmem_arena || size == 0) {
             return;
         }
-
-        u64 protect_bytes = 0, protect_begin = 0;
-
-        current_page_table->entries.CommitRegion(vaddr >> YUZU_PAGEBITS, (vaddr + size) >> YUZU_PAGEBITS);
-        for (u64 addr = vaddr; addr < vaddr + size; addr += YUZU_PAGESIZE) {
-            const Common::PageType page_type = current_page_table->entries.GetUnchecked(addr >> YUZU_PAGEBITS).Type();
-            switch (page_type) {
-            case Common::PageType::RasterizerCachedMemory:
-                if (protect_bytes > 0) {
-                    host_buffer->Protect(protect_begin, protect_bytes, perms);
-                    protect_bytes = 0;
-                }
-                break;
-            default:
-                if (protect_bytes == 0)
-                    protect_begin = addr;
-                protect_bytes += YUZU_PAGESIZE;
+        const u64 first_page = vaddr >> YUZU_PAGEBITS;
+        const u64 end_page = ((vaddr + size - 1) >> YUZU_PAGEBITS) + 1;
+        std::shared_lock lock{debug_protect_mutex};
+        u64 run_begin = first_page;
+        auto run_permission = Common::MemoryPermission{};
+        for (u64 page = first_page; page < end_page; ++page) {
+            auto permission = current_page_table->GetMemoryPermission(page << YUZU_PAGEBITS);
+#ifndef HAS_NCE
+            permission &= ~Common::MemoryPermission::Execute;
+#endif
+            const auto type = current_page_table->entries[page].Type();
+            if (type == Common::PageType::Unmapped || type == Common::PageType::DebugMemory ||
+                debug_protected_pages.contains(page)) {
+                permission = {};
+            } else if (type == Common::PageType::RasterizerCachedMemory) {
+                const bool block_reads =
+                    Settings::values.use_reactive_flushing.GetValue() && Settings::IsOpenGL();
+                permission &=
+                    block_reads ? Common::MemoryPermission{} : Common::MemoryPermission::Read;
             }
+            if (page != first_page && permission != run_permission) {
+                host_buffer->Protect(run_begin << YUZU_PAGEBITS,
+                                     (page - run_begin) << YUZU_PAGEBITS, run_permission);
+                run_begin = page;
+            }
+            run_permission = permission;
         }
-
-        if (protect_bytes > 0) {
-            host_buffer->Protect(protect_begin, protect_bytes, perms);
-        }
+        host_buffer->Protect(run_begin << YUZU_PAGEBITS, (end_page - run_begin) << YUZU_PAGEBITS,
+                             run_permission);
     }
 
     [[nodiscard]] u8* GetPointerFromRasterizerCachedMemory(u64 vaddr) const {
@@ -392,20 +413,27 @@ struct Memory::Impl {
     }
 
     void MarkRegionDebug(u64 vaddr, u64 size, bool debug) {
-        if (vaddr == 0 || !AddressSpaceContains(*current_page_table, vaddr, size)) {
+        if (vaddr == 0 || size == 0 || !AddressSpaceContains(*current_page_table, vaddr, size)) {
             return;
         }
 
-        if (current_page_table->fastmem_arena) {
-            const auto perm{debug ? Common::MemoryPermission{}
-                                  : Common::MemoryPermission::ReadWrite};
-            host_buffer->Protect(vaddr, size, perm);
-        }
+        const u64 start_address = vaddr;
 
         // Iterate over a contiguous CPU address space, marking/unmarking the region.
         // The region is at a granularity of CPU pages.
 
         const u64 num_pages = ((vaddr + size - 1) >> YUZU_PAGEBITS) - (vaddr >> YUZU_PAGEBITS) + 1;
+        {
+            std::unique_lock lock{debug_protect_mutex};
+            const u64 first = vaddr >> YUZU_PAGEBITS;
+            for (u64 page = first; page < first + num_pages; ++page) {
+                if (debug) {
+                    debug_protected_pages.insert(page);
+                } else {
+                    debug_protected_pages.erase(page);
+                }
+            }
+        }
 
         current_page_table->entries.CommitRegion(vaddr >> YUZU_PAGEBITS, (vaddr >> YUZU_PAGEBITS) + num_pages);
         for (u64 i = 0; i < num_pages; ++i, vaddr += YUZU_PAGESIZE) {
@@ -446,6 +474,7 @@ struct Memory::Impl {
                 }
             }
         }
+        RefreshHostMemoryPermissions(start_address, size);
     }
 
     void RasterizerMarkRegionCached(u64 vaddr, u64 size, bool cached) {
@@ -453,16 +482,7 @@ struct Memory::Impl {
             return;
         }
 
-        if (current_page_table->fastmem_arena) {
-            Common::MemoryPermission perm{};
-            if (!Settings::values.use_reactive_flushing.GetValue() || !cached) {
-                perm |= Common::MemoryPermission::Read;
-            }
-            if (!cached) {
-                perm |= Common::MemoryPermission::Write;
-            }
-            host_buffer->Protect(vaddr, size, perm);
-        }
+        const u64 start_address = vaddr;
 
         // Iterate over a contiguous CPU address space, which corresponds to the specified GPU
         // address space, marking the region as un/cached. The region is marked un/cached at a
@@ -520,6 +540,7 @@ struct Memory::Impl {
                 }
             }
         }
+        RefreshHostMemoryPermissions(start_address, size);
     }
 
     /**
@@ -769,6 +790,8 @@ struct Memory::Impl {
     Common::PageTable* current_page_table = nullptr;
 
     std::array<VideoCore::RasterizerDownloadArea, Core::Hardware::NUM_CPU_CORES> rasterizer_read_areas{};
+    std::shared_mutex debug_protect_mutex;
+    std::unordered_set<u64> debug_protected_pages;
     std::array<GPUDirtyState, Core::Hardware::NUM_CPU_CORES> rasterizer_write_areas{};
     std::array<Common::ScratchBuffer<u32>, Core::Hardware::NUM_CPU_CORES> scratch_buffers{};
     std::span<Core::GPUDirtyMemoryManager> gpu_dirty_managers;
@@ -821,6 +844,11 @@ bool Memory::IsValidVirtualAddress(const Common::ProcessAddress vaddr) const {
     const auto [pointer, type, _] = page_table.entries[page].PointerTypeBlock();
     return pointer != 0 || type == Common::PageType::RasterizerCachedMemory ||
            type == Common::PageType::DebugMemory;
+}
+
+std::optional<Common::MemoryAccessFault>
+Memory::GetMemoryAccessFault(u64 address, u64 size, Common::MemoryPermission permission) const {
+    return impl->current_page_table->GetMemoryAccessFault(address, size, permission);
 }
 
 bool Memory::IsValidVirtualAddressRange(Common::ProcessAddress base, u64 size) const {
