@@ -302,6 +302,8 @@ public:
     }
 
     bool EnterUserException(KernelCore& kernel);
+    bool HandleUserException(KernelCore& kernel, Core::MemoryFault fault);
+    bool ReturnFromUserException(KernelCore& kernel);
     bool LeaveUserException(KernelCore& kernel);
     bool ReleaseUserException(KernelCore& kernel, KThread* thread);
 

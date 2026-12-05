@@ -8,8 +8,10 @@
 
 #include <array>
 #include <atomic>
+#include <optional>
 #include <span>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "common/common_funcs.h"
@@ -53,6 +55,20 @@ struct StallGate {
     std::atomic<u32> stalls{0};
 };
 
+struct MemoryFault {
+    u64 address;
+    u32 syndrome;
+
+    static constexpr MemoryFault DataAbort(u64 address, bool write, bool permission_fault) {
+        return {address, (0x24U << 26) | (1U << 25) | (write ? 1U << 6 : 0U) |
+                             (permission_fault ? 0xFU : 0x7U)};
+    }
+
+    static constexpr MemoryFault InstructionAbort(u64 address, bool permission_fault) {
+        return {address, (0x20U << 26) | (1U << 25) | (permission_fault ? 0xFU : 0x7U)};
+    }
+};
+
 class ArmInterface : Common::NonCopyable, Common::NonMoveable {
 public:
     explicit ArmInterface(bool uses_wall_clock) : m_uses_wall_clock{uses_wall_clock} {}
@@ -93,6 +109,10 @@ public:
     virtual void SetSvcArguments(std::span<const uint64_t, 8> args) = 0;
     virtual u32 GetSvcNumber() const = 0;
 
+    std::optional<MemoryFault> TakeMemoryFault() {
+        return std::exchange(m_memory_fault, std::nullopt);
+    }
+
     void SetWatchpointArray(const WatchpointArray* watchpoints) {
         m_watchpoints = watchpoints;
     }
@@ -109,11 +129,16 @@ public:
     virtual void RewindBreakpointInstruction() = 0;
 
 protected:
+    void SetMemoryFault(MemoryFault fault) {
+        m_memory_fault = fault;
+    }
+
     const Kernel::DebugWatchpoint* MatchingWatchpoint(
         u64 addr, u64 size, Kernel::DebugWatchpointType access_type) const;
 
 protected:
     const WatchpointArray* m_watchpoints{};
+    std::optional<MemoryFault> m_memory_fault;
     bool m_uses_wall_clock{};
 };
 

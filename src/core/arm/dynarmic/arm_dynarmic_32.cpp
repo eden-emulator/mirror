@@ -17,13 +17,17 @@ namespace Core {
 using namespace Common::Literals;
 
 DynarmicCallbacks32::DynarmicCallbacks32(ArmDynarmic32& parent, Kernel::KProcess* process)
-    : m_parent{parent}, m_memory(process->GetMemory())
-    , m_process(process), m_debugger_enabled{parent.m_system.DebuggerEnabled()}
-    , m_check_memory_access{m_debugger_enabled || !Settings::values.cpuopt_ignore_memory_aborts.GetValue()}
-{}
+    : m_parent{parent}, m_memory(process->GetMemory()), m_process(process),
+      m_debugger_enabled{parent.m_system.DebuggerEnabled()},
+      m_check_memory_access{m_debugger_enabled ||
+                            Settings::values.cpu_accuracy.GetValue() !=
+                                Settings::CpuAccuracy::Debugging ||
+                            !Settings::values.cpuopt_ignore_memory_aborts.GetValue()} {}
 
 u64 DynarmicCallbacks32::MemoryRead(u32 vaddr, size_t size) {
-    CheckMemoryAccess(vaddr, size, Kernel::DebugWatchpointType::Read);
+    if (!CheckMemoryAccess(vaddr, size, Kernel::DebugWatchpointType::Read)) {
+        return 0;
+    }
     switch (size) {
     case sizeof(u64): return m_memory.Read64(vaddr);
     case sizeof(u32): return m_memory.Read32(vaddr);
@@ -34,7 +38,7 @@ u64 DynarmicCallbacks32::MemoryRead(u32 vaddr, size_t size) {
 }
 
 std::optional<u32> DynarmicCallbacks32::MemoryReadCode(u32 vaddr) {
-    if (!m_memory.IsValidVirtualAddressRange(vaddr, sizeof(u32)))
+    if (m_memory.GetMemoryAccessFault(vaddr, sizeof(u32), Common::MemoryPermission::Execute))
         return std::nullopt;
     auto const aligned_vaddr = vaddr & ~Core::Memory::YUZU_PAGEMASK;
     if (last_code_addr != aligned_vaddr) {
@@ -75,7 +79,8 @@ bool DynarmicCallbacks32::MemoryWriteExclusive64(u32 vaddr, u64 value, u64 expec
 void DynarmicCallbacks32::ExceptionRaised(u32 pc, Dynarmic::A32::Exception exception) {
     switch (exception) {
     case Dynarmic::A32::Exception::NoExecuteFault:
-        LOG_CRITICAL(Core_ARM, "Cannot execute instruction at unmapped address {:#08x}", pc);
+        m_parent.SetMemoryFault(
+            MemoryFault::InstructionAbort(pc, m_memory.IsValidVirtualAddress(pc)));
         ReturnException(pc, PrefetchAbort);
         return;
     default:
@@ -118,11 +123,13 @@ bool DynarmicCallbacks32::CheckMemoryAccess(u64 addr, u64 size, Kernel::DebugWat
     if (!m_check_memory_access) {
         return true;
     }
-
-    if (!m_memory.IsValidVirtualAddressRange(addr, size)) {
-        LOG_CRITICAL(Core_ARM, "Stopping execution due to unmapped memory access at {:#x}",
-                        addr);
-        m_parent.m_jit->HaltExecution(PrefetchAbort);
+    const bool write = type == Kernel::DebugWatchpointType::Write;
+    const auto permission =
+        write ? Common::MemoryPermission::Write : Common::MemoryPermission::Read;
+    if (const auto fault = m_memory.GetMemoryAccessFault(addr, size, permission)) {
+        m_parent.SetMemoryFault(
+            MemoryFault::DataAbort(fault->address, write, fault->permission_fault));
+        m_parent.m_jit->HaltExecution(DataAbort);
         return false;
     }
 
@@ -196,10 +203,7 @@ void ArmDynarmic32::MakeJit(Common::PageTable* page_table) {
     config.code_cache_size = std::uint32_t(512_MiB);
 #endif
 
-    // Allow memory fault handling to work
-    if (m_system.DebuggerEnabled()) {
-        config.check_halt_on_memory_access = true;
-    }
+    config.check_halt_on_memory_access = m_cb->m_check_memory_access;
 
     // null_jit
     if (!page_table) {
@@ -243,9 +247,6 @@ void ArmDynarmic32::MakeJit(Common::PageTable* page_table) {
         }
         if (!Settings::values.cpuopt_recompile_exclusives) {
             config.recompile_on_exclusive_fastmem_failure = false;
-        }
-        if (!Settings::values.cpuopt_ignore_memory_aborts) {
-            config.check_halt_on_memory_access = true;
         }
         break;
     // Unsafe optimizations
@@ -291,6 +292,10 @@ void ArmDynarmic32::MakeJit(Common::PageTable* page_table) {
     if (!Settings::IsFastmemEnabled()) {
         config.fastmem_pointer = std::nullopt;
         config.fastmem_exclusive_access = false;
+    }
+    if (config.check_halt_on_memory_access) {
+        // The pointer table cannot distinguish guest permissions from GPU/debug protection.
+        config.page_table = nullptr;
     }
     m_jit.emplace(config);
 }
