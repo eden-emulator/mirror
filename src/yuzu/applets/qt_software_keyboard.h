@@ -191,6 +191,10 @@ private:
     // True if it is the inline software keyboard.
     bool is_inline;
 
+    // True when the on-screen keypad is disabled, so the OS keyboard (for example the Steam
+    // Deck's gamescope keyboard) types into the text editor instead.
+    bool hide_keypad{false};
+
     // Common software keyboard initialize parameters.
     Core::Frontend::KeyboardInitializeParameters initialize_parameters;
 

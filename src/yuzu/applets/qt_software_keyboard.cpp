@@ -53,6 +53,14 @@ QtSoftwareKeyboardDialog::QtSoftwareKeyboardDialog(
     setAttribute(Qt::WA_DeleteOnClose);
     setAttribute(Qt::WA_TranslucentBackground);
 
+    // With the keyboard's applet mode set to Disabled, don't draw the on-screen keypad: the OS
+    // keyboard (gamescope's on the Steam Deck) types into the text editor like a real keyboard.
+    hide_keypad =
+        Settings::values.swkbd_applet_mode.GetValue() == Settings::AppletMode::Disabled;
+    if (hide_keypad) {
+        ui->bottomOSK->hide();
+    }
+
     keyboard_buttons = {{
         {{
             {
@@ -482,6 +490,19 @@ void QtSoftwareKeyboardDialog::ExitKeyboard() {
 
 void QtSoftwareKeyboardDialog::open() {
     QDialog::open();
+
+    if (hide_keypad) {
+        // No keypad to navigate: give the editor focus so the OS keyboard can type into it, and
+        // leave it to the OS keyboard (plus Return/Escape) rather than polling the controller.
+        if (is_inline) {
+            setFocus();
+        } else if (ui->topOSK->currentIndex() == 1) {
+            ui->text_edit_osk->setFocus();
+        } else {
+            ui->line_edit_osk->setFocus();
+        }
+        return;
+    }
 
     row = 0;
     column = 0;
