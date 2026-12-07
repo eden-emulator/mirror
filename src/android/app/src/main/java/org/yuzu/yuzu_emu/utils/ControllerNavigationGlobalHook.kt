@@ -6,11 +6,13 @@ package org.yuzu.yuzu_emu.utils
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import android.view.Gravity
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.View
 import android.view.Window
 import androidx.activity.ComponentActivity
+import androidx.drawerlayout.widget.DrawerLayout
 import org.yuzu.yuzu_emu.NativeLibrary
 import org.yuzu.yuzu_emu.R
 import org.yuzu.yuzu_emu.features.settings.model.BooleanSetting
@@ -56,6 +58,7 @@ object ControllerNavigationGlobalHook {
         private val delegate: Window.Callback
     ) : Window.Callback by delegate {
         private val componentActivity = activity as? ComponentActivity
+        private val gameplayKeyPresses = mutableMapOf<Pair<Int, Int>, Boolean>()
 
         override fun dispatchKeyEvent(event: KeyEvent): Boolean {
             if (activity.isFinishing || activity.isDestroyed) {
@@ -69,7 +72,20 @@ object ControllerNavigationGlobalHook {
             if (!isControllerInput(event) || componentActivity == null) {
                 return delegate.dispatchKeyEvent(event)
             }
-            if (shouldBypassInGameplay()) {
+            if (!isConfirmAction(event.keyCode) && !isBackAction(event.keyCode)) {
+                return delegate.dispatchKeyEvent(event)
+            }
+
+            val key = event.deviceId to event.keyCode
+            val isGameplayInput = if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                shouldBypassInGameplay().also { gameplayKeyPresses[key] = it }
+            } else {
+                gameplayKeyPresses[key] ?: shouldBypassInGameplay()
+            }
+            if (event.action == KeyEvent.ACTION_UP) {
+                gameplayKeyPresses.remove(key)
+            }
+            if (isGameplayInput) {
                 return delegate.dispatchKeyEvent(event)
             }
 
@@ -118,31 +134,13 @@ object ControllerNavigationGlobalHook {
                 return false
             }
 
-            val focused = activity.currentFocus
-            if (focused != null) {
-                val inputOverlay = activity.findViewById<View?>(R.id.surface_input_overlay)
-                if (!isDescendantOf(focused, inputOverlay)) {
-                    return false
-                }
-            }
-
-            return true
-        }
-
-        private fun isDescendantOf(view: View, parent: View?): Boolean {
-            if (parent == null) {
+            if (activity.findViewById<View?>(R.id.done_control_config)?.isShown == true) {
                 return false
             }
 
-            var current: View? = view
-            while (current != null) {
-                if (current === parent) {
-                    return true
-                }
-                current = current.parent as? View
-            }
-
-            return false
+            val drawerLayout = activity.findViewById<DrawerLayout>(R.id.drawer_layout) ?: return false
+            return !drawerLayout.isDrawerVisible(Gravity.START) &&
+                !drawerLayout.isDrawerVisible(Gravity.END)
         }
 
         private fun isControllerInput(event: KeyEvent): Boolean {
