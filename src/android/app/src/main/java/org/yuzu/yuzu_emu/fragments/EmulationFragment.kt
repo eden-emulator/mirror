@@ -838,8 +838,8 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
                         resumeEmulationFromUi()
                     } else {
                         pauseEmulationAndCaptureFrame()
+                        binding.inGameMenu.requestFocus()
                     }
-                    binding.inGameMenu.requestFocus()
                     true
                 }
 
@@ -1482,6 +1482,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
     }
 
     private fun resumeEmulationFromUi() {
+        binding.drawerLayout.closeDrawers()
         clearPausedFrame()
         emulationState.resume()
         updatePauseMenuEntry(emulationState.isPaused)
