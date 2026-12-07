@@ -754,6 +754,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
         binding.drawerLayout.addDrawerListener(object : DrawerListener {
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                emulationViewModel.setDrawerOpen(isAnyDrawerVisible())
                 binding.surfaceInputOverlay.dispatchTouchEvent(
                     MotionEvent.obtain(
                         SystemClock.uptimeMillis(),
@@ -768,7 +769,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
             override fun onDrawerOpened(drawerView: View) {
                 binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
-                binding.inGameMenu.requestFocus()
+                drawerView.requestFocus()
                 emulationViewModel.setDrawerOpen(true)
                 updateQuickOverlayMenuEntry(BooleanSetting.SHOW_INPUT_OVERLAY.getBoolean())
                 if (drawerView == binding.inGameMenu) {
@@ -781,8 +782,12 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
             }
 
             override fun onDrawerClosed(drawerView: View) {
-                binding.drawerLayout.setDrawerLockMode(IntSetting.LOCK_DRAWER.getInt())
-                emulationViewModel.setDrawerOpen(false)
+                val drawerVisible = isAnyDrawerVisible()
+                emulationViewModel.setDrawerOpen(drawerVisible)
+                if (!drawerVisible) {
+                    binding.drawerLayout.setDrawerLockMode(IntSetting.LOCK_DRAWER.getInt())
+                    binding.surfaceInputOverlay.requestFocus()
+                }
             }
 
             override fun onDrawerStateChanged(newState: Int) {
@@ -988,7 +993,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
                     if (!NativeLibrary.isRunning()) {
                         return
                     }
-                    emulationViewModel.setDrawerOpen(!binding.drawerLayout.isOpen)
+                    emulationViewModel.setDrawerOpen(!isAnyDrawerVisible())
                 }
             }
         )
@@ -1090,17 +1095,19 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
         }
         emulationViewModel.drawerOpen.collect(viewLifecycleOwner) {
             if (it) {
-                binding.drawerLayout.open()
-                binding.inGameMenu.requestFocus()
+                if (!isAnyDrawerVisible()) {
+                    binding.drawerLayout.openDrawer(binding.inGameMenu)
+                    binding.inGameMenu.requestFocus()
+                }
             } else {
-                binding.drawerLayout.close()
+                binding.drawerLayout.closeDrawers()
             }
         }
         emulationViewModel.programChanged.collect(viewLifecycleOwner) {
             if (it != 0) {
                 emulationViewModel.setEmulationStarted(false)
                 emulationViewModel.setAreShadersBuilt(false)
-                binding.drawerLayout.close()
+                binding.drawerLayout.closeDrawers()
                 binding.drawerLayout
                     .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
                 ViewUtils.hideView(binding.surfaceInputOverlay)
@@ -1150,9 +1157,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
         updateScreenLayout()
         val showInputOverlay = BooleanSetting.SHOW_INPUT_OVERLAY.getBoolean()
         if (emulationActivity?.isInPictureInPictureMode == true) {
-            if (b.drawerLayout.isOpen) {
-                b.drawerLayout.close()
-            }
+            b.drawerLayout.closeDrawers()
             if (showInputOverlay) {
                 b.surfaceInputOverlay.setVisible(visible = false, gone = false)
             }
@@ -1379,6 +1384,10 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
             .toSet()
     }
 
+    private fun isAnyDrawerVisible(): Boolean =
+        binding.drawerLayout.isDrawerVisible(binding.inGameMenu) ||
+            binding.drawerLayout.isDrawerVisible(binding.quickSettingsSheet)
+
     private fun openQuickSettingsMenu() {
         binding.drawerLayout.closeDrawer(binding.inGameMenu)
         binding.drawerLayout.openDrawer(binding.quickSettingsSheet)
@@ -1487,9 +1496,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
             return false
         }
         val isPaused = emulationState.isPaused
-        val isDrawerVisible = b.drawerLayout.isDrawerVisible(b.inGameMenu) ||
-            b.drawerLayout.isDrawerVisible(b.quickSettingsSheet)
-        if (!isPaused && !isDrawerVisible) {
+        if (!isPaused && !isAnyDrawerVisible()) {
             return false
         }
         if (isPaused) {
