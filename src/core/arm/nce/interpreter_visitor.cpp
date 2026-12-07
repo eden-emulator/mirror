@@ -42,6 +42,22 @@ void InterpreterVisitor::WriteMemory(u64 address, const void* data, size_t size)
     }
 }
 
+bool InterpreterVisitor::DC_CIVAC(Reg Rt) {
+    const u64 address = this->GetReg(Rt);
+    if (const auto fault =
+            m_memory.GetMemoryAccessFault(address, 1, Common::MemoryPermission::Write)) {
+        m_memory_fault = MemoryFault::DataAbort(fault->address, true, fault->permission_fault);
+        m_memory_fault->syndrome |= 1U << 8; // Cache maintenance fault.
+        return true;
+    }
+    if (const auto* pointer = m_memory.GetPointer(address)) {
+        // The backing alias avoids GPU protections without changing GPU ownership.
+        asm volatile("dc civac, %0" : : "r"(pointer) : "memory");
+        return true;
+    }
+    return false;
+}
+
 namespace {
 // Prefetch tuning parameters
 [[maybe_unused]] constexpr size_t CACHE_LINE_SIZE = 64;

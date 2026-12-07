@@ -52,6 +52,9 @@ public:
 
     u64 ExtendReg(size_t bitsize, Reg reg, Imm<3> option, u8 shift);
 
+    // SYS: Data Cache
+    bool DC_CIVAC(Reg Rt) override;
+
     // Loads and stores - Load/Store Exclusive
     bool Ordered(size_t size, bool L, bool o0, Reg Rn, Reg Rt);
     bool STLLR(Imm<2> size, Reg Rn, Reg Rt) override;
