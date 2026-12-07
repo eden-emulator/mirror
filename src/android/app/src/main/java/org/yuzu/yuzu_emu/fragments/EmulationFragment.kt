@@ -1481,6 +1481,25 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
         b.pausedFrameImage.setVisible(bitmap != null)
     }
 
+    fun onControllerStartPressed(): Boolean {
+        val b = _binding ?: return false
+        if (!this::emulationState.isInitialized || emulationViewModel.isEmulationStopping.value) {
+            return false
+        }
+        val isPaused = emulationState.isPaused
+        val isDrawerVisible = b.drawerLayout.isDrawerVisible(b.inGameMenu) ||
+            b.drawerLayout.isDrawerVisible(b.quickSettingsSheet)
+        if (!isPaused && !isDrawerVisible) {
+            return false
+        }
+        if (isPaused) {
+            resumeEmulationFromUi()
+        } else {
+            b.drawerLayout.closeDrawers()
+        }
+        return true
+    }
+
     private fun resumeEmulationFromUi() {
         binding.drawerLayout.closeDrawers()
         clearPausedFrame()
