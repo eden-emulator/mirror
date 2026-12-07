@@ -110,6 +110,9 @@ public:
     bool STx_mult_1(bool Q, Imm<4> opcode, Imm<2> size, Reg Rn, Vec Vt) override;
     bool STx_mult_2(bool Q, Reg Rm, Imm<4> opcode, Imm<2> size, Reg Rn, Vec Vt) override;
 
+    // Loads and stores - Advanced SIMD Load/Store single structures
+    bool ST1_sngl_1(bool Q, Imm<2> upper_opcode, bool S, Imm<2> size, Reg Rn, Vec Vt) override;
+
 private:
     void ReadMemory(u64 address, void* data, size_t size);
     void WriteMemory(u64 address, const void* data, size_t size);
