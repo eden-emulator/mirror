@@ -112,11 +112,15 @@ public:
 
     // Loads and stores - Advanced SIMD Load/Store single structures
     bool ST1_sngl_1(bool Q, Imm<2> upper_opcode, bool S, Imm<2> size, Reg Rn, Vec Vt) override;
+    bool LD1_sngl_2(bool Q, Reg Rm, Imm<2> upper_opcode, bool S, Imm<2> size, Reg Rn,
+                    Vec Vt) override;
 
 private:
     void ReadMemory(u64 address, void* data, size_t size);
     void WriteMemory(u64 address, const void* data, size_t size);
     size_t StoreMultipleStructures(bool Q, Imm<4> opcode, Imm<2> size, Reg Rn, Vec Vt);
+    size_t LoadStoreSingleStructure(MemOp memop, bool Q, Imm<2> upper_opcode, bool S, Imm<2> size,
+                                    Reg Rn, Vec Vt);
     Core::Memory::Memory& m_memory;
     std::span<u64, 31> m_regs;
     std::span<u128, 32> m_fpsimd_regs;

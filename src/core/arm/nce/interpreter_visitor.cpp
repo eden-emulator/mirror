@@ -271,6 +271,28 @@ size_t InterpreterVisitor::StoreMultipleStructures(bool Q, Imm<4> opcode, Imm<2>
 
 bool InterpreterVisitor::ST1_sngl_1(bool Q, Imm<2> upper_opcode, bool S, Imm<2> size, Reg Rn,
                                     Vec Vt) {
+    return LoadStoreSingleStructure(MemOp::Store, Q, upper_opcode, S, size, Rn, Vt) != 0;
+}
+
+bool InterpreterVisitor::LD1_sngl_2(bool Q, Reg Rm, Imm<2> upper_opcode, bool S, Imm<2> size,
+                                    Reg Rn, Vec Vt) {
+    const u64 address = Rn == Reg::SP ? this->GetSp() : this->GetReg(Rn);
+    const u64 increment = Rm == Reg::SP ? 0 : this->GetReg(Rm);
+    const size_t read = LoadStoreSingleStructure(MemOp::Load, Q, upper_opcode, S, size, Rn, Vt);
+    if (read == 0) {
+        return false;
+    }
+    const u64 next_address = address + (Rm == Reg::SP ? read : increment);
+    if (Rn == Reg::SP) {
+        this->SetSp(next_address);
+    } else {
+        this->SetReg(Rn, next_address);
+    }
+    return true;
+}
+
+size_t InterpreterVisitor::LoadStoreSingleStructure(MemOp memop, bool Q, Imm<2> upper_opcode,
+                                                    bool S, Imm<2> size, Reg Rn, Vec Vt) {
     size_t scale = upper_opcode.ZeroExtend();
     size_t index;
     switch (scale) {
@@ -279,13 +301,13 @@ bool InterpreterVisitor::ST1_sngl_1(bool Q, Imm<2> upper_opcode, bool S, Imm<2> 
         break;
     case 1:
         if (size.Bit<0>()) {
-            return false;
+            return 0;
         }
         index = (Q << 2) | (S << 1) | u32{size.Bit<1>()};
         break;
     case 2:
         if (size.Bit<1>() || (size.Bit<0>() && S)) {
-            return false;
+            return 0;
         }
         if (size.Bit<0>()) {
             scale = 3;
@@ -295,15 +317,23 @@ bool InterpreterVisitor::ST1_sngl_1(bool Q, Imm<2> upper_opcode, bool S, Imm<2> 
         }
         break;
     default:
-        return false;
+        return 0;
     }
 
     const size_t element_bytes = size_t{1} << scale;
-    const u128 value = this->GetVec(Vt);
+    u128 value = this->GetVec(Vt);
     const u64 address = Rn == Reg::SP ? this->GetSp() : this->GetReg(Rn);
-    WriteMemory(address, reinterpret_cast<const u8*>(&value) + index * element_bytes,
-                element_bytes);
-    return true;
+    auto* const element = reinterpret_cast<u8*>(&value) + index * element_bytes;
+    if (memop == MemOp::Load) {
+        ReadMemory(address, element, element_bytes);
+        if (m_memory_fault) {
+            return 0;
+        }
+        this->SetVec(Vt, value);
+    } else {
+        WriteMemory(address, element, element_bytes);
+    }
+    return m_memory_fault ? 0 : element_bytes;
 }
 
 bool InterpreterVisitor::Ordered(size_t size, bool L, bool o0, Reg Rn, Reg Rt) {
