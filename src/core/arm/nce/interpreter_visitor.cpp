@@ -269,6 +269,43 @@ size_t InterpreterVisitor::StoreMultipleStructures(bool Q, Imm<4> opcode, Imm<2>
     return offset;
 }
 
+bool InterpreterVisitor::ST1_sngl_1(bool Q, Imm<2> upper_opcode, bool S, Imm<2> size, Reg Rn,
+                                    Vec Vt) {
+    size_t scale = upper_opcode.ZeroExtend();
+    size_t index;
+    switch (scale) {
+    case 0:
+        index = (Q << 3) | (S << 2) | size.ZeroExtend();
+        break;
+    case 1:
+        if (size.Bit<0>()) {
+            return false;
+        }
+        index = (Q << 2) | (S << 1) | u32{size.Bit<1>()};
+        break;
+    case 2:
+        if (size.Bit<1>() || (size.Bit<0>() && S)) {
+            return false;
+        }
+        if (size.Bit<0>()) {
+            scale = 3;
+            index = Q;
+        } else {
+            index = (Q << 1) | u32{S};
+        }
+        break;
+    default:
+        return false;
+    }
+
+    const size_t element_bytes = size_t{1} << scale;
+    const u128 value = this->GetVec(Vt);
+    const u64 address = Rn == Reg::SP ? this->GetSp() : this->GetReg(Rn);
+    WriteMemory(address, reinterpret_cast<const u8*>(&value) + index * element_bytes,
+                element_bytes);
+    return true;
+}
+
 bool InterpreterVisitor::Ordered(size_t size, bool L, bool o0, Reg Rn, Reg Rt) {
     const auto memop = L ? MemOp::Load : MemOp::Store;
     const size_t elsize = 8 << size;
