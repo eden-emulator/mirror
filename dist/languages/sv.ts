@@ -97,73 +97,73 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Skicka meddelande</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="183"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="184"/>
         <source>Members</source>
         <translation>Medlemmar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="318"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="319"/>
         <source>%1 has joined</source>
         <translation>%1 har gått med</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="321"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="322"/>
         <source>%1 has left</source>
         <translation>%1 har lämnat</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="324"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="325"/>
         <source>%1 has been kicked</source>
         <translation>%1 har blivit utsparkad</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="327"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="328"/>
         <source>%1 has been banned</source>
         <translation>%1 har blivit avstängd</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="330"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="331"/>
         <source>%1 has been unbanned</source>
         <translation>%1 har fått sin avstängning upphävd</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="418"/>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="428"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="419"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="429"/>
         <source>Block Player</source>
         <translation>Blockera spelare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="429"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="430"/>
         <source>When you block a player, you will no longer receive chat messages from them.&lt;br&gt;&lt;br&gt;Are you sure you would like to block %1?</source>
         <translation>När du blockerar en spelare kommer du inte längre att få chattmeddelanden från dem.&lt;br&gt;&lt;br&gt;Är du säker på att du vill blockera %1?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="442"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="443"/>
         <source>Kick</source>
         <translation>Sparka ut</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="443"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="444"/>
         <source>Ban</source>
         <translation>Stäng av</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="447"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="448"/>
         <source>Kick Player</source>
         <translation>Sparka ut spelare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="448"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="449"/>
         <source>Are you sure you would like to &lt;b&gt;kick&lt;/b&gt; %1?</source>
         <translation>Är du säker på att du vill &lt;b&gt;sparka&lt;/b&gt; %1?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="456"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="457"/>
         <source>Ban Player</source>
         <translation>Stäng av spelare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="457"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="458"/>
         <source>Are you sure you would like to &lt;b&gt;kick and ban&lt;/b&gt; %1?
 
 This would ban both their username and their IP address.</source>
@@ -7886,317 +7886,317 @@ Felsökningsmeddelande: </translation>
         <translation>&amp;Hjälp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="266"/>
+        <location filename="../../src/yuzu/main.ui" line="265"/>
         <source>&amp;Install Files to NAND...</source>
         <translation>&amp;Installera filer till NAND…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="271"/>
+        <location filename="../../src/yuzu/main.ui" line="270"/>
         <source>L&amp;oad File...</source>
         <translation>Läs &amp;in fil…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="276"/>
+        <location filename="../../src/yuzu/main.ui" line="275"/>
         <source>Load &amp;Folder...</source>
         <translation>Läs in &amp;mapp…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="281"/>
+        <location filename="../../src/yuzu/main.ui" line="280"/>
         <source>E&amp;xit</source>
         <translation>A&amp;vsluta</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="289"/>
+        <location filename="../../src/yuzu/main.ui" line="288"/>
         <location filename="../../src/yuzu/main_window.cpp" line="7673"/>
         <source>&amp;Pause</source>
         <translation>&amp;Paus</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="297"/>
+        <location filename="../../src/yuzu/main.ui" line="296"/>
         <source>&amp;Stop</source>
         <translation>&amp;Stoppa</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="302"/>
+        <location filename="../../src/yuzu/main.ui" line="301"/>
         <source>&amp;Verify Installed Contents</source>
         <translation>&amp;Verifiera installerat innehåll</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="307"/>
+        <location filename="../../src/yuzu/main.ui" line="306"/>
         <source>&amp;About Eden</source>
         <translation>&amp;Om Eden</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="315"/>
+        <location filename="../../src/yuzu/main.ui" line="314"/>
         <source>Single &amp;Window Mode</source>
         <translation>Enkelt &amp;fönsterläge</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="320"/>
+        <location filename="../../src/yuzu/main.ui" line="319"/>
         <source>Con&amp;figure...</source>
         <translation>Kon&amp;figurera…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="323"/>
+        <location filename="../../src/yuzu/main.ui" line="322"/>
         <source>Ctrl+,</source>
         <translation>Ctrl+,</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="334"/>
+        <location filename="../../src/yuzu/main.ui" line="333"/>
         <source>Enable Overlay Display Applet</source>
         <translation>Aktivera applet för överläggsvisning</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="342"/>
+        <location filename="../../src/yuzu/main.ui" line="341"/>
         <source>Show &amp;Filter Bar</source>
         <translation>Visa &amp;filterfält</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="350"/>
+        <location filename="../../src/yuzu/main.ui" line="349"/>
         <source>Show &amp;Status Bar</source>
         <translation>Visa &amp;statusrad</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="353"/>
+        <location filename="../../src/yuzu/main.ui" line="352"/>
         <source>Show Status Bar</source>
         <translation>Visa statusrad</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="361"/>
+        <location filename="../../src/yuzu/main.ui" line="360"/>
         <source>&amp;Browse Public Game Lobby</source>
         <translation>&amp;Bläddra i offentlig spellobby</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="369"/>
+        <location filename="../../src/yuzu/main.ui" line="368"/>
         <source>&amp;Create Room</source>
         <translation>&amp;Skapa rum</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="377"/>
+        <location filename="../../src/yuzu/main.ui" line="376"/>
         <source>&amp;Leave Room</source>
         <translation>&amp;Lämna rummet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="382"/>
+        <location filename="../../src/yuzu/main.ui" line="381"/>
         <source>&amp;Direct Connect to Room</source>
         <translation>&amp;Direkt anslutning till rum</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="390"/>
+        <location filename="../../src/yuzu/main.ui" line="389"/>
         <source>&amp;Show Current Room</source>
         <translation>&amp;Visa aktuellt rum</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="398"/>
+        <location filename="../../src/yuzu/main.ui" line="397"/>
         <source>F&amp;ullscreen</source>
         <translation>H&amp;elskärm</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="406"/>
+        <location filename="../../src/yuzu/main.ui" line="405"/>
         <source>&amp;Restart</source>
         <translation>Starta o&amp;m</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="414"/>
+        <location filename="../../src/yuzu/main.ui" line="413"/>
         <source>Load/Remove &amp;Amiibo...</source>
         <translation>Läs in/ta bort &amp;Amiibo…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="419"/>
+        <location filename="../../src/yuzu/main.ui" line="418"/>
         <source>Open &amp;Mods Page</source>
         <translation>Öppna &amp;Mods-sidan</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="424"/>
+        <location filename="../../src/yuzu/main.ui" line="423"/>
         <source>&amp;User Handbook</source>
         <translation>&amp;Användarhandbok</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="432"/>
+        <location filename="../../src/yuzu/main.ui" line="431"/>
         <source>&amp;Capture Screenshot</source>
         <translation>&amp;Ta skärmdump</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="437"/>
+        <location filename="../../src/yuzu/main.ui" line="436"/>
         <source>&amp;Album</source>
         <translation>&amp;Album</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="442"/>
+        <location filename="../../src/yuzu/main.ui" line="441"/>
         <source>&amp;Set Nickname and Owner</source>
         <translation>&amp;Ange smeknamn och ägare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="447"/>
+        <location filename="../../src/yuzu/main.ui" line="446"/>
         <source>&amp;Delete Game Data</source>
         <translation>&amp;Radera speldata</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="452"/>
+        <location filename="../../src/yuzu/main.ui" line="451"/>
         <source>&amp;Restore Amiibo</source>
         <translation>Å&amp;terställ Amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="457"/>
+        <location filename="../../src/yuzu/main.ui" line="456"/>
         <source>&amp;Format Amiibo</source>
         <translation>&amp;Formatera Amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="462"/>
+        <location filename="../../src/yuzu/main.ui" line="461"/>
         <source>&amp;Mii Editor</source>
         <translation>&amp;Mii-redigerare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="467"/>
+        <location filename="../../src/yuzu/main.ui" line="466"/>
         <source>&amp;Configure TAS...</source>
         <translation>&amp;Konfigurera TAS…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="478"/>
+        <location filename="../../src/yuzu/main.ui" line="477"/>
         <source>Configure C&amp;urrent Game...</source>
         <translation>Konfigurera a&amp;ktuellt spel…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="489"/>
+        <location filename="../../src/yuzu/main.ui" line="488"/>
         <location filename="../../src/yuzu/main_window.cpp" line="10229"/>
         <source>&amp;Start</source>
         <translation>&amp;Starta</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="497"/>
+        <location filename="../../src/yuzu/main.ui" line="496"/>
         <source>&amp;Reset</source>
         <translation>Starta &amp;om</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="505"/>
+        <location filename="../../src/yuzu/main.ui" line="504"/>
         <location filename="../../src/yuzu/main_window.cpp" line="10230"/>
         <source>R&amp;ecord</source>
         <translation>Spela &amp;in</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="510"/>
+        <location filename="../../src/yuzu/main.ui" line="509"/>
         <source>Open &amp;Controller Menu</source>
         <translation>Öppna &amp;kontrollermenyn</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="515"/>
+        <location filename="../../src/yuzu/main.ui" line="514"/>
         <source>Install Decryption &amp;Keys</source>
         <translation>Installera avkrypteringsn&amp;ycklar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="520"/>
+        <location filename="../../src/yuzu/main.ui" line="519"/>
         <source>&amp;Home Menu</source>
         <translation>&amp;Hemmeny</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="525"/>
+        <location filename="../../src/yuzu/main.ui" line="524"/>
         <source>&amp;Desktop</source>
         <translation>S&amp;krivbord</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="530"/>
+        <location filename="../../src/yuzu/main.ui" line="529"/>
         <source>&amp;Application Menu</source>
         <translation>&amp;Applikationsmeny</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="535"/>
+        <location filename="../../src/yuzu/main.ui" line="534"/>
         <source>&amp;Root Data Folder</source>
         <translation>&amp;Rotdatamapp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="540"/>
+        <location filename="../../src/yuzu/main.ui" line="539"/>
         <source>&amp;NAND Folder</source>
         <translation>&amp;NAND-mapp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="545"/>
+        <location filename="../../src/yuzu/main.ui" line="544"/>
         <source>&amp;SDMC Folder</source>
         <translation>&amp;SDMC-mapp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="550"/>
+        <location filename="../../src/yuzu/main.ui" line="549"/>
         <source>&amp;Mod Folder</source>
         <translation>&amp;Mod-mapp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="555"/>
+        <location filename="../../src/yuzu/main.ui" line="554"/>
         <source>&amp;Log Folder</source>
         <translation>&amp;Loggmapp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="560"/>
+        <location filename="../../src/yuzu/main.ui" line="559"/>
         <source>From Folder</source>
         <translation>Från mapp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="565"/>
+        <location filename="../../src/yuzu/main.ui" line="564"/>
         <source>From ZIP</source>
         <translation>Från ZIP</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="570"/>
+        <location filename="../../src/yuzu/main.ui" line="569"/>
         <source>&amp;Eden Dependencies</source>
         <translation>&amp;Edens beroenden</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="575"/>
+        <location filename="../../src/yuzu/main.ui" line="574"/>
         <source>&amp;Data Manager</source>
         <translation>&amp;Datahanterare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="583"/>
+        <location filename="../../src/yuzu/main.ui" line="582"/>
         <source>&amp;Tree View</source>
         <translation>&amp;Trädvy</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="591"/>
+        <location filename="../../src/yuzu/main.ui" line="590"/>
         <source>&amp;Grid View</source>
         <translation>&amp;Rutnätsvy</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="596"/>
+        <location filename="../../src/yuzu/main.ui" line="595"/>
         <source>Game Icon Size</source>
         <translation>Storlek för spelikon</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="601"/>
+        <location filename="../../src/yuzu/main.ui" line="600"/>
         <location filename="../../src/yuzu/main_window.cpp" line="376"/>
         <location filename="../../src/qt_common/config/shared_translation.h" line="31"/>
         <source>None</source>
         <translation>Ingen</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="609"/>
+        <location filename="../../src/yuzu/main.ui" line="608"/>
         <source>Show Game &amp;Name</source>
         <translation>Visa spel&amp;namn</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="617"/>
+        <location filename="../../src/yuzu/main.ui" line="616"/>
         <source>Show &amp;Performance Overlay</source>
         <translation>Visa &amp;prestandaöverlägg</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="625"/>
+        <location filename="../../src/yuzu/main.ui" line="624"/>
         <source>Show &amp;Controller Overlay</source>
         <translation>Visa &amp;styrenhetsöverlägg</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="633"/>
+        <location filename="../../src/yuzu/main.ui" line="632"/>
         <source>Show Controller &amp;Hints</source>
         <translation>Visa styrenhets&amp;tips</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="641"/>
+        <location filename="../../src/yuzu/main.ui" line="640"/>
         <source>Show C&amp;heat Overlay</source>
         <translation>Visa f&amp;uskkodsöverlägg</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="646"/>
+        <location filename="../../src/yuzu/main.ui" line="645"/>
         <source>Post-Processing &amp;Shaders...</source>
         <translation>Efterbearbetning och &amp;skuggning…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="654"/>
+        <location filename="../../src/yuzu/main.ui" line="653"/>
         <source>&amp;Carousel View</source>
         <translation>&amp;Karusellvy</translation>
     </message>
@@ -10154,7 +10154,7 @@ Klicka: vibrera och öppna inställningarna</translation>
         <translation>%1%2%3Knapp %4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="144"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="145"/>
         <source>Not playing a game</source>
         <translation>Spelar inget spel</translation>
     </message>
@@ -11293,68 +11293,68 @@ OS returned error: %2</source>
 OS returnerade felet: %2</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="258"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="259"/>
         <source>No max attempts configured</source>
         <translation>Inget maximalt antal försök har konfigurerats</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="259"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="260"/>
         <source>A function attempted to call QtCommon::Net::downloadFile, but set the max attempts to zero. This is a no-op and should be reported upstream.</source>
         <translation>En funktion försökte anropa QtCommon::Net::downloadFile, men angav maximalt antal försök till noll. Detta gör inget och bör rapporteras uppströms.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="268"/>
-        <location filename="../../src/qt_common/util/net.cpp" line="341"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="269"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="342"/>
         <source>Downloading...</source>
         <translation>Hämtar...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="281"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="282"/>
         <source>Retrying (%1/%2)...</source>
         <translation>Försöker igen (%1/%2)...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="298"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="299"/>
         <source>Verification failed</source>
         <translation>Verifieringen misslyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="299"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="300"/>
         <source>File was successfully downloaded, but did not match the expected sha256 hash. Check your logs for more information.</source>
         <translation>Filen hämtades, men matchade inte den förväntade SHA256-hashen. Se loggarna för mer information.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="303"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="304"/>
         <source>Network Error</source>
         <translation>Nätverksfel</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="304"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="305"/>
         <source>A network error occurred during download. Check your logs for more information.</source>
         <translation>Ett nätverksfel uppstod under hämtningen. Se loggarna för mer information.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="341"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="342"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="375"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="376"/>
         <source>Download Complete</source>
         <translation>Hämtningen är klar</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="376"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="377"/>
         <source>Would you like to keep the old version of Eden in a separate folder (%1)?</source>
         <translation>Vill du behålla den gamla versionen av Eden i en separat mapp (%1)?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="390"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="391"/>
         <source>Failed to create staging directory</source>
         <translation>Kunde inte skapa mellanlagringskatalogen</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="391"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="392"/>
         <source>Could not create the staging directory %1.
 
 OS returned error: %2
@@ -11367,38 +11367,38 @@ OS returnerade felet: %2
 Kontrollera att du har skrivbehörighet i programmets aktuella katalog eller försök uppdatera manuellt.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="407"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="408"/>
         <source>Extracting...</source>
         <translation>Extraherar...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="421"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="422"/>
         <source>Extraction cancelled</source>
         <translation>Extraheringen avbröts</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="422"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="423"/>
         <source>Extraction was cancelled by the user.</source>
         <translation>Extraheringen avbröts av användaren.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="442"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="443"/>
         <source>Failed to extract downloaded file</source>
         <translation>Kunde inte extrahera den hämtade filen</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="443"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="444"/>
         <source>No valid files were successfully extracted from %1.</source>
         <translation>Inga giltiga filer kunde extraheras från %1.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="468"/>
-        <location filename="../../src/qt_common/util/net.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="469"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="493"/>
         <source>Failed to run updater</source>
         <translation>Kunde inte köra uppdateraren</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="469"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="470"/>
         <source>Could not copy the updater executable (%1) to the local cache directory (%2).
 OS returned error: %3
 
@@ -11409,7 +11409,7 @@ OS returnerade felet: %3
 Den nya versionen har extraherats i %4.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="493"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="494"/>
         <source>Could not run the updater executable (%1)
 
 The new release is extracted in %4.</source>
@@ -11434,97 +11434,97 @@ Den nya versionen har extraherats i %4.</translation>
 <context>
     <name>QtCommon::StringLookup</name>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="70"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="66"/>
         <source>Contains game save data. DO NOT REMOVE UNLESS YOU KNOW WHAT YOU&apos;RE DOING!</source>
         <translation>Innehåller sparat speldata. TA INTE BORT DEN OM DU INTE VET VAD DU GÖR!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="72"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="68"/>
         <source>Contains Vulkan and OpenGL pipeline caches. Generally safe to remove.</source>
         <translation>Innehåller Vulkan- och OpenGL-pipeline-cacher. Generellt sett säkert att ta bort.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="73"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="69"/>
         <source>Contains updates and DLC for games.</source>
         <translation>Innehåller uppdateringar och DLC för spel.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="74"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="70"/>
         <source>Contains firmware and applet data.</source>
         <translation>Innehåller firmware- och appletdata.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="75"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="71"/>
         <source>Contains game mods, patches, and cheats.</source>
         <translation>Innehåller spelmoddar, patchar och fusk.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="79"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="74"/>
         <source>Decryption Keys were successfully installed</source>
         <translation>Avkrypteringsnycklarna har installerats</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="80"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="75"/>
         <source>Unable to read key directory, aborting</source>
         <translation>Kunde inte läsa nyckelkatalogen, avbryter</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="81"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="76"/>
         <source>One or more keys failed to copy.</source>
         <translation>En eller flera nycklar misslyckades att kopieras.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="83"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="78"/>
         <source>Verify your keys file has a .keys extension and try again.</source>
         <translation>Kontrollera att din nyckelfil har filändelsen .keys och försök igen.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="85"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="79"/>
         <source>Decryption Keys failed to initialize. Check that your dumping tools are up to date and re-dump keys.</source>
         <translation>Avkrypteringsnycklarna kunde inte initialiseras. Kontrollera att dina dumpningsverktyg är uppdaterade och dumpa nycklarna igen.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="91"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="84"/>
         <source>Successfully installed firmware version %1</source>
         <translation>Firmware-version %1 har installerats</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="92"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="85"/>
         <source>Unable to locate potential firmware NCA files</source>
         <translation>Det går inte att hitta potentiella NCA-filer för firmware</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="93"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="86"/>
         <source>Failed to delete one or more firmware files.</source>
         <translation>Det gick inte att ta bort en eller flera firmware-filer.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="94"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="87"/>
         <source>One or more firmware files failed to copy into NAND.</source>
         <translation>En eller flera firmware-filer kunde inte kopieras till NAND.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="96"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="88"/>
         <source>Firmware installation cancelled, firmware may be in a bad state or corrupted. Restart Eden or re-install firmware.</source>
         <translation>Installationen av firmware avbröts, firmware kan vara i ett felaktigt tillstånd eller skadat. Starta om Eden eller installera om firmware.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="101"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="93"/>
         <source>Firmware missing. Firmware is required to run certain games and use the Home Menu.</source>
         <translation>Firmware saknas. Firmware krävs för att köra vissa spel och använda hemmenyn.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="104"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="95"/>
         <source>Firmware reported as present, but was unable to be read. Check for decryption keys and redump firmware if necessary.</source>
         <translation>Firmware rapporterades som närvarande, men kunde inte läsas. Kontrollera om det finns avkrypteringsnycklar och dumpa om firmware vid behov.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="110"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="101"/>
         <source>Eden has detected user data for the following emulators:</source>
         <translation>Eden har upptäckt användardata för följande emulatorer:</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="112"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="103"/>
         <source>Would you like to migrate your data for use in Eden?
 Select the corresponding button to migrate data from that emulator.
 This may take a while.</source>
@@ -11533,60 +11533,60 @@ Välj motsvarande knapp för att migrera data från den emulatorn.
 Detta kan ta en stund.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="115"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="106"/>
         <source>Clearing shader cache is recommended for all users.
 Do not uncheck unless you know what you&apos;re doing.</source>
         <translation>Det rekommenderas att alla användare rensar shader-cachen.
 Avmarkera såvida inte du vet vad du gör.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="119"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="110"/>
         <source>Keeps the old data directory. This is recommended if you aren't
 space-constrained and want to keep separate data for the old emulator.</source>
         <translation>Behåller den gamla datakatalogen. Detta rekommenderas om du
 inte har utrymmesbegränsningar och vill behålla separata data för den gamla emulatorn.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="121"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="113"/>
         <source>Deletes the old data directory.
 This is recommended on devices with space constraints.</source>
         <translation>Tar bort den gamla datakatalogen.
 Detta rekommenderas på enheter med begränsat utrymme.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="124"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="116"/>
         <source>Creates a filesystem link between the old directory and Eden directory.
 This is recommended if you want to share data between emulators.</source>
         <translation>Skapar en filsystemslänk mellan den gamla katalogen och Eden-katalogen.
 Detta rekommenderas om du vill dela data mellan emulatorer.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="129"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="120"/>
         <source>Ryujinx title database does not exist.</source>
         <translation>Ryujinx titeldatabas finns inte.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="130"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="121"/>
         <source>Invalid header on Ryujinx title database.</source>
         <translation>Ogiltigt huvud på Ryujinx titeldatabas.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="131"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="122"/>
         <source>Invalid magic header on Ryujinx title database.</source>
         <translation>Ogiltig magic header på Ryujinx titeldatabas.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="132"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="123"/>
         <source>Invalid byte alignment on Ryujinx title database.</source>
         <translation>Ogiltig byteordning på Ryujinx titeldatabas.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="133"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="124"/>
         <source>No items found in Ryujinx title database.</source>
         <translation>Inga objekt hittades i Ryujinx titeldatabas.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="134"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="125"/>
         <source>Title %1 not found in Ryujinx title database.</source>
         <translation>Titeln %1 hittades inte i Ruijinx titeldatabas.</translation>
     </message>

@@ -35,7 +35,7 @@
     <string name="overlay_import_color_config_summary">تحميل تصميم لون الطبقة محفوظ في ملف edenovl</string>
     <string name="overlay_export_color_config">تصدير إعدادات الألوان</string>
     <string name="overlay_export_color_config_summary">حفظ تصميم لون الطبقة مخصص في ملف edenovl</string>
-    <string name="overlay_color_app_theme">سمة التطبيق</string>
+    <string name="overlay_color_app_theme">نسق التطبيق</string>
     <string name="overlay_color_default">أصلي</string>
     <string name="overlay_color_hex">لون سداسي عشري</string>
     <string name="overlay_color_presets">الإعدادات المسبقة</string>
@@ -763,16 +763,16 @@
     <string name="unused">غير مستخدم</string>
     <string name="input_mapping_filter">مرشح تعيين الإدخال</string>
     <string name="input_mapping_filter_description">حدد جهازًا لتصفية مدخلات التعيين</string>
-    <string name="auto_map">تعيين ذراع التحكم تلقائيًا</string>
+    <string name="auto_map">تعيين يد التحكم تلقائيًا</string>
     <string name="auto_map_description">حدد جهازًا لمحاولة التعيين التلقائي</string>
     <string name="attempted_auto_map">محاولة التعيين التلقائي مع %1$s</string>
-    <string name="controller_type">نوع ذراع التحكم</string>
+    <string name="controller_type">نوع يد التحكم</string>
     <string name="pro_controller">Pro Controller</string>
     <string name="handheld">محمول</string>
     <string name="dual_joycons">جوي كون ثنائي</string>
     <string name="left_joycon">جوي كون اليسرى</string>
     <string name="right_joycon">جوي كون اليمنى</string>
-    <string name="gamecube_controller">ذراع تحكم GameCube</string>
+    <string name="gamecube_controller">GameCube يد تحكم</string>
     <string name="invert_axis">عكس المحور</string>
     <string name="invert_button">عكس الزر</string>
     <string name="toggle_button">زر تفعيل/تعطيل</string>
@@ -800,7 +800,7 @@
     <string name="failed_to_load_profile">فشل تحميل ملف التعريف</string>
     <string name="failed_to_save_profile">فشل في حفظ ملف التعريف</string>
     <string name="reset_mapping">إعادة تعيين التعيينات</string>
-    <string name="reset_mapping_description">هل أنت متأكد من أنك تريد إعادة تعيين جميع التعيينات لذراع التحكم إلى الوضع الافتراضي؟ لا يمكن التراجع عن هذا</string>
+    <string name="reset_mapping_description">هل أنت متأكد من أنك تريد إعادة تعيين جميع التعيينات ليد التحكم إلى الوضع الافتراضي؟ لا يمكن التراجع عن هذا.</string>
 
     <!-- Miscellaneous -->
     <string name="slider_default">افتراضي</string>
@@ -887,7 +887,7 @@
     <string name="preferences_audio">الصوت</string>
     <string name="preferences_audio_description">محرك الإخراج، مستوى الصوت</string>
     <string name="preferences_controls">ذراع التحكم</string>
-    <string name="preferences_controls_description">تعيين مدخلات ذراع التحكم</string>
+    <string name="preferences_controls_description">تعيين مدخلات يد التحكم</string>
     <string name="preferences_player">اللاعب %d</string>
     <string name="preferences_debug">تصحيح الأخطاء</string>
     <string name="preferences_debug_description">CPU/GPU debugging, graphics API, fastmem</string>
@@ -1034,8 +1034,8 @@
     <string name="emulation_rel_stick_center">مركز العصا النسبي</string>
     <string name="emulation_dpad_slide">انزلاق الأسهم</string>
     <string name="emulation_haptics">الاهتزازات الديناميكية</string>
-    <string name="emulation_show_overlay">عرض ذراع التحكم</string>
-    <string name="emulation_hide_overlay">إخفاء ذراع التحكم</string>
+    <string name="emulation_show_overlay">عرض يد التحكم</string>
+    <string name="emulation_hide_overlay">إخفاء يد التحكم</string>
     <string name="emulation_toggle_all">تفعيل/تعطيل الكل</string>
     <string name="emulation_control_adjust">ضبط الطبقة</string>
     <string name="emulation_control_scale">الحجم</string>
@@ -1199,38 +1199,38 @@
     <string name="freedreno_error_setting_variable">فشل في تعيين المتغير</string>
     <string name="freedreno_info_title">حول إعدادات Freedreno</string>
     <string name="freedreno_info_description">قم بإعداد خيارات برنامج تشغيل Freedreno/Turnip لوحدة معالجة الرسومات لأغراض التصحيح، والتحليل، وتحسين الأداء. يتم حفظ التغييرات تلقائيًا. راجع https://docs.mesa3d.org/drivers/freedreno.html للحصول على الوثائق التفصيلية.</string>
-    <string name="freedreno_per_game_title">إعدادات Freedreno</string>
+    <string name="freedreno_per_game_title">Freedreno إعدادات</string>
     <string name="freedreno_per_game_description">ضبط إعدادات برنامج تشغيل وحدة معالجة الرسومات لهذه اللعبة</string>
-    <string name="freedreno_per_game_saved">تم حفظ إعدادات Freedreno</string>
+    <string name="freedreno_per_game_saved"> Freedreno تم حفظ إعدادات</string>
 
     <!-- Gamepad Buttons -->
     <string name="gamepad_d_pad">الأسهم</string>
-    <string name="gamepad_left_stick">العصا اليسرى</string>
-    <string name="gamepad_right_stick">العصا اليمنى</string>
-    <string name="gamepad_home">Home</string>
-    <string name="gamepad_screenshot">Screenshot</string>
+    <string name="gamepad_left_stick">عصا التحكم اليسرى</string>
+    <string name="gamepad_right_stick">عصا التحكم اليمنى</string>
+    <string name="gamepad_home">الشاشة الرئيسية</string>
+    <string name="gamepad_screenshot">لقطة شاشة</string>
 
     <!-- Disk shader cache -->
-    <string name="building_shaders">بناء التظليل</string>
+    <string name="building_shaders">Building shaders</string>
 
     <!-- App options -->
-    <string name="change_app_theme">تغيير سمة التطبيق</string>
+    <string name="change_app_theme">تغيير نسق التطبيق</string>
     <string name="theme_default">افتراضي</string>
     <string name="theme_material_you">ألوان ديناميكية</string>
     <string name="app_settings">إعدادات التطبيق</string>
-    <string name="theme_and_color">السمة واللون</string>
+    <string name="theme_and_color">النسق واللون</string>
     <string name="fullscreen_mode">وضع ملء الشاشة</string>
     <string name="fullscreen_mode_description">إخفاء أشرطة نظام Android عبر شاشات التطبيق. اسحب من أحد الحواف لإظهارها مؤقتًا.</string>
 
     <!-- Theme Modes -->
-    <string name="change_theme_mode">تغيير وضع السمة</string>
+    <string name="change_theme_mode">تغيير وضع النسق</string>
     <string name="theme_mode_follow_system">اتبع النظام</string>
     <string name="theme_mode_light">فاتح</string>
     <string name="theme_mode_dark">داكن</string>
 
     <!-- Black backgrounds theme -->
     <string name="use_black_backgrounds">خلفيات سوداء</string>
-    <string name="use_black_backgrounds_description">عند استخدام السمة الداكنة، قم بتطبيق خلفيات سوداء.</string>
+    <string name="use_black_backgrounds_description">عند استخدام النسق الداكن، قم بتطبيق خلفيات سوداء.</string>
 
     <!-- Buttons -->
     <string name="enable_folder_button">مجلد</string>
@@ -1243,7 +1243,7 @@
     <string name="app_language_description">تغيير لغة واجهة التطبيق</string>
     <string name="app_language_system">اتبع النظام</string>
     <!-- Static Themes -->
-    <string name="static_theme_color">لون السمة</string>
+    <string name="static_theme_color">لون النسق</string>
     <string name="eden_theme">إيدن</string>
     <string name="violet">بنفسجي</string>
     <string name="blue">أزرق</string>
@@ -1276,7 +1276,7 @@
     <string name="swkbd_applet">لوحة المفاتيح البرمجية</string>
 
     <string name="airplane_mode">وضع الطيران</string>
-    <string name="airplane_mode_description">يمرر وضع الطيران إلى نظام تشغيل Switch</string>
+    <string name="airplane_mode_description">Switch يمرر وضع الطيران إلى نظام تشغيل</string>
 
     <string name="enable_overlay">تفعيل التطبيق الصغير للطبقة</string>
     <string name="enable_overlay_description">تفعيل التطبيق الصغير المدمج في Horizon. اضغط مع الاستمرار على زر الشاشة الرئيسية لمدة 1 ثانية لإظهاره.</string>
@@ -1294,7 +1294,7 @@
     <string name="profile_uuid_description">هذا هو المعرف الفريد لملف تعريف المستخدم هذا. لا يمكن تغييره بعد إنشائه.</string>
     <string name="profile_generate">إنشاء</string>
     <string name="profile_avatar">صورة المستخدم</string>
-    <string name="profile_select_image">اختر صورة</string>
+    <string name="profile_select_image">إختر صورة</string>
     <string name="profile_firmware_avatars">صور رمزية للفيرموير</string>
     <string name="profile_firmware_avatars_unavailable">الصور الرمزية للفيرموير غير متوفرة. يرجى تثبيت الفيرموير لاستخدام هذه الميزة.</string>
     <string name="profile_revert_image">العودة إلى الإعدادات الافتراضية</string>
@@ -1302,8 +1302,8 @@
     <string name="profile_max_users_title">تم الوصول إلى الحد الأقصى للمستخدمين</string>
     <string name="profile_max_users_message">لا يمكنك إنشاء أكثر من 8 ملفات تعريف مستخدم. يرجى حذف ملف تعريف موجود لإنشاء ملف تعريف جديد.</string>
     <string name="profile_delete_confirm_title">حذف ملف التعريف؟</string>
-    <string name="profile_delete_confirm_message">هل تريد حذفها حقًا %1$s؟ سيتم حذف جميع البيانات المحفوظة لهذا المستخدم.</string>
-    <string name="profile_delete_current_user_message">هل تريد حذف هذا المستخدم %1$s؟ هذا هو المستخدم المحدد حالياً. سيتم تحديد أول مستخدم متاح بدلاً منه.</string>
+    <string name="profile_delete_confirm_message">هل تريد حذف %1$s؟ سيتم حذف جميع البيانات المحفوظة لهذا المستخدم.</string>
+    <string name="profile_delete_current_user_message">هل تريد حذف %1$s؟ هذا هو المستخدم المحدد حالياً. سيتم تحديد أول مستخدم متاح بدلاً منه.</string>
     <string name="profile_create_failed">فشل إنشاء ملف تعريف المستخدم</string>
     <string name="profile_update_failed">فشل تحديث ملف تعريف المستخدم</string>
     <string name="profile_image_load_error">فشل تحميل الصورة: %1$s</string>
@@ -1312,7 +1312,7 @@
 
     <!-- Licenses screen strings -->
     <string name="licenses">التراخيص</string>
-    <string name="license_fidelityfx_fsr_description">تحسين الجودة بدرجة عالية من AMD</string>
+    <string name="license_fidelityfx_fsr_description">High-quality upscaling from AMD</string>
     <string name="external_content">محتوى خارجي</string>
     <string name="add_folders">إضافة مجلد</string>
     <string name="percent">%1$d%%</string>

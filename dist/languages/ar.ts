@@ -97,77 +97,79 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>إرسال رسالة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="183"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="184"/>
         <source>Members</source>
         <translation>الأعضاء</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="318"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="319"/>
         <source>%1 has joined</source>
         <translation>قد انضم %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="321"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="322"/>
         <source>%1 has left</source>
         <translation>غادر %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="324"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="325"/>
         <source>%1 has been kicked</source>
         <translation>تم طرد %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="327"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="328"/>
         <source>%1 has been banned</source>
         <translation>تم حظر %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="330"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="331"/>
         <source>%1 has been unbanned</source>
         <translation>تم إلغاء الحظر عن %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="418"/>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="428"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="419"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="429"/>
         <source>Block Player</source>
         <translation>حظر اللاعب</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="429"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="430"/>
         <source>When you block a player, you will no longer receive chat messages from them.&lt;br&gt;&lt;br&gt;Are you sure you would like to block %1?</source>
         <translation>عند حظر لاعب، لن تتلقى رسائل الدردشة منه بعد الآن. &lt;br&gt;&lt;br&gt;هل أنت متأكد أنك تريد حظر %1؟</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="442"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="443"/>
         <source>Kick</source>
         <translation>طرد</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="443"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="444"/>
         <source>Ban</source>
         <translation>حظر</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="447"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="448"/>
         <source>Kick Player</source>
         <translation>طرد اللاعب</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="448"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="449"/>
         <source>Are you sure you would like to &lt;b&gt;kick&lt;/b&gt; %1?</source>
         <translation>هل أنت متأكد من رغبتك في &lt;b&gt;طرد&lt;/b&gt; %1؟</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="456"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="457"/>
         <source>Ban Player</source>
         <translation>حظر اللاعب</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="457"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="458"/>
         <source>Are you sure you would like to &lt;b&gt;kick and ban&lt;/b&gt; %1?
 
 This would ban both their username and their IP address.</source>
-        <translation type="unfinished"/>
+        <translation>هل أنت متأكد من رغبتك في &lt;b&gt;طرد و حظر&lt;/b&gt; %1؟
+
+سيحظر هذا كلًّا من اسمه وعنوان IP.</translation>
     </message>
 </context>
 <context>
@@ -291,7 +293,7 @@ This would ban both their username and their IP address.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="65"/>
         <source>How games get their players: Modern Console and Handheld Console assign them automatically; Custom Frontend and Real Hardware show a controller applet; Disabled uses the players set in each player&apos;s tab.</source>
-        <translation type="unfinished"/>
+        <translation>كيفية تحديد اللاعبين في الألعاب: تقوم أجهزة الألعاب الحديثة وأجهزة الألعاب المحمولة بتعيينهم تلقائيًّا؛ بينما تعرض الواجهة الأمامية المخصصة والأجهزة الحقيقية نافذة صغيرة خاصة بوحدة التحكم؛ أما الخيار معطل فيستخدم اللاعبين المحددين في علامة تبويب كل لاعب.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="68"/>
@@ -5475,7 +5477,7 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="896"/>
         <source>Steam Controller</source>
-        <translation>يد تحكم ستيم</translation>
+        <translation>Steam يد تحكم</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="897"/>
@@ -5555,7 +5557,7 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1126"/>
         <source>Takes no player while external controllers are connected.</source>
-        <translation>لا يقبل أي لاعب أثناء توصيل أجهزة تحكم خارجية.</translation>
+        <translation>لا يقبل أي لاعب أثناء توصيل أيدي تحكم خارجية.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1127"/>
@@ -5575,7 +5577,7 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1151"/>
         <source>the removed controller</source>
-        <translation>جهاز التحكم الذي تم إزالته</translation>
+        <translation>يد التحكم التي تمت إزالتها</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1227"/>
@@ -5662,7 +5664,7 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1445"/>
         <source>Config</source>
-        <translation type="unfinished"/>
+        <translation>الإعدادات</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1448"/>
@@ -5961,7 +5963,7 @@ UUID: %2</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="14"/>
         <source>Configure Ring Controller</source>
-        <translation>إعدادات وحدة التحكم بالحلقة</translation>
+        <translation>إعدادات وحدة التحكم الحلقية</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="26"/>
@@ -6061,7 +6063,7 @@ UUID: %2</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="305"/>
         <source>The current mapped device doesn&apos;t support the ring controller</source>
-        <translation>الجهاز المعين حاليا لا يدعم ذراع التحكم بالحلقة</translation>
+        <translation>الجهاز المعين حاليا لا يدعم يد التحكم الحلقية</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="309"/>
@@ -6388,7 +6390,7 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="57"/>
         <source>Theme:</source>
-        <translation>:السمة</translation>
+        <translation>:النسق</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="74"/>
@@ -6855,7 +6857,7 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="40"/>
         <source>An unknown error occurred. If this error continues to occur, please open an issue</source>
-        <translation type="unfinished"/>
+        <translation>حدث خطأ غير معروف. إذا استمر ظهور هذا الخطأ، يرجى الإبلاغ عنه</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="43"/>
@@ -7865,317 +7867,317 @@ Debug Message: </source>
         <translation>&amp;مساعدة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="266"/>
+        <location filename="../../src/yuzu/main.ui" line="265"/>
         <source>&amp;Install Files to NAND...</source>
         <translation>&amp;تثبيت الملفات في الذاكرة الداخلية</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="271"/>
+        <location filename="../../src/yuzu/main.ui" line="270"/>
         <source>L&amp;oad File...</source>
         <translation>ت&amp;حميل ملف</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="276"/>
+        <location filename="../../src/yuzu/main.ui" line="275"/>
         <source>Load &amp;Folder...</source>
         <translation>تحميل &amp;مجلد</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="281"/>
+        <location filename="../../src/yuzu/main.ui" line="280"/>
         <source>E&amp;xit</source>
         <translation>خ&amp;روج</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="289"/>
+        <location filename="../../src/yuzu/main.ui" line="288"/>
         <location filename="../../src/yuzu/main_window.cpp" line="7673"/>
         <source>&amp;Pause</source>
         <translation>&amp;إيقاف مؤقت</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="297"/>
+        <location filename="../../src/yuzu/main.ui" line="296"/>
         <source>&amp;Stop</source>
         <translation>&amp;إيقاف</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="302"/>
+        <location filename="../../src/yuzu/main.ui" line="301"/>
         <source>&amp;Verify Installed Contents</source>
         <translation>&amp;التحقق من المحتويات المثبتة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="307"/>
+        <location filename="../../src/yuzu/main.ui" line="306"/>
         <source>&amp;About Eden</source>
         <translation>&amp;حول إيدن</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="315"/>
+        <location filename="../../src/yuzu/main.ui" line="314"/>
         <source>Single &amp;Window Mode</source>
         <translation>وضع &amp;النافذة الواحدة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="320"/>
+        <location filename="../../src/yuzu/main.ui" line="319"/>
         <source>Con&amp;figure...</source>
         <translation>الإع&amp;دادات</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="323"/>
+        <location filename="../../src/yuzu/main.ui" line="322"/>
         <source>Ctrl+,</source>
         <translation>Ctrl+,</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="334"/>
+        <location filename="../../src/yuzu/main.ui" line="333"/>
         <source>Enable Overlay Display Applet</source>
         <translation>Enable Overlay Display Applet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="342"/>
+        <location filename="../../src/yuzu/main.ui" line="341"/>
         <source>Show &amp;Filter Bar</source>
         <translation>عرض &amp;شريط التصفية</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="350"/>
+        <location filename="../../src/yuzu/main.ui" line="349"/>
         <source>Show &amp;Status Bar</source>
         <translation>عرض &amp;شريط الحالة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="353"/>
+        <location filename="../../src/yuzu/main.ui" line="352"/>
         <source>Show Status Bar</source>
         <translation>عرض شريط الحالة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="361"/>
+        <location filename="../../src/yuzu/main.ui" line="360"/>
         <source>&amp;Browse Public Game Lobby</source>
         <translation>&amp;تصفح لائحة الغرف العامة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="369"/>
+        <location filename="../../src/yuzu/main.ui" line="368"/>
         <source>&amp;Create Room</source>
         <translation>&amp;إنشاء غرفة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="377"/>
+        <location filename="../../src/yuzu/main.ui" line="376"/>
         <source>&amp;Leave Room</source>
         <translation>&amp;مغادرة الغرفة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="382"/>
+        <location filename="../../src/yuzu/main.ui" line="381"/>
         <source>&amp;Direct Connect to Room</source>
         <translation>&amp;الاتصال المباشر بالغرفة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="390"/>
+        <location filename="../../src/yuzu/main.ui" line="389"/>
         <source>&amp;Show Current Room</source>
         <translation>&amp;عرض الغرفة الحالية</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="398"/>
+        <location filename="../../src/yuzu/main.ui" line="397"/>
         <source>F&amp;ullscreen</source>
         <translation>م&amp;لء الشاشة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="406"/>
+        <location filename="../../src/yuzu/main.ui" line="405"/>
         <source>&amp;Restart</source>
         <translation>&amp;إعادة التشغيل</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="414"/>
+        <location filename="../../src/yuzu/main.ui" line="413"/>
         <source>Load/Remove &amp;Amiibo...</source>
         <translation>تحميل/إزالة &amp;أميبو</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="419"/>
+        <location filename="../../src/yuzu/main.ui" line="418"/>
         <source>Open &amp;Mods Page</source>
         <translation>صفحة &amp;التعديلات</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="424"/>
+        <location filename="../../src/yuzu/main.ui" line="423"/>
         <source>&amp;User Handbook</source>
         <translation>&amp;دليل المستخدم</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="432"/>
+        <location filename="../../src/yuzu/main.ui" line="431"/>
         <source>&amp;Capture Screenshot</source>
         <translation>&amp;التقاط لقطة للشاشة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="437"/>
+        <location filename="../../src/yuzu/main.ui" line="436"/>
         <source>&amp;Album</source>
         <translation>&amp;الألبوم</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="442"/>
+        <location filename="../../src/yuzu/main.ui" line="441"/>
         <source>&amp;Set Nickname and Owner</source>
         <translation>&amp;تعيين الاسم المستعار والمالك</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="447"/>
+        <location filename="../../src/yuzu/main.ui" line="446"/>
         <source>&amp;Delete Game Data</source>
         <translation>حذف بيانات اللعبة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="452"/>
+        <location filename="../../src/yuzu/main.ui" line="451"/>
         <source>&amp;Restore Amiibo</source>
         <translation>&amp;استعادة أميبو</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="457"/>
+        <location filename="../../src/yuzu/main.ui" line="456"/>
         <source>&amp;Format Amiibo</source>
         <translation>&amp;تنسيق أميبو</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="462"/>
+        <location filename="../../src/yuzu/main.ui" line="461"/>
         <source>&amp;Mii Editor</source>
         <translation>&amp;Mii محرر</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="467"/>
+        <location filename="../../src/yuzu/main.ui" line="466"/>
         <source>&amp;Configure TAS...</source>
         <translation>&amp;TAS إعدادات</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="478"/>
+        <location filename="../../src/yuzu/main.ui" line="477"/>
         <source>Configure C&amp;urrent Game...</source>
         <translation>إعدادات اللعبة ال&amp;حالية</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="489"/>
+        <location filename="../../src/yuzu/main.ui" line="488"/>
         <location filename="../../src/yuzu/main_window.cpp" line="10229"/>
         <source>&amp;Start</source>
         <translation>&amp;بدء</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="497"/>
+        <location filename="../../src/yuzu/main.ui" line="496"/>
         <source>&amp;Reset</source>
         <translation>&amp;إعادة تعيين</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="505"/>
+        <location filename="../../src/yuzu/main.ui" line="504"/>
         <location filename="../../src/yuzu/main_window.cpp" line="10230"/>
         <source>R&amp;ecord</source>
         <translation>ت&amp;سجيل</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="510"/>
+        <location filename="../../src/yuzu/main.ui" line="509"/>
         <source>Open &amp;Controller Menu</source>
         <translation>&amp;قائمة يد التحكم</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="515"/>
+        <location filename="../../src/yuzu/main.ui" line="514"/>
         <source>Install Decryption &amp;Keys</source>
         <translation>تثبيت &amp;مفاتيح فك التشفير</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="520"/>
+        <location filename="../../src/yuzu/main.ui" line="519"/>
         <source>&amp;Home Menu</source>
         <translation>&amp;القائمة الرئيسية</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="525"/>
+        <location filename="../../src/yuzu/main.ui" line="524"/>
         <source>&amp;Desktop</source>
         <translation>&amp;سطح المكتب</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="530"/>
+        <location filename="../../src/yuzu/main.ui" line="529"/>
         <source>&amp;Application Menu</source>
         <translation>&amp;قائمة التطبيقات</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="535"/>
+        <location filename="../../src/yuzu/main.ui" line="534"/>
         <source>&amp;Root Data Folder</source>
         <translation>&amp;مجلد البيانات الرئيسي</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="540"/>
+        <location filename="../../src/yuzu/main.ui" line="539"/>
         <source>&amp;NAND Folder</source>
         <translation>&amp;مجلد الذاكرة الداخلية</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="545"/>
+        <location filename="../../src/yuzu/main.ui" line="544"/>
         <source>&amp;SDMC Folder</source>
         <translation>&amp;مجلد بطاقة الذاكرة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="550"/>
+        <location filename="../../src/yuzu/main.ui" line="549"/>
         <source>&amp;Mod Folder</source>
         <translation>&amp;مجلد التعديلات</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="555"/>
+        <location filename="../../src/yuzu/main.ui" line="554"/>
         <source>&amp;Log Folder</source>
         <translation>&amp;مجلد السجلات</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="560"/>
+        <location filename="../../src/yuzu/main.ui" line="559"/>
         <source>From Folder</source>
         <translation>من مجلد</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="565"/>
+        <location filename="../../src/yuzu/main.ui" line="564"/>
         <source>From ZIP</source>
         <translation>من ملف مضغوط</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="570"/>
+        <location filename="../../src/yuzu/main.ui" line="569"/>
         <source>&amp;Eden Dependencies</source>
         <translation>&amp;Eden Dependencies</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="575"/>
+        <location filename="../../src/yuzu/main.ui" line="574"/>
         <source>&amp;Data Manager</source>
         <translation>&amp;إدارة البيانات</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="583"/>
+        <location filename="../../src/yuzu/main.ui" line="582"/>
         <source>&amp;Tree View</source>
         <translation>&amp;عرض قائمة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="591"/>
+        <location filename="../../src/yuzu/main.ui" line="590"/>
         <source>&amp;Grid View</source>
         <translation>&amp;عرض شبكة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="596"/>
+        <location filename="../../src/yuzu/main.ui" line="595"/>
         <source>Game Icon Size</source>
         <translation>حجم أيقونة اللعبة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="601"/>
+        <location filename="../../src/yuzu/main.ui" line="600"/>
         <location filename="../../src/yuzu/main_window.cpp" line="376"/>
         <location filename="../../src/qt_common/config/shared_translation.h" line="31"/>
         <source>None</source>
         <translation>لا شيء</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="609"/>
+        <location filename="../../src/yuzu/main.ui" line="608"/>
         <source>Show Game &amp;Name</source>
         <translation>عرض اسم &amp;اللعبة</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="617"/>
+        <location filename="../../src/yuzu/main.ui" line="616"/>
         <source>Show &amp;Performance Overlay</source>
         <translation>عرض &amp;إحصائيات الأداء</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="625"/>
+        <location filename="../../src/yuzu/main.ui" line="624"/>
         <source>Show &amp;Controller Overlay</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="633"/>
+        <location filename="../../src/yuzu/main.ui" line="632"/>
         <source>Show Controller &amp;Hints</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="641"/>
+        <location filename="../../src/yuzu/main.ui" line="640"/>
         <source>Show C&amp;heat Overlay</source>
         <translation>عرض طبقة رموز الغش</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="646"/>
+        <location filename="../../src/yuzu/main.ui" line="645"/>
         <source>Post-Processing &amp;Shaders...</source>
         <translation>Post-Processing &amp;Shaders...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main.ui" line="654"/>
+        <location filename="../../src/yuzu/main.ui" line="653"/>
         <source>&amp;Carousel View</source>
         <translation>&amp;عرض دائري</translation>
     </message>
@@ -8341,7 +8343,7 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="3870"/>
         <source>Config</source>
-        <translation type="unfinished"/>
+        <translation>الإعدادات</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="5626"/>
@@ -10142,7 +10144,7 @@ Click: rumble and open its settings</source>
         <translation>%1%2%3زر %4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="144"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="145"/>
         <source>Not playing a game</source>
         <translation>لا يلعب أي لعبة</translation>
     </message>
@@ -10207,7 +10209,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="639"/>
         <source>%1 found</source>
-        <translation type="unfinished"/>
+        <translation>تم العثور على %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="642"/>
@@ -10353,7 +10355,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1082"/>
         <source>Tap to hide or show</source>
-        <translation type="unfinished"/>
+        <translation>انقر للإخفاء أو العرض</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1115"/>
@@ -10373,7 +10375,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1182"/>
         <source>Use the cheats with a controller</source>
-        <translation type="unfinished"/>
+        <translation>استخدم رموز الغش مع يد تحكم</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1193"/>
@@ -11277,68 +11279,68 @@ OS returned error: %2</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="258"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="259"/>
         <source>No max attempts configured</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="259"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="260"/>
         <source>A function attempted to call QtCommon::Net::downloadFile, but set the max attempts to zero. This is a no-op and should be reported upstream.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="268"/>
-        <location filename="../../src/qt_common/util/net.cpp" line="341"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="269"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="342"/>
         <source>Downloading...</source>
         <translation>...جارٍ التنزيل</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="281"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="282"/>
         <source>Retrying (%1/%2)...</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="298"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="299"/>
         <source>Verification failed</source>
         <translation>فشل التحقق</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="299"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="300"/>
         <source>File was successfully downloaded, but did not match the expected sha256 hash. Check your logs for more information.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="303"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="304"/>
         <source>Network Error</source>
         <translation>خطأ في الشبكة</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="304"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="305"/>
         <source>A network error occurred during download. Check your logs for more information.</source>
         <translation>.حدث خطأ في الشبكة أثناء التنزيل. يرجى مراجعة سجلاتك للحصول على مزيد من المعلومات</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="341"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="342"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="375"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="376"/>
         <source>Download Complete</source>
         <translation>اكتمل التنزيل</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="376"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="377"/>
         <source>Would you like to keep the old version of Eden in a separate folder (%1)?</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="390"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="391"/>
         <source>Failed to create staging directory</source>
         <translation>فشل إنشاء مجلد التخزين المؤقت</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="391"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="392"/>
         <source>Could not create the staging directory %1.
 
 OS returned error: %2
@@ -11347,38 +11349,38 @@ Ensure you have write permissions in the current app directory, or try manually 
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="407"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="408"/>
         <source>Extracting...</source>
         <translation>...جارٍ الاستخراج</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="421"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="422"/>
         <source>Extraction cancelled</source>
         <translation>تم إلغاء عملية الاستخراج</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="422"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="423"/>
         <source>Extraction was cancelled by the user.</source>
         <translation>.تم إلغاء عملية الاستخراج من قِبل المستخدم</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="442"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="443"/>
         <source>Failed to extract downloaded file</source>
         <translation>فشل استخراج الملف الذي تم تنزيله</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="443"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="444"/>
         <source>No valid files were successfully extracted from %1.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="468"/>
-        <location filename="../../src/qt_common/util/net.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="469"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="493"/>
         <source>Failed to run updater</source>
         <translation>فشل تشغيل أداة التحديث</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="469"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="470"/>
         <source>Could not copy the updater executable (%1) to the local cache directory (%2).
 OS returned error: %3
 
@@ -11386,7 +11388,7 @@ The new release is extracted in %4.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="493"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="494"/>
         <source>Could not run the updater executable (%1)
 
 The new release is extracted in %4.</source>
@@ -11409,97 +11411,97 @@ The new release is extracted in %4.</source>
 <context>
     <name>QtCommon::StringLookup</name>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="70"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="66"/>
         <source>Contains game save data. DO NOT REMOVE UNLESS YOU KNOW WHAT YOU&apos;RE DOING!</source>
         <translation>يحتوي على بيانات الحفظ للألعاب. تحذير! لا تحذف هذه البيانات إلا إذا كنت تعرف ما تفعله!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="72"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="68"/>
         <source>Contains Vulkan and OpenGL pipeline caches. Generally safe to remove.</source>
         <translation>Contains Vulkan and OpenGL pipeline caches. Generally safe to remove.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="73"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="69"/>
         <source>Contains updates and DLC for games.</source>
         <translation>يحتوي على تحديثات الألعاب و المحتوى القابل للتنزيل.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="74"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="70"/>
         <source>Contains firmware and applet data.</source>
         <translation>يحتوي على بيانات الفيرموير والتطبيقات الصغيرة.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="75"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="71"/>
         <source>Contains game mods, patches, and cheats.</source>
         <translation>يحتوي على تعديلات الألعاب والتصحيحات ورموز الغش.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="79"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="74"/>
         <source>Decryption Keys were successfully installed</source>
         <translation>تم تثبيت مفاتيح فك التشفير بنجاح</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="80"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="75"/>
         <source>Unable to read key directory, aborting</source>
         <translation>تعذر قراءة مجلد المفاتيح، جارٍ الإلغاء</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="81"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="76"/>
         <source>One or more keys failed to copy.</source>
         <translation>فشل نسخ مفتاح واحد أو أكثر.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="83"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="78"/>
         <source>Verify your keys file has a .keys extension and try again.</source>
         <translation>وحاول مرة أخرى keys تأكد من أن ملف المفاتيح لديك يحتوي على امتداد</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="85"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="79"/>
         <source>Decryption Keys failed to initialize. Check that your dumping tools are up to date and re-dump keys.</source>
         <translation>تعذّر تهيئة مفاتيح فك التشفير. تأكد من تحديث أدوات التفريغ لديك، ثم أعد تفريغ المفاتيح.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="91"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="84"/>
         <source>Successfully installed firmware version %1</source>
         <translation>تم تثبيت إصدار الفيرموير %1 بنجاح</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="92"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="85"/>
         <source>Unable to locate potential firmware NCA files</source>
         <translation>المحتملة للفيرموير NCA تعذر تحديد موقع ملفات</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="93"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="86"/>
         <source>Failed to delete one or more firmware files.</source>
         <translation>فشل في حذف ملف واحد أو أكثر من ملفات الفيرموير.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="94"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="87"/>
         <source>One or more firmware files failed to copy into NAND.</source>
         <translation>فشل نسخ ملف واحد أو أكثر من ملفات الفيرموير إلى الذاكرة الداخلية</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="96"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="88"/>
         <source>Firmware installation cancelled, firmware may be in a bad state or corrupted. Restart Eden or re-install firmware.</source>
         <translation>تم إلغاء تثبيت الفيرموير، فقد يكون في حالة سيئة أو تالفًا. أعد تشغيل إيدن أو أعد تثبيت الفيرموير.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="101"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="93"/>
         <source>Firmware missing. Firmware is required to run certain games and use the Home Menu.</source>
         <translation>الفيرموير مفقود. الفيرموير مطلوب لتشغيل بعض الألعاب واستخدام القائمة الرئيسية.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="104"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="95"/>
         <source>Firmware reported as present, but was unable to be read. Check for decryption keys and redump firmware if necessary.</source>
         <translation>تم التحقق من وجود الفيرموير، ولكن تعذر قراءته. تحقق من مفاتيح فك التشفير، وقم بتفريغ الفيرموير إذا لزم الأمر.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="110"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="101"/>
         <source>Eden has detected user data for the following emulators:</source>
         <translation>اكتشف إيدن بيانات المستخدم للمحاكيات التالية:</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="112"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="103"/>
         <source>Would you like to migrate your data for use in Eden?
 Select the corresponding button to migrate data from that emulator.
 This may take a while.</source>
@@ -11508,60 +11510,60 @@ This may take a while.</source>
 قد يستغرق هذا بعض الوقت.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="115"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="106"/>
         <source>Clearing shader cache is recommended for all users.
 Do not uncheck unless you know what you&apos;re doing.</source>
         <translation>يوصى جميع المستخدمين بمسح ذاكرة التخزين المؤقتة للتظليل.
 لا تقم بإلغاء تحديد الخيار إلا إذا كنت تعرف ما تفعله.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="119"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="110"/>
         <source>Keeps the old data directory. This is recommended if you aren't
 space-constrained and want to keep separate data for the old emulator.</source>
         <translation>يحتفظ بدليل البيانات القديم. يُنصح بهذا إذا
  لم تكن لديك مساحة كافية وترغب في الاحتفاظ ببيانات منفصلة للمحاكي القديم.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="121"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="113"/>
         <source>Deletes the old data directory.
 This is recommended on devices with space constraints.</source>
         <translation>يحذف مجلد البيانات القديم.
  يُنصح بهذا على الأجهزة ذات المساحة المحدودة.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="124"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="116"/>
         <source>Creates a filesystem link between the old directory and Eden directory.
 This is recommended if you want to share data between emulators.</source>
         <translation>يُنشئ رابط نظام ملفات بين المجلد القديم ومجلد إيدن.
 يُنصح بهذا إذا كنت ترغب في مشاركة البيانات بين المحاكيات.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="129"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="120"/>
         <source>Ryujinx title database does not exist.</source>
         <translation>غير موجودة Ryujinx قاعدة بيانات عناوين</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="130"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="121"/>
         <source>Invalid header on Ryujinx title database.</source>
         <translation>Ryujinx رأس غير صالح في قاعدة بيانات عناوين</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="131"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="122"/>
         <source>Invalid magic header on Ryujinx title database.</source>
         <translation>Ryujinx رأس سحري غير صالح في قاعدة بيانات عناوين</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="132"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="123"/>
         <source>Invalid byte alignment on Ryujinx title database.</source>
         <translation>Ryujinx محاذاة بايت غير صالحة في قاعدة بيانات عناوين</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="133"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="124"/>
         <source>No items found in Ryujinx title database.</source>
         <translation>Ryujinx لم يتم العثور على أي عناصر في قاعدة بيانات عناوين</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/qt_string_lookup.h" line="134"/>
+        <location filename="../../src/qt_common/qt_string_lookup.h" line="125"/>
         <source>Title %1 not found in Ryujinx title database.</source>
         <translation>Ryujinx العنوان %1 غير موجود في قاعدة بيانات عناوين</translation>
     </message>
