@@ -369,8 +369,7 @@ void DownloadAsset(const Common::Net::Asset& asset) {
         auto localUrl = QUrl::fromLocalFile(QString::fromStdString(absFilename.string()));
         QDesktopServices::openUrl(localUrl);
         return;
-#endif
-
+#else
         // request the user to keep the old version or not...
         auto button = QtCommon::Frontend::Question(
             tr("Download Complete"),
@@ -499,6 +498,7 @@ void DownloadAsset(const Common::Net::Asset& asset) {
         }
 
         QCoreApplication::exit(0);
+#endif // _WIN32
     }
 }
 

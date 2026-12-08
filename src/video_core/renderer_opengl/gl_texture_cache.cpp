@@ -60,15 +60,15 @@ struct CopyRegion {
     GLsizei depth;
 };
 
-constexpr std::array ACCELERATED_FORMATS{
-    GL_RGBA32F,   GL_RGBA16F,   GL_RG32F,    GL_RG16F,        GL_R11F_G11F_B10F, GL_R32F,
-    GL_R16F,      GL_RGBA32UI,  GL_RGBA16UI, GL_RGB10_A2UI,   GL_RGBA8UI,        GL_RG32UI,
-    GL_RG16UI,    GL_RG8UI,     GL_R32UI,    GL_R16UI,        GL_R8UI,           GL_RGBA32I,
-    GL_RGBA16I,   GL_RGBA8I,    GL_RG32I,    GL_RG16I,        GL_RG8I,           GL_R32I,
-    GL_R16I,      GL_R8I,       GL_RGBA16,   GL_RGB10_A2,     GL_RGBA8,          GL_RG16,
-    GL_RG8,       GL_R16,       GL_R8,       GL_RGBA16_SNORM, GL_RGBA8_SNORM,    GL_RG16_SNORM,
-    GL_RG8_SNORM, GL_R16_SNORM, GL_R8_SNORM,
-};
+// constexpr std::array ACCELERATED_FORMATS{
+//     GL_RGBA32F,   GL_RGBA16F,   GL_RG32F,    GL_RG16F,        GL_R11F_G11F_B10F, GL_R32F,
+//     GL_R16F,      GL_RGBA32UI,  GL_RGBA16UI, GL_RGB10_A2UI,   GL_RGBA8UI,        GL_RG32UI,
+//     GL_RG16UI,    GL_RG8UI,     GL_R32UI,    GL_R16UI,        GL_R8UI,           GL_RGBA32I,
+//     GL_RGBA16I,   GL_RGBA8I,    GL_RG32I,    GL_RG16I,        GL_RG8I,           GL_R32I,
+//     GL_R16I,      GL_R8I,       GL_RGBA16,   GL_RGB10_A2,     GL_RGBA8,          GL_RG16,
+//     GL_RG8,       GL_R16,       GL_R8,       GL_RGBA16_SNORM, GL_RGBA8_SNORM,    GL_RG16_SNORM,
+//     GL_RG8_SNORM, GL_R16_SNORM, GL_R8_SNORM,
+// };
 
 GLenum ImageTarget(const VideoCommon::ImageInfo& info) {
     switch (info.type) {
@@ -241,29 +241,29 @@ void ApplySwizzle(GLuint handle, PixelFormat format, std::array<SwizzleSource, 4
     }
     // Disable other accelerated uploads for now as they don't implement swizzled uploads
     return false;
-    switch (info.type) {
-    case ImageType::e2D:
-    case ImageType::e3D:
-    case ImageType::Linear:
-        break;
-    default:
-        return false;
-    }
-    const GLenum internal_format = MaxwellToGL::GetFormatTuple(info.format).internal_format;
-    const auto& format_info = runtime.FormatInfo(info.type, internal_format);
-    if (format_info.is_compressed) {
-        return false;
-    }
-    if (std::ranges::find(ACCELERATED_FORMATS, static_cast<int>(internal_format)) ==
-        ACCELERATED_FORMATS.end()) {
-        return false;
-    }
-    if (format_info.compatibility_by_size) {
-        return true;
-    }
-    const GLenum store_format = StoreFormat(BytesPerBlock(info.format));
-    const GLenum store_class = runtime.FormatInfo(info.type, store_format).compatibility_class;
-    return format_info.compatibility_class == store_class;
+    // switch (info.type) {
+    // case ImageType::e2D:
+    // case ImageType::e3D:
+    // case ImageType::Linear:
+    //     break;
+    // default:
+    //     return false;
+    // }
+    // const GLenum internal_format = MaxwellToGL::GetFormatTuple(info.format).internal_format;
+    // const auto& format_info = runtime.FormatInfo(info.type, internal_format);
+    // if (format_info.is_compressed) {
+    //     return false;
+    // }
+    // if (std::ranges::find(ACCELERATED_FORMATS, static_cast<int>(internal_format)) ==
+    //     ACCELERATED_FORMATS.end()) {
+    //     return false;
+    // }
+    // if (format_info.compatibility_by_size) {
+    //     return true;
+    // }
+    // const GLenum store_format = StoreFormat(BytesPerBlock(info.format));
+    // const GLenum store_class = runtime.FormatInfo(info.type, store_format).compatibility_class;
+    // return format_info.compatibility_class == store_class;
 }
 
 [[nodiscard]] bool CanBeDecodedAsync(const TextureCacheRuntime& runtime,
@@ -451,10 +451,8 @@ OGLTexture MakeImage(const VideoCommon::ImageInfo& info, GLenum gl_internal_form
     switch (Settings::values.astc_recompression.GetValue()) {
     case Settings::AstcRecompression::Bc1:
         return is_srgb ? GL_COMPRESSED_SRGB_ALPHA_S3TC_DXT1_EXT : GL_COMPRESSED_RGBA_S3TC_DXT1_EXT;
-        break;
     case Settings::AstcRecompression::Bc3:
         return is_srgb ? GL_COMPRESSED_SRGB_ALPHA_S3TC_DXT5_EXT : GL_COMPRESSED_RGBA_S3TC_DXT5_EXT;
-        break;
     default:
         return is_srgb ? GL_SRGB8_ALPHA8 : GL_RGBA8;
     }

@@ -40,7 +40,7 @@ VirtualDir SystemVersion() {
     VirtualFile file = std::make_shared<VectorVfsFile>(file_data, "file");
 
     // the "/digest"
-    if (HLE::ApiVersion::VERSION_DIGEST[0] == '\0') {
+    if constexpr (HLE::ApiVersion::VERSION_DIGEST[0] == '\0') {
         return std::make_shared<VectorVfsDirectory>(std::vector<VirtualFile>{file}, std::vector<VirtualDir>{}, "data");
     } else {
         std::vector<u8> digest_data(sizeof(HLE::ApiVersion::VERSION_DIGEST));
