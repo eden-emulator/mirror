@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
+#include <memory>
 
 #include "video_core/control/channel_state.h"
 #include "video_core/control/channel_state_cache.h"
@@ -25,7 +26,11 @@ void ChannelSetupCaches<P>::CreateChannel(struct Tegra::Control::ChannelState& c
         if (!free_channel_ids.empty()) {
             auto id = free_channel_ids.front();
             free_channel_ids.pop_front();
-            new (&channel_storage[id]) P(channel);
+            // The slot still holds the erased channel's state: destroy it before building the new
+            // one in its place (a bare placement-new leaked each reused slot's state, e.g. the
+            // texture cache's four descriptor tables of up to 16 MiB each)
+            std::destroy_at(&channel_storage[id]);
+            std::construct_at(&channel_storage[id], channel);
             return id;
         }
         channel_storage.emplace_back(channel);

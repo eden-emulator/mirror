@@ -34,4 +34,9 @@ void Scheduler::DeclareChannel(std::shared_ptr<ChannelState> new_channel) {
     channels.emplace(channel, new_channel);
 }
 
+void Scheduler::RemoveChannel(s32 channel) {
+    std::unique_lock lk(scheduling_guard);
+    channels.erase(channel);
+}
+
 } // namespace Tegra::Control

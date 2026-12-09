@@ -76,9 +76,16 @@ struct FlushAndInvalidateRegionCommand final {
 /// Command to make the gpu look into pending requests
 struct GPUTickCommand final {};
 
+/// Command to release a channel the guest closed, after the commands it already submitted
+struct ReleaseChannelCommand final {
+    explicit constexpr ReleaseChannelCommand(s32 channel_) : channel{channel_} {}
+
+    s32 channel;
+};
+
 using CommandData =
     std::variant<std::monostate, SubmitListCommand, FlushRegionCommand, InvalidateRegionCommand,
-                 FlushAndInvalidateRegionCommand, GPUTickCommand>;
+                 FlushAndInvalidateRegionCommand, GPUTickCommand, ReleaseChannelCommand>;
 
 struct CommandDataContainer {
     CommandDataContainer() = default;
@@ -124,6 +131,9 @@ public:
     void FlushAndInvalidateRegion(DAddr addr, u64 size, bool is_async);
 
     void TickGPU(bool is_async);
+
+    /// Releases a channel the guest closed, on the GPU thread after its submitted commands
+    void ReleaseChannel(s32 channel, bool is_async);
 
     void NotifyShutdown();
 

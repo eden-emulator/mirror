@@ -47,6 +47,8 @@ void ThreadManager::StartThread(VideoCore::RendererBase& renderer, Core::Fronten
                 renderer.ReadRasterizer()->FlushRegion(flush->addr, flush->size);
             } else if (const auto* invalidate = std::get_if<InvalidateRegionCommand>(&next.data)) {
                 renderer.ReadRasterizer()->OnCacheInvalidation(invalidate->addr, invalidate->size);
+            } else if (const auto* release = std::get_if<ReleaseChannelCommand>(&next.data)) {
+                system.GPU().ReleaseChannelOnGPUThread(release->channel);
             } else {
                 ASSERT(false);
             }
@@ -74,6 +76,10 @@ void ThreadManager::FlushRegion(DAddr addr, u64 size, bool is_async) {
 
 void ThreadManager::TickGPU(bool is_async) {
     PushCommand(GPUTickCommand(), false, is_async);
+}
+
+void ThreadManager::ReleaseChannel(s32 channel, bool is_async) {
+    PushCommand(ReleaseChannelCommand(channel), false, is_async);
 }
 
 void ThreadManager::InvalidateRegion(DAddr addr, u64 size) {

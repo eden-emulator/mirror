@@ -155,6 +155,9 @@ public:
 
     void ReleaseChannel(Control::ChannelState& to_release);
 
+    /// Releases a channel the guest closed (GPU thread only, see ReleaseChannel)
+    void ReleaseChannelOnGPUThread(s32 channel_id);
+
     void InitAddressSpace(Tegra::MemoryManager& memory_manager);
 
     /// Request a host GPU memory flush from the CPU.
