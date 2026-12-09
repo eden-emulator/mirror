@@ -1424,18 +1424,23 @@ void TextureCache<P>::TickAsyncDecode() {
     auto i = async_decodes.begin();
     while (i != async_decodes.end()) {
         auto* async_decode = i->get();
-        std::unique_lock lock{async_decode->mutex};
-        if (!async_decode->complete) {
-            ++i;
-            continue;
+        {
+            // Scoped so the lock is released before erase destroys the mutex
+            std::scoped_lock lock{async_decode->mutex};
+            if (!async_decode->complete) {
+                ++i;
+                continue;
+            }
+            if (!async_decode->cancelled) {
+                Image& image = slot_images[async_decode->image_id];
+                auto staging = runtime.UploadStagingBuffer(MapSizeBytes(image));
+                std::memcpy(staging.mapped_span.data(), async_decode->decoded_data.data(),
+                            async_decode->decoded_data.size());
+                image.UploadMemory(staging, async_decode->copies);
+                image.flags &= ~ImageFlagBits::IsDecoding;
+                has_uploads = true;
+            }
         }
-        Image& image = slot_images[async_decode->image_id];
-        auto staging = runtime.UploadStagingBuffer(MapSizeBytes(image));
-        std::memcpy(staging.mapped_span.data(), async_decode->decoded_data.data(),
-                    async_decode->decoded_data.size());
-        image.UploadMemory(staging, async_decode->copies);
-        image.flags &= ~ImageFlagBits::IsDecoding;
-        has_uploads = true;
         i = async_decodes.erase(i);
     }
     if (has_uploads) {
@@ -2367,6 +2372,24 @@ void TextureCache<P>::UntrackImage(ImageBase& image, ImageId image_id) {
 template <class P>
 void TextureCache<P>::DeleteImage(ImageId image_id, bool immediate_delete) {
     ImageBase& image = slot_images[image_id];
+    // Unmaps and overlap joins can delete an image mid-decode; its id may be reused.
+    // Check every pending decode: a second decode may still be queued after the
+    // first one finished and cleared IsDecoding.
+    for (auto& async_decode : async_decodes) {
+        if (async_decode->image_id == image_id) {
+            async_decode->cancelled = true;
+        }
+    }
+    for (auto it = unswizzle_queue.begin(); it != unswizzle_queue.end();) {
+        if (it->image_id != image_id) {
+            ++it;
+            continue;
+        }
+        if (it->initialized) {
+            runtime.FreeDeferredStagingBuffer(it->staging_buffer);
+        }
+        it = unswizzle_queue.erase(it);
+    }
     if (image.HasScaled()) {
         total_used_memory -= GetScaledImageSizeBytes(image);
     }
