@@ -179,29 +179,35 @@ bool Swapchain::AcquireNextImage() {
         break;
     }
 
-    const auto wait_with_frame_pacing = [this] {
+    // With async presentation this runs on the present thread. Scheduler::Wait flushes when the
+    // tick has not been submitted yet, and flushing from here races with the GPU thread that is
+    // recording into the same chunk. Only wait for ticks that have already been submitted.
+    const u64 resource_tick = resource_ticks[image_index];
+    const u64 wait_tick = resource_tick < scheduler.CurrentTick() ? resource_tick : 0;
+
+    const auto wait_with_frame_pacing = [this, wait_tick] {
     switch (Settings::values.frame_pacing_mode.GetValue()) {
     case Settings::FramePacingMode::Target_Auto:
-        scheduler.Wait(resource_ticks[image_index]);
+        scheduler.Wait(wait_tick);
         break;
     case Settings::FramePacingMode::Target_30:
-        scheduler.Wait(resource_ticks[image_index], 30.0);
+        scheduler.Wait(wait_tick, 30.0);
         break;
     case Settings::FramePacingMode::Target_60:
-        scheduler.Wait(resource_ticks[image_index], 60.0);
+        scheduler.Wait(wait_tick, 60.0);
         break;
     case Settings::FramePacingMode::Target_90:
-        scheduler.Wait(resource_ticks[image_index], 90.0);
+        scheduler.Wait(wait_tick, 90.0);
         break;
     case Settings::FramePacingMode::Target_120:
-        scheduler.Wait(resource_ticks[image_index], 120.0);
+        scheduler.Wait(wait_tick, 120.0);
         break;
     }
     };
 
 #ifdef __ANDROID__
     if (android_get_device_api_level() >= 30) {
-        scheduler.Wait(resource_ticks[image_index]);
+        scheduler.Wait(wait_tick);
     } else {
         wait_with_frame_pacing();
     }
