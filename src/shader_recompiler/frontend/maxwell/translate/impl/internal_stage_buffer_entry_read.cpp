@@ -77,21 +77,11 @@ void TranslatorVisitor::ISBERD(u64 insn) {
     }
 
     if (isberd.o.Value()) {
-        if (isberd.skew.Value()) {
-            index = ir.IAdd(index, skewBytes(ir, isberd.sz.Value()));
-        }
-
-        const IR::U64 index64 = ir.UConvert(64, index);
-        IR::U32 globalLoaded{};
-        switch (isberd.sz.Value()) {
-        case SZ::U8:  globalLoaded = ir.LoadGlobalU8 (index64); break;
-        case SZ::U16: globalLoaded = ir.LoadGlobalU16(index64); break;
-        case SZ::U32:
-        case SZ::F32: globalLoaded = ir.LoadGlobal32(index64);  break;
-        default: UNREACHABLE();
-        }
-        X(isberd.dest_reg.Value(), globalLoaded);
-
+        // Reads from the output stage buffer (e.g. the ISBE header a hull shader reads at
+        // 0x7e/0x7f) have no backing memory on the host, so a global load always returned 0.
+        // Sea of Solitude's TCS only writes its tessellation levels when lane < ISBE[0x7f],
+        // so with 0 the levels were never written. Return the index itself instead.
+        X(isberd.dest_reg.Value(), index);
         return;
     }
 

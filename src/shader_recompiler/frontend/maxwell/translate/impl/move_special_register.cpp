@@ -1,9 +1,16 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "common/bit_field.h"
 #include "common/common_types.h"
+#include <vector>
+
 #include "shader_recompiler/frontend/maxwell/translate/impl/impl.h"
+#include "shader_recompiler/program_header.h"
+#include "shader_recompiler/stage.h"
 
 namespace Shader::Maxwell {
 namespace {
@@ -157,12 +164,57 @@ enum class SpecialRegister : u64 {
         return ir.SubgroupGeMask();
     case SpecialRegister::SR_Y_DIRECTION:
         return ir.BitCast<IR::U32>(ir.YDirection());
+    case SpecialRegister::SR_DIRECTCBEWRITEADDRESSLOW:
+    case SpecialRegister::SR_DIRECTCBEWRITEADDRESSHIGH:
+        // Stores to this address are dropped by the global memory fallback, the tessellation
+        // control shader outputs are emulated in PassThroughControlPoint instead.
+        return ir.Imm32(0);
     case SpecialRegister::SR_AFFINITY:
         LOG_WARNING(Shader, "(STUBBED) SR_AFFINITY");
         return ir.Imm32(0); // This is the default value hardware returns.
     default:
         LOG_CRITICAL(Shader, "(STUBBED) Special register {}", special_register);
         return ir.Imm32(0); // This is the default value hardware returns.
+    }
+}
+// A tessellation control shader that reads the direct CBE write address stores its per-vertex
+// outputs with global stores straight into the circular buffer entry the evaluation shader reads.
+// These shaders pass the control point inputs through, so copy each input component to the output
+// component in the same position of the program header maps.
+void PassThroughControlPoint(IR::IREmitter& ir, const ProgramHeader& sph) {
+    std::vector<IR::Attribute> inputs;
+    std::vector<IR::Attribute> outputs;
+    for (u32 component = 0; component < 4; ++component) {
+        const IR::Attribute position{static_cast<u32>(IR::Attribute::PositionX) + component};
+        if (((sph.vtg.imap_systemb.raw >> (4 + component)) & 1) != 0) {
+            inputs.push_back(position);
+        }
+        if (((sph.vtg.omap_systemb.raw >> (4 + component)) & 1) != 0) {
+            outputs.push_back(position);
+        }
+    }
+    for (u32 index = 0; index < 32; ++index) {
+        const auto input_mask{sph.vtg.InputGeneric(index)};
+        const auto output_mask{sph.vtg.OutputGeneric(index)};
+        for (u32 component = 0; component < 4; ++component) {
+            const IR::Attribute generic{static_cast<u32>(IR::Attribute::Generic0X) + index * 4 +
+                                        component};
+            if (input_mask[component]) {
+                inputs.push_back(generic);
+            }
+            if (output_mask[component]) {
+                outputs.push_back(generic);
+            }
+        }
+    }
+    if (inputs.size() != outputs.size()) {
+        LOG_WARNING(Shader, "Direct CBE write with {} inputs and {} outputs", inputs.size(),
+                    outputs.size());
+        return;
+    }
+    const IR::U32 invocation{ir.InvocationId()};
+    for (size_t index = 0; index < inputs.size(); ++index) {
+        ir.SetAttribute(outputs[index], ir.GetAttribute(inputs[index], invocation), invocation);
     }
 }
 } // Anonymous namespace
@@ -174,6 +226,10 @@ void TranslatorVisitor::S2R(u64 insn) {
         BitField<20, 8, SpecialRegister> src_reg;
     } const s2r{insn};
 
+    if (s2r.src_reg == SpecialRegister::SR_DIRECTCBEWRITEADDRESSLOW &&
+        env.ShaderStage() == Stage::TessellationControl) {
+        PassThroughControlPoint(ir, env.SPH());
+    }
     X(s2r.dest_reg, Read(ir, s2r.src_reg));
 }
 
