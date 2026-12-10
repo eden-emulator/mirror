@@ -366,7 +366,16 @@ std::optional<StorageBufferAddr> Track(const IR::Value& value, const Bias* bias)
         }
         return storage_buffer;
     }};
-    return BreadthFirstSearch(value, pred);
+    // A truth value (a comparison, a select's condition, a flag) carries no pointer: the search
+    // never goes through one, or a constant buffer word that only feeds a comparison could be
+    // taken for the base, and the access would read another buffer
+    const auto stop_at_truth_values{[](IR::Value operand) {
+        if (!operand.IsImmediate() && operand.Type() == IR::Type::U1) {
+            return IR::Value{u32{0}};
+        }
+        return operand;
+    }};
+    return BreadthFirstSearch(value, pred, stop_at_truth_values);
 }
 
 /// Collects the storage buffer used by a global memory instruction and the instruction itself
