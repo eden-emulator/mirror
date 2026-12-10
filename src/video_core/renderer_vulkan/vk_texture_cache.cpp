@@ -792,6 +792,23 @@ void TryTransformSwizzleIfNeeded(PixelFormat format, std::array<SwizzleSource, 4
     return VK_FORMAT_R32_UINT;
 }
 
+[[nodiscard]] u32 BytesPerTexel(Shader::ImageFormat format) {
+    switch (format) {
+    case Shader::ImageFormat::R8_SINT:
+    case Shader::ImageFormat::R8_UINT:
+        return 1;
+    case Shader::ImageFormat::R16_UINT:
+    case Shader::ImageFormat::R16_SINT:
+        return 2;
+    case Shader::ImageFormat::R32G32_UINT:
+        return 8;
+    case Shader::ImageFormat::R32G32B32A32_UINT:
+        return 16;
+    default:
+        return 4;
+    }
+}
+
 void BlitScale(Scheduler& scheduler, VkImage src_image, VkImage dst_image, const ImageInfo& info,
                VkImageAspectFlags aspect_mask, const Settings::ResolutionScalingInfo& resolution,
                bool up_scaling = true) {
@@ -2758,6 +2775,13 @@ VkImageView ImageView::ColorView() {
 VkImageView ImageView::StorageView(Shader::TextureType texture_type,
                                    Shader::ImageFormat image_format) {
     if (image_handle) {
+        // A typed view must have the same texel size as the image to be view compatible.
+        // Games can bind an image with a different size than the shader's load/store (Civilization
+        // VII binds an A2B10G10R10 image to a 64-bit load), so fall back to the image format there.
+        if (image_format != Shader::ImageFormat::Typeless &&
+            BytesPerTexel(image_format) != VideoCore::Surface::BytesPerBlock(format)) {
+            image_format = Shader::ImageFormat::Typeless;
+        }
         if (image_format == Shader::ImageFormat::Typeless) {
             if (!typeless_storage_view) {
                 auto info = MaxwellToVK::SurfaceFormat(*device, FormatType::Optimal, true, format);
