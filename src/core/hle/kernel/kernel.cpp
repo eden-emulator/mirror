@@ -1173,6 +1173,10 @@ void KernelCore::RunOnGuestCoreProcess(std::string&& process_name, std::function
         impl->num_service_functions--;
         impl->service_function_cv.notify_all();
     };
+    SCOPE_EXIT {
+        // Running the thread opens its own reference, so close the one from Create.
+        thread->Close(*this);
+    };
     ASSERT(R_SUCCEEDED(KThread::InitializeServiceThread(
         System(), thread, std::move(wrapped_func), ServiceThreadPriority, ServiceThreadCore, process)));
 
