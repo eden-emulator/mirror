@@ -277,6 +277,52 @@ void HLE_MultiDrawIndexedIndirectCount::Fallback(VideoCore::Host& system, Engine
         maxwell3d.draw_manager.DrawIndex(maxwell3d, topology, parameters[base + 2], parameters[base], base_vertex, base_instance, parameters[base + 1]);
     }
 }
+void HLE_MultiDrawArraysIndirectCount::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d,
+                                             std::span<const u32> parameters, u32 method) {
+    const auto fallback = [&] {
+        maxwell3d.RefreshParameters(0, parameters.size());
+        MacroInterpreterImpl{code}.Execute(system, maxwell3d, parameters, method);
+    };
+    if (parameters.size() < 5) {
+        return fallback();
+    }
+
+    maxwell3d.RefreshParameters(0, 5);
+    const u32 first = parameters[0];
+    // Match the guest macro's signed subtraction comparisons, including wraparound.
+    const u32 end = static_cast<s32>(parameters[1] - parameters[4]) < 0 ? parameters[1] : parameters[4];
+    const u32 draw_count = maxwell3d.GetRegisterValue(0xD1B) != 0 && static_cast<s32>(first - end) < 0 ? end - first : 0;
+    const u64 record_words = 4ULL + parameters[3];
+    const u64 active_words = draw_count != 0 ? (u64{draw_count} - 1) * record_words + 4 : 0;
+    if (active_words > parameters.size() - 5) {
+        return fallback();
+    }
+    maxwell3d.RefreshParameters(5, static_cast<size_t>(active_words));
+
+    maxwell3d.CallMethod(system, 0xD08, parameters[2], true);
+    if (draw_count != 0) {
+        maxwell3d.CallMethod(system, 0xD09, (maxwell3d.GetRegisterValue(0xD08) & ~(3U << 26)) | (1U << 26), true);
+    }
+    for (u32 draw = 0; draw < draw_count; ++draw) {
+        const size_t base = 5 + static_cast<size_t>(draw * record_words);
+        maxwell3d.CallMethod(system, 0x35D, parameters[base + 2], true);
+        maxwell3d.CallMethod(system, 0x50E, parameters[base + 3], true);
+        maxwell3d.CallMethod(system, 0x8E3, 0x644, true);
+        maxwell3d.CallMethod(system, 0x8E4, parameters[base + 3], true);
+        maxwell3d.CallMethod(system, 0x8E5, first + draw, true);
+        const u32 instance_count = parameters[base + 1];
+        for (u32 instance = 0; instance < instance_count; ++instance) {
+            maxwell3d.CallMethod(system, 0x586, maxwell3d.GetRegisterValue(instance == 0 ? 0xD08 : 0xD09), true);
+            maxwell3d.CallMethod(system, 0x35E, parameters[base], true);
+            maxwell3d.CallMethod(system, 0x585, 0, true);
+        }
+    }
+
+    maxwell3d.CallMethod(system, 0x50E, 0, true);
+    maxwell3d.CallMethod(system, 0x8E3, 0x644, true);
+    maxwell3d.CallMethod(system, 0x8E4, 0, true);
+    maxwell3d.CallMethod(system, 0x8E5, 0, true);
+}
 void HLE_DrawIndirectByteCount::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
     const bool force = maxwell3d.Rasterizer().HasDrawTransformFeedback();
     if (force) {
@@ -405,6 +451,7 @@ void HLE_TransformFeedbackSetup::Execute(VideoCore::Host& system, Engines::Maxwe
     HLE_MACRO_ELEM(0x771BB18C62444DA0ULL, HLE_DrawIndexedIndirect, (false)) \
     HLE_MACRO_ELEM(0x0217920100488FF7ULL, HLE_DrawIndexedIndirect, (true)) \
     HLE_MACRO_ELEM(0x3F5E74B9C9A50164ULL, HLE_MultiDrawIndexedIndirectCount, ()) \
+    HLE_MACRO_ELEM(0xDCD62034B70B4980ULL, HLE_MultiDrawArraysIndirectCount, (code)) \
     HLE_MACRO_ELEM(0xEAD26C3E2109B06BULL, HLE_MultiLayerClear, ()) \
     HLE_MACRO_ELEM(0xC713C83D8F63CCF3ULL, HLE_C713C83D8F63CCF3, ()) \
     HLE_MACRO_ELEM(0xD7333D26E0A93EDEULL, HLE_D7333D26E0A93EDE, ()) \
@@ -417,7 +464,7 @@ void HLE_TransformFeedbackSetup::Execute(VideoCore::Host& system, Engines::Maxwe
     HLE_MACRO_ELEM(0xB5F74EDB717278ECULL, HLE_DrawIndirectByteCount, ()) \
 
 // Allocates and returns a cached macro if the hash matches a known function.
-[[nodiscard]] inline AnyCachedMacro GetHLEProgram(u64 hash) noexcept {
+[[nodiscard]] inline AnyCachedMacro GetHLEProgram(u64 hash, std::span<const u32> code) noexcept {
     // Compiler will make you a GREAT job at making an ad-hoc hash table :)
     switch (hash) {
 #define HLE_MACRO_ELEM(HASH, TY, VAL) case HASH: return TY VAL;
@@ -1362,6 +1409,8 @@ void MacroEngine::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d
             return program->Execute(system, maxwell3d, parameters, method);
         if (auto program = std::get_if<HLE_MultiDrawIndexedIndirectCount>(&cached))
             return program->Execute(system, maxwell3d, parameters, method);
+        if (auto program = std::get_if<HLE_MultiDrawArraysIndirectCount>(&cached))
+            return program->Execute(system, maxwell3d, parameters, method);
         if (auto program = std::get_if<HLE_MultiLayerClear>(&cached))
             return program->Execute(system, maxwell3d, parameters, method);
         if (auto program = std::get_if<HLE_C713C83D8F63CCF3>(&cached))
@@ -1423,7 +1472,7 @@ void MacroEngine::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d
     auto& ci = macro_cache[method];
     ci.hash = Common::HashRange(code.begin(), code.end());
     if (!Settings::values.disable_macro_hle) {
-        ci.program = GetHLEProgram(ci.hash);
+        ci.program = GetHLEProgram(ci.hash, code);
     }
     if (std::holds_alternative<std::monostate>(ci.program)) {
         ci.program = Compile(system, maxwell3d, code);

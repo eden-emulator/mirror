@@ -126,6 +126,11 @@ struct HLE_MultiDrawIndexedIndirectCount final {
     void Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method);
     void Fallback(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters);
 };
+struct HLE_MultiDrawArraysIndirectCount final {
+    explicit HLE_MultiDrawArraysIndirectCount(std::span<const u32> code_) : code{code_} {}
+    void Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, u32 method);
+    std::span<const u32> code;
+};
 struct HLE_DrawIndirectByteCount final {
     void Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method);
     void Fallback(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters);
@@ -212,6 +217,7 @@ using AnyCachedMacro = std::variant<
     HLE_TransformFeedbackSetup,
     HLE_DrawIndirectByteCount,
     MacroInterpreterImpl,
+    HLE_MultiDrawArraysIndirectCount,
     // Used for JIT x86 macro
     std::unique_ptr<DynamicCachedMacro>
 >;
