@@ -248,6 +248,14 @@ void AppletManager::RequestExit() {
     }
 }
 
+void AppletManager::Reset() {
+    std::scoped_lock lk{m_lock};
+
+    // A process that am has not taken yet (emulation stopped before it ran) still refers to
+    // its kernel process, so it has to go before the kernel shuts down.
+    m_pending_process.reset();
+}
+
 void AppletManager::OperationModeChanged() {
     std::scoped_lock lk{m_lock};
     if (m_window_system) {

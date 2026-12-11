@@ -46,6 +46,7 @@ public:
                                                    const FrontendAppletParameters& params);
     void RequestExit();
     void OperationModeChanged();
+    void Reset();
 
 public:
     void SetWindowSystem(WindowSystem* window_system);
