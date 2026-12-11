@@ -9,48 +9,27 @@ set(FFmpeg_HWACCEL_FLAGS)
 set(FFmpeg_HWACCEL_INCLUDE_DIRS)
 set(FFmpeg_HWACCEL_LDFLAGS)
 
-if (NOT YUZU_USE_BUNDLED_FFMPEG)
-    set(FFmpeg_CROSS_COMPILE_FLAGS "")
-    if (ANDROID)
-        # TODO: Maybe use CMAKE_SYSROOT? and probably provide a toolchain file for android
-        # I mean isn't that the "proper" way anyways?
-        string(TOLOWER "${CMAKE_HOST_SYSTEM_NAME}" FFmpeg_HOST_SYSTEM_NAME)
-        set(TOOLCHAIN "${ANDROID_NDK}/toolchains/llvm/prebuilt/${FFmpeg_HOST_SYSTEM_NAME}-${CMAKE_HOST_SYSTEM_PROCESSOR}")
-        set(SYSROOT "${TOOLCHAIN}/sysroot")
-        set(FFmpeg_CPU "armv8-a")
-        list(APPEND FFmpeg_CROSS_COMPILE_FLAGS
-            --enable-cross-compile
-            --arch=arm64
-            #--cpu=${FFmpeg_CPU}
-            --cross-prefix="${TOOLCHAIN}/bin/aarch64-linux-android-"
-            --sysroot="${SYSROOT}"
-            --target-os=android
-            --extra-ldflags="--ld-path=${TOOLCHAIN}/bin/ld.lld"
-            --extra-ldflags="-nostdlib"
-        )
-        set(FFmpeg_IS_CROSS_COMPILING TRUE)
-    # User attempts to do a FFmpeg cross compilation because...
-    # Here we just quickly test against host/system processors not matching
-    # TODO: Test for versions not matching as well?
-    elseif (NOT (CMAKE_HOST_SYSTEM_PROCESSOR MATCHES CMAKE_SYSTEM_PROCESSOR
-    AND CMAKE_HOST_SYSTEM_NAME MATCHES CMAKE_SYSTEM_NAME))
-        string(TOLOWER "${CMAKE_SYSTEM_NAME}" FFmpeg_SYSTEM_NAME)
-        if (FFmpeg_SYSTEM_NAME STREQUAL "openorbis" OR FFmpeg_SYSTEM_NAME STREQUAL "managarm")
-            set(FFmpeg_SYSTEM_NAME "none")
-        endif()
-        # TODO: Can we really do better? Auto-detection? Something clever?
-        list(APPEND FFmpeg_CROSS_COMPILE_FLAGS
-            --enable-cross-compile
-            --arch="${CMAKE_SYSTEM_PROCESSOR}"
-            --target-os="${FFmpeg_SYSTEM_NAME}"
-            --sysroot="${CMAKE_SYSROOT}"
-        )
-        if (DEFINED FFmpeg_CROSS_PREFIX)
-            list(APPEND FFmpeg_CROSS_COMPILE_FLAGS --cross-prefix="${FFmpeg_CROSS_PREFIX}")
-        else()
-            message(WARNING "Please set FFmpeg_CROSS_PREFIX to your cross toolchain prefix, for example: \${CMAKE_STAGING_PREFIX}/bin/${CMAKE_SYSTEM_PROCESSOR}-${CMAKE_SYSTEM_NAME}-")
-        endif()
-        set(FFmpeg_IS_CROSS_COMPILING TRUE)
+if (YUZU_USE_BUNDLED_FFMPEG)
+    AddJsonPackage(ffmpeg-ci)
+else()
+    AddJsonPackage(ffmpeg)
+
+    if (NOT FFmpeg_ADDED)
+        foreach(component avcodec avfilter swscale avutil)
+            get_target_property(library FFmpeg::${component} IMPORTED_LOCATION)
+            get_target_property(include_dir FFmpeg::${component} INTERFACE_INCLUDE_DIRECTORIES)
+
+            list(APPEND system_ffmpeg_libraries "${library}")
+            list(APPEND system_ffmpeg_include_dirs "${include_dir}")
+        endforeach()
+
+        list(REMOVE_DUPLICATES system_ffmpeg_include_dirs)
+
+        set(FFmpeg_LIBRARIES "${system_ffmpeg_libraries}" PARENT_SCOPE)
+        set(FFmpeg_INCLUDE_DIR "${system_ffmpeg_include_dirs}" PARENT_SCOPE)
+        set(FFmpeg_LDFLAGS "" PARENT_SCOPE)
+
+        return()
     endif()
 endif()
 
@@ -62,7 +41,7 @@ elseif (ANDROID)
         --enable-mediacodec
         --enable-jni
     )
-elseif (UNIX AND NOT DEFINED FFmpeg_IS_CROSS_COMPILING AND NOT ANDROID)
+elseif (UNIX AND NOT CMAKE_CROSSCOMPILING AND NOT ANDROID)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(LIBVA libva)
     pkg_check_modules(CUDA cuda)
@@ -156,6 +135,56 @@ elseif (UNIX AND NOT DEFINED FFmpeg_IS_CROSS_COMPILING AND NOT ANDROID)
     endif()
 endif()
 
+if (YUZU_USE_BUNDLED_FFMPEG)
+    set(FFmpeg_INCLUDE_DIR "${FFmpeg_SOURCE_DIR}/include;${FFmpeg_HWACCEL_INCLUDE_DIRS}" PARENT_SCOPE)
+    set(FFmpeg_PATH "${FFmpeg_SOURCE_DIR}" PARENT_SCOPE)
+    set(FFmpeg_LIBRARY_DIR "${FFmpeg_SOURCE_DIR}/bin" PARENT_SCOPE)
+    set(FFmpeg_LIBRARIES FFmpeg::FFmpeg ${FFmpeg_HWACCEL_LIBRARIES} PARENT_SCOPE)
+
+    return()
+endif()
+
+set(FFmpeg_CROSS_COMPILE_FLAGS "")
+if (ANDROID)
+    # TODO: Maybe use CMAKE_SYSROOT? and probably provide a toolchain file for android
+    # I mean isn't that the "proper" way anyways?
+    string(TOLOWER "${CMAKE_HOST_SYSTEM_NAME}" FFmpeg_HOST_SYSTEM_NAME)
+    set(TOOLCHAIN "${ANDROID_NDK}/toolchains/llvm/prebuilt/${FFmpeg_HOST_SYSTEM_NAME}-${CMAKE_HOST_SYSTEM_PROCESSOR}")
+    set(SYSROOT "${TOOLCHAIN}/sysroot")
+    set(FFmpeg_CPU "armv8-a")
+    list(APPEND FFmpeg_CROSS_COMPILE_FLAGS
+        --enable-cross-compile
+        --arch=arm64
+        #--cpu=${FFmpeg_CPU}
+        "--cross-prefix=${TOOLCHAIN}/bin/aarch64-linux-android-"
+        "--sysroot=${SYSROOT}"
+        --target-os=android
+        "--extra-ldflags=--ld-path=${TOOLCHAIN}/bin/ld.lld"
+        --extra-ldflags=-nostdlib
+    )
+elseif (CMAKE_CROSSCOMPILING)
+    string(TOLOWER "${CMAKE_SYSTEM_NAME}" FFmpeg_SYSTEM_NAME)
+
+    if (FFmpeg_SYSTEM_NAME STREQUAL "openorbis" OR FFmpeg_SYSTEM_NAME STREQUAL "managarm")
+        set(FFmpeg_SYSTEM_NAME "none")
+    endif()
+
+    # TODO: Can we really do better? Auto-detection? Something clever?
+    list(APPEND FFmpeg_CROSS_COMPILE_FLAGS
+        --enable-cross-compile
+        "--arch=${CMAKE_SYSTEM_PROCESSOR}"
+        "--target-os=${FFmpeg_SYSTEM_NAME}"
+        "--sysroot=${CMAKE_SYSROOT}"
+    )
+
+    if (DEFINED FFmpeg_CROSS_PREFIX)
+        list(APPEND FFmpeg_CROSS_COMPILE_FLAGS "--cross-prefix=${FFmpeg_CROSS_PREFIX}")
+    else()
+        message(WARNING "Please set FFmpeg_CROSS_PREFIX to your cross toolchain prefix, for example: "
+            "\${CMAKE_STAGING_PREFIX}/bin/${CMAKE_SYSTEM_PROCESSOR}-${CMAKE_SYSTEM_NAME}-")
+    endif()
+endif()
+
 if (OPENORBIS)
     list(APPEND FFmpeg_CROSS_COMPILE_LIBS
         -lkernel
@@ -164,180 +193,143 @@ if (OPENORBIS)
         -lSceNet
         -lSceLibcInternal
     )
+    list(JOIN FFmpeg_CROSS_COMPILE_LIBS " " FFmpeg_CROSS_COMPILE_LIBS)
     list(APPEND FFmpeg_CROSS_COMPILE_FLAGS
         --disable-pthreads
         --extra-cflags=${CMAKE_SYSROOT}/usr/include
         --extra-cxxflags=${CMAKE_SYSROOT}/usr/include
-        --extra-libs="${FFmpeg_CROSS_COMPILE_LIBS}"
+        "--extra-libs=${FFmpeg_CROSS_COMPILE_LIBS}"
     )
 elseif (MANAGARM)
     # Required for proper stuff
     list(APPEND FFmpeg_CROSS_COMPILE_FLAGS
         --disable-pthreads
-        --extra-libs="${FFmpeg_CROSS_COMPILE_LIBS}"
+        "--extra-libs=${FFmpeg_CROSS_COMPILE_LIBS}"
     )
 endif()
 
-if (YUZU_USE_BUNDLED_FFMPEG)
-    AddJsonPackage(ffmpeg-ci)
+# Build FFmpeg from externals
+message(STATUS "Using FFmpeg from externals")
 
-    set(FFmpeg_INCLUDE_DIR
-        "${FFmpeg_SOURCE_DIR}/include;${FFmpeg_HWACCEL_INCLUDE_DIRS}"
-        PARENT_SCOPE
-    )
+if (ARCHITECTURE_x86_64)
+    # FFmpeg has source that requires one of nasm or yasm to assemble it.
+    # REQUIRED throws an error if not found here during configuration rather than during compilation.
+    find_program(ASSEMBLER NAMES nasm yasm)
+    if ("${ASSEMBLER}" STREQUAL "ASSEMBLER-NOTFOUND")
+        message(FATAL_ERROR "One of either `nasm` or `yasm` not found but is required.")
+    endif()
+endif()
 
-    set(FFmpeg_PATH
-        "${FFmpeg_SOURCE_DIR}"
-        PARENT_SCOPE
-    )
+find_program(AUTOCONF autoconf)
+if ("${AUTOCONF}" STREQUAL "AUTOCONF-NOTFOUND")
+    message(FATAL_ERROR "Required program `autoconf` not found.")
+endif()
 
-    set(FFmpeg_LIBRARY_DIR
-        "${FFmpeg_SOURCE_DIR}/bin"
-        PARENT_SCOPE
-    )
+set(FFmpeg_PREFIX ${FFmpeg_SOURCE_DIR})
+set(FFmpeg_BUILD_DIR ${FFmpeg_BINARY_DIR})
+set(FFmpeg_MAKEFILE ${FFmpeg_BUILD_DIR}/Makefile)
+file(MAKE_DIRECTORY ${FFmpeg_BUILD_DIR})
+
+# Read version string from external
+file(READ ${FFmpeg_PREFIX}/RELEASE FFmpeg_VERSION)
+set(FFmpeg_FOUND NO)
+if (NOT FFmpeg_VERSION STREQUAL "")
+    set(FFmpeg_FOUND YES)
+endif()
+
+unset(FFmpeg_LIBRARIES CACHE)
+
+foreach(COMPONENT avcodec avfilter avutil swscale)
+    set(FFmpeg_${COMPONENT}_PREFIX "${FFmpeg_BUILD_DIR}/lib${COMPONENT}")
+    set(FFmpeg_${COMPONENT}_LIB_NAME "lib${COMPONENT}.a")
+    set(FFmpeg_${COMPONENT}_LIBRARY "${FFmpeg_${COMPONENT}_PREFIX}/${FFmpeg_${COMPONENT}_LIB_NAME}")
 
     set(FFmpeg_LIBRARIES
-        FFmpeg::FFmpeg
-        ${FFmpeg_HWACCEL_LIBRARIES}
-        PARENT_SCOPE
-    )
-else()
-    # Build FFmpeg from externals
-    message(STATUS "Using FFmpeg from externals")
-
-    if (CMAKE_SYSTEM_PROCESSOR MATCHES "(x86_64|amd64)")
-        # FFmpeg has source that requires one of nasm or yasm to assemble it.
-        # REQUIRED throws an error if not found here during configuration rather than during compilation.
-        find_program(ASSEMBLER NAMES nasm yasm)
-        if ("${ASSEMBLER}" STREQUAL "ASSEMBLER-NOTFOUND")
-            message(FATAL_ERROR "One of either `nasm` or `yasm` not found but is required.")
-        endif()
-    endif()
-
-    find_program(AUTOCONF autoconf)
-    if ("${AUTOCONF}" STREQUAL "AUTOCONF-NOTFOUND")
-        message(FATAL_ERROR "Required program `autoconf` not found.")
-    endif()
-
-    AddJsonPackage(ffmpeg)
-
-    set(FFmpeg_PREFIX ${ffmpeg_SOURCE_DIR})
-    set(FFmpeg_BUILD_DIR ${ffmpeg_BINARY_DIR})
-    set(FFmpeg_MAKEFILE ${FFmpeg_BUILD_DIR}/Makefile)
-    file(MAKE_DIRECTORY ${FFmpeg_BUILD_DIR})
-
-    # Read version string from external
-    file(READ ${FFmpeg_PREFIX}/RELEASE FFmpeg_VERSION)
-    set(FFmpeg_FOUND NO)
-    if (NOT FFmpeg_VERSION STREQUAL "")
-        set(FFmpeg_FOUND YES)
-    endif()
-
-    unset(FFmpeg_LIBRARIES CACHE)
-
-    foreach(COMPONENT ${FFmpeg_COMPONENTS})
-        set(FFmpeg_${COMPONENT}_PREFIX "${FFmpeg_BUILD_DIR}/lib${COMPONENT}")
-        set(FFmpeg_${COMPONENT}_LIB_NAME "lib${COMPONENT}.a")
-        set(FFmpeg_${COMPONENT}_LIBRARY "${FFmpeg_${COMPONENT}_PREFIX}/${FFmpeg_${COMPONENT}_LIB_NAME}")
-
-        set(FFmpeg_LIBRARIES
-            ${FFmpeg_LIBRARIES}
-            ${FFmpeg_${COMPONENT}_LIBRARY}
-            CACHE PATH "Paths to FFmpeg libraries" FORCE)
-    endforeach()
-
-    find_program(BASH_PROGRAM bash REQUIRED)
-
-    # `configure` parameters builds only exactly what yuzu needs from FFmpeg
-    # `--disable-vdpau` is needed to avoid linking issues
-    set(FFmpeg_CC ${CMAKE_C_COMPILER_LAUNCHER}  ${CMAKE_C_COMPILER})
-    set(FFmpeg_CXX ${CMAKE_CXX_COMPILER_LAUNCHER}  ${CMAKE_CXX_COMPILER})
-    add_custom_command(
-        OUTPUT
-            ${FFmpeg_MAKEFILE}
-        COMMAND
-            ${BASH_PROGRAM} ${FFmpeg_PREFIX}/configure
-                --disable-avdevice
-                --disable-avformat
-                --disable-doc
-                --disable-everything
-                --disable-ffmpeg
-                --disable-ffprobe
-                --disable-network
-                --disable-swresample
-                --enable-decoder=h264
-                --enable-decoder=vp8
-                --enable-decoder=vp9
-                --enable-filter=yadif,scale
-                --enable-pic
-                --cc=${FFmpeg_CC}
-                --cxx=${FFmpeg_CXX}
-                --ld=${CMAKE_LINKER}
-                --extra-cflags=${CMAKE_C_FLAGS}
-                --extra-cxxflags=${CMAKE_CXX_FLAGS}
-                --extra-ldflags=${CMAKE_C_LINK_FLAGS}
-                ${FFmpeg_HWACCEL_FLAGS}
-                ${FFmpeg_CROSS_COMPILE_FLAGS}
-        WORKING_DIRECTORY
-            ${FFmpeg_BUILD_DIR}
-    )
-    unset(FFmpeg_CC)
-    unset(FFmpeg_CXX)
-    unset(FFmpeg_HWACCEL_FLAGS)
-    unset(FFmpeg_CROSS_COMPILE_FLAGS)
-
-    # Workaround for Ubuntu 18.04's older version of make not being able to call make as a child
-    # with context of the jobserver. Also helps ninja users.
-    execute_process(
-        COMMAND
-            nproc
-        OUTPUT_VARIABLE
-            SYSTEM_THREADS)
-
-    set(FFmpeg_BUILD_LIBRARIES ${FFmpeg_LIBRARIES})
-
-    # BSD make or Solaris make don't support ffmpeg make-j8
-    if (LINUX OR ANDROID OR APPLE OR WIN32 OR FREEBSD)
-        set(FFmpeg_MAKE_ARGS -j${SYSTEM_THREADS})
-    else()
-        set(FFmpeg_MAKE_ARGS "")
-    endif()
-
-    add_custom_command(
-        OUTPUT
-            ${FFmpeg_BUILD_LIBRARIES}
-        COMMAND
-            gmake ${FFmpeg_MAKE_ARGS}
-        WORKING_DIRECTORY
-            ${FFmpeg_BUILD_DIR}
-    )
-
-    set(FFmpeg_INCLUDE_DIR
-        "${FFmpeg_PREFIX};${FFmpeg_BUILD_DIR};${FFmpeg_HWACCEL_INCLUDE_DIRS}"
-        CACHE PATH "Path to FFmpeg headers" FORCE)
-
-    set(FFmpeg_LDFLAGS
-        "${FFmpeg_HWACCEL_LDFLAGS}"
-        CACHE STRING "FFmpeg linker flags" FORCE)
-
-    # ALL makes this custom target build every time
-    # but it won't actually build if the DEPENDS parameter is up to date
-    add_custom_target(ffmpeg-configure ALL DEPENDS ${FFmpeg_MAKEFILE})
-    add_custom_target(ffmpeg-build ALL DEPENDS ${FFmpeg_BUILD_LIBRARIES} ffmpeg-configure)
-    link_libraries(${FFmpeg_LIBVA_LIBRARIES})
-    set(FFmpeg_LIBRARIES ${FFmpeg_BUILD_LIBRARIES} ${FFmpeg_HWACCEL_LIBRARIES}
+        ${FFmpeg_LIBRARIES}
+        ${FFmpeg_${COMPONENT}_LIBRARY}
         CACHE PATH "Paths to FFmpeg libraries" FORCE)
-    unset(FFmpeg_BUILD_LIBRARIES)
-    unset(FFmpeg_HWACCEL_FLAGS)
-    unset(FFmpeg_HWACCEL_INCLUDE_DIRS)
-    unset(FFmpeg_HWACCEL_LDFLAGS)
-    unset(FFmpeg_HWACCEL_LIBRARIES)
+endforeach()
 
-    if (FFmpeg_FOUND)
-        message(STATUS "Found FFmpeg version ${FFmpeg_VERSION}")
-    else()
-        message(FATAL_ERROR "FFmpeg not found")
-    endif()
+find_program(BASH_PROGRAM bash REQUIRED)
+
+# `configure` parameters builds only exactly what yuzu needs from FFmpeg
+# `--disable-vdpau` is needed to avoid linking issues
+set(FFmpeg_CC ${CMAKE_C_COMPILER_LAUNCHER} "${CMAKE_C_COMPILER}")
+set(FFmpeg_CXX ${CMAKE_CXX_COMPILER_LAUNCHER} "${CMAKE_CXX_COMPILER}")
+list(JOIN FFmpeg_CC " " FFmpeg_CC)
+list(JOIN FFmpeg_CXX " " FFmpeg_CXX)
+add_custom_command(
+    OUTPUT ${FFmpeg_MAKEFILE}
+    COMMAND
+        ${BASH_PROGRAM} ${FFmpeg_PREFIX}/configure
+            --disable-avdevice
+            --disable-avformat
+            --disable-doc
+            --disable-everything
+            --disable-ffmpeg
+            --disable-ffprobe
+            --disable-network
+            --disable-swresample
+            --enable-decoder=h264
+            --enable-decoder=vp8
+            --enable-decoder=vp9
+            --enable-filter=yadif,scale
+            --enable-pic
+             "--cc=${FFmpeg_CC}"
+             "--cxx=${FFmpeg_CXX}"
+             "--extra-cflags=${CMAKE_C_FLAGS}"
+             "--extra-cxxflags=${CMAKE_CXX_FLAGS}"
+             "--extra-ldflags=${CMAKE_C_LINK_FLAGS}"
+            ${FFmpeg_HWACCEL_FLAGS}
+            ${FFmpeg_CROSS_COMPILE_FLAGS}
+    WORKING_DIRECTORY ${FFmpeg_BUILD_DIR}
+    VERBATIM
+)
+unset(FFmpeg_CC)
+unset(FFmpeg_CXX)
+unset(FFmpeg_HWACCEL_FLAGS)
+unset(FFmpeg_CROSS_COMPILE_FLAGS)
+
+# get number of logical threads
+cmake_host_system_information(RESULT SYSTEM_THREADS QUERY NUMBER_OF_LOGICAL_CORES)
+
+set(FFmpeg_BUILD_LIBRARIES ${FFmpeg_LIBRARIES})
+
+# BSD make or Solaris make don't support ffmpeg make-j8
+if (LINUX OR ANDROID OR APPLE OR WIN32 OR FREEBSD)
+    set(FFmpeg_MAKE_ARGS -j${SYSTEM_THREADS})
+else()
+    set(FFmpeg_MAKE_ARGS "")
 endif()
 
-unset(FFmpeg_COMPONENTS)
+add_custom_command(OUTPUT ${FFmpeg_BUILD_LIBRARIES}
+    COMMAND gmake ${FFmpeg_MAKE_ARGS}
+    WORKING_DIRECTORY ${FFmpeg_BUILD_DIR}
+    DEPENDS "${FFmpeg_MAKEFILE}"
+)
+
+set(FFmpeg_INCLUDE_DIR "${FFmpeg_PREFIX};${FFmpeg_BUILD_DIR};${FFmpeg_HWACCEL_INCLUDE_DIRS}"
+    CACHE PATH "Path to FFmpeg headers" FORCE)
+
+set(FFmpeg_LDFLAGS "${FFmpeg_HWACCEL_LDFLAGS}"
+    CACHE STRING "FFmpeg linker flags" FORCE)
+
+# ALL makes this custom target build every time
+# but it won't actually build if the DEPENDS parameter is up to date
+add_custom_target(ffmpeg-configure ALL DEPENDS ${FFmpeg_MAKEFILE})
+add_custom_target(ffmpeg-build ALL DEPENDS ${FFmpeg_BUILD_LIBRARIES} ffmpeg-configure)
+
+set(FFmpeg_LIBRARIES ${FFmpeg_BUILD_LIBRARIES} ${FFmpeg_HWACCEL_LIBRARIES}
+    CACHE PATH "Paths to FFmpeg libraries" FORCE)
+
+unset(FFmpeg_BUILD_LIBRARIES)
+unset(FFmpeg_HWACCEL_FLAGS)
+unset(FFmpeg_HWACCEL_INCLUDE_DIRS)
+unset(FFmpeg_HWACCEL_LDFLAGS)
+unset(FFmpeg_HWACCEL_LIBRARIES)
+
+if (FFmpeg_FOUND)
+    message(STATUS "Found FFmpeg version ${FFmpeg_VERSION}")
+else()
+    message(FATAL_ERROR "FFmpeg not found")
+endif()

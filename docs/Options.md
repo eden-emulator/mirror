@@ -22,7 +22,6 @@ Notes:
 These options control dependencies.
 
 - `YUZU_USE_BUNDLED_FFMPEG` (ON for non-UNIX) Download a pre-built and configured FFmpeg
-- `YUZU_USE_EXTERNAL_FFMPEG` (ON for Solaris) Build FFmpeg from source
 - `YUZU_DOWNLOAD_ANDROID_VVL` (ON) Download validation layer binary for Android
 - `YUZU_DOWNLOAD_TIME_ZONE_DATA` (ON) Always download time zone binaries
   - Currently, build fails without this
@@ -101,5 +100,6 @@ The following options were a part of Eden at one point, but have since been reti
 - `YUZU_USE_CPM` - This option once had a purpose, but that purpose has long since passed us by. *All* builds use CPMUtil to manage dependencies now.
   - If you want to *force* the usage of system dependencies, use `-DCPMUTIL_FORCE_SYSTEM=ON`.
 - `YUZU_USE_EXTERNAL_SDL` - This is now handled automatically. It was included even after CPM for purposes that have not applied for a very long time.
+- `YUZU_USE_EXTERNAL_FFMPEG` - Same as above.
 
 See `src/dynarmic/CMakeLists.txt` for additional options--usually, these don't need to be changed

@@ -280,18 +280,16 @@ if (VulkanMemoryAllocator_ADDED)
     endif()
 endif()
 
-# FFMpeg
-if (YUZU_USE_EXTERNAL_FFMPEG OR YUZU_USE_BUNDLED_FFMPEG)
-    add_subdirectory(ffmpeg)
+# ffmpeg
+add_subdirectory(ffmpeg)
 
-    set(FFmpeg_PATH "${FFmpeg_PATH}" PARENT_SCOPE)
-    set(FFmpeg_LDFLAGS "${FFmpeg_LDFLAGS}" PARENT_SCOPE)
-    set(FFmpeg_LIBRARIES "${FFmpeg_LIBRARIES}" PARENT_SCOPE)
-    set(FFmpeg_LIBRARY_DIR "${FFmpeg_LIBRARY_DIR}" PARENT_SCOPE)
-    set(FFmpeg_INCLUDE_DIR "${FFmpeg_INCLUDE_DIR}" PARENT_SCOPE)
+set(FFmpeg_PATH "${FFmpeg_PATH}" PARENT_SCOPE)
+set(FFmpeg_LDFLAGS "${FFmpeg_LDFLAGS}" PARENT_SCOPE)
+set(FFmpeg_LIBRARIES "${FFmpeg_LIBRARIES}" PARENT_SCOPE)
+set(FFmpeg_LIBRARY_DIR "${FFmpeg_LIBRARY_DIR}" PARENT_SCOPE)
+set(FFmpeg_INCLUDE_DIR "${FFmpeg_INCLUDE_DIR}" PARENT_SCOPE)
 
-    message(STATUS "FFmpeg Libraries: ${FFmpeg_LIBRARIES}")
-endif()
+message(STATUS "FFmpeg Libraries: ${FFmpeg_LIBRARIES}")
 
 # TZDB (Time Zone Database)
 add_subdirectory(nx_tzdb)
