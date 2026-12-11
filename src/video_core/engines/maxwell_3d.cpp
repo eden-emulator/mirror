@@ -222,19 +222,27 @@ void Maxwell3D::ProcessMacro(VideoCore::Host& system, u32 method, const u32* bas
     }
 }
 
-void Maxwell3D::RefreshParametersImpl() {
-    if (!Settings::IsGPULevelHigh()) {
+void Maxwell3D::RefreshParameters(size_t first, size_t count) {
+    if (!current_macro_dirty) {
         return;
     }
+    ASSERT(first <= macro_params.size());
+    if (count == 0) return;
+    const size_t end = first + (std::min)(count, macro_params.size() - first);
     size_t current_index = 0;
-    for (auto& segment : macro_segments) {
-        if (segment.first == 0) {
-            current_index += segment.second;
-            continue;
+    for (const auto& [addr, segment_count] : macro_segments) {
+        const size_t read_first = (std::max)(first, current_index);
+        const size_t read_end = (std::min)(end, current_index + segment_count);
+        if (addr != 0 && read_first < read_end) {
+            const GPUVAddr read_addr = addr + (read_first - current_index) * sizeof(u32);
+            const size_t read_size = (read_end - read_first) * sizeof(u32);
+            const auto caches = memory_manager.IsMemoryDirty(read_addr, read_size, VideoCommon::CacheType::BufferCache)
+                                ? VideoCommon::CacheType::All
+                                : VideoCommon::CacheType::NoBufferCache;
+            memory_manager.ReadBlock(read_addr, macro_params.data() + read_first, read_size, caches);
         }
-        memory_manager.ReadBlock(segment.first, &macro_params[current_index],
-                                 sizeof(u32) * segment.second);
-        current_index += segment.second;
+        current_index += segment_count;
+        if (current_index >= end) break;
     }
 }
 
