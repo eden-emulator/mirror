@@ -259,7 +259,11 @@ struct Memory::Impl {
             }
             case Common::PageType::Memory: {
                 u8* mem_ptr = reinterpret_cast<u8*>(pointer + page_offset + (page_index << YUZU_PAGEBITS));
-                on_memory(offset, copy_amount, mem_ptr);
+                if (IsReadProtected(current_vaddr, copy_amount)) {
+                    on_rasterizer(current_vaddr, offset, copy_amount, mem_ptr);
+                } else {
+                    on_memory(offset, copy_amount, mem_ptr);
+                }
                 break;
             }
             case Common::PageType::DebugMemory: {
@@ -581,7 +585,7 @@ struct Memory::Impl {
         }
     }
 
-    bool IsReadProtected(u64 vaddr, u64 size) {
+    bool IsReadProtected(u64 vaddr, u64 size) const {
         std::shared_lock lock{read_protect_mutex};
         if (read_protected_pages.empty()) {
             return false;
@@ -639,14 +643,18 @@ struct Memory::Impl {
         }
     }
 
-    template<typename F, typename G>
-    [[nodiscard]] u8* GetPointerImpl(u64 vaddr, F&& on_unmapped, G&& on_rasterizer) const {
+    template <typename F, typename G>
+    [[nodiscard]] u8* GetPointerImpl(u64 vaddr, F&& on_unmapped, G&& on_rasterizer,
+                                     size_t size = 0) const {
         // AARCH64 masks the upper 16 bit of all memory accesses
         vaddr &= 0xffffffffffffULL;
         if (AddressSpaceContains(*current_page_table, vaddr, 1)) [[likely]] {
-            // Avoid adding any extra logic to this fast-path block
             const auto raw = current_page_table->entries[vaddr >> YUZU_PAGEBITS].Raw();
             if (auto pointer = Common::PageTable::PageEntryData::ExtractPointer(raw); pointer) [[likely]] {
+                // Read protection can outlive rasterizer write tracking.
+                if (size != 0 && IsReadProtected(vaddr, size)) {
+                    on_rasterizer();
+                }
                 return reinterpret_cast<u8*>(pointer + vaddr);
             } else {
                 switch (static_cast<Common::PageType>(raw.type)) {
@@ -700,7 +708,7 @@ struct Memory::Impl {
             LOG_ERROR(HW_Memory, "Unmapped Read{} @ {:#016x}", sizeof(T) * 8, addr);
         }, [&]() {
             HandleRasterizerDownload(addr, sizeof(T));
-        }); ptr) [[likely]] {
+        }, sizeof(T)); ptr) [[likely]] {
             // It may be tempting to rewrite this particular section to use "reinterpret_cast";
             // afterall, it's trivially copyable so surely it can be copied ov- Alignment.
             // Remember, alignment. memcpy() will deal with all the alignment extremely fast.
@@ -719,7 +727,7 @@ struct Memory::Impl {
         const u64 addr = GetInteger(vaddr);
         if (auto const ptr = GetPointerImpl(addr, [addr, data]() {
             LOG_ERROR(HW_Memory, "Unmapped Write{} @ {:#016x} = {:#016x}", sizeof(T) * 8, addr, u64(data));
-        }, [&]() { HandleRasterizerWrite(addr, sizeof(T)); }); ptr) [[likely]]
+        }, [&]() { HandleRasterizerWrite(addr, sizeof(T)); }, sizeof(T)); ptr) [[likely]]
             std::memcpy(ptr, &data, sizeof(T));
     }
 
@@ -731,7 +739,7 @@ struct Memory::Impl {
                 LOG_ERROR(HW_Memory, "Unmapped WriteExclusive{} @ {:#016x} = {:#016x}",
                           sizeof(T) * 8, GetInteger(vaddr), static_cast<u64>(data));
             },
-            [&]() { HandleRasterizerWrite(GetInteger(vaddr), sizeof(T)); });
+            [&]() { HandleRasterizerWrite(GetInteger(vaddr), sizeof(T)); }, sizeof(T));
         if (ptr) {
             return Common::AtomicCompareAndSwap(reinterpret_cast<T*>(ptr), data, expected);
         }
@@ -745,7 +753,7 @@ struct Memory::Impl {
                 LOG_ERROR(HW_Memory, "Unmapped WriteExclusive128 @ {:#016x} = {:#016x}{:016X}",
                           GetInteger(vaddr), static_cast<u64>(data[1]), static_cast<u64>(data[0]));
             },
-            [&]() { HandleRasterizerWrite(GetInteger(vaddr), sizeof(u128)); });
+            [&]() { HandleRasterizerWrite(GetInteger(vaddr), sizeof(u128)); }, sizeof(u128));
         if (ptr) {
             return Common::AtomicCompareAndSwap(reinterpret_cast<u64*>(ptr), data, expected);
         }
@@ -844,7 +852,7 @@ struct Memory::Impl {
     Common::PageTable* current_page_table = nullptr;
 
     std::array<VideoCore::RasterizerDownloadArea, Core::Hardware::NUM_CPU_CORES> rasterizer_read_areas{};
-    std::shared_mutex read_protect_mutex;
+    mutable std::shared_mutex read_protect_mutex;
     std::unordered_set<u64> read_protected_pages;
     std::array<GPUDirtyState, Core::Hardware::NUM_CPU_CORES> rasterizer_write_areas{};
     std::array<Common::ScratchBuffer<u32>, Core::Hardware::NUM_CPU_CORES> scratch_buffers{};
@@ -1057,7 +1065,7 @@ NCEAccessFaultAction Memory::InvalidateNCE(Common::ProcessAddress vaddr, size_t 
                       GetInteger(vaddr));
             mapped = false;
         },
-        [&] { rasterizer = true; });
+        [&] { rasterizer = true; }, size);
 #ifdef __ANDROID__
     if (!rasterizer && mapped) {
         impl->host_buffer->DeferredMapSeparateHeap(GetInteger(vaddr));
