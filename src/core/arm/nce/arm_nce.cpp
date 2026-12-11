@@ -7,8 +7,10 @@
 #include <cinttypes>
 #include <memory>
 
+#include "common/cpu_features.h"
 #include "common/signal_chain.h"
 #include "core/arm/nce/arm_nce.h"
+#include "core/arm/nce/instructions.h"
 #include "core/arm/nce/interpreter_visitor.h"
 #include "core/arm/nce/patcher.h"
 #include "core/core.h"
@@ -26,6 +28,7 @@ namespace {
 
 struct sigaction g_orig_bus_action;
 struct sigaction g_orig_segv_action;
+struct sigaction g_orig_ill_action;
 
 // Verify assembly offsets.
 using NativeExecutionParameters = Kernel::KThread::NativeExecutionParameters;
@@ -159,6 +162,24 @@ bool ArmNce::HandleGuestAlignmentFault(GuestContext* guest_ctx, void* raw_info, 
 
 bool ArmNce::HandleGuestAccessFault(GuestContext* guest_ctx, void* raw_info, void* raw_context) {
     auto* info = static_cast<siginfo_t*>(raw_info);
+    if (info->si_signo == SIGILL) {
+        auto& host_ctx = static_cast<ucontext_t*>(raw_context)->uc_mcontext;
+        auto& memory = guest_ctx->parent->m_running_thread->GetOwnerProcess()->GetMemory();
+        // SIGILL already implies a successful instruction fetch at this PC.
+        if (info->si_code == ILL_ILLOPC && (host_ctx.pc & 3) == 0 &&
+            memory.IsValidVirtualAddress(host_ctx.pc)) {
+            if (auto mrs = NCE::MRS{memory.Read32(host_ctx.pc)};
+                mrs.Verify() && mrs.GetSystemReg() == NCE::CntpctEl0) {
+                if (mrs.GetRt() != 31) {
+                    host_ctx.regs[mrs.GetRt()] = Common::g_wall_clock.GetCNTPCT();
+                }
+                host_ctx.pc += sizeof(u32);
+                return true;
+            }
+        }
+        HandleHostAccessFault(SIGILL, raw_info, raw_context);
+        return true;
+    }
 
     // Try to handle an invalid access.
     // TODO: handle accesses which split a page?
@@ -182,6 +203,19 @@ void ArmNce::HandleHostAlignmentFault(int sig, void* raw_info, void* raw_context
 }
 
 void ArmNce::HandleHostAccessFault(int sig, void* raw_info, void* raw_context) {
+    if (sig == SIGILL) {
+        if (g_orig_ill_action.sa_handler == SIG_DFL) {
+            Common::SigAction(sig, &g_orig_ill_action, nullptr);
+            syscall(SYS_tkill, gettid(), sig);
+        } else if (g_orig_ill_action.sa_handler != SIG_IGN) {
+            if (g_orig_ill_action.sa_flags & SA_SIGINFO) {
+                g_orig_ill_action.sa_sigaction(sig, static_cast<siginfo_t*>(raw_info), raw_context);
+            } else {
+                g_orig_ill_action.sa_handler(sig);
+            }
+        }
+        return;
+    }
     return g_orig_segv_action.sa_sigaction(sig, static_cast<siginfo_t*>(raw_info), raw_context);
 }
 
@@ -305,6 +339,7 @@ void ArmNce::Initialize() {
         sigaddset(&signal_mask, BreakFromRunCodeSignal);
         sigaddset(&signal_mask, GuestAlignmentFaultSignal);
         sigaddset(&signal_mask, GuestAccessFaultSignal);
+        sigaddset(&signal_mask, SIGILL);
 
         struct sigaction return_to_run_code_action {};
         return_to_run_code_action.sa_flags = SA_SIGINFO | SA_ONSTACK;
@@ -334,6 +369,8 @@ void ArmNce::Initialize() {
             reinterpret_cast<HandlerType>(&ArmNce::GuestAccessFaultSignalHandler);
         access_fault_action.sa_mask = signal_mask;
         Common::SigAction(GuestAccessFaultSignal, &access_fault_action, &g_orig_segv_action);
+        // Generated code can bypass the load-time counter patches; share the host TLS restore.
+        Common::SigAction(SIGILL, &access_fault_action, &g_orig_ill_action);
     });
 }
 
