@@ -72,6 +72,10 @@ public:
 
         ApplicationInfo application_info{};
 
+        // Set when an application initializes the account service. The first user it opens
+        // afterwards (e.g. the one picked in the HOME menu) replaces the users that are open.
+        bool replace_open_users{};
+
     protected:
         std::shared_ptr<Module> module;
         std::shared_ptr<ProfileManager> profile_manager;
