@@ -1,11 +1,15 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include <algorithm>
+#include <array>
+#include <cstring>
 #include <numeric>
 #include <bit>
 #include "common/cpu_features.h"
 #include "common/alignment.h"
 #include "common/literals.h"
+#include "common/scope_exit.h"
 #include "core/arm/nce/arm_nce.h"
 #include "core/arm/nce/guest_context.h"
 #include "core/arm/nce/instructions.h"
@@ -15,6 +19,9 @@
 #include "core/hle/kernel/svc.h"
 #include "core/memory.h"
 #include "core/hle/kernel/k_thread.h"
+#include "core/hle/kernel/k_shared_memory.h"
+#include "core/hle/kernel/kernel.h"
+#include "core/hle/kernel/svc_results.h"
 
 namespace Core::NCE {
 
@@ -45,11 +52,13 @@ Patcher::Patcher() : c(m_patch_instructions), c_pre(m_patch_instructions_pre) {
     WriteLoadContext(c_pre);
 }
 
-Patcher::Patcher(std::span<const u8> text) : c(m_patch_instructions), c_pre(m_patch_instructions_pre) {
+Patcher::Patcher(std::span<const u8> text, bool has_module_header)
+    : c(m_patch_instructions), c_pre(m_patch_instructions_pre) {
     modules.emplace_back();
     curr_patch = &modules.back();
     const auto words = std::span<const u32>{reinterpret_cast<const u32*>(text.data()), text.size() / sizeof(u32)};
-    for (u32 i = ModuleCodeIndex; i < static_cast<u32>(words.size()); ++i) {
+    const u32 first_word = has_module_header ? ModuleCodeIndex : 0;
+    for (u32 i = first_word; i < static_cast<u32>(words.size()); ++i) {
         const uintptr_t offset = i * sizeof(u32);
         if (auto mrs = MRS{words[i]}; mrs.Verify() && mrs.GetRt() != 31 && (mrs.GetSystemReg() == TpidrEl0 || mrs.GetSystemReg() == TpidrroEl0)) {
             BranchToPatch(offset);
@@ -222,6 +231,102 @@ std::span<const u32> Patcher::RelocateRuntimeTls(
         rc.B(offset);
     }
     return m_patch_instructions;
+}
+
+Result PatchRuntimeTls(Kernel::KernelCore& kernel, Kernel::KProcess& process, u64 address, u64 size,
+                       u64 module_size) {
+    auto& memory = process.GetMemory();
+    std::vector<u8> text(size);
+    R_UNLESS(memory.ReadBlock(address, text.data(), text.size()),
+             Kernel::ResultInvalidCurrentMemory);
+    Patcher patch{text, module_size != 0};
+    const size_t patch_size = patch.GetSectionSize();
+    R_SUCCEED_IF(patch_size == 0);
+
+    constexpr auto permission = Kernel::Svc::MemoryPermission::ReadExecute;
+    auto* patch_memory = Kernel::KSharedMemory::Create(kernel);
+    R_UNLESS(patch_memory != nullptr, Kernel::ResultOutOfResource);
+    SCOPE_EXIT {
+        patch_memory->Close(kernel);
+    };
+    R_TRY(patch_memory->Initialize(kernel, kernel.System().DeviceMemory(), &process, permission,
+                                   permission, patch_size));
+    Kernel::KSharedMemory::Register(kernel, patch_memory);
+
+    std::vector<InstructionPatch> tls_patches;
+    std::span<const u32> instructions;
+    u64 patch_address = 0;
+    const auto try_map = [&](u64 candidate) {
+        instructions = patch.RelocateRuntimeTls(
+            static_cast<s64>(candidate) - static_cast<s64>(address), tls_patches);
+        if (instructions.empty() ||
+            R_FAILED(patch_memory->Map(process, candidate, patch_size, permission))) {
+            return false;
+        }
+        patch_address = candidate;
+        return true;
+    };
+
+    if (module_size != 0) {
+        const std::array<s64, 2> offsets{
+            static_cast<s64>(module_size + Kernel::PageSize),
+            -static_cast<s64>(patch_size + Kernel::PageSize),
+        };
+        for (const s64 offset : offsets) {
+            if (try_map(static_cast<u64>(static_cast<s64>(address) + offset))) {
+                break;
+            }
+        }
+    } else {
+        auto& page_table = process.GetPageTable();
+        R_UNLESS(patch_size < MaxRelativeBranch, Kernel::ResultOutOfAddressSpace);
+        const u64 region_start = GetInteger(page_table.GetAliasCodeRegionStart());
+        const u64 region_end = region_start + page_table.GetAliasCodeRegionSize();
+        const u64 window_start =
+            std::max(region_start,
+                     address + size > MaxRelativeBranch ? address + size - MaxRelativeBranch : 0);
+        const u64 window_end = std::min(region_end, address + MaxRelativeBranch - patch_size);
+        const u64 guard_size = page_table.GetNumGuardPages() * Kernel::PageSize;
+        const std::array<std::pair<u64, u64>, 2> search_ranges{{
+            {address + size, window_end},
+            {window_start, std::min(address, window_end)},
+        }};
+        for (auto [cursor, end] : search_ranges) {
+            while (cursor < end) {
+                Kernel::KMemoryInfo info;
+                Kernel::Svc::PageInfo page_info;
+                R_TRY(page_table.QueryInfo(&info, &page_info, cursor));
+                const u64 free_end = std::min<u64>(end, info.GetEndAddress());
+                const u64 candidate = std::max<u64>(cursor, info.GetAddress() + guard_size);
+                if (info.GetState() == Kernel::KMemoryState::Free &&
+                    candidate + patch_size + guard_size <= free_end && try_map(candidate)) {
+                    break;
+                }
+                cursor = free_end;
+            }
+            if (patch_address != 0) {
+                break;
+            }
+        }
+    }
+    R_UNLESS(patch_address != 0, Kernel::ResultOutOfAddressSpace);
+
+    const Result add_result =
+        process.AddSharedMemory(kernel, patch_memory, patch_address, patch_size);
+    if (R_FAILED(add_result)) {
+        R_ASSERT(patch_memory->Unmap(process, patch_address, patch_size));
+    }
+    R_TRY(add_result);
+    std::memcpy(patch_memory->GetPointer(), instructions.data(), instructions.size_bytes());
+    auto* patch_start = reinterpret_cast<char*>(patch_address);
+    __builtin___clear_cache(patch_start, patch_start + instructions.size_bytes());
+    for (const auto& instruction : tls_patches) {
+        const u64 target = address + instruction.offset;
+        memory.Write32(target, instruction.replacement);
+        auto* target_ptr = reinterpret_cast<char*>(target);
+        __builtin___clear_cache(target_ptr, target_ptr + sizeof(u32));
+    }
+    R_SUCCEED();
 }
 
 bool Patcher::RelocateAndCopy(Common::ProcessAddress load_base, const Kernel::CodeSet::Segment& code, std::vector<u8>& program_image, EntryTrampolines* out_trampolines) {

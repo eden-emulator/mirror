@@ -8,6 +8,11 @@
 #include "core/hle/kernel/k_process.h"
 #include "core/hle/kernel/svc.h"
 
+#ifdef HAS_NCE
+#include "common/settings.h"
+#include "core/arm/nce/patcher.h"
+#endif
+
 namespace Kernel::Svc {
 namespace {
 
@@ -55,8 +60,30 @@ Result SetProcessMemoryPermission(Core::System& system, Handle process_handle, u
     auto& page_table = process->GetPageTable();
     R_UNLESS(page_table.Contains(address, size), ResultInvalidCurrentMemory);
 
+#ifdef HAS_NCE
+    const bool patch_tls = perm == MemoryPermission::ReadExecute && process->IsApplication() &&
+                           Settings::IsNceEnabled();
+    KMemoryInfo previous_info;
+    PageInfo page_info;
+    if (patch_tls) {
+        R_TRY(page_table.QueryInfo(&previous_info, &page_info, address));
+    }
+#endif
+
     // Set the memory permission.
-    R_RETURN(page_table.SetProcessMemoryPermission(address, size, perm));
+    R_TRY(page_table.SetProcessMemoryPermission(address, size, perm));
+
+#ifdef HAS_NCE
+    if (patch_tls) {
+        ON_RESULT_FAILURE {
+            R_ASSERT(page_table.SetProcessMemoryPermission(
+                address, size, previous_info.GetSvcMemoryInfo().permission));
+        };
+
+        R_TRY(Core::NCE::PatchRuntimeTls(system.Kernel(), *process, address, size));
+    }
+#endif
+    R_SUCCEED();
 }
 
 Result MapProcessMemory(Core::System& system, u64 dst_address, Handle process_handle,

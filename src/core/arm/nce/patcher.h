@@ -11,6 +11,7 @@
 
 #include "common/logging.h"
 #include "common/common_types.h"
+#include "common/result.h"
 #include "common/settings.h"
 #include "core/hle/kernel/code_set.h"
 #include "core/hle/kernel/k_typed_address.h"
@@ -34,7 +35,16 @@ struct std::hash<PatchCacheKey> {
     }
 };
 
+namespace Kernel {
+class KernelCore;
+class KProcess;
+} // namespace Kernel
+
 namespace Core::NCE {
+
+// A nonzero module size preserves the module header and adjacent patch placement.
+Result PatchRuntimeTls(Kernel::KernelCore& kernel, Kernel::KProcess& process, u64 address, u64 size,
+                       u64 module_size = 0);
 
 enum class PatchMode : u32 {
     None,
@@ -59,7 +69,7 @@ public:
         module_id = id;
     }
     explicit Patcher();
-    explicit Patcher(std::span<const u8> text);
+    explicit Patcher(std::span<const u8> text, bool has_module_header = true);
     ~Patcher();
     bool PatchText(std::span<const u8> program_image, const Kernel::CodeSet::Segment& code);
     bool RelocateAndCopy(Common::ProcessAddress load_base, const Kernel::CodeSet::Segment& code, std::vector<u8>& program_image, EntryTrampolines* out_trampolines);
