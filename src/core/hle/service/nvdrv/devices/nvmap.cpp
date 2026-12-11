@@ -134,11 +134,37 @@ NvResult nvmap::IocAlloc(IocAllocParams& params, DeviceFD fd) {
     }
     bool is_out_io{};
     auto process = container.GetSession(sessions[fd])->process;
-    ASSERT(process->GetPageTable()
-               .LockForMapDeviceAddressSpace(&is_out_io, handle_description->address,
-                                             handle_description->size,
-                                             Kernel::KMemoryPermission::None, true, false)
-               .IsSuccess());
+    // Pools can overlap memory made uncached by an earlier nvmap allocation.
+    const auto lock_result = process->GetPageTable().LockForMapDeviceAddressSpace(
+        &is_out_io, handle_description->address, handle_description->size,
+        Kernel::KMemoryPermission::None, true, false, true);
+    if (lock_result.IsError()) {
+        const u64 end = handle_description->address + handle_description->size;
+        for (u64 cursor = handle_description->address; cursor < end;) {
+            Kernel::KMemoryInfo info{};
+            Kernel::Svc::PageInfo page_info{};
+            const auto query_result = process->GetPageTable().QueryInfo(&info, &page_info, cursor);
+            if (query_result.IsError()) {
+                LOG_ERROR(Service_NVDRV, "nvmap handle={} query {:#x} failed: {:#x}",
+                          handle_description->id, cursor, query_result.raw);
+                break;
+            }
+            LOG_ERROR(Service_NVDRV,
+                      "nvmap handle={} block={:#x}+{:#x} state={:#x} perm={:#x} attr={:#x} "
+                      "ipc_locks={} device_uses={}",
+                      handle_description->id, info.GetAddress(), info.GetSize(),
+                      static_cast<u32>(info.m_state), static_cast<u32>(info.m_permission),
+                      static_cast<u32>(info.m_attribute), info.m_ipc_lock_count,
+                      info.m_device_use_count);
+            if (info.GetEndAddress() <= cursor) {
+                break;
+            }
+            cursor = info.GetEndAddress();
+        }
+    }
+    ASSERT_MSG(lock_result.IsSuccess(),
+               "nvmap handle={} address={:#x} size={:#x} lock result={:#x}", handle_description->id,
+               handle_description->address, handle_description->size, lock_result.raw);
     return result;
 }
 

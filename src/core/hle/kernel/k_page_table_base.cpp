@@ -3485,7 +3485,8 @@ Result KPageTableBase::WriteDebugIoMemory(KProcessAddress dst_address, KProcessA
 
 Result KPageTableBase::LockForMapDeviceAddressSpace(bool* out_is_io, KProcessAddress address,
                                                     size_t size, KMemoryPermission perm,
-                                                    bool is_aligned, bool check_heap) {
+                                                    bool is_aligned, bool check_heap,
+                                                    bool ignore_uncached) {
     // Lightly validate the range before doing anything else.
     const size_t num_pages = size / PageSize;
     R_UNLESS(this->Contains(address, size), ResultInvalidCurrentMemory);
@@ -3497,13 +3498,16 @@ Result KPageTableBase::LockForMapDeviceAddressSpace(bool* out_is_io, KProcessAdd
     const KMemoryState test_state =
         (is_aligned ? KMemoryState::FlagCanAlignedDeviceMap : KMemoryState::FlagCanDeviceMap) |
         (check_heap ? KMemoryState::FlagReferenceCounted : KMemoryState::None);
+    const KMemoryAttribute ignore_attr =
+        KMemoryAttribute::DeviceShared |
+        (ignore_uncached ? KMemoryAttribute::Uncached : KMemoryAttribute::None);
     size_t num_allocator_blocks;
     KMemoryState old_state;
     R_TRY(this->CheckMemoryState(std::addressof(old_state), nullptr, nullptr,
                                  std::addressof(num_allocator_blocks), address, size, test_state,
                                  test_state, perm, perm,
                                  KMemoryAttribute::IpcLocked | KMemoryAttribute::Locked,
-                                 KMemoryAttribute::None, KMemoryAttribute::DeviceShared));
+                                 KMemoryAttribute::None, ignore_attr));
 
     // Create an update allocator.
     Result allocator_result;

@@ -579,7 +579,8 @@ public:
                               KMemoryState state);
 
     Result LockForMapDeviceAddressSpace(bool* out_is_io, KProcessAddress address, size_t size,
-                                        KMemoryPermission perm, bool is_aligned, bool check_heap);
+                                        KMemoryPermission perm, bool is_aligned, bool check_heap,
+                                        bool ignore_uncached = false);
     Result LockForUnmapDeviceAddressSpace(KProcessAddress address, size_t size, bool check_heap);
 
     Result UnlockForDeviceAddressSpace(KProcessAddress address, size_t size);

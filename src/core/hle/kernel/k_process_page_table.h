@@ -194,9 +194,10 @@ public:
     }
 
     Result LockForMapDeviceAddressSpace(bool* out_is_io, KProcessAddress address, size_t size,
-                                        KMemoryPermission perm, bool is_aligned, bool check_heap) {
-        R_RETURN(m_page_table.LockForMapDeviceAddressSpace(out_is_io, address, size, perm,
-                                                           is_aligned, check_heap));
+                                        KMemoryPermission perm, bool is_aligned, bool check_heap,
+                                        bool ignore_uncached = false) {
+        R_RETURN(m_page_table.LockForMapDeviceAddressSpace(
+            out_is_io, address, size, perm, is_aligned, check_heap, ignore_uncached));
     }
 
     Result LockForUnmapDeviceAddressSpace(KProcessAddress address, size_t size, bool check_heap) {
