@@ -4,6 +4,7 @@
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
 #include <cstring>
 #include <fstream>
 #include <optional>
@@ -199,9 +200,9 @@ void HLE_MultiLayerClear::Execute(VideoCore::Host& system, Engines::Maxwell3D& m
 }
 void HLE_MultiDrawIndexedIndirectCount::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
     const auto topology = Maxwell3D::Regs::PrimitiveTopology(parameters[2]);
-    if (IsTopologySafe(topology)) {
-        const u32 start_indirect = parameters[0];
-        const u32 end_indirect = parameters[1];
+    const u32 start_indirect = parameters[0];
+    const u32 end_indirect = parameters[1];
+    if (IsTopologySafe(topology) && start_indirect == 0) {
         if (start_indirect >= end_indirect) {
             // Nothing to do.
             return;
@@ -241,7 +242,7 @@ void HLE_MultiDrawIndexedIndirectCount::Fallback(VideoCore::Host& system, Engine
         maxwell3d.engine_state = Maxwell3D::EngineHint::None;
         maxwell3d.replace_table.clear();
     };
-    maxwell3d.RefreshParameters();
+    maxwell3d.RefreshParameters(0, 5);
     const u32 start_indirect = parameters[0];
     const u32 end_indirect = parameters[1];
     if (start_indirect >= end_indirect) {
@@ -250,13 +251,20 @@ void HLE_MultiDrawIndexedIndirectCount::Fallback(VideoCore::Host& system, Engine
     }
     const auto topology = Maxwell3D::Regs::PrimitiveTopology(parameters[2]);
     const u32 padding = parameters[3];
-    const std::size_t max_draws = parameters[4];
+    const u32 draw_count = parameters[4];
     const u32 indirect_words = 5 + padding;
-    const std::size_t first_draw = start_indirect;
-    const std::size_t effective_draws = end_indirect - start_indirect;
-    const std::size_t last_draw = start_indirect + (std::min)(effective_draws, max_draws);
-    for (std::size_t index = first_draw; index < last_draw; index++) {
-        const std::size_t base = index * indirect_words + 5;
+    const u32 last_draw = (std::min)(end_indirect, draw_count);
+    const u64 active_words = start_indirect < last_draw ? u64{last_draw - start_indirect - 1} * (5ULL + padding) + 5 : 0;
+    if (active_words != 0 && active_words <= parameters.size() - 5) {
+        maxwell3d.RefreshParameters(5, static_cast<size_t>(active_words));
+    } else if (active_words != 0) {
+        maxwell3d.RefreshParameters();
+    }
+    for (u32 index = start_indirect; index < last_draw; index++) {
+        const std::size_t base = std::size_t(index - start_indirect) * indirect_words + 5;
+        if (base + 4 >= parameters.size()) {
+            break;
+        }
         const u32 base_vertex = parameters[base + 3];
         const u32 base_instance = parameters[base + 4];
         maxwell3d.regs.vertex_id_base = base_vertex;
@@ -264,7 +272,7 @@ void HLE_MultiDrawIndexedIndirectCount::Fallback(VideoCore::Host& system, Engine
         maxwell3d.SetHLEReplacementAttributeType(0, 0x640, Maxwell3D::HLEReplacementAttributeType::BaseVertex);
         maxwell3d.SetHLEReplacementAttributeType(0, 0x644, Maxwell3D::HLEReplacementAttributeType::BaseInstance);
         maxwell3d.CallMethod(system, 0x8e3, 0x648, true);
-        maxwell3d.CallMethod(system, 0x8e4, u32(index), true);
+        maxwell3d.CallMethod(system, 0x8e4, index, true);
         maxwell3d.dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
         maxwell3d.draw_manager.DrawIndex(maxwell3d, topology, parameters[base + 2], parameters[base], base_vertex, base_instance, parameters[base + 1]);
     }
