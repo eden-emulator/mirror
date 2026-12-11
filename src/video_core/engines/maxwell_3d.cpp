@@ -221,19 +221,31 @@ void Maxwell3D::ProcessMacro(VideoCore::Host& system, u32 method, const u32* bas
     }
 }
 
-void Maxwell3D::RefreshParametersImpl() {
+void Maxwell3D::RefreshParameters(size_t first, size_t count) {
+    if (!current_macro_dirty) {
+        return;
+    }
     if (!Settings::IsGPULevelHigh()) {
         return;
     }
+    ASSERT(first <= macro_params.size());
+    if (count == 0) {
+        return;
+    }
+    const size_t end = first + (std::min)(count, macro_params.size() - first);
     size_t current_index = 0;
-    for (auto& segment : macro_segments) {
-        if (segment.first == 0) {
-            current_index += segment.second;
-            continue;
+    for (const auto& [addr, segment_count] : macro_segments) {
+        const size_t read_first = (std::max)(first, current_index);
+        const size_t read_end = (std::min)(end, current_index + segment_count);
+        if (addr != 0 && read_first < read_end) {
+            memory_manager.ReadBlock(addr + (read_first - current_index) * sizeof(u32),
+                                     macro_params.data() + read_first,
+                                     (read_end - read_first) * sizeof(u32));
         }
-        memory_manager.ReadBlock(segment.first, &macro_params[current_index],
-                                 sizeof(u32) * segment.second);
-        current_index += segment.second;
+        current_index += segment_count;
+        if (current_index >= end) {
+            break;
+        }
     }
 }
 
