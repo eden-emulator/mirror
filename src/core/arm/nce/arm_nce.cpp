@@ -19,6 +19,7 @@
 #include "core/hle/kernel/k_process.h"
 
 #include <signal.h>
+#include <sys/prctl.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 
@@ -35,6 +36,23 @@ using NativeExecutionParameters = Kernel::KThread::NativeExecutionParameters;
 static_assert(offsetof(NativeExecutionParameters, native_context) == TpidrEl0NativeContext);
 static_assert(offsetof(NativeExecutionParameters, lock) == TpidrEl0Lock);
 static_assert(offsetof(NativeExecutionParameters, magic) == TpidrEl0TlsMagic);
+
+constexpr u64 InstructionPacKeys = PR_PAC_APIAKEY | PR_PAC_APIBKEY;
+
+[[gnu::always_inline]] inline s64 SetInstructionPacKeys(u64 keys) {
+    register u64 arg0 asm("x0") = PR_PAC_SET_ENABLED_KEYS;
+    register u64 arg1 asm("x1") = InstructionPacKeys;
+    register u64 arg2 asm("x2") = keys & InstructionPacKeys;
+    register u64 arg3 asm("x3") = 0;
+    register u64 arg4 asm("x4") = 0;
+    register u64 syscall_number asm("x8") = SYS_prctl;
+    // A libc wrapper could authenticate its own return after the keys have changed.
+    asm volatile("svc #0"
+                 : "+r"(arg0)
+                 : "r"(arg1), "r"(arg2), "r"(arg3), "r"(arg4), "r"(syscall_number)
+                 : "memory", "cc");
+    return static_cast<s64>(arg0);
+}
 
 fpsimd_context* GetFloatingPointState(mcontext_t& host_ctx) {
     _aarch64_ctx* header = reinterpret_cast<_aarch64_ctx*>(&host_ctx.__reserved);
@@ -262,10 +280,18 @@ HaltReason ArmNce::RunThread(Kernel::KThread* thread) {
     // TODO: finding and creating the post handler needs to be locked
     // to deal with dynamic loading of NROs.
     const auto& post_handlers = process->GetPostHandlers();
-    if (auto it = post_handlers.find(m_guest_ctx.pc); it != post_handlers.end()) {
+    const auto it = post_handlers.find(m_guest_ctx.pc);
+    // Switch 1 code expects PAC HINTs to be NOPs, including in generated code.
+    const int host_pac_keys = prctl(PR_PAC_GET_ENABLED_KEYS, 0UL, 0UL, 0UL, 0UL);
+    const bool restore_pac_keys = host_pac_keys > 0 && (host_pac_keys & InstructionPacKeys) != 0 &&
+                                  SetInstructionPacKeys(0) == 0;
+    if (it != post_handlers.end()) {
         hr = ReturnToRunCodeByTrampoline(thread_params, &m_guest_ctx, it->second);
     } else {
         hr = ReturnToRunCodeByExceptionLevelChange(m_thread_id, thread_params);  // Android: Use "process handle SIGUSR2 -n true -p true -s false" (and SIGURG) in LLDB when debugging
+    }
+    if (restore_pac_keys) {
+        SetInstructionPacKeys(static_cast<u64>(host_pac_keys));
     }
 
     // Critical section for thread cleanup.
