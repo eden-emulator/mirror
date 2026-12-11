@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
@@ -51,6 +51,8 @@ void TranslatorVisitor::BAR(u64 insn) {
         BitField<44, 1, u64> is_b_imm;
         BitField<8, 8, u64> imm_a;
         BitField<20, 12, u64> imm_b;
+        BitField<8, 8, IR::Reg> reg_a;
+        BitField<20, 8, IR::Reg> reg_b;
         BitField<42, 1, u64> neg_pred;
         BitField<39, 3, IR::Pred> pred;
     } const bar{insn};
@@ -75,16 +77,16 @@ void TranslatorVisitor::BAR(u64 insn) {
     if (mode != Mode::Sync) {
         throw NotImplementedException("BAR mode {}", mode);
     }
-    if (bar.is_a_imm == 0) {
+    if (bar.is_a_imm == 0 && bar.reg_a != IR::Reg::RZ) {
         throw NotImplementedException("Non-immediate input A");
     }
-    if (bar.imm_a != 0) {
+    if (bar.is_a_imm != 0 && bar.imm_a != 0) {
         throw NotImplementedException("Non-zero input A");
     }
-    if (bar.is_b_imm == 0) {
+    if (bar.is_b_imm == 0 && bar.reg_b != IR::Reg::RZ) {
         throw NotImplementedException("Non-immediate input B");
     }
-    if (bar.imm_b != 0) {
+    if (bar.is_b_imm != 0 && bar.imm_b != 0) {
         throw NotImplementedException("Non-zero input B");
     }
     if (bar.pred != IR::Pred::PT && bar.neg_pred != 0) {
