@@ -31,7 +31,7 @@ foreach(key ${args})
     echo("-- ${key}")
 
     if (ci)
-        set(ARTIFACT_NAME ${artifact})
+        set(ARTIFACT_NAME ${name})
         set(ARTIFACT_VERSION ${version})
         set(ARTIFACT_EXT ${extension})
         set(ARTIFACT_GIT_HOST ${git_host})

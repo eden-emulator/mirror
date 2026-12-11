@@ -209,7 +209,7 @@ Example:
     "package": "SDL2",
     "ci": true,
     "version": "2.32.10-a65111bd2d",
-    "artifact": "SDL2"
+    "name": "SDL2"
 },
 ```
 

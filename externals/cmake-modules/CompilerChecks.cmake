@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright 2026 crueter
 # SPDX-License-Identifier: MIT
 
-# Vendored from Jacinth:
+# Modified from Jacinth:
 # https://github.com/crueter/jacinth/blob/master/cmake/CompilerChecks.cmake
 
 set(ver ${CMAKE_CXX_COMPILER_VERSION})
@@ -54,4 +54,31 @@ endif()
 if (id MATCHES "MSVC" AND ver VERSION_LESS 19.50)
     message(FATAL_ERROR "Unsupported MSVC version ${ver}. Only 2026 and "
         "up (19.50+) are supported.")
+endif()
+
+# MinGW must use UCRT and POSIX threads
+if (MINGW)
+    include(CheckCSourceCompiles)
+    check_c_source_compiles("
+        #include <stdio.h>
+        #ifndef _UCRT
+        #error UCRT is not enabled
+        #endif
+        int main(void){return 0;}" MINGW_USES_UCRT)
+
+    if (NOT MINGW_USES_UCRT)
+        message(FATAL_ERROR "MSVCRT is no longer supported. Ensure your MinGW toolchain targets the UCRT.")
+    endif()
+
+    check_c_source_compiles("
+        #include <pthread.h>
+        #ifndef __WINPTHREADS_VERSION
+        #error not posix threads
+        #endif
+        int main(void){return 0;}" MINGW_USES_POSIX_THREADS)
+
+    if (NOT MINGW_USES_POSIX_THREADS)
+        message(FATAL_ERROR "WIN32 threads are not supported. Ensure your MinGW toolchain uses POSIX threads "
+            "(you may need to install winpthread or similar).")
+    endif()
 endif()

@@ -2,36 +2,6 @@
 
 General guide for cross compiling.
 
-## Debian ARM64
-
-A painless guide for cross compilation (or to test NCE) from a x86_64 system without polluting your main.
-
-```sh
-#!/bin/sh
-ISO_FILE="debian-13.0.0-arm64-netinst.iso"
-DISK_FILE="debian-13-arm64-ci.qcow2"
-which -- qemu-system-aarch64 || sudo pkg install qemu
-[ -f "$ISO_FILE" ] || wget https://cdimage.debian.org/debian-cd/current/arm64/iso-cd/$ISO_FILE
-[ -f "$DISK_FILE" ] || qemu-img create -f qcow2 "$DISK_FILE" 30G
-QEMU_FLAGS=(
-    -M virt
-    -m 2G
-    -cpu max
-    -bios /usr/local/share/qemu/edk2-aarch64-code.fd
-    -drive if=none,file=$ISO_FILE,format=raw,id=cdrom
-    -drive if=none,file=$DISK_FILE,id=hd0,format=qcow2
-    -device scsi-cd,drive=cdrom
-    -device virtio-blk-device,drive=hd0
-    -device virtio-gpu-pci
-    -device usb-ehci
-    -device usb-kbd
-    -device intel-hda
-    -device hda-output
-    -nic user,model=virtio-net-pci
-)
-qemu-system-aarch64 "${QEMU_FLAGS[@]}"
-```
-
 ## Gentoo
 
 Gentoo's cross-compilation setup is relatively easy, provided you're already familiar with portage. A [cross toolchain file](../CMakeModules/toolchains/GentooCross.cmake) is provided. Throughout this section, replace `aarch64` with whatever target architecture you desire.
@@ -118,7 +88,84 @@ You can compile Eden for Windows from a Linux host in one of two ways.
 
 ### MinGW
 
-This method is currently unsupported. Check back later.
+This compiles Eden in the same way that our native Windows MinGW builds are made.
+
+First off, you *must* have a host Qt installed. If you want localization, install Qt Tools as well. Take note of where it's located; usually this will be `/usr/lib/qt`, or `/usr/lib64/qt6`, or something along those lines.
+
+Next, you need to set up a MinGW toolchain that both targets the UCRT and has POSIX threads enabled. The way to do this depends on the distribution.
+
+<details>
+<summary>Arch Linux</summary>
+
+`sudo pacman -S mingw-w64`
+
+This is packaged with POSIX threads and UCRT already as the default.
+
+</details>
+
+<details>
+<summary>Fedora Linux</summary>
+
+`sudo dnf install ucrt64-gcc-c++ ucrt64-winpthreads`
+
+This is packaged with POSIX threads and UCRT. The target triple is `x86_64-w64-mingw32ucrt` instead of `x86_64-w64-mingw32`.
+
+</details>
+
+<details>
+<summary>Gentoo Linux</summary>
+
+POSIX threads and the UCRT are not enabled by default. You must bootstrap first, then enable UCRT, extra libraries, and POSIX threads, then re-emerge. Run as root:
+
+```sh
+crossdev --target x86_64-w64-mingw32
+
+# enable UCRT and winpthreads lib
+sed -i 's/-libraries/default-ucrt libraries/' /etc/portage/package.use/cross-x86_64-w64-mingw32
+
+# enable POSIX threads
+echo 'EXTRA_ECONF="--enable-threads=posix"' > /etc/portage/env/mingw-posix.conf
+echo 'cross-x86_64-w64-mingw32/gcc mingw-posix.conf' >> /etc/portage/package.env/cross-x86_64-w64-mingw32
+
+# rebuild runtime and GCC
+emerge --oneshot cross-x86_64-w64-mingw32/mingw64-runtime cross-x86_64-w64-mingw32/gcc
+```
+
+</details>
+
+After installing your toolchain, verify that it targets the UCRT and POSIX threads (replace `mingw32` with `mingw32ucrt` on Debian/Fedora):
+
+```sh
+# check UCRT
+$ echo '#include <stdio.h>
+#ifndef _UCRT
+#error UCRT is not enabled
+#endif' | x86_64-w64-mingw32-gcc -c -x c -o /dev/null - && echo "UCRT is enabled"
+UCRT is enabled
+
+# check POSIX threads
+$ x86_64-w64-mingw32-gcc -v 2>&1 | grep "Thread model"
+Thread model: posix
+```
+
+<!-- TODO: Gentoo aarch64 -->
+
+Finally, configure:
+
+```sh
+cmake -S . -B build/mingw --toolchain CMakeModules/toolchains/MinGWCross.cmake \
+    -GNinja -DQT_HOST_PATH=/usr/lib64/qt6 -DYUZU_USE_BUNDLED_QT=ON -DCMAKE_BUILD_TYPE=Release
+```
+
+- `QT_HOST_PATH` is the host installation of Qt 6 you noted earlier.
+- This can be a bit slow during incremental builds, so `-DUSE_CCACHE=ON` is recommended.
+- `-DYUZU_USE_BUNDLED_QT=ON` *can* be omitted in theory, but in practice, most distributions' MinGW builds are totally broken and not worth bothering with. You're best off just using all bundled dependencies to make your life easier.
+
+From there, build as normal:
+
+```sh
+cmake --build build/mingw
+```
 
 ### clang-cl (MSVC)
 

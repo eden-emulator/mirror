@@ -8,7 +8,7 @@
 # Credit to DraVee for his work on this
 
 option(USE_CCACHE "Use ccache for compilation" OFF)
-set(CCACHE_PATH "ccache" CACHE STRING "Path to ccache binary")
+set(CCACHE_PATH "sccache" CACHE STRING "Path to ccache binary")
 if(USE_CCACHE)
     find_program(CCACHE_BINARY ${CCACHE_PATH})
     if(CCACHE_BINARY)

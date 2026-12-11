@@ -64,7 +64,7 @@ if (DEFINED MIN_VERSION)
 endif()
 
 if (DEFINED ARTIFACT)
-    add(artifact ${ARTIFACT})
+    add(name ${ARTIFACT})
 endif()
 
 if (CI)

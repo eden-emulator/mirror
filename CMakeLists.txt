@@ -592,6 +592,11 @@ endif()
 if (ENABLE_QT)
     if (YUZU_USE_BUNDLED_QT)
         AddJsonPackage(NAME qt MODULE_PATH)
+
+        # allow cross comp targets to use this outside the sysroot
+        if (CMAKE_FIND_ROOT_PATH_MODE_PACKAGE STREQUAL "ONLY" AND Qt6_SOURCE_DIR)
+            list(PREPEND CMAKE_FIND_ROOT_PATH "${Qt6_SOURCE_DIR}")
+        endif()
     else()
         message(STATUS "Using system Qt")
         if (NOT Qt6_DIR)
@@ -649,35 +654,7 @@ if (ENABLE_QT)
     set_target_properties(Qt6::Platform PROPERTIES INTERFACE_COMPILE_FEATURES "")
 
     if (CMAKE_CROSSCOMPILING)
-        foreach(exe moc rcc uic)
-            if(TARGET Qt6::${exe})
-                message(STATUS "Target: ${exe}")
-                get_target_property(${exe}_path Qt6::${exe} IMPORTED_LOCATION)
-
-                set(libexec_path "${QT_HOST_PATH}/libexec/${exe}")
-                set(bin_path "${QT_HOST_PATH}/libexec/${exe}")
-
-                # set CMAKE_AUTO{MOC,RCC,UIC}_EXECUTABLE vars
-                string(TOUPPER "${exe}" upper_exe)
-
-                if (EXISTS "${libexec_path}")
-                    set_target_properties(Qt6::${exe} PROPERTIES IMPORTED_LOCATION "${libexec_path}")
-
-                    # cmake moment
-                    set(CMAKE_AUTO${upper_exe}_EXECUTABLE "${QT_HOST_PATH}/libexec/${exe}" CACHE STRING "" FORCE)
-                elseif(EXISTS "${bin_path}")
-                    set_target_properties(Qt6::${exe} PROPERTIES IMPORTED_LOCATION "${bin_path}")
-
-                    # cmake moment
-                    set(CMAKE_AUTO${upper_exe}_EXECUTABLE "${QT_HOST_PATH}/bin/${exe}" CACHE STRING "" FORCE)
-                else()
-                    # TODO: handle
-                endif()
-
-                get_target_property(${exe}_path Qt6::${exe} IMPORTED_LOCATION)
-                message(STATUS "  Path: ${${exe}_path}")
-            endif()
-        endforeach()
+        include(QtHostExecutables)
     endif()
 
     ## Qt Externals ##
