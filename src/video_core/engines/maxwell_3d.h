@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <bitset>
 #include <cmath>
@@ -3155,27 +3156,35 @@ public:
 
     DrawManager draw_manager;
 
-    GPUVAddr GetMacroAddress(size_t index) const {
+    GPUVAddr GetMacroAddress(size_t index, size_t count = 1) const {
         size_t base = 0;
-        for (const auto& [addr, count] : macro_segments) {
-            if (index < base + count) {
-                return addr + (index - base) * sizeof(u32);
+        GPUVAddr address = 0;
+        GPUVAddr expected_address = 0;
+        for (const auto& [addr, segment_count] : macro_segments) {
+            if (index < base + segment_count) {
+                if (addr == 0) {
+                    return 0;
+                }
+                const GPUVAddr segment_address = addr + (index - base) * sizeof(u32);
+                if (address == 0) {
+                    address = segment_address;
+                } else if (segment_address != expected_address) {
+                    return 0;
+                }
+                const size_t words = (std::min)(count, base + segment_count - index);
+                count -= words;
+                if (count == 0) {
+                    return address;
+                }
+                index += words;
+                expected_address = segment_address + words * sizeof(u32);
             }
-            base += count;
+            base += segment_count;
         }
         return 0;
     }
 
-    void RefreshParameters() {
-        if (!current_macro_dirty) {
-            return;
-        }
-        RefreshParametersImpl();
-    }
-
-    bool AnyParametersDirty() const {
-        return current_macro_dirty;
-    }
+    void RefreshParameters();
 
     u32 GetMaxCurrentVertices();
 
@@ -3204,7 +3213,7 @@ private:
 
     void ConsumeSinkImpl(VideoCore::Host& system) override;
 
-    void ProcessMethodCall(u32 method, u32 argument, u32 nonshadow_argument, bool is_last_call);
+    void ProcessMethodCall(u32 method, u32 argument, u32 nonshadow_argument);
 
     /// Retrieves information about a specific TIC entry from the TIC buffer.
     Texture::TICEntry GetTICEntry(u32 tic_index) const;
@@ -3244,7 +3253,6 @@ private:
     /// Handles writes to syncing register.
     void ProcessSyncPoint();
 
-    void RefreshParametersImpl();
 
     bool IsMethodExecutable(u32 method);
 
@@ -3268,7 +3276,6 @@ private:
     bool execute_on{true};
 
     std::vector<std::pair<GPUVAddr, size_t>> macro_segments;
-    bool current_macro_dirty{};
 };
 
 #define ASSERT_REG_POSITION(field_name, position)                                                  \

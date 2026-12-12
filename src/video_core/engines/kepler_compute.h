@@ -186,12 +186,6 @@ public:
         INSERT_PADDING_WORDS(0x10);
     } launch_description{};
 
-    struct {
-        u32 write_offset = 0;
-        u32 copy_size = 0;
-        std::vector<u8> inner_buffer;
-    } state{};
-
     static_assert(sizeof(Regs) == Regs::NUM_REGS * sizeof(u32),
                   "KeplerCompute Regs has wrong size");
 
@@ -209,6 +203,8 @@ public:
     }
 
 private:
+    void ProcessDataUpload(const u32* data, u32 num_words);
+
     void ProcessLaunch();
 
     void ConsumeSinkImpl(VideoCore::Host& system) override;
@@ -222,14 +218,12 @@ private:
     MemoryManager& memory_manager;
     VideoCore::RasterizerInterface* rasterizer = nullptr;
     Upload::State upload_state;
-    GPUVAddr upload_address;
-    bool upload_dirty{};
 
     struct UploadInfo {
-        GPUVAddr upload_address;
-        GPUVAddr exec_address;
-        u32 copy_size;
-        bool was_dirty;
+        GPUVAddr exec_address{};
+        GPUVAddr upload_address{};
+        size_t copy_size{};
+        bool was_dirty{};
     };
     std::vector<UploadInfo> uploads;
     std::optional<GPUVAddr> indirect_compute{};
@@ -259,5 +253,6 @@ ASSERT_LAUNCH_PARAM_POSITION(const_buffer_enable_mask, 0x14);
 ASSERT_LAUNCH_PARAM_POSITION(const_buffer_config, 0x1D);
 
 #undef ASSERT_REG_POSITION
+#undef ASSERT_LAUNCH_PARAM_POSITION
 
 } // namespace Tegra::Engines

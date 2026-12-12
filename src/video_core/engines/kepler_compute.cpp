@@ -4,6 +4,7 @@
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
 #include <bitset>
 #include "common/assert.h"
 #include "common/logging.h"
@@ -40,43 +41,23 @@ void KeplerCompute::ConsumeSinkImpl(VideoCore::Host& system) {
     method_sink.clear();
 }
 
-void KeplerCompute::CallMethod(VideoCore::Host& system, u32 method, u32 method_argument, bool is_last_call) {
+void KeplerCompute::CallMethod(VideoCore::Host& system, u32 method, u32 method_argument,
+                               [[maybe_unused]] bool is_last_call) {
     ASSERT_MSG(method < Regs::NUM_REGS, "Invalid KeplerCompute register, increase the size of the Regs structure");
 
     regs.reg_array[method] = method_argument;
 
     switch (method) {
     case KEPLER_COMPUTE_REG_INDEX(exec_upload): {
-        UploadInfo info{.upload_address = upload_address,
-                        .exec_address = upload_state.ExecTargetAddress(),
-                        .copy_size = upload_state.GetUploadSize(),
-                        .was_dirty = upload_dirty};
-        uploads.push_back(info);
         upload_state.ProcessExec(regs.exec_upload.linear != 0);
         break;
     }
     case KEPLER_COMPUTE_REG_INDEX(data_upload): {
-        upload_address = current_dma_segment;
-        upload_dirty = current_dirty;
-        current_dirty = false;
-        upload_state.ProcessData(method_argument, is_last_call);
+        ProcessDataUpload(&method_argument, 1);
         break;
     }
     case KEPLER_COMPUTE_REG_INDEX(launch): {
-        const GPUVAddr launch_desc_loc = regs.launch_desc_loc.Address();
-
-        for (auto& data : uploads) {
-            const GPUVAddr offset = data.exec_address - launch_desc_loc;
-            if (offset / sizeof(u32) == LAUNCH_REG_INDEX(grid_dim_x)) {
-                const bool source_dirty = memory_manager.IsMemoryDirty(data.upload_address, data.copy_size);
-                if (data.was_dirty || source_dirty) {
-                    indirect_compute = {data.upload_address};
-                }
-            }
-        }
-        uploads.clear();
         ProcessLaunch();
-        indirect_compute = std::nullopt;
         break;
     }
     default:
@@ -87,10 +68,7 @@ void KeplerCompute::CallMethod(VideoCore::Host& system, u32 method, u32 method_a
 void KeplerCompute::CallMultiMethod(VideoCore::Host& system, u32 method, const u32* base_start, u32 amount, u32 methods_pending) {
     switch (method) {
     case KEPLER_COMPUTE_REG_INDEX(data_upload):
-        upload_address = current_dma_segment;
-        upload_dirty = current_dirty;
-        current_dirty = false;
-        upload_state.ProcessData(base_start, amount);
+        ProcessDataUpload(base_start, amount);
         return;
     default:
         for (u32 i = 0; i < amount; i++) {
@@ -100,10 +78,48 @@ void KeplerCompute::CallMultiMethod(VideoCore::Host& system, u32 method, const u
     }
 }
 
+void KeplerCompute::ProcessDataUpload(const u32* data, u32 num_words) {
+    const size_t size =
+        (std::min)(size_t{num_words} * sizeof(u32), size_t{upload_state.GetRemainingSize()});
+    if (size == 0) {
+        return;
+    }
+    const GPUVAddr write_offset = upload_state.GetUploadSize() - upload_state.GetRemainingSize();
+    uploads.push_back(UploadInfo{
+        .exec_address = upload_state.ExecTargetAddress() + write_offset,
+        .upload_address = current_dma_segment,
+        .copy_size = size,
+        .was_dirty =
+            current_dma_segment != 0 && memory_manager.IsMemoryDirty(current_dma_segment, size),
+    });
+    upload_state.ProcessData(data, num_words);
+}
+
 void KeplerCompute::ProcessLaunch() {
+    indirect_compute = std::nullopt;
     const GPUVAddr launch_desc_loc = regs.launch_desc_loc.Address();
+    for (const auto& data : uploads) {
+        if (data.exec_address < launch_desc_loc) {
+            continue;
+        }
+        const GPUVAddr offset = data.exec_address - launch_desc_loc;
+        if (offset < sizeof(LaunchParams) && offset / sizeof(u32) == LAUNCH_REG_INDEX(grid_dim_x)) {
+            const bool source_dirty =
+                data.upload_address != 0 &&
+                memory_manager.IsMemoryDirty(data.upload_address, data.copy_size);
+            if (data.was_dirty || source_dirty) {
+                indirect_compute = data.upload_address;
+            }
+        }
+    }
+    uploads.clear();
     memory_manager.ReadBlockUnsafe(launch_desc_loc, &launch_description,
-                                   LaunchParams::NUM_LAUNCH_PARAMETERS * sizeof(u32));
+                                   sizeof(launch_description));
+    if (!indirect_compute &&
+        (launch_description.grid_dim_x == 0 || launch_description.grid_dim_y == 0 ||
+         launch_description.grid_dim_z == 0)) {
+        return;
+    }
     rasterizer->DispatchCompute();
 }
 

@@ -208,8 +208,6 @@ void Maxwell3D::ProcessMacro(VideoCore::Host& system, u32 method, const u32* bas
 
     macro_params.insert(macro_params.end(), base_start, base_start + amount);
     macro_segments.emplace_back(current_dma_segment, amount);
-    current_macro_dirty |= current_dirty;
-    current_dirty = false;
 
     // Call the macro when there are no more parameters in the command buffer
     if (is_last_call) {
@@ -217,11 +215,10 @@ void Maxwell3D::ProcessMacro(VideoCore::Host& system, u32 method, const u32* bas
         CallMacroMethod(system, executing_macro, macro_params);
         macro_params.clear();
         macro_segments.clear();
-        current_macro_dirty = false;
     }
 }
 
-void Maxwell3D::RefreshParametersImpl() {
+void Maxwell3D::RefreshParameters() {
     if (!Settings::IsGPULevelHigh()) {
         return;
     }
@@ -303,7 +300,7 @@ void Maxwell3D::ProcessDirtyRegisters(u32 method, u32 argument) {
         dirty.flags[table[method]] = true;
 }
 
-void Maxwell3D::ProcessMethodCall(u32 method, u32 argument, u32 nonshadow_argument, bool is_last_call) {
+void Maxwell3D::ProcessMethodCall(u32 method, u32 argument, u32 nonshadow_argument) {
     switch (method) {
     case MAXWELL3D_REG_INDEX(wait_for_idle):
         return rasterizer->WaitForIdle();
@@ -356,7 +353,7 @@ void Maxwell3D::ProcessMethodCall(u32 method, u32 argument, u32 nonshadow_argume
     case MAXWELL3D_REG_INDEX(launch_dma):
         return upload_state.ProcessExec(regs.launch_dma.memory_layout.Value() == Regs::LaunchDMA::Layout::Pitch);
     case MAXWELL3D_REG_INDEX(inline_data):
-        upload_state.ProcessData(argument, is_last_call);
+        upload_state.ProcessData(&argument, 1);
         return;
     case MAXWELL3D_REG_INDEX(fragment_barrier):
         return rasterizer->FragmentBarrier();
@@ -401,7 +398,7 @@ void Maxwell3D::CallMethod(VideoCore::Host& system, u32 method, u32 method_argum
     ASSERT(method < Regs::NUM_REGS && "Invalid Maxwell3D register, increase the size of the Regs structure");
     const u32 argument = ProcessShadowRam(method, method_argument);
     ProcessDirtyRegisters(method, argument);
-    ProcessMethodCall(method, argument, method_argument, is_last_call);
+    ProcessMethodCall(method, argument, method_argument);
 }
 
 void Maxwell3D::CallMultiMethod(VideoCore::Host& system, u32 method, const u32* base_start, u32 amount, u32 methods_pending) {
@@ -431,7 +428,6 @@ void Maxwell3D::CallMultiMethod(VideoCore::Host& system, u32 method, const u32* 
         ProcessCBMultiData(base_start, amount);
         break;
     case MAXWELL3D_REG_INDEX(inline_data): {
-        ASSERT(methods_pending == amount);
         upload_state.ProcessData(base_start, amount);
         return;
     }

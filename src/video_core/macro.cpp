@@ -67,7 +67,8 @@ bool IsTopologySafe(Maxwell3D::Regs::PrimitiveTopology topology) {
 
 void HLE_DrawArraysIndirect::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
     auto topology = static_cast<Maxwell3D::Regs::PrimitiveTopology>(parameters[0]);
-    if (!maxwell3d.AnyParametersDirty() || !IsTopologySafe(topology)) {
+    const GPUVAddr indirect_address = maxwell3d.GetMacroAddress(1, 4);
+    if (!IsTopologySafe(topology) || indirect_address == 0) {
         Fallback(system, maxwell3d, parameters);
         return;
     }
@@ -77,7 +78,7 @@ void HLE_DrawArraysIndirect::Execute(VideoCore::Host& system, Engines::Maxwell3D
     params.is_indexed = false;
     params.include_count = false;
     params.count_start_address = 0;
-    params.indirect_start_address = maxwell3d.GetMacroAddress(1);
+    params.indirect_start_address = indirect_address;
     params.buffer_size = 4 * sizeof(u32);
     params.max_draw_counts = 1;
     params.stride = 0;
@@ -126,7 +127,8 @@ void HLE_DrawArraysIndirect::Fallback(VideoCore::Host& system, Engines::Maxwell3
 
 void HLE_DrawIndexedIndirect::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
     auto topology = static_cast<Maxwell3D::Regs::PrimitiveTopology>(parameters[0]);
-    if (!maxwell3d.AnyParametersDirty() || !IsTopologySafe(topology)) {
+    const GPUVAddr indirect_address = maxwell3d.GetMacroAddress(1, 5);
+    if (!IsTopologySafe(topology) || indirect_address == 0) {
         Fallback(system, maxwell3d, parameters);
         return;
     }
@@ -148,7 +150,7 @@ void HLE_DrawIndexedIndirect::Execute(VideoCore::Host& system, Engines::Maxwell3
     params.is_indexed = true;
     params.include_count = false;
     params.count_start_address = 0;
-    params.indirect_start_address = maxwell3d.GetMacroAddress(1);
+    params.indirect_start_address = indirect_address;
     params.buffer_size = 5 * sizeof(u32);
     params.max_draw_counts = 1;
     params.stride = 0;

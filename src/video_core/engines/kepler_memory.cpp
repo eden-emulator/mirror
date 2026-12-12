@@ -35,7 +35,8 @@ void KeplerMemory::ConsumeSinkImpl(VideoCore::Host& system) {
     method_sink.clear();
 }
 
-void KeplerMemory::CallMethod(VideoCore::Host& system, u32 method, u32 method_argument, bool is_last_call) {
+void KeplerMemory::CallMethod(VideoCore::Host& system, u32 method, u32 method_argument,
+                              [[maybe_unused]] bool is_last_call) {
     ASSERT_MSG(method < Regs::NUM_REGS, "Invalid KeplerMemory register, increase the size of the Regs structure");
 
     regs.reg_array[method] = method_argument;
@@ -46,7 +47,7 @@ void KeplerMemory::CallMethod(VideoCore::Host& system, u32 method, u32 method_ar
         break;
     }
     case KEPLERMEMORY_REG_INDEX(data): {
-        upload_state.ProcessData(method_argument, is_last_call);
+        upload_state.ProcessData(&method_argument, 1);
         break;
     }
     }
