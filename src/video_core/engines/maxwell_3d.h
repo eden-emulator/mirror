@@ -3201,10 +3201,6 @@ public:
 
     void RefreshParameters(size_t first = 0, size_t count = (std::numeric_limits<size_t>::max)());
 
-    bool AnyParametersDirty() const {
-        return current_macro_dirty;
-    }
-
     u32 GetMaxCurrentVertices();
 
     size_t EstimateIndexBufferSize();
@@ -3232,7 +3228,7 @@ private:
 
     void ConsumeSinkImpl(VideoCore::Host& system) override;
 
-    void ProcessMethodCall(u32 method, u32 argument, u32 nonshadow_argument, bool is_last_call);
+    void ProcessMethodCall(u32 method, u32 argument, u32 nonshadow_argument);
 
     /// Retrieves information about a specific TIC entry from the TIC buffer.
     Texture::TICEntry GetTICEntry(u32 tic_index) const;
@@ -3294,7 +3290,6 @@ private:
     bool execute_on{true};
 
     std::vector<std::pair<GPUVAddr, size_t>> macro_segments;
-    bool current_macro_dirty{};
 
     static constexpr std::array<u32, 7> indirect_state_methods{0xD09, 0x35D, 0x35E, 0x586,
                                                                0x585, 0x8E3, 0x8E4};

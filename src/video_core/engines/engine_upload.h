@@ -68,7 +68,6 @@ public:
     ~State();
 
     void ProcessExec(bool is_linear_);
-    void ProcessData(u32 data, bool is_last_call);
     void ProcessData(const u32* data, size_t num_data);
 
     /// Binds a rasterizer to this engine.
@@ -80,6 +79,10 @@ public:
 
     u32 GetUploadSize() const {
         return copy_size;
+    }
+
+    u32 GetRemainingSize() const {
+        return copy_size - write_offset;
     }
 
 private:
