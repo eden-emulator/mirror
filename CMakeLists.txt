@@ -141,6 +141,9 @@ if (YUZU_STATIC_BUILD)
         set(YUZU_USE_BUNDLED_FFMPEG ON)
         set(YUZU_USE_BUNDLED_SDL3 ON)
         set(YUZU_USE_BUNDLED_OPENSSL ON)
+
+        # broken, idk why
+        set(lz4_FORCE_BUNDLED ON)
     elseif(APPLE)
         set(YUZU_USE_BUNDLED_FFMPEG ON)
         set(YUZU_USE_BUNDLED_SDL3 ON)
