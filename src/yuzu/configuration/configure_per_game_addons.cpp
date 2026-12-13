@@ -140,24 +140,33 @@ void ConfigurePerGameAddons::SetTitleId(u64 id) {
     this->title_id = id;
 }
 
-void ConfigurePerGameAddons::InstallMods(const QStringList& mods) {
+void ConfigurePerGameAddons::InstallMods(const QStringList& mods, const QStringList& names) {
+    ShowModInstallResult(CopyMods(mods, names));
+}
+
+QStringList ConfigurePerGameAddons::CopyMods(const QStringList& mods, const QStringList& names) {
     QStringList failed;
-    for (const auto& mod : mods) {
-        if (FrontendCommon::InstallMod(mod.toStdString(), title_id, true) ==
-            FrontendCommon::Failed) {
-            failed << QFileInfo(mod).baseName();
+    for (qsizetype i = 0; i < mods.size(); ++i) {
+        const QString name = names.value(i);
+        if (FrontendCommon::InstallMod(mods[i].toStdString(), title_id, true,
+                                       name.toStdString()) == FrontendCommon::Failed) {
+            failed << (name.isEmpty() ? QFileInfo(mods[i]).baseName() : name);
         }
     }
+    return failed;
+}
+
+void ConfigurePerGameAddons::ShowModInstallResult(const QStringList& failed) {
+    // Some mods may have installed even if others failed
+    item_model->removeRows(0, item_model->rowCount());
+    list_items.clear();
+    LoadConfiguration();
+
+    UISettings::values.is_game_list_reload_pending.exchange(true);
 
     if (failed.empty()) {
         QtCommon::Frontend::Information(tr("Mod Install Succeeded"),
                                         tr("Successfully installed all mods."));
-
-        item_model->removeRows(0, item_model->rowCount());
-        list_items.clear();
-        LoadConfiguration();
-
-        UISettings::values.is_game_list_reload_pending.exchange(true);
     } else {
         QtCommon::Frontend::Critical(
             tr("Mod Install Failed"),
@@ -189,18 +198,47 @@ void ConfigurePerGameAddons::InstallModFolder() {
 }
 
 void ConfigurePerGameAddons::InstallModZip() {
-    // TODO(crueter): use GetOpenFileName to allow select multiple ZIPs
-    const auto path = QtCommon::Frontend::GetOpenFileName(
+    const QStringList paths = QtCommon::Frontend::GetOpenFileNames(
         tr("Zipped Mod Location"),
         QStandardPaths::writableLocation(QStandardPaths::DownloadLocation),
         tr("Zipped Archives (*.zip)"));
-    if (path.isEmpty()) {
+    if (paths.isEmpty()) {
         return;
     }
 
-    const QString extracted = QtCommon::Mod::ExtractMod(path);
-    if (!extracted.isEmpty())
-        InstallModPath(extracted, QFileInfo(path).baseName());
+    const QStringList extracted = QtCommon::Mod::ExtractMods(paths);
+
+    if (paths.size() == 1) {
+        if (!extracted.first().isEmpty())
+            InstallModPath(extracted.first(), QFileInfo(paths.first()).baseName());
+        return;
+    }
+
+    // Collect the mods from every zip, so they can all be selected and named in one prompt
+    QStringList mods;
+    QStringList failed;
+    for (qsizetype i = 0; i < paths.size(); ++i) {
+        const QString name = QFileInfo(paths[i]).baseName();
+        QStringList found;
+        if (!extracted[i].isEmpty())
+            found = QtCommon::Mod::GetModFolders(extracted[i], name, false);
+
+        if (found.isEmpty())
+            failed << name;
+        mods << found;
+    }
+
+    if (mods.isEmpty()) {
+        ShowModInstallResult(failed);
+        return;
+    }
+
+    ModSelectDialog* dialog = new ModSelectDialog(mods, this);
+    connect(dialog, &ModSelectDialog::modsSelected, this,
+            [this, failed](const QStringList& selected, const QStringList& names) {
+                ShowModInstallResult(failed + CopyMods(selected, names));
+            });
+    dialog->show();
 }
 
 void ConfigurePerGameAddons::AddonDeleteRequested(QList<QModelIndex> selected) {

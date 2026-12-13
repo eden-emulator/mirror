@@ -9,7 +9,7 @@
 #include "qt_common/abstract/frontend.h"
 
 namespace QtCommon::Mod {
-QStringList GetModFolders(const QString& root, const QString& fallbackName) {
+QStringList GetModFolders(const QString& root, const QString& fallbackName, bool prompt_name) {
     namespace fs = std::filesystem;
 
     const auto std_root = root.toStdString();
@@ -35,17 +35,24 @@ QStringList GetModFolders(const QString& root, const QString& fallbackName) {
 
         QString default_name;
 
+        // A mod at the root of a zip would otherwise be named after the extraction directory
+        std::error_code root_ec;
+        const bool is_root = !paths.empty() && fs::equivalent(std_path, std_root, root_ec);
+
         // If this is an atmosphere-packed mod, the default name will end up as the game's title ID.
         // So in this case ignore it and use the zip name instead
-        if (!paths.empty() && std_path.string().find("atmosphere") == std::string::npos)
+        if (!paths.empty() && !is_root && std_path.string().find("atmosphere") == std::string::npos)
             default_name = QString::fromStdString(std_path.filename().string());
         else if (!fallbackName.isEmpty())
             default_name = fallbackName;
         else
             default_name = root.split(QLatin1Char('/')).last();
 
-        QString name = QtCommon::Frontend::GetTextInput(
-            tr("Mod Name"), tr("What should this mod be called?"), default_name);
+        QString name = default_name;
+        if (prompt_name) {
+            name = QtCommon::Frontend::GetTextInput(
+                tr("Mod Name"), tr("What should this mod be called?"), default_name);
+        }
 
         if (name.isEmpty())
             return {};
@@ -60,8 +67,9 @@ QStringList GetModFolders(const QString& root, const QString& fallbackName) {
                 tr("Cheat"),
             };
 
+            // Without the name prompt, the user wouldn't know which mod this is about
             int choice = QtCommon::Frontend::Choice(
-                tr("Mod Type"),
+                prompt_name ? tr("Mod Type") : tr("Mod Type: %1").arg(name),
                 tr("Could not detect mod type automatically. Please manually "
                    "specify the type of mod you downloaded.\n\nMost mods are RomFS mods, but "
                    "patches "
@@ -118,31 +126,40 @@ QStringList GetModFolders(const QString& root, const QString& fallbackName) {
 }
 
 // TODO(crueter): Make this a common extract_to_tmp func
-const QString ExtractMod(const QString& path) {
+QStringList ExtractMods(const QStringList& paths) {
     namespace fs = std::filesystem;
-    fs::path tmp{fs::temp_directory_path() / "eden" / "unzip_mod"};
+    const fs::path root{fs::temp_directory_path() / "eden" / "unzip_mod"};
     std::error_code ec;
-    fs::remove_all(tmp, ec);
-    if (!fs::create_directories(tmp, ec)) {
-        QtCommon::Frontend::Critical(tr("Mod Extract Failed"),
-                                    tr("Failed to create temporary directory %1")
-                                        .arg(QString::fromStdString(tmp.string())));
-        return QString();
+    fs::remove_all(root, ec);
+
+    QStringList extracted;
+    for (qsizetype i = 0; i < paths.size(); ++i) {
+        // GetModFolders may rename a mod at the root of the zip, so give it a parent of its own.
+        const fs::path tmp{root / std::to_string(i) / "mod"};
+        if (!fs::create_directories(tmp, ec)) {
+            QtCommon::Frontend::Critical(tr("Mod Extract Failed"),
+                                         tr("Failed to create temporary directory %1")
+                                             .arg(QString::fromStdString(tmp.string())));
+            extracted << QString();
+            continue;
+        }
+
+        QString qCacheDir = QString::fromStdString(tmp.string());
+
+        QFile zip{paths[i]};
+
+        // TODO(crueter): use QtCompress
+        QStringList result = JlCompress::extractDir(&zip, qCacheDir);
+        if (result.isEmpty()) {
+            QtCommon::Frontend::Critical(tr("Mod Extract Failed"),
+                                         tr("Zip file %1 is empty").arg(paths[i]));
+            qCacheDir.clear();
+        }
+
+        extracted << qCacheDir;
     }
 
-    QString qCacheDir = QString::fromStdString(tmp.string());
-
-    QFile zip{path};
-
-    // TODO(crueter): use QtCompress
-    QStringList result = JlCompress::extractDir(&zip, qCacheDir);
-    if (result.isEmpty()) {
-        QtCommon::Frontend::Critical(tr("Mod Extract Failed"),
-                                     tr("Zip file %1 is empty").arg(path));
-        return QString();
-    }
-
-    return qCacheDir;
+    return extracted;
 }
 
 } // namespace QtCommon::Mod
