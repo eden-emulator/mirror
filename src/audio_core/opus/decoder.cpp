@@ -4,13 +4,17 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <cstring>
+
 #include "audio_core/host.h"
 #include "audio_core/opus/decoder.h"
 #include "audio_core/opus/hardware_opus.h"
 #include "audio_core/opus/parameters.h"
-#include "common/alignment.h"
 #include "common/scope_exit.h"
-#include "common/swap.h"
+
+import common;
+import common.alignment;
+import common.endian;
 
 namespace AudioCore::OpusDecoder {
 using namespace Service::Audio;

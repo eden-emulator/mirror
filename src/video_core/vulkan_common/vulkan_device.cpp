@@ -11,20 +11,14 @@
 #include <fstream>
 #include <optional>
 #include <thread>
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 #include <utility>
 #include <vector>
+#include <cstring>
 
 #include <format>
 
 #include "common/assert.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
-#include "common/literals.h"
-#include <ranges>
-#include "common/settings.h"
-#include "common/settings_enums.h"
+
 #include "video_core/vulkan_common/nsight_aftermath_tracker.h"
 #include "video_core/vulkan_common/vma.h"
 #include "video_core/vulkan_common/vulkan_device.h"
@@ -35,6 +29,11 @@
 #include <adrenotools/bcenabler.h>
 #include <android/api-level.h>
 #endif
+
+import common.fs;
+import common.settings;
+import common.container;
+import common;
 
 namespace Vulkan {
 using namespace Common::Literals;

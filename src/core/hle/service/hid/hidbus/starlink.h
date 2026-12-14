@@ -6,8 +6,9 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "core/hle/service/hid/hidbus/hidbus_base.h"
+
+import common.types;
 
 namespace Core::HID {
 class EmulatedController;

@@ -15,16 +15,16 @@
 #include <vector>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "dynarmic/mcl/is_instance_of_template.hpp"
 #include <oaknut/oaknut.hpp>
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 
 #include "dynarmic/backend/arm64/stack_layout.h"
 #include "dynarmic/ir/cond.h"
 #include "dynarmic/ir/microinstruction.h"
 #include "dynarmic/ir/value.h"
+
+import common.types;
+import common.container;
 
 namespace Dynarmic::Backend::Arm64 {
 

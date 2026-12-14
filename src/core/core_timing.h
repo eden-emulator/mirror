@@ -17,9 +17,9 @@
 
 #include <boost/heap/fibonacci_heap.hpp>
 
-#include "common/common_types.h"
-#include "common/thread.h"
-#include "common/cpu_features.h"
+
+import common.thread;
+import common.types;
 
 namespace Core::Timing {
 

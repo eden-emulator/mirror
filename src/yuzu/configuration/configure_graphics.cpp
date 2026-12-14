@@ -28,9 +28,6 @@
 #include <qgridlayout.h>
 #include <vulkan/vulkan_core.h>
 
-#include "common/common_types.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
 #include "core/core.h"
 #include "qt_common/config/uisettings.h"
 #include "qt_common/util/vk.h"
@@ -43,6 +40,9 @@
 #ifdef HAS_RESHADE
 #include "yuzu/configuration/configure_post_processing.h"
 #endif
+
+import common.types;
+import common.settings;
 
 ConfigureGraphics::ConfigureGraphics(
     const Core::System& system_, std::vector<VkDeviceInfo::Record>& records_,

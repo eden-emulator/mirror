@@ -11,7 +11,6 @@
 
 #include "common/stb.h"
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/file_sys/control_metadata.h"
 #include "core/file_sys/patch_manager.h"
 #include "core/file_sys/vfs/vfs.h"
@@ -27,6 +26,8 @@
 #include "core/hle/service/ns/read_only_application_control_data_interface.h"
 #include "core/hle/service/set/settings_server.h"
 #include "core/hle/service/kernel_helpers.h"
+
+import common.settings;
 
 namespace Service::NS {
 

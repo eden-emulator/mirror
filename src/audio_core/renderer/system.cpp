@@ -6,6 +6,7 @@
 
 #include <chrono>
 #include <span>
+#include <cstring>
 
 #include "audio_core/adsp/apps/audio_renderer/audio_renderer.h"
 #include "audio_core/adsp/apps/audio_renderer/command_buffer.h"
@@ -32,8 +33,9 @@
 #include "audio_core/renderer/voice/voice_channel_resource.h"
 #include "audio_core/renderer/voice/voice_info.h"
 #include "audio_core/renderer/voice/voice_state.h"
-#include "common/alignment.h"
-#include "common/guest_memory_access.h"
+
+import common;
+import common.alignment;
 
 namespace AudioCore::Renderer {
 

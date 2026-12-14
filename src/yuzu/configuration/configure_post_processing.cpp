@@ -21,11 +21,12 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
-#include "common/settings.h"
 #include "video_core/post_processing/fx_chain.h"
 #include "video_core/post_processing/fx_effect.h"
 #include "video_core/post_processing/fx_preset.h"
 #include "yuzu/configuration/configure_post_processing.h"
+
+import common.settings;
 
 namespace {
 

@@ -6,9 +6,12 @@
 #include <string>
 #include <vector>
 
-#include <common/common_types.h>
+#include <jni.h>
+
 #include <network/network.h>
 #include <network/announce_multiplayer_session.h>
+
+import common.types;
 
 namespace Core {
     class System;

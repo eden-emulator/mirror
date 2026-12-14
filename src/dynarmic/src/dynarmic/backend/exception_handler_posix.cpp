@@ -17,14 +17,12 @@
 #include <optional>
 #include <shared_mutex>
 
-#include "common/container/unordered_map.h"
 #include <format>
 #include <print>
 #include <sys/mman.h>
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/common_types.h"
 #include "dynarmic/backend/exception_handler.h"
 #include "dynarmic/common/context.h"
 #if defined(ARCHITECTURE_x86_64)
@@ -39,6 +37,10 @@
 #else
 #    error "Invalid architecture"
 #endif
+
+import common.types;
+import common.container;
+import common.signal;
 
 namespace Dynarmic::Backend {
 

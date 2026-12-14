@@ -5,10 +5,11 @@
 
 #include <chrono>
 #include <thread>
+#include <cstring>
+#include <algorithm>
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/zstd_compression.h"
 #include "core/internal_network/network.h"
 #include "core/internal_network/network_interface.h"
 #include "core/internal_network/socket_proxy.h"
@@ -17,6 +18,9 @@
 #ifdef __unix__
 #include <sys/socket.h>
 #endif
+
+import common;
+import common.compression;
 
 namespace Network {
 

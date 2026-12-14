@@ -6,7 +6,6 @@
 
 #include <memory>
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "common/logging.h"
 #include "core/file_sys/common_funcs.h"
 #include "core/file_sys/content_archive.h"
@@ -17,6 +16,8 @@
 #include "core/hle/kernel/k_process.h"
 #include "core/hle/service/filesystem/filesystem.h"
 #include "core/loader/loader.h"
+
+import common.types;
 
 namespace FileSys {
 

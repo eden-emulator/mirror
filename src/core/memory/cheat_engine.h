@@ -9,10 +9,11 @@
 #include <array>
 #include <map>
 #include <vector>
-#include "common/common_types.h"
 #include "core/memory/cheat_parser.h"
 #include "core/memory/dmnt_cheat_types.h"
 #include "core/memory/dmnt_cheat_vm.h"
+
+import common.types;
 
 namespace Core {
 class System;

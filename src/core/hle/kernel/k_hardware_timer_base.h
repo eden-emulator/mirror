@@ -10,6 +10,8 @@
 #include "core/hle/kernel/k_thread.h"
 #include "core/hle/kernel/k_timer_task.h"
 
+import common.container;
+
 namespace Kernel {
 
 class KHardwareTimerBase {

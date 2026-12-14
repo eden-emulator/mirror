@@ -13,7 +13,6 @@
 #include <print>
 
 #include <catch2/catch_test_macros.hpp>
-#include "common/common_types.h"
 
 #include "dynarmic/tests/fuzz_util.h"
 #include "dynarmic/tests/rand_int.h"
@@ -33,6 +32,8 @@
 
 // Must be declared last for all necessary operator<< to be declared prior to this.
 #include <format>
+
+import common.types;
 
 using namespace Dynarmic;
 

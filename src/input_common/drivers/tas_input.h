@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -7,8 +10,9 @@
 #include <string>
 #include <vector>
 
-#include "common/common_types.h"
 #include "input_common/input_engine.h"
+
+import common.types;
 
 /*
 To play back TAS scripts on Yuzu, select the folder with scripts in the configuration menu below

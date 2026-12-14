@@ -6,13 +6,14 @@
  * SPDX-License-Identifier: 0BSD
  */
 
-#include "common/common_types.h"
 
 #include "dynarmic/backend/x64/abi.h"
 #include "dynarmic/backend/x64/block_of_code.h"
 #include "dynarmic/backend/x64/emit_x64.h"
 #include "dynarmic/common/crypto/aes.h"
 #include "dynarmic/ir/microinstruction.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 

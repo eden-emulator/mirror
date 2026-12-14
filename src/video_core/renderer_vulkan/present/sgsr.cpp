@@ -2,10 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
-
-#include "common/common_types.h"
-#include "common/div_ceil.h"
-#include "common/settings.h"
+#include <cstdint>
 
 //#include "video_core/sgsr.h"
 #include "video_core/host_shaders/sgsr1_shader_mobile_frag_spv.h"
@@ -16,6 +13,10 @@
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_shader_util.h"
 #include "video_core/vulkan_common/vulkan_device.h"
+
+import common.types;
+import common.settings;
+import common;
 
 namespace Vulkan {
 

@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace VideoCommon {
 

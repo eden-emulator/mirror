@@ -6,8 +6,9 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "core/hle/service/service.h"
+
+import common.types;
 
 namespace Service::PTM {
 

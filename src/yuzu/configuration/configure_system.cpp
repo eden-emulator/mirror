@@ -17,13 +17,14 @@
 #include <QMessageBox>
 #include <QSpinBox>
 
-#include "common/settings.h"
 #include "core/core.h"
 #include "qt_common/qt_compat.h"
 #include "ui_configure_system.h"
 #include "yuzu/configuration/configuration_shared.h"
 #include "yuzu/configuration/configure_system.h"
 #include "yuzu/configuration/shared_widget.h"
+
+import common.settings;
 
 constexpr std::array<u32, 7> LOCALE_BLOCKLIST{
     // pzzefezrpnkzeidfej

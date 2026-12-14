@@ -10,6 +10,8 @@
 #include "core/hle/kernel/k_shared_memory.h"
 #include "core/hle/kernel/svc.h"
 
+import common.alignment;
+
 namespace Kernel::Svc {
 namespace {
 

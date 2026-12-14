@@ -9,8 +9,7 @@
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/cpu_features.h"
+
 #include "core/hle/kernel/k_event.h"
 #include "core/hle/kernel/k_readable_event.h"
 #include "core/hle/kernel/kernel.h"
@@ -21,6 +20,9 @@
 #include "core/hle/service/nvnflinger/parcel.h"
 #include "core/hle/service/nvnflinger/ui/graphic_buffer.h"
 #include "core/hle/service/nvnflinger/window.h"
+
+import common.settings;
+import common;
 
 namespace Service::android {
 

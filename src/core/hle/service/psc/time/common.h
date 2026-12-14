@@ -11,13 +11,14 @@
 #include <type_traits>
 #include <format>
 
-#include "common/common_types.h"
-#include "common/intrusive_list.h"
-#include "common/uuid.h"
-#include "common/cpu_features.h"
 #include "core/hle/kernel/k_event.h"
 #include "core/hle/service/kernel_helpers.h"
 #include "core/hle/service/psc/time/errors.h"
+
+import common;
+import common.container;
+import common.uuid;
+import common.types;
 
 namespace Core {
 class System;

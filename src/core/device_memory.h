@@ -6,8 +6,11 @@
 
 #pragma once
 
-#include "common/host_memory.h"
-#include "common/typed_address.h"
+#include <cstdint>
+
+import common;
+import common.memory;
+import common.types;
 
 namespace Core {
 

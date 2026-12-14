@@ -11,7 +11,6 @@
 
 #include <boost/container/small_vector.hpp>
 
-#include "common/common_types.h"
 #include "shader_recompiler/backend/spirv/emit_spirv.h"
 #include "shader_recompiler/shader_info.h"
 #include "video_core/renderer_vulkan/vk_texture_cache.h"
@@ -19,6 +18,8 @@
 #include "video_core/surface.h"
 #include "video_core/texture_cache/types.h"
 #include "video_core/vulkan_common/vulkan_device.h"
+
+import common.types;
 
 namespace Vulkan {
 

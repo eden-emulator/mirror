@@ -9,10 +9,10 @@
 #include <utility>
 
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
 #include "core/core_timing.h"
 #include "core/hle/service/apm/apm_controller.h"
+
+import common.settings;
 
 namespace Service::APM {
 

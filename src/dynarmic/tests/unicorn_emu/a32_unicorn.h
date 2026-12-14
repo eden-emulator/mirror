@@ -19,9 +19,10 @@
 #    include <unicorn/unicorn.h>
 #endif
 
-#include "common/common_types.h"
 
 #include "dynarmic/tests/A32/testenv.h"
+
+import common.types;
 
 namespace Unicorn::A32 {
 static constexpr size_t num_gprs = 16;

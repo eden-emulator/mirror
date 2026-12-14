@@ -10,8 +10,6 @@
 #include <condition_variable>
 #include <mutex>
 
-#include "common/common_types.h"
-#include "common/thread_worker.h"
 #include "shader_recompiler/shader_info.h"
 #include "video_core/renderer_vulkan/pipeline_helper.h"
 #include "video_core/renderer_vulkan/vk_buffer_cache.h"
@@ -20,6 +18,9 @@
 #include "video_core/renderer_vulkan/vk_texture_cache.h"
 #include "video_core/renderer_vulkan/vk_update_descriptor.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common.thread;
+import common.types;
 
 namespace VideoCore {
 class ShaderNotify;

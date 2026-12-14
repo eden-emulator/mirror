@@ -11,9 +11,10 @@
 #include <tuple>
 
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
 
 #include "dynarmic/common/fp/fpcr.h"
+
+import common.types;
 
 namespace Dynarmic::FP {
 

@@ -22,6 +22,8 @@
 #include "core/hle/service/set/system_settings_server.h"
 #include "core/hle/service/sm/sm.h"
 
+import common.time;
+
 namespace Service::Glue::Time {
 
 StaticService::StaticService(Core::System& system_,

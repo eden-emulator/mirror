@@ -17,6 +17,8 @@
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/service.h"
 
+import common.container;
+
 namespace Core {
 class System;
 }

@@ -4,7 +4,6 @@
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/settings.h"
 #include "core/core_timing.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
@@ -12,6 +11,8 @@
 #include "core/hle/service/hid/resources/applet_resource.h"
 #include "core/hle/service/hid/resources/debug_pad/debug_pad.h"
 #include "core/hle/service/hid/resources/shared_memory_format.h"
+
+import common.settings;
 
 namespace Service::HID {
 

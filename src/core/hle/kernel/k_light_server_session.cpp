@@ -4,6 +4,8 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <format>
+
 #include "core/hle/kernel/k_light_server_session.h"
 #include "core/hle/kernel/k_light_session.h"
 #include "core/hle/kernel/k_thread.h"

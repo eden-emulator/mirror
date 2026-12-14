@@ -4,6 +4,7 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
 #include <cstring>
 #include <string_view>
 #include <vector>
@@ -11,7 +12,6 @@
 #include "common/assert.h"
 #include "common/logging.h"
 #include "common/scope_exit.h"
-#include "common/settings.h"
 #include "video_core/host1x/ffmpeg.h"
 #include "video_core/memory_manager.h"
 
@@ -23,6 +23,8 @@ extern "C" {
 
 #include <libavutil/hwcontext.h>
 }
+
+import common.settings;
 
 namespace FFmpeg {
 

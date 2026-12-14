@@ -11,10 +11,11 @@
 
 #include <memory>
 
-#include "common/common_types.h"
-#include "common/math_util.h"
-#include "common/nvnflinger/fence.h"
 #include "core/hle/service/nvnflinger/window.h"
+
+import common.types;
+import common;
+import common.nvnflinger;
 
 namespace Service::android {
 

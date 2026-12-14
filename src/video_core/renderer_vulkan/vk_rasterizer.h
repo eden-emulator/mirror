@@ -10,7 +10,6 @@
 
 #include <boost/container/static_vector.hpp>
 
-#include "common/common_types.h"
 #include "video_core/control/channel_state_cache.h"
 #include "video_core/engines/maxwell_dma.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
@@ -29,9 +28,8 @@
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
 
-namespace Core::Frontend {
-class EmuWindow;
-}
+import common.types;
+import common.frontend;
 
 namespace Tegra {
 

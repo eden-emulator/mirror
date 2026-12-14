@@ -21,6 +21,8 @@
 #include "hid_core/hid_types.h"
 #include "hid_core/hid_util.h"
 
+import common.time;
+
 namespace Service::NFC {
 
 DeviceManager::DeviceManager(Core::System& system_, KernelHelpers::ServiceContext& service_context_)

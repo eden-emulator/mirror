@@ -10,10 +10,10 @@
 #include <limits>
 #include <mutex>
 #include <optional>
-#include "common/container/unordered_map.h"
 #include <vector>
 
-#include "common/common_types.h"
+import common.types;
+import common.container;
 
 namespace Tegra {
 

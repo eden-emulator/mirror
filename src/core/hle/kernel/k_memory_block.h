@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
@@ -6,12 +6,15 @@
 
 #pragma once
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/intrusive_red_black_tree.h"
+
 #include "core/hle/kernel/k_typed_address.h"
 #include "core/hle/kernel/memory_types.h"
 #include "core/hle/kernel/svc_types.h"
+
+import common;
+import common.container;
+import common.alignment;
 
 namespace Kernel {
 

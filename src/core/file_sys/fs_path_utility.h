@@ -8,12 +8,13 @@
 
 #include "common/assert.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
 #include "common/scope_exit.h"
 #include "core/file_sys/fs_directory.h"
 #include "core/file_sys/fs_memory_management.h"
 #include "core/file_sys/fs_string_util.h"
 #include "common/result.h"
+
+import common.types;
 
 namespace FileSys {
 

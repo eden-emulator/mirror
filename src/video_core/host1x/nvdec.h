@@ -10,12 +10,13 @@
 #include <vector>
 #include <variant>
 
-#include "common/common_types.h"
 #include "video_core/cdma_pusher.h"
 #include "video_core/host1x/codecs/decoder.h"
 #include "video_core/host1x/codecs/h264.h"
 #include "video_core/host1x/codecs/vp8.h"
 #include "video_core/host1x/codecs/vp9.h"
+
+import common.types;
 
 namespace Tegra {
 

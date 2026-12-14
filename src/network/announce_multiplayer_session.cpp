@@ -4,12 +4,15 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <thread>
+#include <string>
 #include <chrono>
 #include <future>
 #include <utility>
 #include <vector>
+
 #include "announce_multiplayer_session.h"
-#include "common/announce_multiplayer_room.h"
+#include "network/announce_multiplayer_room.h"
 #include "common/assert.h"
 #include "network/network.h"
 

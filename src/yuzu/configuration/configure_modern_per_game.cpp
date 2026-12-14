@@ -5,10 +5,11 @@
 #include <QLabel>
 #include <QVBoxLayout>
 
-#include "common/settings.h"
 #include "core/core.h"
 #include "yuzu/configuration/configure_modern_per_game.h"
 #include "yuzu/configuration/shared_widget.h"
+
+import common.settings;
 
 ConfigureModernPerGame::ConfigureModernPerGame(
     Core::System& system_, std::shared_ptr<std::vector<ConfigurationShared::Tab*>> group,

@@ -1,9 +1,15 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: 2020 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <algorithm>
-#include "common/settings.h"
+#include <string>
+
 #include "input_common/helpers/touch_from_buttons.h"
+
+import common.settings;
 
 namespace InputCommon {
 

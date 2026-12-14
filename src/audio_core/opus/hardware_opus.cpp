@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstring>
 
 #include "audio_core/audio_core.h"
 #include "audio_core/host.h"

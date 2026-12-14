@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2019 yuzu Emulator Project
@@ -7,8 +7,10 @@
 #pragma once
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/slot_vector.h"
+
+import common.container;
+import common.types;
+import common;
 
 namespace VideoCommon {
 

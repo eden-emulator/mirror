@@ -10,7 +10,8 @@
 #include "audio_core/audio_core.h"
 #include "audio_core/host.h"
 #include "audio_core/renderer/system_manager.h"
-#include "common/thread.h"
+
+import common.thread;
 
 namespace AudioCore::Renderer {
 

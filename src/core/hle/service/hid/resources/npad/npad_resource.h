@@ -10,13 +10,14 @@
 #include <mutex>
 #include <span>
 
-#include "common/common_types.h"
 #include "common/result.h"
 #include "core/hle/service/kernel_helpers.h"
 #include "hid_core/hid_types.h"
 #include "core/hle/service/hid/resources/applet_resource.h"
 #include "core/hle/service/hid/resources/npad/npad_data.h"
 #include "core/hle/service/hid/resources/npad/npad_types.h"
+
+import common.types;
 
 namespace Core {
 class System;

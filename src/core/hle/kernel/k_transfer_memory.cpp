@@ -10,6 +10,8 @@
 #include "core/hle/kernel/k_transfer_memory.h"
 #include "core/hle/kernel/kernel.h"
 
+import common.alignment;
+
 namespace Kernel {
 
 KTransferMemory::KTransferMemory(KernelCore& kernel)

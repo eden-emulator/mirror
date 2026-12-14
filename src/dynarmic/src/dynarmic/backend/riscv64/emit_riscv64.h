@@ -11,7 +11,8 @@
 #include <vector>
 
 #include <biscuit/label.hpp>
-#include "common/common_types.h"
+
+import common.types;
 
 namespace biscuit {
 class Assembler;

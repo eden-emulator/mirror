@@ -11,8 +11,9 @@
 #include <memory>
 
 #include <format>
-#include "common/common_types.h"
 #include "core/memory/dmnt_cheat_types.h"
+
+import common.types;
 
 namespace Core::Memory {
 

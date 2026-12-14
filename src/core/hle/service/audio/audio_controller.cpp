@@ -4,16 +4,15 @@
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "audio_core/audio_core.h"
-#include "core/hle/service/audio/audio_controller.h"
-#include "core/hle/service/audio/audio_out_manager.h"
-#include "core/core.h"
-#include "core/hle/service/cmif_serialization.h"
-#include "core/hle/service/ipc_helpers.h"
-#include "core/hle/service/set/system_settings_server.h"
-#include "core/hle/service/sm/sm.h"
-#include "common/settings.h"
+#include <cmath>
 #include <algorithm>
+
+#include "core/hle/service/audio/audio_controller.h"
+#include "core/hle/kernel/k_event.h"
+#include "core/hle/service/cmif_serialization.h"
+#include "common/result.h"
+
+import common.settings;
 
 namespace Service::Audio {
 
@@ -86,8 +85,7 @@ IAudioController::IAudioController(Core::System& system_)
 
     RegisterHandlers(functions);
 
-    m_set_sys =
-        system.ServiceManager().GetService<Service::Set::ISystemSettingsServer>("set:sys", true);
+    InitializeSystemSettings();
     notification_event = service_context.CreateEvent("IAudioController:NotificationEvent");
 
     // Probably shouldn't do this in constructor?
@@ -106,17 +104,7 @@ IAudioController::IAudioController(Core::System& system_)
 
         if (!muted && active_idx < m_target_volumes.size()) {
             const float vol_f = static_cast<float>(m_target_volumes[active_idx]) / 15.0f;
-            try {
-                auto& sink = system.AudioCore().GetOutputSink();
-                sink.SetSystemVolume(vol_f);
-                sink.SetDeviceVolume(vol_f);
-            } catch (...) {
-                LOG_WARNING(Audio, "Failed to apply initial sink volume from settings");
-            }
-
-            if (auto audout_mgr = system.ServiceManager().GetService<Service::Audio::IAudioOutManager>("audout:u")) {
-                audout_mgr->SetAllAudioOutVolume(static_cast<float>(m_target_volumes[active_idx]) / 15.0f);
-            }
+            ApplyOutputVolume(vol_f, "Failed to apply initial sink volume from settings");
         }
     } catch (...) {
         // Catch if something fails, since this is constructor
@@ -143,21 +131,6 @@ Result IAudioController::GetTargetVolumeMax(Out<s32> out_target_max_volume) {
     // actual console to this value (as of 8.0.0).
     *out_target_max_volume = 15;
     R_SUCCEED();
-}
-
-Result IAudioController::GetAudioOutputMode(Out<Set::AudioOutputMode> out_output_mode,
-                                            Set::AudioOutputModeTarget target) {
-    const auto result = m_set_sys->GetAudioOutputMode(out_output_mode, target);
-
-    LOG_INFO(Service_SET, "called, target={}, output_mode={}", target, *out_output_mode);
-    R_RETURN(result);
-}
-
-Result IAudioController::SetAudioOutputMode(Set::AudioOutputModeTarget target,
-                                            Set::AudioOutputMode output_mode) {
-    LOG_INFO(Service_SET, "called, target={}, output_mode={}", target, output_mode);
-
-    R_RETURN(m_set_sys->SetAudioOutputMode(target, output_mode));
 }
 
 Result IAudioController::GetForceMutePolicy(Out<ForceMutePolicy> out_mute_policy) {
@@ -200,19 +173,6 @@ Result IAudioController::NotifyHeadphoneVolumeWarningDisplayedEvent() {
     R_SUCCEED();
 }
 
-Result IAudioController::SetSpeakerAutoMuteEnabled(bool is_speaker_auto_mute_enabled) {
-    LOG_INFO(Audio, "called, is_speaker_auto_mute_enabled={}", is_speaker_auto_mute_enabled);
-
-    R_RETURN(m_set_sys->SetSpeakerAutoMuteFlag(is_speaker_auto_mute_enabled));
-}
-
-Result IAudioController::IsSpeakerAutoMuteEnabled(Out<bool> out_is_speaker_auto_mute_enabled) {
-    const auto result = m_set_sys->GetSpeakerAutoMuteFlag(out_is_speaker_auto_mute_enabled);
-
-    LOG_INFO(Audio, "called, is_speaker_auto_mute_enabled={}", *out_is_speaker_auto_mute_enabled);
-    R_RETURN(result);
-}
-
 Result IAudioController::AcquireTargetNotification(
     OutCopyHandle<Kernel::KReadableEvent> out_notification_event) {
     LOG_WARNING(Service_AM, "(STUBBED) called");
@@ -235,7 +195,7 @@ Result IAudioController::GetTargetVolume(Out<s32> out_target_volume, Set::AudioO
     const auto idx = static_cast<size_t>(target);
     if (idx >= m_target_volumes.size()) {
         LOG_ERROR(Audio, "GetTargetVolume invalid target {}", idx);
-        R_THROW(ResultInvalidArgument);
+        R_THROW(Kernel::ResultInvalidArgument);
     }
 
     *out_target_volume = m_target_volumes[idx];
@@ -248,7 +208,7 @@ Result IAudioController::SetTargetVolume(Set::AudioOutputModeTarget target, s32 
     const auto idx = static_cast<size_t>(target);
     if (idx >= m_target_volumes.size()) {
         LOG_ERROR(Audio, "SetTargetVolume invalid target {}", idx);
-        R_THROW(ResultInvalidArgument);
+        R_THROW(Kernel::ResultInvalidArgument);
     }
 
     if (target_volume < 0) {
@@ -261,19 +221,7 @@ Result IAudioController::SetTargetVolume(Set::AudioOutputModeTarget target, s32 
 
     if (m_active_target == target && !m_target_muted[idx]) {
         const float vol = static_cast<float>(target_volume) / 15.0f;
-        // try catch this, as we don't know how it handles it when no output is set.
-        // we already have audio issues when no output is set, so catch.
-        try {
-            auto& sink = system.AudioCore().GetOutputSink();
-            sink.SetSystemVolume(vol);
-            sink.SetDeviceVolume(vol);
-        } catch (...) {
-            LOG_WARNING(Audio, "Failed to set sink system volume");
-        }
-
-        if (auto audout_mgr = system.ServiceManager().GetService<IAudioOutManager>("audout:u")) {
-            audout_mgr->SetAllAudioOutVolume(vol);
-        }
+        ApplyOutputVolume(vol, "Failed to set sink system volume");
     }
 
     if (m_active_target == target) {
@@ -290,7 +238,7 @@ Result IAudioController::IsTargetMute(Out<bool> out_is_target_muted, Set::AudioO
     const auto idx = static_cast<size_t>(target);
     if (idx >= m_target_muted.size()) {
         LOG_ERROR(Audio, "invalid target {}", idx);
-        R_THROW(ResultInvalidArgument);
+        R_THROW(Kernel::ResultInvalidArgument);
     }
 
     *out_is_target_muted = m_target_muted[idx];
@@ -303,35 +251,14 @@ Result IAudioController::SetTargetMute(bool is_muted, Set::AudioOutputModeTarget
     const auto idx = static_cast<size_t>(target);
     if (idx >= m_target_muted.size()) {
         LOG_ERROR(Audio, "invalid target {}", idx);
-        R_THROW(ResultInvalidArgument);
+        R_THROW(Kernel::ResultInvalidArgument);
     }
 
     m_target_muted[idx] = is_muted;
 
     if (m_active_target == target) {
-        try {
-            auto& sink = system.AudioCore().GetOutputSink();
-            if (is_muted) {
-                sink.SetSystemVolume(0.0f);
-                sink.SetDeviceVolume(0.0f);
-            } else {
-                const float vol = static_cast<float>(m_target_volumes[idx]) / 15.0f;
-                sink.SetSystemVolume(vol);
-                sink.SetDeviceVolume(vol);
-            }
-        } catch (...) {
-            LOG_WARNING(Audio, "Failed to set sink system volume on mute change");
-        }
-
-        // Also update any open audout sessions via the audout:u service.
-        if (auto audout_mgr = system.ServiceManager().GetService<IAudioOutManager>("audout:u")) {
-            if (is_muted) {
-                audout_mgr->SetAllAudioOutVolume(0.0f);
-            } else {
-                const float vol = static_cast<float>(m_target_volumes[idx]) / 15.0f;
-                audout_mgr->SetAllAudioOutVolume(vol);
-            }
-        }
+        const float vol = is_muted ? 0.0f : static_cast<float>(m_target_volumes[idx]) / 15.0f;
+        ApplyOutputVolume(vol, "Failed to set sink system volume on mute change");
     }
 
     Settings::values.audio_muted.SetValue(is_muted);

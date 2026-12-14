@@ -9,12 +9,13 @@
 #include <atomic>
 #include <boost/container/small_vector.hpp>
 
-#include "common/common_types.h"
 #include "core/hardware_properties.h"
 #include "core/hle/kernel/k_priority_queue.h"
 #include "core/hle/kernel/k_scheduler_lock.h"
 #include "core/hle/kernel/k_thread.h"
 #include "core/hle/kernel/svc_types.h"
+
+import common.types;
 
 namespace Kernel {
 

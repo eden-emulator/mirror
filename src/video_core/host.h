@@ -6,11 +6,9 @@
 #include <cstddef>
 #include <functional>
 
-#include "common/common_types.h"
-
-namespace Core::Memory {
-class GuestMemoryAccess;
-}
+import common.memory;
+import common.types;
+import common;
 
 namespace Tegra {
 class GPU;

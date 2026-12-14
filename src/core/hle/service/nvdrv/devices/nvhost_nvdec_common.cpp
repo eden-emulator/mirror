@@ -8,7 +8,6 @@
 #include <cstring>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "common/logging.h"
 #include "core/core.h"
 #include "core/hle/kernel/k_process.h"
@@ -20,6 +19,8 @@
 #include "video_core/host1x/host1x.h"
 #include "video_core/memory_manager.h"
 #include "video_core/renderer_base.h"
+
+import common.types;
 
 namespace Service::Nvidia::Devices {
 

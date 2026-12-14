@@ -12,12 +12,13 @@
 #include <format>
 
 #include "common/logging.h"
-#include "common/scm_rev.h"
 #include "video_core/renderer_vulkan/renderer_vulkan.h"
 #include "yuzu_cmd/emu_window/emu_window_sdl3_vk.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_properties.h>
+
+import common.scm;
 
 EmuWindow_SDL3_VK::EmuWindow_SDL3_VK(InputCommon::InputSubsystem* input_subsystem_,
                                      Core::System& system_, bool fullscreen)

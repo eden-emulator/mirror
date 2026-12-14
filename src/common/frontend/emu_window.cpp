@@ -4,8 +4,16 @@
 // SPDX-FileCopyrightText: 2014 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <mutex>
-#include "common/frontend/emu_window.h"
+#include <algorithm>
+
+module common.frontend;
+
+import common.types;
+
+import :window;
 
 namespace Core::Frontend {
 

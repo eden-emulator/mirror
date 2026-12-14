@@ -10,9 +10,10 @@
 
 #include <initializer_list>
 
-#include "common/common_types.h"
 #include "common/assert.h"
 #include <oaknut/oaknut.hpp>
+
+import common.types;
 
 
 namespace Dynarmic::Backend::Arm64 {

@@ -4,17 +4,21 @@
 // SPDX-FileCopyrightText: 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
+#include <cstdio>
+
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/thread.h"
 #include "core/hle/service/acc/profile_manager.h"
 #include "core/play_time_manager.h"
 
+#include <thread>
+#include <stop_token>
 #include <format>
 #include <algorithm>
+#include <filesystem>
+
+import common.thread;
+import common.fs;
+import common.settings;
 
 namespace PlayTime {
 

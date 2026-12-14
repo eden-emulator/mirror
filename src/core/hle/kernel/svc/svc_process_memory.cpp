@@ -8,6 +8,9 @@
 #include "core/hle/kernel/k_process.h"
 #include "core/hle/kernel/svc.h"
 
+import common.alignment;
+import common.memory;
+
 namespace Kernel::Svc {
 namespace {
 

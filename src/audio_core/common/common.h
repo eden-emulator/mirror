@@ -7,11 +7,14 @@
 #pragma once
 
 #include <numeric>
+#include <cstdint>
 #include <span>
+#include <limits>
 
 #include "common/assert.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
+
+import common.types;
 
 namespace AudioCore {
 using CpuAddr = std::uintptr_t;

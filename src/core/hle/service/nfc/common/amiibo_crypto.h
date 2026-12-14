@@ -8,6 +8,7 @@
 
 #include <array>
 #include <span>
+#include <vector>
 #include <openssl/err.h>
 
 #include "core/hle/service/nfp/nfp_types.h"

@@ -22,6 +22,8 @@
 #include "video_core/vulkan_common/vulkan_wrapper.h"
 #include "video_core/texture_cache/util.h"
 
+import common.container;
+
 namespace Vulkan {
 namespace {
 VkBufferCopy MakeBufferCopy(const VideoCommon::BufferCopy& copy) {

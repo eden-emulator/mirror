@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -5,10 +8,11 @@
 
 #include <string_view>
 
-#include "common/common_types.h"
-#include "common/math_util.h"
 #include "video_core/fsr.h"
 #include "video_core/renderer_opengl/gl_resource_manager.h"
+
+import common.types;
+import common;
 
 namespace OpenGL {
 

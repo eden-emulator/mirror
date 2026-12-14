@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+module;
+
 #include <optional>
 #include <utility>
+#include <chrono>
 
 #include <boost/algorithm/string/classification.hpp>
 #include <boost/algorithm/string/replace.hpp>
 #include <boost/algorithm/string/split.hpp>
-
-#include "common/scm_rev.h"
-#include "net.h"
 
 #include "common/logging.h"
 
@@ -19,11 +19,15 @@
 
 #ifdef _WIN32
 #include <filesystem>
-#include "common/fs/path_util.h"
+import common.fs;
 #endif
+
+import common.scm;
 
 import jacinth;
 import hydrocarbon;
+
+module common.net;
 
 namespace Common::Net {
 

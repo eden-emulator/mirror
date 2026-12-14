@@ -3,9 +3,12 @@
 
 #pragma once
 
+#include <filesystem>
 #include <QObject>
 #include <QStandardPaths>
-#include "common/fs/path_util.h"
+
+import common.fs;
+import common.types;
 
 namespace QtCommon::Game {
 

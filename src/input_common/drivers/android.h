@@ -7,9 +7,15 @@
 #pragma once
 
 #include <set>
-#include <common/threadsafe_queue.h>
+#include <stop_token>
+#include <thread>
+
 #include <jni.h>
 #include "input_common/input_engine.h"
+
+import common;
+import common.uuid;
+import common.thread;
 
 namespace InputCommon {
 

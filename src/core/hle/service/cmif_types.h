@@ -9,7 +9,7 @@
 #include <memory>
 #include <span>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Service {
 

@@ -4,7 +4,7 @@
 // SPDX-FileCopyrightText: 2014 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/scm_rev.h"
+module;
 
 #define GIT_REV "@GIT_COMMIT@"
 #define GIT_BRANCH "@GIT_REFSPEC@"
@@ -26,6 +26,8 @@
 #define BUILD_AUTO_UPDATE_STABLE_API_PATH "@BUILD_AUTO_UPDATE_STABLE_API_PATH@"
 #define BUILD_AUTO_UPDATE_STABLE_REPO "@BUILD_AUTO_UPDATE_STABLE_REPO@"
 #define IS_NIGHTLY_BUILD @IS_NIGHTLY_BUILD@
+
+module common.scm;
 
 namespace Common {
 

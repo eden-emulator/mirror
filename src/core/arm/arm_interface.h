@@ -13,14 +13,12 @@
 #include <vector>
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
 #include "core/hardware_properties.h"
 
 #include "core/hle/kernel/svc_types.h"
 
-namespace Common {
-struct PageTable;
-}
+import common;
+import common.types;
 
 namespace Kernel {
 enum class DebugWatchpointType : u8;

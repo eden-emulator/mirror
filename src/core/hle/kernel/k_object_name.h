@@ -9,11 +9,12 @@
 #include <array>
 #include <memory>
 
-#include "common/intrusive_list.h"
-
 #include "core/hle/kernel/k_light_lock.h"
 #include "core/hle/kernel/slab_helpers.h"
 #include "core/hle/kernel/svc_results.h"
+
+import common;
+import common.container;
 
 namespace Kernel {
 

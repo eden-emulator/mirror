@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2024 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -6,12 +9,10 @@
 #include <list>
 #include <span>
 
-#include "common/math_util.h"
 #include "video_core/renderer_opengl/gl_resource_manager.h"
 
-namespace Layout {
-struct FramebufferLayout;
-}
+import common;
+import common.frontend;
 
 namespace Tegra {
 struct FramebufferConfig;

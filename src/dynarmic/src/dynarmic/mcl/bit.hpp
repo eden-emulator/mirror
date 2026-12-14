@@ -11,8 +11,9 @@
 #include <concepts>
 #include <bit>
 
-#include "common/common_types.h"
 #include "common/assert.h"
+
+import common.types;
 
 namespace mcl {
 template<typename T>

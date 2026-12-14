@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
@@ -7,8 +7,9 @@
 #include <algorithm>
 #include <numeric>
 #include <string>
-#include "common/fs/path_util.h"
 #include "core/file_sys/vfs/vfs.h"
+
+import common.fs;
 
 namespace FileSys {
 

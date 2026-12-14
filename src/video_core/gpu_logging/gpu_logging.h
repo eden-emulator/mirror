@@ -10,15 +10,11 @@
 #include <set>
 #include <span>
 #include <string>
-#include "common/container/unordered_map.h"
 #include <vector>
 
-#include "common/common_types.h"
-
-// Forward declarations
-namespace Common::FS {
-class IOFile;
-}
+import common.types;
+import common.fs;
+import common.container;
 
 namespace Vulkan {
 class Device;

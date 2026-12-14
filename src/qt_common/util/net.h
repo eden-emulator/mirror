@@ -6,8 +6,10 @@
 #include <filesystem>
 #include <optional>
 #include <string>
-#include "common/net/net.h"
+
 #include "qt_common/abstract/progress.h"
+
+import common.net;
 
 namespace QtCommon::Net {
 

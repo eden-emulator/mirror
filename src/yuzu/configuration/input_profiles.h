@@ -8,9 +8,10 @@
 
 #include <optional>
 #include <string>
-#include "common/container/unordered_map.h"
 
 #include "qt_common/config/qt_config.h"
+
+import common.container;
 
 namespace Core {
 class System;

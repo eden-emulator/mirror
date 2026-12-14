@@ -9,10 +9,11 @@
 
 #include <deque>
 #include <memory>
-#include "common/container/unordered_map.h"
 
 #include "video_core/host1x/device_memory_manager.h"
-#include "common/nvnflinger/nvdata.h"
+
+import common.container;
+import common.nvnflinger;
 
 namespace Kernel {
 class KProcess;

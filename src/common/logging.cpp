@@ -4,6 +4,8 @@
 // SPDX-FileCopyrightText: 2014 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <atomic>
 #include <chrono>
 #include <climits>
@@ -12,11 +14,19 @@
 #include <format>
 #include <regex>
 #include <thread>
+#include <span>
+#include <filesystem>
 
 #if defined(__ANDROID__)
 #include <android/log.h>
 #endif
 #ifdef _WIN32
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include <windows.h> // For OutputDebugStringW
 #else
 #include <fcntl.h>
@@ -24,20 +34,16 @@
 #endif
 
 #include <boost/algorithm/string/replace.hpp>
-#include <format>
 
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/fs_paths.h"
-#include "common/fs/path_util.h"
-#include "common/literals.h"
-#include "common/polyfill_thread.h"
-#include "common/thread.h"
-
+#define LOGGING_IMPL
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/string_util.h"
-#include "common/bounded_threadsafe_queue.h"
+
+module common.logging;
+
+import common.settings;
+
+import common.fs;
+import common;
 
 namespace Common::Log {
 

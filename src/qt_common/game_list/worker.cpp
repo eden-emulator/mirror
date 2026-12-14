@@ -15,9 +15,6 @@
 #include <QFileInfo>
 #include <QSettings>
 
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
-#include "common/settings.h"
 #include "core/core.h"
 #include "core/file_sys/card_image.h"
 #include "core/file_sys/content_archive.h"
@@ -36,6 +33,9 @@
 
 #include "qt_common/game_list/model.h"
 #include "qt_common/game_list/worker.h"
+
+import common.fs;
+import common.settings;
 
 namespace {
 

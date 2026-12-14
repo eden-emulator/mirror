@@ -13,16 +13,11 @@
 #include <string>
 #include <vector>
 
-#include "common/guest_memory_access.h"
-#include "common/scratch_buffer.h"
-#include "common/typed_address.h"
-#include "common/guest_memory.h"
 #include "common/result.h"
 
-namespace Common {
-enum class MemoryPermission : u32;
-struct PageTable;
-} // namespace Common
+import common.memory;
+import common.types;
+import common;
 
 namespace Core {
 class System;

@@ -8,7 +8,9 @@
 
 #pragma once
 
-#include "common/common_types.h"
+#include <cwchar>
+
+import common.types;
 
 namespace Dynarmic::FP {
 

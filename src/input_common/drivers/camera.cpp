@@ -6,8 +6,10 @@
 
 #include <format>
 
-#include "common/param_package.h"
 #include "input_common/drivers/camera.h"
+
+import common;
+import common.uuid;
 
 namespace InputCommon {
 constexpr PadIdentifier identifier = {

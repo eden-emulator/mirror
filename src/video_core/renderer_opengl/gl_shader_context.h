@@ -6,10 +6,10 @@
 
 #pragma once
 
-#include "common/frontend/emu_window.h"
-#include "common/frontend/graphics_context.h"
 #include "shader_recompiler/frontend/ir/basic_block.h"
 #include "shader_recompiler/frontend/maxwell/control_flow.h"
+
+import common.frontend;
 
 namespace OpenGL::ShaderContext {
 struct ShaderPools {

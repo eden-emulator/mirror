@@ -10,11 +10,12 @@
 #include <string>
 #include <utility>
 
-#include "common/intrusive_list.h"
-
 #include "core/hle/kernel/k_light_server_session.h"
 #include "core/hle/kernel/k_server_session.h"
 #include "core/hle/kernel/k_synchronization_object.h"
+
+import common;
+import common.container;
 
 namespace Kernel {
 

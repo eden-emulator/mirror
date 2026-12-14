@@ -11,7 +11,8 @@
 #include <string>
 
 #include <format>
-#include "common/common_types.h"
+
+import common.types;
 
 namespace Dynarmic::IR {
 

@@ -15,16 +15,18 @@
 #include <memory>
 #include <mutex>
 #include <optional>
-#include "common/container/unordered_map.h"
 #include <vector>
 
 #include "common/assert.h"
-#include "common/slot_vector.h"
 #include "video_core/control/channel_state_cache.h"
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/memory_manager.h"
 #include "video_core/rasterizer_interface.h"
+
+import common.container;
+import common.memory;
+import common;
 
 namespace VideoCore {
 enum class QueryType {

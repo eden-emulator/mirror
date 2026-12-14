@@ -6,9 +6,10 @@
 
 #pragma once
 
-#include "common/alignment.h"
 #include "core/file_sys/fssystem/fs_i_storage.h"
 #include "core/file_sys/fssystem/fssystem_alignment_matching_storage_impl.h"
+
+import common.alignment;
 
 namespace FileSys {
 

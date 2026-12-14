@@ -10,10 +10,11 @@
 
 #include <array>
 
-#include "common/common_types.h"
 
 #include "dynarmic/frontend/A32/a32_location_descriptor.h"
 #include "dynarmic/ir/location_descriptor.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::Arm64 {
 

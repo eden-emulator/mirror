@@ -7,9 +7,7 @@
 #include <cstring>
 #include <optional>
 #include "common/assert.h"
-#include "common/bit_util.h"
 #include "common/scope_exit.h"
-#include "common/settings.h"
 #include "video_core/dirty_flags.h"
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/engines/maxwell_3d.h"
@@ -18,6 +16,9 @@
 #include "video_core/memory_manager.h"
 #include "video_core/rasterizer_interface.h"
 #include "video_core/textures/texture.h"
+
+import common.bit;
+import common.settings;
 
 namespace Tegra::Engines {
 

@@ -8,11 +8,12 @@
 #include <array>
 #include <chrono>
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/hle/service/cmif_serialization.h"
 #include "core/hle/service/ipc_helpers.h"
 #include "core/hle/service/set/key_code_map.h"
 #include "core/hle/service/set/settings_server.h"
+
+import common.settings;
 
 namespace Service::Set {
 namespace {

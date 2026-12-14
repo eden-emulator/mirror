@@ -8,8 +8,9 @@
 
 #include <array>
 
-#include "common/common_types.h"
 #include "video_core/renderer_vulkan/present/lsfg_common.h"
+
+import common.types;
 
 namespace Vulkan {
 

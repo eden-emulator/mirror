@@ -9,7 +9,6 @@
 
 #include <vulkan/vulkan_core.h>
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "video_core/host_shaders/present_area_frag_spv.h"
 #include "video_core/host_shaders/present_bicubic_frag_spv.h"
@@ -27,6 +26,8 @@
 #include "video_core/renderer_vulkan/present/util.h"
 #include "video_core/renderer_vulkan/vk_shader_util.h"
 #include "video_core/vulkan_common/vulkan_device.h"
+
+import common.types;
 
 namespace Vulkan {
 

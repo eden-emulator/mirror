@@ -9,12 +9,10 @@
 #include <cstring>
 
 #include "common/assert.h"
-#include "common/bit_field.h"
-#include "common/common_types.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "core/core_timing.h"
+// Keep k_event.h before core_timing.h to avoid a GCC 16 ICE in svc_common.h.
 #include "core/hle/kernel/k_event.h"
+#include "core/core_timing.h"
 #include "core/hle/kernel/k_readable_event.h"
 #include "core/hle/service/kernel_helpers.h"
 #include "hid_core/frontend/emulated_controller.h"
@@ -25,6 +23,10 @@
 #include "core/hle/service/hid/resources/npad/npad.h"
 #include "core/hle/service/hid/resources/npad/npad_vibration.h"
 #include "core/hle/service/hid/resources/shared_memory_format.h"
+
+import common.bit;
+import common.types;
+import common.settings;
 
 namespace Service::HID {
 

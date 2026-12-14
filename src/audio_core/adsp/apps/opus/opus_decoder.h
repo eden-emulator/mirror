@@ -12,7 +12,8 @@
 #include "audio_core/adsp/apps/opus/shared_memory.h"
 #include "audio_core/adsp/mailbox.h"
 #include "audio_core/host.h"
-#include "common/common_types.h"
+
+import common.types;
 
 namespace AudioCore::ADSP::OpusDecoder {
 

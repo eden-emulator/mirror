@@ -7,8 +7,10 @@
 #include <array>
 #include <cstring>
 #include <utility>
+#include <format>
+
 #include "common/logging.h"
-#include "common/swap.h"
+
 #include "core/arm/debug.h"
 #include "core/core.h"
 #include "core/hle/kernel/k_page_table.h"
@@ -21,6 +23,8 @@
 #include "core/memory/cheat_engine.h"
 #include "core/hle/service/hid/resource_manager.h"
 #include "core/hle/service/hid/resources/npad/npad.h"
+
+import common;
 
 namespace Core::Memory {
 namespace {

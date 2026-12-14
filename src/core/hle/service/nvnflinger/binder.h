@@ -11,7 +11,7 @@
 
 #include <span>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Kernel {
 class KReadableEvent;

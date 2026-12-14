@@ -1,13 +1,19 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include <algorithm>
+module;
 
-#include "common/fs/fs_util.h"
+#include <algorithm>
 #include <ranges>
+#include <filesystem>
+
+module common.fs;
+
+import :util;
+import common.types;
 
 namespace Common::FS {
 

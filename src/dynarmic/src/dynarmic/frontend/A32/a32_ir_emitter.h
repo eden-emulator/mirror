@@ -10,15 +10,15 @@
 
 #include <utility>
 
-#include "common/common_types.h"
-
 #include "dynarmic/frontend/A32/a32_location_descriptor.h"
 #include "dynarmic/ir/ir_emitter.h"
 #include "dynarmic/ir/value.h"
+#include "dynarmic/interface/A32/arch_version.h"
+
+import common.types;
 
 namespace Dynarmic::A32 {
 
-enum class ArchVersion : std::uint8_t;
 enum class CoprocReg;
 enum class Exception;
 enum class ExtReg;

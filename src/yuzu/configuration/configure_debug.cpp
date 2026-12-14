@@ -7,15 +7,16 @@
 #include <QDesktopServices>
 #include <QMessageBox>
 #include <QUrl>
-#include "common/fs/path_util.h"
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/core.h"
 #include "core/crypto/key_manager.h"
 #include "qt_common/config/uisettings.h"
 #include "ui_configure_debug.h"
 #include "yuzu/configuration/configure_debug.h"
 #include "yuzu/debugger/console.h"
+
+import common.fs;
+import common.settings;
 
 ConfigureDebug::ConfigureDebug(const Core::System& system_, QWidget* parent)
     : QScrollArea(parent), ui{std::make_unique<Ui::ConfigureDebug>()}, system{system_} {

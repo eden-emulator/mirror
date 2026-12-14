@@ -15,10 +15,10 @@
 #include <QStringList>
 #include <QVector>
 #include <qdir.h>
-#include "common/common_types.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
 #include "qt_common/config/qt_config.h"
+
+import common.types;
+import common.settings;
 
 using Settings::Category;
 using Settings::ConfirmStop;

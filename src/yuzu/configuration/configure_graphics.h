@@ -16,21 +16,17 @@
 #include <QWidget>
 #include <qobjectdefs.h>
 #include <vulkan/vulkan_core.h>
-#include "common/common_types.h"
-#include "common/settings_enums.h"
 #include "qt_common/config/shared_translation.h"
 #include "qt_common/util/vk.h"
 #include "yuzu/configuration/configuration_shared.h"
+
+import common.types;
+import common.settings;
 
 class QPushButton;
 class QEvent;
 class QObject;
 class QComboBox;
-
-namespace Settings {
-enum class NvdecEmulation : u32;
-enum class RendererBackend : u32;
-} // namespace Settings
 
 namespace Core {
 class System;

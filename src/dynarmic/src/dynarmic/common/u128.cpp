@@ -8,7 +8,7 @@
 
 #include "dynarmic/common/u128.h"
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Dynarmic {
 

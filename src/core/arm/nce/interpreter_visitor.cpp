@@ -5,6 +5,8 @@
 // SPDX-FileCopyrightText: Copyright 2023 merryhime <https://mary.rs>
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <format>
+
 #include <array>
 #include <cstring>
 #include <numeric>

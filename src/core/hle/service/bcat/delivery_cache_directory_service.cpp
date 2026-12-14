@@ -6,12 +6,14 @@
 
 #include <openssl/err.h>
 #include <openssl/evp.h>
-#include "common/string_util.h"
+
 #include "core/file_sys/vfs/vfs_types.h"
 #include "core/hle/service/bcat/bcat_result.h"
 #include "core/hle/service/bcat/bcat_util.h"
 #include "core/hle/service/bcat/delivery_cache_directory_service.h"
 #include "core/hle/service/cmif_serialization.h"
+
+import common;
 
 namespace Service::BCAT {
 

@@ -5,7 +5,9 @@
 
 #pragma once
 
-#include "common/common_types.h"
+#include <type_traits>
+
+import common.types;
 
 namespace mcl {
 

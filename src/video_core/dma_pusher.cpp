@@ -4,7 +4,6 @@
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/settings.h"
 #include "video_core/dma_pusher.h"
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/gpu.h"
@@ -12,6 +11,9 @@
 #include "video_core/host.h"
 #include "video_core/memory_manager.h"
 #include "video_core/rasterizer_interface.h"
+
+import common.memory;
+import common.settings;
 
 namespace Tegra {
 

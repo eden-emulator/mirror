@@ -6,9 +6,10 @@
 
 #include <algorithm>
 #include <set>
-#include "common/container/unordered_set.h"
 #include <utility>
 #include "core/file_sys/vfs/vfs_layered.h"
+
+import common.container;
 
 namespace FileSys {
 

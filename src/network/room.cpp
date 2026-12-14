@@ -12,7 +12,8 @@
 #include <shared_mutex>
 #include <sstream>
 #include <thread>
-#include "common/polyfill_thread.h"
+#include <format>
+
 #include "common/logging.h"
 #include "enet/enet.h"
 #include "network/packet.h"

@@ -9,12 +9,14 @@
 #include <type_traits>
 #include <array>
 #include <cstddef>
+
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/literals.h"
 
 #include "core/file_sys/errors.h"
 #include "core/file_sys/fssystem/fs_types.h"
+
+import common.types;
+import common;
 
 namespace FileSys {
 

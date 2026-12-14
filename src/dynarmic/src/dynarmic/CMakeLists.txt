@@ -58,7 +58,6 @@ add_library(dynarmic STATIC
     common/math_util.h
     common/safe_ops.h
     common/spin_lock.h
-    common/string_util.h
     common/u128.cpp
     common/u128.h
     frontend/A32/a32_types.cpp

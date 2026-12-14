@@ -4,13 +4,15 @@
 // SPDX-FileCopyrightText: Copyright 2022 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "core/core_timing.h"
 #include "core/hle/kernel/k_event.h"
+#include "core/core_timing.h"
 #include "core/hle/kernel/k_readable_event.h"
 #include "core/hle/service/kernel_helpers.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
 #include "core/hle/service/hid/resources/palma/palma.h"
+
+import common.types;
 
 namespace Service::HID {
 

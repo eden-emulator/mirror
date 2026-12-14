@@ -12,9 +12,11 @@
 #include <vector>
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/swap.h"
 #include "core/file_sys/vfs/vfs_types.h"
+
+import common.types;
+import common;
+import common.endian;
 
 namespace Loader {
 enum class ResultStatus : u16;

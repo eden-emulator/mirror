@@ -13,8 +13,7 @@
 
 #include "video_core/renderer_vulkan/vk_query_cache.h"
 
-#include "common/settings.h"
-#include "common/thread.h"
+
 #include "video_core/gpu_logging/gpu_logging.h"
 #include "video_core/renderer_vulkan/vk_command_pool.h"
 #include "video_core/renderer_vulkan/vk_graphics_pipeline.h"
@@ -24,6 +23,9 @@
 #include "video_core/renderer_vulkan/vk_texture_cache.h"
 #include "video_core/vulkan_common/vulkan_device.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common.thread;
+import common.settings;
 
 namespace Vulkan {
 

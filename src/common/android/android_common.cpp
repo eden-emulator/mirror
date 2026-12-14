@@ -4,15 +4,20 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "android_common.h"
+module;
 
 #include <string>
 #include <string_view>
 
 #include <jni.h>
 
-#include "common/android/id_cache.h"
-#include "common/string_util.h"
+module common.android;
+
+import :common;
+import :cache;
+
+import common;
+import common.types;
 
 namespace Common::Android {
 

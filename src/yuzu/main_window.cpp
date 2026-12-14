@@ -1,6 +1,11 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// https://github.com/llvm/llvm-project/issues/228800
+#if defined(__unix__) || defined(__APPLE__)
+#include <unistd.h>
+#endif
+
 // Static Qt on macOS doesn't use Vulkan
 // Other platforms do, and thus have conflicting VulkanMemoryAllocator symbols
 #include <cmath>
@@ -10,20 +15,23 @@
 #undef VMA_IMPLEMENTATION
 #endif
 
+#ifdef __unix__
+
+#include <csignal>
+#include <QSocketNotifier>
+#include <sys/socket.h>
+
+#endif
+
 #include <boost/algorithm/string/split.hpp>
-#include "common/controller_console_state.h"
-#include "common/fs/path_util.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
+#include "frontend_common/firmware_manager.h"
 #include "frontend_common/settings_generator.h"
 #include "render/performance_overlay.h"
 #ifdef HAS_RESHADE
 #include "configuration/configure_post_processing.h"
 #include "video_core/post_processing/fx_preset.h"
 #endif
-#include "updater/update_dialog.h"
 
-#include "common/fs/ryujinx_compat.h"
 #include "main_window.h"
 #include "network/network.h"
 #include "qt_common/discord/discord.h"
@@ -92,6 +100,7 @@
 #include <QPushButton>
 #include <QUrl>
 #include <QVBoxLayout>
+
 #ifdef __linux__
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -104,8 +113,8 @@
 #include <sys/ioctl.h>
 #include <sys/stat.h>
 #include <time.h>
-#include <unistd.h>
 #endif
+
 #include <QGuiApplication>
 #include <QInputDialog>
 #include <QMimeData>
@@ -129,11 +138,15 @@
 
 #include "qt_common/util/content.h"
 #include "qt_common/util/fs.h"
-#include "qt_common/util/meta.h"
-#include "qt_common/util/mod.h"
 #include "qt_common/util/path.h"
 
 #include "qt_common/render/emu_thread.h"
+
+#ifdef ENABLE_UPDATE_CHECKER
+#include "updater/update_dialog.h"
+#endif
+
+import common.settings;
 
 // These are wrappers to avoid the calls to CreateDirectory and CreateFile because of the Windows
 // defines.
@@ -155,16 +168,11 @@ static FileSys::VirtualFile VfsDirectoryCreateFileWrapper(const FileSys::Virtual
 #endif
 
 // Common //
-#include "common/fs/fs.h"
-#include "common/logging.h"
-#include "common/memory_detect.h"
-#include "common/scm_rev.h"
-#include "common/scope_exit.h"
-#include "common/string_util.h"
+import common.fs;
+import common;
 
-#ifdef ARCHITECTURE_x86_64
-#include "common/cpu_features.h"
-#endif
+#include "common/logging.h"
+#include "common/scope_exit.h"
 
 // Core //
 #include "core/core.h"
@@ -172,12 +180,10 @@ static FileSys::VirtualFile VfsDirectoryCreateFileWrapper(const FileSys::Virtual
 #include "core/frontend/applets/mii_edit.h"
 #include "core/frontend/applets/software_keyboard.h"
 
-#include "core/hle/kernel/k_process.h"
 #include "core/hle/service/acc/profile_manager.h"
 #include "core/hle/service/am/applet_manager.h"
 #include "core/hle/service/am/frontend/applet_web_browser_types.h"
 
-#include "core/file_sys/card_image.h"
 #include "core/file_sys/common_funcs.h"
 #include "core/file_sys/romfs.h"
 #include "core/file_sys/savedata_factory.h"
@@ -185,7 +191,6 @@ static FileSys::VirtualFile VfsDirectoryCreateFileWrapper(const FileSys::Virtual
 
 #include "core/tools/renderdoc.h"
 
-#include "core/perf_stats.h"
 
 #include "core/crypto/key_manager.h"
 
@@ -194,15 +199,10 @@ static FileSys::VirtualFile VfsDirectoryCreateFileWrapper(const FileSys::Virtual
 #include "hid_core/hid_core.h"
 #include "input_common/drivers/virtual_amiibo.h"
 
-// Video Core //
-#include "video_core/gpu.h"
-#include "video_core/renderer_base.h"
-#include "video_core/shader_notify.h"
-
 #include <SDL3/SDL.h>
+
 #ifdef __linux__
 #include <fcntl.h>
-#include <unistd.h>
 #endif
 
 #include <boost/container/flat_set.hpp>
@@ -210,30 +210,15 @@ static FileSys::VirtualFile VfsDirectoryCreateFileWrapper(const FileSys::Virtual
 // Platform stuff //
 #include <boost/container/flat_set.hpp>
 
-#ifdef __APPLE__
-#include <unistd.h> // for chdir
-#endif
-
-#ifdef __unix__
-
-#include <csignal>
-#include <QSocketNotifier>
-#include <sys/socket.h>
-
-#endif
-
 #include <QFontMetrics>
 #include <QImage>
 #include <QPainter>
 #include <QSettings>
-#include "common/hex_util.h"
-#include "common/overlay_panels.h"
-#include "common/param_package.h"
+
 #include "qt_common/gamemode.h"
 
 #ifdef _WIN32
-#include "common/windows/timer_resolution.h"
-#include "core/core_timing.h"
+import common.windows;
 
 #include <QPlatformSurfaceEvent>
 #include <dwmapi.h>
@@ -8035,32 +8020,7 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
 
     render_window->InitializeCamera();
 
-    std::string title_name;
-    std::string title_version;
-    const auto res = QtCommon::system->GetGameName(title_name);
-
-    const auto metadata = [title_id] {
-        const FileSys::PatchManager pm(title_id, QtCommon::system->GetFileSystemController(),
-                                       QtCommon::system->GetContentProvider());
-        return pm.GetControlMetadata();
-    }();
-    if (metadata.first != nullptr) {
-        title_version = metadata.first->GetVersionString();
-        title_name = metadata.first->GetApplicationName();
-    }
-    if (res != Loader::ResultStatus::Success || title_name.empty()) {
-        title_name = Common::FS::PathToUTF8String(
-            std::filesystem::path{Common::U16StringFromBuffer(filename.utf16(), filename.size())}
-                .filename());
-    }
-    const bool is_64bit = QtCommon::system->Kernel().ApplicationProcess()->Is64Bit();
-    const auto instruction_set_suffix = is_64bit ? tr("(64-bit)") : tr("(32-bit)");
-    title_name = tr("%1 %2", "%1 is the title name. %2 indicates if the title is 64-bit or 32-bit")
-                     .arg(QString::fromStdString(title_name), instruction_set_suffix)
-                     .toStdString();
-    LOG_INFO(Frontend, "Booting game: {:016X} | {} | {}", title_id, title_name, title_version);
-    const auto gpu_vendor = QtCommon::system->GPU().Renderer().GetDeviceVendor();
-    UpdateWindowTitle(title_name, title_version, gpu_vendor);
+    UpdateBootGameTitle(filename, title_id);
 
     loading_screen->Prepare(QtCommon::system->GetAppLoader());
     loading_screen->show();
@@ -10119,68 +10079,6 @@ void MainWindow::OnEmulatorUpdateAvailable() {
 }
 #endif
 
-void MainWindow::OnApplicationChanged(u64 program_id) {
-    if (!emulation_running || program_id == 0)
-        return;
-
-    RefreshRuntimeCheats();
-
-    std::string title_name;
-    std::string title_version;
-
-    const FileSys::PatchManager pm(program_id, QtCommon::system->GetFileSystemController(),
-                                   QtCommon::system->GetContentProvider());
-    if (const auto metadata = pm.GetControlMetadata(); metadata.first != nullptr) {
-        title_version = metadata.first->GetVersionString();
-        title_name = metadata.first->GetApplicationName();
-    }
-    if (title_name.empty()) {
-        title_name = std::format("{:016X}", program_id);
-    }
-
-    if (const auto* process = QtCommon::system->Kernel().ApplicationProcess(); process != nullptr) {
-        const auto instruction_set_suffix = process->Is64Bit() ? tr("(64-bit)") : tr("(32-bit)");
-        title_name =
-            tr("%1 %2", "%1 is the title name. %2 indicates if the title is 64-bit or 32-bit")
-                .arg(QString::fromStdString(title_name), instruction_set_suffix)
-                .toStdString();
-    }
-
-    LOG_INFO(Frontend, "Now running: {:016X} | {} | {}", program_id, title_name, title_version);
-
-    UpdateWindowTitle(title_name, title_version,
-                      QtCommon::system->GPU().Renderer().GetDeviceVendor());
-
-    // Switch to record playtime for the running program
-    if (play_time_manager)
-        play_time_manager->SetProgramId(program_id);
-}
-
-void MainWindow::UpdateWindowTitle(std::string_view title_name, std::string_view title_version,
-                                   std::string_view gpu_vendor) {
-    static const std::string build_id = std::string{Common::g_build_id};
-    static const std::string yuzu_title =
-        std::format("{} | {} | {}", std::string{Common::g_build_name},
-                    std::string{Common::g_build_version}, std::string{Common::g_compiler_id});
-
-    const auto override_build = std::vformat(std::string_view(Common::g_title_bar_format_idle),
-                                             std::make_format_args(build_id));
-    const auto window_title = override_build.empty() ? yuzu_title : override_build;
-
-    if (title_name.empty()) {
-        setWindowTitle(QString::fromStdString(window_title));
-    } else {
-        const auto run_title = [window_title, title_name, title_version, gpu_vendor]() {
-            if (title_version.empty()) {
-                return std::format("{} | {} | {}", window_title, title_name, gpu_vendor);
-            }
-            return std::format("{} | {} | {} | {}", window_title, title_name, title_version,
-                               gpu_vendor);
-        }();
-        setWindowTitle(QString::fromStdString(run_title));
-    }
-}
-
 std::string MainWindow::CreateTASFramesString(
     std::array<size_t, InputCommon::TasInput::PLAYER_NUMBER> frames) const {
     std::string string = "";
@@ -10232,58 +10130,6 @@ void MainWindow::OnTasStateChanged() {
     ui->action_TAS_Start->setEnabled(emulation_running);
     ui->action_TAS_Record->setEnabled(emulation_running);
     ui->action_TAS_Reset->setEnabled(emulation_running);
-}
-
-void MainWindow::UpdateStatusBar() {
-    if (QtCommon::emu_thread == nullptr || !QtCommon::system->IsPoweredOn()) {
-        status_bar_update_timer.stop();
-        return;
-    }
-
-    if (Settings::values.tas_enable)
-        tas_label->setText(GetTasStateDescription());
-    else
-        tas_label->clear();
-
-    auto results = QtCommon::system->GetAndResetPerfStats();
-    auto& shader_notify = QtCommon::system->GPU().ShaderNotify();
-    const int shaders_building = shader_notify.ShadersBuilding();
-
-    emit statsUpdated(results, shader_notify);
-
-    if (shaders_building > 0) {
-        shader_building_label->setText(tr("Building: %n shader(s)", "", shaders_building));
-        shader_building_label->setVisible(true);
-    } else {
-        shader_building_label->setVisible(false);
-    }
-
-    const auto res_info = Settings::values.resolution_info;
-    const auto res_scale = res_info.up_factor;
-    res_scale_label->setText(
-        tr("Scale: %1x", "%1 is the resolution scaling factor").arg(res_scale));
-
-    if (Settings::values.use_speed_limit.GetValue()) {
-        emu_speed_label->setText(tr("Speed: %1% / %2%")
-                                     .arg(results.emulation_speed * 100.0, 0, 'f', 0)
-                                     .arg(Settings::SpeedLimit()));
-    } else {
-        emu_speed_label->setText(tr("Speed: %1%").arg(results.emulation_speed * 100.0, 0, 'f', 0));
-    }
-
-    QString fpsText = tr("Game: %1 FPS").arg(std::round(results.average_game_fps), 0, 'f', 0);
-    if (!m_fpsSuffix.isEmpty())
-        fpsText = fpsText % QStringLiteral(" (%1)").arg(m_fpsSuffix);
-
-    game_fps_label->setText(fpsText);
-
-    emu_frametime_label->setText(tr("Frame: %1 ms").arg(results.frametime * 1000.0, 0, 'f', 2));
-
-    res_scale_label->setVisible(true);
-    emu_speed_label->setVisible(!Settings::values.use_multi_core.GetValue());
-    game_fps_label->setVisible(true);
-    emu_frametime_label->setVisible(true);
-    firmware_label->setVisible(false);
 }
 
 void MainWindow::UpdateGPUAccuracyButton() {
@@ -10423,36 +10269,6 @@ void MainWindow::OnCheckFirmwareDecryption() {
 
     SetFirmwareVersion();
     UpdateMenuState();
-}
-
-bool MainWindow::CheckFirmwarePresence() {
-    return FirmwareManager::CheckFirmwarePresence(*QtCommon::system.get());
-}
-
-void MainWindow::SetFirmwareVersion() {
-    const auto pair = Service::Set::GetInstalledFirmwareVersion(*QtCommon::system.get());
-    const auto firmware_data = pair.first;
-    const auto result = pair.second;
-
-    if (result.IsError() || !CheckFirmwarePresence()) {
-        LOG_INFO(Frontend, "Installed firmware: No firmware available");
-        ui->menu_Applets->setEnabled(false);
-        ui->menu_Create_Shortcuts->setEnabled(false);
-        firmware_label->setVisible(false);
-        return;
-    }
-
-    firmware_label->setVisible(true);
-    ui->menu_Applets->setEnabled(true);
-    ui->menu_Create_Shortcuts->setEnabled(true);
-
-    const std::string display_version(firmware_data.display_version.data());
-    const std::string display_title(firmware_data.display_title.data());
-
-    LOG_INFO(Frontend, "Installed firmware: {}", display_version);
-
-    firmware_label->setText(QString::fromStdString(display_version));
-    firmware_label->setToolTip(QString::fromStdString(display_title));
 }
 
 void MainWindow::SetFPSSuffix() {

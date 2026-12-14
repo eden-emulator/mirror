@@ -9,12 +9,12 @@
 
 #include <jni.h>
 
-#include "common/android/android_common.h"
 #include "jni/applets/software_keyboard.h"
-#include "common/android/id_cache.h"
 #include "common/logging.h"
-#include "common/string_util.h"
 #include "core/core.h"
+
+import common;
+import common.android;
 
 static jclass s_software_keyboard_class;
 static jclass s_keyboard_config_class;

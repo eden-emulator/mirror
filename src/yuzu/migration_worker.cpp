@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/fs/symlink.h"
 #include "migration_worker.h"
 
 #include <filesystem>
@@ -9,7 +8,7 @@
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/algorithm/string/replace.hpp>
 
-#include "common/fs/path_util.h"
+import common.fs;
 
 MigrationWorker::MigrationWorker(const Emulator selected_emu_, const bool clear_shader_cache_,
                                  const MigrationStrategy strategy_)

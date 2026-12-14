@@ -6,7 +6,6 @@
 
 #include <bit>
 
-#include "common/thread.h"
 #include "video_core/cdma_pusher.h"
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/host1x/control.h"
@@ -15,6 +14,8 @@
 #include "video_core/host1x/nvdec_common.h"
 #include "video_core/host1x/vic.h"
 #include "video_core/memory_manager.h"
+
+import common.thread;
 
 namespace Tegra {
 

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2022 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -5,8 +8,8 @@
 
 #include <array>
 
-#include "common/common_types.h"
-#include "common/fixed_point.h"
+import common;
+import common.types;
 
 namespace AudioCore::Renderer {
 /**

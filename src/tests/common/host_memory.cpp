@@ -6,8 +6,9 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "common/host_memory.h"
-#include "common/literals.h"
+import common;
+import common.memory;
+import common.types;
 
 using Common::HostMemory;
 using namespace Common::Literals;

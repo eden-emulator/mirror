@@ -8,6 +8,8 @@
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/rasterizer_interface.h"
 
+import common.memory;
+
 namespace Tegra {
 
 struct MaxwellDeviceMethods {

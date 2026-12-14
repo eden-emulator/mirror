@@ -10,7 +10,6 @@
 #include <QRegularExpressionValidator>
 #include <QString>
 #include <QtConcurrentRun>
-#include "common/settings.h"
 #include "core/core.h"
 #include "core/internal_network/network_interface.h"
 #include "network/network.h"
@@ -22,6 +21,8 @@
 #include "yuzu/multiplayer/message.h"
 #include "yuzu/multiplayer/state.h"
 #include "yuzu/multiplayer/validation.h"
+
+import common.settings;
 
 enum class ConnectionType : u8 { TraversalServer, IP };
 

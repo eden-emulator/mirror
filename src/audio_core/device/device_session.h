@@ -14,8 +14,10 @@
 #include "audio_core/common/common.h"
 #include "audio_core/host.h"
 #include "audio_core/sink/sink.h"
-#include "common/scratch_buffer.h"
 #include "audio_core/errors.h"
+
+import common;
+import common.memory;
 
 namespace Core {
 namespace Timing {

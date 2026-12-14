@@ -12,11 +12,7 @@
 #include <vector>
 
 #include "common/assert.h"
-#include "common/common_types.h"
-#include "common/hex_util.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/string_util.h"
 #include "core/core.h"
 #include "core/file_sys/content_archive.h"
 #include "core/file_sys/errors.h"
@@ -44,6 +40,10 @@
 #include "core/hle/service/ipc_helpers.h"
 #include "core/loader/loader.h"
 #include "core/reporter.h"
+
+import common.types;
+import common;
+import common.settings;
 
 namespace Service::FileSystem {
 

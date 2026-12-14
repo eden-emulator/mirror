@@ -11,8 +11,9 @@
 #include <bit>
 #include <cstring>
 
-#include "common/common_types.h"
 #include "dynarmic/mcl/function_info.hpp"
+
+import common.types;
 
 namespace Dynarmic::Backend::Arm64 {
 

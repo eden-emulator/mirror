@@ -11,11 +11,9 @@
 
 #include "audio_core/host.h"
 #include "audio_core/sink/sink_stream.h"
-#include "common/common_types.h"
 
-namespace Common {
-class Event;
-}
+import common.types;
+
 namespace AudioCore::Sink {
 
 constexpr char auto_device_name[] = "auto";

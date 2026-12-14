@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "core/hle/service/services.h"
+#include "core/hle/service/sm/sm.h"
 
 #include "core/hle/service/acc/acc.h"
 #include "core/hle/service/am/am.h"
@@ -60,7 +61,6 @@
 #include "core/hle/service/ro/ro.h"
 #include "core/hle/service/service.h"
 #include "core/hle/service/set/settings.h"
-#include "core/hle/service/sm/sm.h"
 #include "core/hle/service/sockets/sockets.h"
 #include "core/hle/service/spl/spl_module.h"
 #include "core/hle/service/ssl/ssl.h"
@@ -70,6 +70,10 @@
 #include "core/hle/service/vi/vi.h"
 
 namespace Service {
+
+std::shared_ptr<SM::ServiceManager> Services::CreateManager(Kernel::KernelCore& kernel) {
+    return std::make_shared<SM::ServiceManager>(kernel);
+}
 
 Services::Services(std::shared_ptr<SM::ServiceManager>& sm, Core::System& system,
                    std::stop_token token) {

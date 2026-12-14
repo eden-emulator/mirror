@@ -7,10 +7,11 @@
  */
 #pragma once
 
-#include "common/common_types.h"
 
 #include "dynarmic/interface/A32/arch_version.h"
 #include "dynarmic/interface/A32/config.h"
+
+import common.types;
 
 namespace Dynarmic::IR {
 class Block;

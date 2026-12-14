@@ -8,9 +8,13 @@
 
 #include <type_traits>
 #include <cstddef>
+#include <cstring>
+
 #include "core/file_sys/fssystem/fssystem_compression_common.h"
 #include "core/file_sys/fssystem/fssystem_nca_header.h"
 #include "core/file_sys/vfs/vfs.h"
+
+import common;
 
 namespace FileSys {
 

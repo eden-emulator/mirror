@@ -6,8 +6,9 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "hid_core/hid_types.h"
+
+import common.types;
 
 namespace Service::HID {
 

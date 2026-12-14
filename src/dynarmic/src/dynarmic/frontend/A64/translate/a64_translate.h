@@ -10,8 +10,9 @@
 #include <functional>
 #include <optional>
 
-#include "common/common_types.h"
 #include "dynarmic/interface/A64/config.h"
+
+import common.types;
 
 namespace Dynarmic {
 

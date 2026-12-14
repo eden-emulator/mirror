@@ -12,8 +12,6 @@
 #include <map>
 #include <optional>
 #include <tuple>
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 #include <boost/container/static_vector.hpp>
 
 #include "dynarmic/backend/block_range_information.h"
@@ -24,6 +22,8 @@
 #include "dynarmic/interface/A64/a64.h"
 #include "dynarmic/interface/A64/config.h"
 #include "dynarmic/ir/terminal.h"
+
+import common.container;
 
 namespace Dynarmic::Backend::X64 {
 

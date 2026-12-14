@@ -9,6 +9,8 @@
 #include "video_core/host1x/nvdec.h"
 #include "video_core/host1x/vic.h"
 
+#include "common/logging.h"
+
 namespace Tegra::Host1x {
 
 Host1x::Host1x(VideoCore::Host& system_)

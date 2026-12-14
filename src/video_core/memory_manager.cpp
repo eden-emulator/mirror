@@ -6,7 +6,6 @@
 
 #include <algorithm>
 
-#include "common/alignment.h"
 #include "common/assert.h"
 #include "common/logging.h"
 #include "memory_manager.h"
@@ -18,6 +17,9 @@
 #include "video_core/rasterizer_interface.h"
 #include "video_core/renderer_base.h"
 #include "video_core/texture_cache/util.h"
+
+import common.alignment;
+import common.memory;
 
 namespace Tegra {
 using Tegra::Memory::GuestMemoryFlags;

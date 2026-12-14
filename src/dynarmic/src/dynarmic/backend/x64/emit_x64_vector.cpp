@@ -14,7 +14,6 @@
 
 #include "common/assert.h"
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
 #include "dynarmic/mcl/function_info.hpp"
 #include "dynarmic/backend/x64/xbyak.h"
 
@@ -27,6 +26,8 @@
 #include "dynarmic/ir/basic_block.h"
 #include "dynarmic/ir/microinstruction.h"
 #include "dynarmic/ir/opcodes.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 

@@ -12,8 +12,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_timer.h>
 
-#include "common/frontend/emu_window.h"
-#include "common/frontend/graphics_context.h"
+import common.frontend;
 
 namespace Core {
 class System;

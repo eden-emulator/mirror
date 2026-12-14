@@ -5,12 +5,14 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "common/logging.h"
-#include "common/uuid.h"
 #include "core/hle/service/cmif_serialization.h"
 #include "core/hle/service/ns/query_service.h"
 #include "core/hle/service/service.h"
 #include "core/launch_timestamp_cache.h"
 #include "core/play_time_manager.h"
+
+import common;
+import common.uuid;
 
 namespace Service::NS {
 

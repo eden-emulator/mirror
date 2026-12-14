@@ -10,9 +10,10 @@
 
 #include <glad/glad.h>
 
-#include "common/common_types.h"
 #include "video_core/renderer_opengl/gl_resource_manager.h"
 #include "video_core/texture_cache/types.h"
+
+import common.types;
 
 namespace OpenGL {
 

@@ -12,7 +12,7 @@
 #include <memory>
 #include <optional>
 
-#include "common/common_types.h"
+import common.types;
 
 #if defined(ARCHITECTURE_x86_64)
 namespace Dynarmic::Backend::X64 {

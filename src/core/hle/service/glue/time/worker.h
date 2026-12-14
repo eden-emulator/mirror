@@ -6,11 +6,12 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "core/hle/kernel/k_event.h"
 #include "core/hle/service/glue/time/alarm_worker.h"
 #include "core/hle/service/glue/time/pm_state_change_handler.h"
 #include "core/hle/service/kernel_helpers.h"
+
+import common.types;
 
 namespace Service::Set {
 class ISystemSettingsServer;

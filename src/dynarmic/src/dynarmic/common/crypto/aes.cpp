@@ -10,7 +10,7 @@
 
 #include <array>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Dynarmic::Common::Crypto::AES {
 

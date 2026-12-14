@@ -14,21 +14,12 @@
 #include <type_traits>
 // TODO: find out which don't require stable iters
 #include <unordered_map>
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 #include <vector>
 #include <boost/container/small_vector.hpp>
 #include <boost/container/static_vector.hpp>
 #include <queue>
-
-#include "common/common_types.h"
-#include "common/hash.h"
-#include "common/literals.h"
-#include "common/lru_cache.h"
 #include <ranges>
-#include "common/scratch_buffer.h"
-#include "common/slot_vector.h"
-#include "common/thread_worker.h"
+
 #include "video_core/compatible_formats.h"
 #include "video_core/control/channel_state_cache.h"
 #include "video_core/delayed_destruction_ring.h"
@@ -41,6 +32,13 @@
 #include "video_core/texture_cache/render_targets.h"
 #include "video_core/texture_cache/types.h"
 #include "video_core/textures/texture.h"
+
+import common.hash;
+import common.memory;
+import common.thread;
+import common.types;
+import common.container;
+import common;
 
 namespace Tegra {
 namespace Control {

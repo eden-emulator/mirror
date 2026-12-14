@@ -18,12 +18,13 @@
 #include <vulkan/vulkan_core.h>
 #include <string>
 
-#include "common/common_types.h"
 #include "video_core/vulkan_common/vulkan.h"
 
 #ifdef _MSC_VER
 #pragma warning(disable : 26812) // Disable prefer enum class over enum
 #endif
+
+import common.types;
 
 VK_DEFINE_HANDLE(VmaAllocator)
 VK_DEFINE_HANDLE(VmaAllocation)

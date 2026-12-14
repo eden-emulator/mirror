@@ -10,12 +10,7 @@
 #include <cstring>
 
 #include "common/assert.h"
-#include "common/hex_util.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#ifndef _WIN32
-#include "common/string_util.h"
-#endif
 
 #include "core/core.h"
 #include "core/file_sys/common_funcs.h"
@@ -34,6 +29,9 @@
 #include "core/loader/loader.h"
 #include "core/loader/nso.h"
 #include "core/memory/cheat_parser.h"
+
+import common;
+import common.settings;
 
 namespace FileSys {
 namespace {

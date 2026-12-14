@@ -6,10 +6,11 @@
 
 #include <numbers>
 #include <cmath>
+#include <algorithm>
+#include <cstring>
 
 #include "audio_core/adsp/apps/audio_renderer/command_list_processor.h"
 #include "audio_core/renderer/command/effect/i3dl2_reverb.h"
-#include <ranges>
 
 namespace AudioCore::Renderer {
 

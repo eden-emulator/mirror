@@ -8,12 +8,12 @@
 #include <sstream>
 #include <format>
 
-#include "common/fs/file.h"
-#include "common/fs/fs_types.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
-#include "common/settings.h"
 #include "input_common/drivers/tas_input.h"
+
+import common.uuid;
+import common.fs;
+import common.settings;
 
 namespace InputCommon::TasInput {
 

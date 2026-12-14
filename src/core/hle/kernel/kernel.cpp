@@ -12,15 +12,11 @@
 #include <functional>
 #include <memory>
 #include <thread>
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 #include <utility>
 
 #include "common/assert.h"
 #include "common/logging.h"
 #include "common/scope_exit.h"
-#include "common/thread.h"
-#include "common/thread_worker.h"
 #include "core/arm/arm_interface.h"
 #include "core/arm/exclusive_monitor.h"
 #include "core/core.h"
@@ -50,6 +46,10 @@
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/sm/sm.h"
 #include "core/memory.h"
+
+import common.alignment;
+import common.thread;
+import common.container;
 
 namespace Kernel {
 
@@ -1166,8 +1166,8 @@ void KernelCore::RunOnGuestCoreProcess(std::string&& process_name, std::function
         std::scoped_lock lk{impl->service_function_lock};
         impl->num_service_functions++;
     }
-    auto wrapped_func = [this, func = std::move(func)] {
-        func();
+    auto wrapped_func = [this, _func = std::move(func)] {
+        _func();
 
         std::scoped_lock lk{impl->service_function_lock};
         impl->num_service_functions--;

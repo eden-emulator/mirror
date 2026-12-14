@@ -10,6 +10,8 @@
 #include "core/hle/service/olsc/remote_storage_controller.h"
 #include "core/hle/service/olsc/transfer_task_list_controller.h"
 
+import common.uuid;
+
 namespace Service::OLSC {
 
 IOlscServiceForSystemService::IOlscServiceForSystemService(Core::System& system_)

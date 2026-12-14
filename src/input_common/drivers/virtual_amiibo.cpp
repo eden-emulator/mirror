@@ -7,12 +7,12 @@
 #include <cstring>
 #include <format>
 
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
-#include "common/settings.h"
 #include "input_common/drivers/virtual_amiibo.h"
+
+import common.uuid;
+import common.fs;
+import common.settings;
 
 namespace InputCommon {
 constexpr PadIdentifier identifier = {

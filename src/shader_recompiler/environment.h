@@ -7,13 +7,14 @@
 #pragma once
 
 #include <array>
-#include "common/container/unordered_map.h"
 
-#include "common/common_types.h"
 #include "shader_recompiler/program_header.h"
 #include "shader_recompiler/shader_info.h"
 #include "shader_recompiler/stage.h"
 #include "shader_recompiler/frontend/ir/value.h"
+
+import common.types;
+import common.container;
 
 namespace Shader::IR {
 class Inst;

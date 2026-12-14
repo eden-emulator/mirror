@@ -11,7 +11,6 @@
 
 #include <boost/icl/interval_set.hpp>
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/backend/arm64/a64_address_space.h"
 #include "dynarmic/backend/arm64/a64_core.h"
@@ -19,6 +18,8 @@
 #include "dynarmic/common/atomic.h"
 #include "dynarmic/interface/A64/a64.h"
 #include "dynarmic/interface/A64/config.h"
+
+import common.types;
 
 namespace Dynarmic::A64 {
 

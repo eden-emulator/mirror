@@ -3,7 +3,6 @@
 
 #include "core/hle/service/bcat/news/news_storage.h"
 
-#include "common/fs/path_util.h"
 
 #include <algorithm>
 #include <chrono>
@@ -11,6 +10,8 @@
 #include <filesystem>
 #include <fstream>
 #include <set>
+
+import common.fs;
 
 namespace Service::News {
 namespace {

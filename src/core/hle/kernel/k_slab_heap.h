@@ -10,9 +10,9 @@
 #include <mutex>
 
 #include "common/assert.h"
-#include "common/atomic_ops.h"
-#include "common/common_funcs.h"
-#include "common/common_types.h"
+
+import common;
+import common.types;
 
 namespace Kernel {
 

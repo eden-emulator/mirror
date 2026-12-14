@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "common/typed_address.h"
+import common.types;
 
 namespace Kernel {
 

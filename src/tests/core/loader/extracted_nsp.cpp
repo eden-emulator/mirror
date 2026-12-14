@@ -7,7 +7,6 @@
 #include <filesystem>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
-#include "common/fs/path_util.h"
 #include "core/core.h"
 #include "core/file_sys/registered_cache.h"
 #include "core/file_sys/vfs/vfs_real.h"
@@ -15,6 +14,9 @@
 #include "core/hle/kernel/k_process.h"
 #include "core/loader/nsp.h"
 #include "tests/core/file_sys/metadata_test_file.h"
+
+import common;
+import common.fs;
 
 namespace {
 

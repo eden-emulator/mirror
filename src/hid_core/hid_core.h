@@ -10,8 +10,9 @@
 #include <memory>
 #include <mutex>
 
-#include "common/common_funcs.h"
 #include "hid_core/hid_types.h"
+
+import common;
 
 namespace Kernel {
 class KernelCore;

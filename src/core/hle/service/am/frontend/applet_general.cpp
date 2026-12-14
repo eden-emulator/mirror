@@ -5,7 +5,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "common/assert.h"
-#include "common/hex_util.h"
 #include "common/logging.h"
 #include "core/core.h"
 #include "core/frontend/applets/general.h"
@@ -15,6 +14,8 @@
 #include "core/hle/service/am/frontend/applet_general.h"
 #include "core/hle/service/am/service/storage.h"
 #include "core/reporter.h"
+
+import common;
 
 namespace Service::AM::Frontend {
 

@@ -11,7 +11,6 @@
 #include <format>
 
 #include "common/logging.h"
-#include "common/scm_rev.h"
 #include "video_core/renderer_null/renderer_null.h"
 #include "yuzu_cmd/emu_window/emu_window_sdl3_null.h"
 
@@ -22,6 +21,8 @@
 #endif
 
 #include <SDL3/SDL.h>
+
+import common.scm;
 
 EmuWindow_SDL3_Null::EmuWindow_SDL3_Null(InputCommon::InputSubsystem* input_subsystem_,
                                          Core::System& system_, bool fullscreen)

@@ -12,9 +12,10 @@
 #include <type_traits>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/ir/type.h"
+
+import common.types;
 
 namespace Dynarmic::A32 {
 enum class ExtReg;

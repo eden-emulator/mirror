@@ -12,10 +12,11 @@
 #include <chrono>
 #include <memory>
 
-#include "common/common_types.h"
 #include "core/hle/service/nvnflinger/binder.h"
 #include "core/hle/service/nvnflinger/buffer_queue_defs.h"
 #include "core/hle/service/nvnflinger/status.h"
+
+import common.types;
 
 namespace Service::android {
 

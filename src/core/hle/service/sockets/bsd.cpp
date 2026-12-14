@@ -12,7 +12,7 @@
 #include <format>
 
 #include "common/logging.h"
-#include "common/socket_types.h"
+#include "network/socket_types.h"
 #include "core/core.h"
 #include "core/hle/kernel/k_thread.h"
 #include "core/hle/service/ipc_helpers.h"
@@ -22,7 +22,8 @@
 #include "core/internal_network/socket_proxy.h"
 #include "core/internal_network/sockets.h"
 #include "network/network.h"
-#include <common/settings.h>
+
+import common.settings;
 
 namespace Service::Sockets {
 

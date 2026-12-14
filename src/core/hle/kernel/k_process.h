@@ -22,6 +22,8 @@
 #include "core/hle/kernel/k_thread_local_page.h"
 #include "core/memory.h"
 
+import common.container;
+
 namespace Kernel {
 
 enum class DebugWatchpointType : u8 {

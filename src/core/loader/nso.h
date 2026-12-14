@@ -9,10 +9,12 @@
 #include <array>
 #include <optional>
 #include <type_traits>
-#include "common/common_types.h"
-#include "common/swap.h"
+
 #include "core/file_sys/patch_manager.h"
 #include "core/loader/loader.h"
+
+import common.types;
+import common;
 
 namespace Core {
 class System;

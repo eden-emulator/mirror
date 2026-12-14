@@ -12,6 +12,8 @@
 #include "hid_core/hid_core.h"
 #include "core/hle/service/hid/irsensor/clustering_processor.h"
 
+#include "common/logging.h"
+
 namespace Service::IRS {
 ClusteringProcessor::ClusteringProcessor(Core::System& system_,
                                          Core::IrSensor::DeviceFormat& device_format,

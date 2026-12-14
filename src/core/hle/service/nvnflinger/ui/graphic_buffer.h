@@ -12,8 +12,9 @@
 #include <memory>
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/nvnflinger/pixel_format.h"
+
+import common.types;
+import common.nvnflinger;
 
 namespace Service::Nvidia::NvCore {
 class NvMap;

@@ -4,12 +4,11 @@
 #include <algorithm>
 
 #include "bundled_fx_presets.h"
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
-#include "common/settings.h"
 #include "video_core/post_processing/fx_chain.h"
 #include "video_core/post_processing/fx_preset.h"
+
+import common.fs;
+import common.settings;
 
 namespace VideoCore {
 

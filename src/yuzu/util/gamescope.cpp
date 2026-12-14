@@ -20,8 +20,9 @@
 #include <QWindow>
 
 #include "common/logging.h"
-#include "common/settings.h"
 #include "yuzu/util/gamescope.h"
+
+import common.settings;
 
 namespace Gamescope {
 namespace {

@@ -7,11 +7,11 @@
 #pragma once
 
 #include <mutex>
-#include "common/container/unordered_map.h"
 
-#include "common/container_hash.h"
 #include "video_core/surface.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common.container;
 
 namespace Vulkan {
 

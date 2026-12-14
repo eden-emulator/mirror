@@ -13,10 +13,11 @@
 
 #include <format>
 
-#include "common/common_types.h"
-#include "common/div_ceil.h"
 #include "shader_recompiler/backend/spirv/emit_spirv.h"
 #include "shader_recompiler/backend/spirv/spirv_emit_context.h"
+
+import common.types;
+import common;
 
 namespace Shader::Backend::SPIRV {
 namespace {

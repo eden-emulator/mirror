@@ -19,9 +19,10 @@
 #    include <unicorn/unicorn.h>
 #endif
 
-#include "common/common_types.h"
 
 #include "dynarmic/tests/A64/testenv.h"
+
+import common.types;
 
 class A64Unicorn final {
 public:

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -7,8 +10,9 @@
 #include <string>
 #include <vector>
 
-#include "common/bit_field.h"
-#include "common/common_types.h"
+
+import common.bit;
+import common.types;
 
 namespace Shader::IR {
 class Inst;

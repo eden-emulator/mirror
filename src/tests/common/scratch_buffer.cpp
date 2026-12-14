@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2022 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -6,8 +9,10 @@
 #include <cstring>
 #include <span>
 #include <catch2/catch_test_macros.hpp>
-#include "common/common_types.h"
-#include "common/scratch_buffer.h"
+
+import common.memory;
+import common.types;
+import common;
 
 namespace Common {
 

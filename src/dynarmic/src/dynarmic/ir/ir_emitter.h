@@ -10,7 +10,6 @@
 
 #include <vector>
 
-#include "common/common_types.h"
 #include "common/assert.h"
 #include "dynarmic/mcl/bit.hpp"
 
@@ -20,6 +19,8 @@
 #include "dynarmic/ir/location_descriptor.h"
 #include "dynarmic/ir/terminal.h"
 #include "dynarmic/ir/value.h"
+
+import common.types;
 
 namespace Dynarmic::FP {
 enum class RoundingMode;

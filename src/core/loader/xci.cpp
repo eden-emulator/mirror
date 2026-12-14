@@ -6,7 +6,6 @@
 
 #include <vector>
 
-#include "common/common_types.h"
 #include "core/core.h"
 #include "core/file_sys/card_image.h"
 #include "core/file_sys/content_archive.h"
@@ -18,6 +17,8 @@
 #include "core/hle/service/filesystem/filesystem.h"
 #include "core/loader/nca.h"
 #include "core/loader/xci.h"
+
+import common.types;
 
 namespace Loader {
 

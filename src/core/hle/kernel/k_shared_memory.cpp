@@ -13,6 +13,8 @@
 #include "core/hle/kernel/kernel.h"
 #include "core/hle/kernel/svc_results.h"
 
+import common.alignment;
+
 namespace Kernel {
 
 KSharedMemory::KSharedMemory(KernelCore& kernel) : KAutoObjectWithSlabHeapAndContainer{kernel} {}

@@ -9,7 +9,6 @@
 #include <boost/algorithm/string/join.hpp>
 #include <boost/algorithm/string/split.hpp>
 
-#include "common/common_types.h"
 #include "qt_common/util/net.h"
 #include "ui_update_dialog.h"
 #include "update_dialog.h"
@@ -20,6 +19,8 @@
 
 #include <QDesktopServices>
 #include <QProcess>
+
+import common.types;
 
 UpdateDialog::UpdateDialog(const Common::Net::Release& release, QWidget* parent)
     : QDialog(parent), ui(new Ui::UpdateDialog) {

@@ -7,7 +7,6 @@
 #include <span>
 #include <vector>
 
-#include "common/swap.h"
 #include "core/file_sys/system_archive/time_zone_binary.h"
 #include "core/file_sys/vfs/vfs_static.h"
 #include "core/file_sys/vfs/vfs_types.h"

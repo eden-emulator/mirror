@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Tegra::Host1x {
 

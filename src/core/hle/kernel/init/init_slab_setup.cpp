@@ -4,7 +4,6 @@
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/alignment.h"
 #include "common/assert.h"
 #include "common/common_funcs.h"
 #include "core/core.h"
@@ -33,6 +32,8 @@
 #include "core/hle/kernel/k_thread_local_page.h"
 #include "core/hle/kernel/k_transfer_memory.h"
 #include "core/hle/kernel/k_typed_address.h"
+
+import common.alignment;
 
 namespace Kernel::Init {
 

@@ -12,9 +12,10 @@
 #include <span>
 #include <vector>
 
-#include "common/scratch_buffer.h"
-#include "common/guest_memory.h"
 #include "video_core/memory_manager.h"
+
+import common;
+import common.memory;
 
 namespace Tegra::Memory {
 

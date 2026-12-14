@@ -8,15 +8,17 @@
 #pragma once
 
 #include <bitset>
+
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "dynarmic/backend/x64/xbyak.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 
 // Our static vector will contain 32 elements, stt. an uint8_t will fill up 64 bytes
 // (an entire cache line). Thanks.
-enum class HostLoc : std::uint8_t {
+enum class HostLoc : u8 {
     // Ordering of the registers is intentional. See also: HostLocToX64.
     RAX,
     RCX,

@@ -13,11 +13,13 @@
 #include <utility>
 #include <vector>
 
-#include "common/alignment.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/div_ceil.h"
+
 #include "video_core/host1x/gpu_device_memory_manager.h"
+
+import common.alignment;
+import common.types;
+import common;
 
 namespace VideoCommon {
 

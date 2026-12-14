@@ -6,15 +6,11 @@
 
 #include <algorithm>
 #include <array>
-
-#include "common/common_types.h"
-#include "common/fs/file.h"
-#include "common/fs/path_util.h"
-#include "common/logging.h"
+#include <filesystem>
 #include <ranges>
+
+#include "common/logging.h"
 #include "common/stb.h"
-#include "common/string_util.h"
-#include "common/swap.h"
 #include "core/constants.h"
 #include "core/core.h"
 #include "core/core_timing.h"
@@ -28,6 +24,11 @@
 #include "core/hle/service/glue/glue_manager.h"
 #include "core/hle/service/server_manager.h"
 #include "core/loader/loader.h"
+
+import common.uuid;
+import common.types;
+import common.fs;
+import common;
 
 namespace Service::Account {
 

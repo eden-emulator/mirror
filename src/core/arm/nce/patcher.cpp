@@ -3,9 +3,7 @@
 
 #include <numeric>
 #include <bit>
-#include "common/cpu_features.h"
-#include "common/alignment.h"
-#include "common/literals.h"
+
 #include "core/arm/nce/arm_nce.h"
 #include "core/arm/nce/guest_context.h"
 #include "core/arm/nce/instructions.h"
@@ -15,6 +13,11 @@
 #include "core/hle/kernel/svc.h"
 #include "core/memory.h"
 #include "core/hle/kernel/k_thread.h"
+
+import common.alignment;
+import common.memory;
+import common.types;
+import common;
 
 namespace Core::NCE {
 

@@ -4,7 +4,8 @@
 #pragma once
 
 #include <QObject>
-#include "common/fs/path_util.h"
+
+import common.fs;
 
 typedef struct Emulator {
     const char* m_name;

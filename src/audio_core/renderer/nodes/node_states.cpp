@@ -4,8 +4,12 @@
 // SPDX-FileCopyrightText: Copyright 2022 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
+
 #include "audio_core/renderer/nodes/node_states.h"
 #include "common/logging.h"
+
+import common.alignment;
 
 namespace AudioCore::Renderer {
 

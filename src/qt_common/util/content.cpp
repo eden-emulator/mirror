@@ -6,8 +6,8 @@
 #include "qt_common/util/content.h"
 #include "qt_common/util/game.h"
 
-#include "common/fs/fs.h"
 #include "core/hle/service/acc/profile_manager.h"
+#include "core/hle/service/set/system_settings_server.h"
 #include "frontend_common/content_manager.h"
 #include "frontend_common/data_manager.h"
 #include "frontend_common/firmware_manager.h"
@@ -21,6 +21,8 @@
 #include <QFuture>
 #include <QFutureWatcher>
 #include <QtConcurrentRun>
+
+import common.fs;
 
 namespace QtCommon::Content {
 

@@ -11,9 +11,10 @@
 #include <string>
 #include <vector>
 
-#include "common/common_types.h"
 
 #include "common/result.h"
+
+import common.types;
 
 namespace Network {
 class SocketBase;

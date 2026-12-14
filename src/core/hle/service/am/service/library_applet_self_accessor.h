@@ -6,10 +6,12 @@
 
 #pragma once
 
-#include "common/uuid.h"
 #include "core/hle/service/am/am_types.h"
 #include "core/hle/service/cmif_types.h"
 #include "core/hle/service/service.h"
+
+import common;
+import common.uuid;
 
 namespace FileSys {
 enum class StorageId : u8;

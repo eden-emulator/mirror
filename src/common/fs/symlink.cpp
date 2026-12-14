@@ -1,14 +1,26 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "symlink.h"
+module;
+
+#include <filesystem>
 
 #ifdef _WIN32
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include <format>
 #include <windows.h>
 #endif
 
 #include <boost/filesystem.hpp>
+
+module common.fs;
+
+import :symlink;
 
 namespace fs = std::filesystem;
 

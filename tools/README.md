@@ -14,6 +14,8 @@ Tools for Eden and other subprojects. When adding new scripts please use `#!/bin
 
 ## Scripts
 
+- [`modules/`](./modules): Helpers for C++ module migrations: count direct includes, find import anchors and indirect consumers, check stale references, and filter Ninja diagnostics. Run any of the five scripts with `--help` for options.
+  - NOTE: These are intended for AI model use only. They are mostly AI-written and are made for automata.
 - `generate_converters.py`: Generates converters for given formats of textures (C++ helper).
 - `svc_generator.py`: Generates the files `src/core/hle/kernel/svc.cpp` and `src/core/hle/kernel/svc.h` based off prototypes.
 - `shellcheck.sh`: Ensure POSIX compliance (and syntax sanity) for all tools in this directory and subdirectories.

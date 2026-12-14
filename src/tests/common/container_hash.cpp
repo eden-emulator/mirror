@@ -1,10 +1,14 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "common/common_types.h"
-#include "common/container_hash.h"
+
+import common.types;
+import common.container;
 
 TEST_CASE("ContainerHash", "[common]") {
     constexpr std::array<u8, 32> U8Values{

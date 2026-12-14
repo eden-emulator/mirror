@@ -11,6 +11,8 @@
 #include "core/hle/service/kernel_helpers.h"
 #include "core/hle/service/service.h"
 
+import common.memory;
+
 namespace Service::Audio {
 
 class IAudioIn final : public ServiceFramework<IAudioIn> {

@@ -11,12 +11,13 @@
 #include <string>
 #include <utility>
 
-#include "common/intrusive_list.h"
-
 #include "core/hle/kernel/k_light_lock.h"
 #include "core/hle/kernel/k_session_request.h"
 #include "core/hle/kernel/k_synchronization_object.h"
 #include "common/result.h"
+
+import common;
+import common.container;
 
 namespace Service {
 class HLERequestContext;

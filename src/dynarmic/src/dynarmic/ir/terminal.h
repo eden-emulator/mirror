@@ -9,10 +9,11 @@
 #pragma once
 
 #include <variant>
-#include "common/common_types.h"
 
 #include "dynarmic/ir/cond.h"
 #include "dynarmic/ir/location_descriptor.h"
+
+import common.types;
 
 namespace Dynarmic::IR {
 namespace Term {

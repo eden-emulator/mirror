@@ -21,6 +21,8 @@
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/sm/sm.h"
 
+import common.container;
+
 namespace Service {
 
 enum class UserDataTag {

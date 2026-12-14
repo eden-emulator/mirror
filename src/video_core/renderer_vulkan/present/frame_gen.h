@@ -5,11 +5,12 @@
 
 #include <optional>
 
-#include "common/common_types.h"
 #include "video_core/renderer_vulkan/present/frame_gen_pacer.h"
 #include "video_core/renderer_vulkan/present/lsfg_chain.h"
 #include "video_core/renderer_vulkan/present/lsfg_shaders.h"
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
+
+import common.types;
 
 namespace Vulkan {
 

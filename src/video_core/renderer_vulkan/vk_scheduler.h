@@ -14,12 +14,12 @@
 #include <utility>
 #include <queue>
 
-#include "common/alignment.h"
-#include "common/common_types.h"
-#include "common/polyfill_thread.h"
-#include "common/settings.h"
 #include "video_core/renderer_vulkan/vk_master_semaphore.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common.alignment;
+import common.types;
+import common.settings;
 
 namespace VideoCommon {
 template <typename Trait>

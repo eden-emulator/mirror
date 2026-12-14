@@ -8,11 +8,12 @@
 
 #include <boost/container/static_vector.hpp>
 
-#include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/container/unordered_map.h"
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common;
+import common.types;
+import common.container;
 
 namespace Vulkan {
 

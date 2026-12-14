@@ -8,11 +8,13 @@
 
 #include <array>
 
-#include "common/bit_field.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/swap.h"
-#include "common/uuid.h"
+
+import common;
+import common.bit;
+import common.uuid;
+import common.types;
+import common.endian;
 
 namespace Service::AM::Frontend {
 

@@ -10,13 +10,14 @@
 #include <type_traits>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/backend/x64/block_of_code.h"
 #include "dynarmic/backend/x64/emit_x64.h"
 #include "dynarmic/ir/basic_block.h"
 #include "dynarmic/ir/microinstruction.h"
 #include "dynarmic/ir/opcodes.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 

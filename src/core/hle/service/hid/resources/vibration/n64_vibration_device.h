@@ -9,11 +9,12 @@
 #include <array>
 #include <mutex>
 
-#include "common/common_types.h"
 #include "common/result.h"
 #include "hid_core/hid_types.h"
 #include "core/hle/service/hid/resources/npad/npad_types.h"
 #include "core/hle/service/hid/resources/vibration/vibration_base.h"
+
+import common.types;
 
 namespace Service::HID {
 class NpadVibration;

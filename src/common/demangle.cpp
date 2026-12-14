@@ -4,15 +4,20 @@
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <string>
 #include <cstdlib>
 #include <string_view>
+
 #ifdef _WIN32
 #include <llvm/Demangle/Demangle.h>
 #else
 #include <cxxabi.h>
 #endif
-#include "common/demangle.h"
+
+module common;
+import :demangle;
 
 static bool IsItanium(std::string_view name) {
     // A valid Itanium encoding requires 1-4 leading underscores, followed by 'Z'.

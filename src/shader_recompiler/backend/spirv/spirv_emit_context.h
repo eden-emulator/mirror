@@ -9,13 +9,14 @@
 #include <array>
 
 #include <sirit/sirit.h>
-#include "common/container/unordered_set.h"
 
 #include "shader_recompiler/backend/bindings.h"
 #include "shader_recompiler/frontend/ir/program.h"
 #include "shader_recompiler/profile.h"
 #include "shader_recompiler/runtime_info.h"
 #include "shader_recompiler/shader_info.h"
+
+import common.container;
 
 namespace Shader::Backend::SPIRV {
 

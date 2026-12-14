@@ -14,11 +14,11 @@
 #include <QTimer>
 #include <QWheelEvent>
 
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
-#include "common/overlay_panels.h"
 #include "yuzu/cheat_overlay.h"
 #include "yuzu/overlay_panel.h"
+
+import common.fs;
+import common;
 
 namespace {
 

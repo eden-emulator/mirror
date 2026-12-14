@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -5,8 +8,8 @@
 
 #include <span>
 
-#include "common/bounded_threadsafe_queue.h"
-#include "common/common_types.h"
+import common.types;
+import common.thread;
 
 namespace AudioCore::ADSP {
 
@@ -53,8 +56,8 @@ public:
 
 private:
     AppMailboxId id{0};
-    Common::SPSCQueue<u32> host_queue;
-    Common::SPSCQueue<u32> adsp_queue;
+    Common::BoundedSPSCQueue<u32> host_queue;
+    Common::BoundedSPSCQueue<u32> adsp_queue;
 };
 
 } // namespace AudioCore::ADSP

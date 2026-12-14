@@ -9,13 +9,13 @@
 #include <array>
 #include <bit>
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/bit_util.h"
-#include "common/common_types.h"
-#include "common/tiny_mt.h"
-#include "common/random.h"
 #include "core/hle/kernel/k_system_control.h"
+
+import common;
+import common.alignment;
+import common.bit;
+import common.types;
 
 namespace Kernel {
 

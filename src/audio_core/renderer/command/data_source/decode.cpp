@@ -6,13 +6,15 @@
 
 #include <array>
 #include <vector>
+#include <algorithm>
+#include <cstring>
 
 #include "audio_core/renderer/command/data_source/decode.h"
 #include "audio_core/renderer/command/resample/resample.h"
-#include "common/fixed_point.h"
 #include "common/logging.h"
-#include "common/scratch_buffer.h"
-#include "common/guest_memory_access.h"
+
+import common;
+import common.memory;
 
 namespace AudioCore::Renderer {
 

@@ -8,9 +8,11 @@
 
 #include <span>
 
-#include "common/typed_address.h"
 #include "hid_core/irsensor/irs_types.h"
 #include "core/hle/service/hid/irsensor/processor_base.h"
+
+import common;
+import common.types;
 
 namespace Kernel {
 class KProcess;

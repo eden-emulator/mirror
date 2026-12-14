@@ -6,10 +6,13 @@
 
 #include <array>
 #include <tuple>
-#include <stdint.h>
+#include <algorithm>
+#include <cstring>
+#include <cstdint>
 
-#if defined(ARCHITECTURE_x86_64)
+#ifdef ARCHITECTURE_x86_64
 #include <immintrin.h>
+import common;
 #endif
 
 extern "C" {
@@ -23,12 +26,8 @@ extern "C" {
 #endif
 }
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/bit_field.h"
 #include "common/logging.h"
-#include "common/polyfill_thread.h"
-#include "common/settings.h"
 
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/guest_memory.h"
@@ -38,9 +37,10 @@ extern "C" {
 #include "video_core/memory_manager.h"
 #include "video_core/textures/decoders.h"
 
-#if defined(ARCHITECTURE_x86_64)
-#include "common/cpu_features.h"
-#endif
+import common.alignment;
+import common.memory;
+import common.bit;
+import common.settings;
 
 #if defined(ARCHITECTURE_x86_64) \
     && (defined(_MSC_VER) \

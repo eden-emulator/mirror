@@ -12,13 +12,8 @@
 #include <utility>
 #include <vector>
 
-#include "common/alignment.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/random.h"
-#include "common/swap.h"
 #include "core/core.h"
 #include "core/file_sys/control_metadata.h"
 #include "core/file_sys/romfs_factory.h"
@@ -34,6 +29,12 @@
 #ifdef HAS_NCE
 #include "core/arm/nce/patcher.h"
 #endif
+
+import common.alignment;
+import common.memory;
+import common.types;
+import common;
+import common.settings;
 
 namespace Loader {
 

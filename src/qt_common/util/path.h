@@ -4,7 +4,8 @@
 #pragma once
 
 #include <QObject>
-#include "common/common_types.h"
+
+import common.types;
 
 namespace QtCommon::Path {
 bool OpenShaderCache(u64 program_id, QObject* parent);

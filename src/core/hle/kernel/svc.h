@@ -14,9 +14,10 @@ class System;
 
 #include <span>
 
-#include "common/common_types.h"
 #include "core/hle/kernel/svc_types.h"
 #include "common/result.h"
+
+import common.types;
 
 namespace Kernel::Svc {
 Result SetHeapSize(Core::System& system, uint64_t* out_address, uint64_t size);

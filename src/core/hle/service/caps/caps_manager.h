@@ -6,11 +6,14 @@
 
 #pragma once
 
-#include "common/container/unordered_map.h"
+#include <filesystem>
+#include <span>
 
-#include "common/fs/fs.h"
 #include "common/result.h"
 #include "core/hle/service/caps/caps_types.h"
+
+import common.fs;
+import common.container;
 
 namespace Core {
 class System;

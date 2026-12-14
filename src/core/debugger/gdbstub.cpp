@@ -14,11 +14,9 @@
 #include <thread>
 #include <ranges>
 
-#include "common/hex_util.h"
 #include "common/logging.h"
 #include "common/scope_exit.h"
-#include "common/settings.h"
-#include "common/string_util.h"
+
 #include "core/arm/arm_interface.h"
 #include "core/arm/debug.h"
 #include "core/core.h"
@@ -29,6 +27,9 @@
 #include "core/hle/kernel/k_thread.h"
 #include "core/loader/loader.h"
 #include "core/memory.h"
+
+import common;
+import common.settings;
 
 namespace Core {
 

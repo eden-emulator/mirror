@@ -11,17 +11,17 @@
 #include <map>
 #include <optional>
 
-#include "common/common_types.h"
 #include <oaknut/code_block.hpp>
 #include <oaknut/oaknut.hpp>
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 
 #include "dynarmic/backend/arm64/emit_arm64.h"
 #include "dynarmic/backend/arm64/fastmem.h"
 #include "dynarmic/interface/halt_reason.h"
 #include "dynarmic/ir/basic_block.h"
 #include "dynarmic/ir/location_descriptor.h"
+
+import common.types;
+import common.container;
 
 namespace Dynarmic::Backend::Arm64 {
 

@@ -20,7 +20,6 @@
 #include <print>
 #include "dynarmic/frontend/A32/translate/translate_callbacks.h"
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
 
 #include "dynarmic/common/llvm_disassemble.h"
 #include "dynarmic/frontend/A32/a32_location_descriptor.h"
@@ -40,6 +39,8 @@
 
 #include "./A32/testenv.h"
 #include "./A64/testenv.h"
+
+import common.types;
 
 using namespace Dynarmic;
 

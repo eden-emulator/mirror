@@ -8,6 +8,8 @@
 
 #include "core/hle/service/os/multi_wait_holder.h"
 
+import common.container;
+
 namespace Service {
 class Process;
 }

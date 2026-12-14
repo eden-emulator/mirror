@@ -9,8 +9,8 @@
 
 #include <format>
 
-#include "common/hex_util.h"
 #include "common/logging.h"
+
 #include "core/crypto/key_manager.h"
 #include "core/crypto/ncz_decompressor.h"
 #include "core/file_sys/common_funcs.h"
@@ -20,6 +20,8 @@
 #include "core/file_sys/program_metadata.h"
 #include "core/file_sys/submission_package.h"
 #include "core/loader/loader.h"
+
+import common;
 
 namespace FileSys {
 

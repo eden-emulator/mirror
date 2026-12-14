@@ -10,8 +10,9 @@
 #include <limits>
 #include <vector>
 
-#include "common/common_types.h"
 #include "video_core/host.h"
+
+import common.types;
 
 namespace Tegra::Engines {
 

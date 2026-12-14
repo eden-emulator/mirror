@@ -13,8 +13,7 @@
 #include <QPixmap>
 #include <QPropertyAnimation>
 #include <QStyleOption>
-#include "common/container/unordered_map.h"
-#include "common/frontend/framebuffer_layout.h"
+
 #include "core/loader/loader.h"
 #include "ui_loading_screen.h"
 #include "video_core/rasterizer_interface.h"
@@ -25,6 +24,9 @@
 #if !YUZU_QT_MOVIE_MISSING
 #include <QMovie>
 #endif
+
+import common.container;
+import common.frontend;
 
 constexpr char PROGRESSBAR_STYLE_PREPARE[] = R"(
 QProgressBar {}

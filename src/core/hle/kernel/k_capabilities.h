@@ -7,14 +7,16 @@
 
 #pragma once
 
+#include <bit>
 #include <bitset>
 #include <span>
 
-#include "common/bit_field.h"
-#include "common/common_types.h"
 
 #include "core/hle/kernel/svc_types.h"
 #include "common/result.h"
+
+import common.bit;
+import common.types;
 
 namespace Kernel {
 

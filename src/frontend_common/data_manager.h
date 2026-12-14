@@ -3,9 +3,10 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include <string>
 #include <filesystem>
+
+import common.types;
 
 namespace FrontendCommon::DataManager {
 

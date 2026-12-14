@@ -11,12 +11,7 @@
 #include <vector>
 
 #include "common/common_funcs.h"
-#include "common/hex_util.h"
 #include "common/logging.h"
-#include "common/lz4_compression.h"
-#include "common/zbic_compression.h"
-#include "common/settings.h"
-#include "common/swap.h"
 #include "core/core.h"
 #include "core/file_sys/patch_manager.h"
 #include "core/hle/kernel/code_set.h"
@@ -29,6 +24,12 @@
 #ifdef HAS_NCE
 #include "core/arm/nce/patcher.h"
 #endif
+
+import common.memory;
+import common.zbic;
+import common.compression;
+import common;
+import common.settings;
 
 namespace Loader {
 namespace {

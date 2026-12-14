@@ -9,13 +9,15 @@
 #include <utility>
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/string_util.h"
+
 #include "core/core.h"
 #include "core/frontend/applets/error.h"
 #include "core/hle/service/am/am.h"
 #include "core/hle/service/am/frontend/applet_error.h"
 #include "core/hle/service/am/service/storage.h"
 #include "core/reporter.h"
+
+import common;
 
 namespace Service::AM::Frontend {
 

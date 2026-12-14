@@ -11,8 +11,9 @@
 
 #include <array>
 
-#include "common/common_types.h"
 #include "core/hle/service/nvnflinger/buffer_slot.h"
+
+import common.types;
 
 namespace Service::android::BufferQueueDefs {
 

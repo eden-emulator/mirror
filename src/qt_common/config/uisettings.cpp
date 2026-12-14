@@ -5,9 +5,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <QSettings>
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "qt_common/config/uisettings.h"
+
+import common.fs;
 
 #ifndef CANNOT_EXPLICITLY_INSTANTIATE
 namespace Settings {

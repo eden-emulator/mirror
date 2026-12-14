@@ -15,14 +15,17 @@
 #include <set>
 #include <sstream>
 #include <string>
-#include "common/controller_console_state.h"
+#include <cstring>
+#include <cmath>
+
 #include "common/logging.h"
-#include "common/math_util.h"
-#include "common/param_package.h"
-#include "common/settings.h"
-#include "common/thread.h"
-#include "common/vector_math.h"
+
 #include "input_common/drivers/sdl_driver.h"
+
+import common;
+import common.thread;
+import common.uuid;
+import common.settings;
 
 namespace InputCommon {
 

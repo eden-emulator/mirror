@@ -11,7 +11,9 @@
 #include <format>
 
 #include "dynarmic/backend/x64/perf_map.h"
-#include "common/common_types.h"
+
+import common.types;
+
 #if defined(__linux__) && !defined(__ANDROID__)
 #    include <cstdio>
 #    include <cstdlib>

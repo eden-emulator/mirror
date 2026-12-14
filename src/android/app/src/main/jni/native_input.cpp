@@ -5,16 +5,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <format>
+#include <thread>
 
-#include <common/fs/fs.h>
-#include <common/fs/path_util.h>
-#include <common/settings.h>
 #include <hid_core/hid_types.h>
 #include <jni.h>
 
 #include "android_config.h"
-#include "common/android/android_common.h"
-#include "common/android/id_cache.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
 #include "input_common/drivers/android.h"
@@ -22,6 +18,10 @@
 #include "input_common/drivers/virtual_amiibo.h"
 #include "input_common/drivers/virtual_gamepad.h"
 #include "native.h"
+
+import common.fs;
+import common.settings;
+import common.android;
 
 ::Common::unordered_map<std::string, std::unique_ptr<AndroidConfig>> map_profiles;
 

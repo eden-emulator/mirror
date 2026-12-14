@@ -4,11 +4,21 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/android/android_common.h"
-#include "common/android/id_cache.h"
+module;
+
 #include "common/assert.h"
-#include "common/fs/fs_android.h"
-#include "common/string_util.h"
+
+#include <string>
+
+#include <jni.h>
+
+module common.fs;
+
+import :android;
+
+import common;
+import common.android;
+import common.types;
 
 namespace Common::FS::Android {
 

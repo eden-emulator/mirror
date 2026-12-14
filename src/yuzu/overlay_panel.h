@@ -7,7 +7,7 @@
 #include <QFont>
 #include <QPoint>
 
-#include "common/overlay_panels.h"
+import common;
 
 class GRenderWindow;
 class QImage;
@@ -15,7 +15,7 @@ class QPainter;
 class QRectF;
 class QString;
 
-/// The frontend's side of the in-game overlay panels (common/overlay_panels.h)
+/// The frontend's side of the in-game overlay panels (common/overlay_panels.ixx)
 namespace GameOverlay {
 
 /// Shows an image as the panel (copied), or hides the panel (nullptr)

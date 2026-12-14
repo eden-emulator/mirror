@@ -12,7 +12,6 @@
 #undef BadValue
 #include "video_core/renderer_vulkan/vk_rasterizer.h"
 
-#include "common/settings.h"
 #include "video_core/framebuffer_config.h"
 #include "video_core/renderer_vulkan/present/fsr.h"
 #include "video_core/renderer_vulkan/present/sgsr.h"
@@ -27,6 +26,8 @@
 #include "video_core/renderer_vulkan/present/util.h"
 #include "video_core/renderer_vulkan/vk_blit_screen.h"
 #include "video_core/textures/decoders.h"
+
+import common.settings;
 
 namespace Vulkan {
 

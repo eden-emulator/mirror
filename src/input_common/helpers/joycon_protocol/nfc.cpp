@@ -4,9 +4,12 @@
 // SPDX-FileCopyrightText: Copyright 2022 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/input.h"
+#include <format>
+
 #include "common/logging.h"
 #include "input_common/helpers/joycon_protocol/nfc.h"
+
+import common;
 
 namespace InputCommon::Joycon {
 

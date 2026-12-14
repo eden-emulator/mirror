@@ -4,14 +4,20 @@
 // SPDX-FileCopyrightText: 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <array>
 #include <stdexcept>
 #include <utility>
 #include <vector>
+#include <string>
 
 #include "common/logging.h"
-#include "common/param_package.h"
-#include "common/string_util.h"
+
+module common;
+
+import :string;
+import :param_package;
 
 namespace Common {
 

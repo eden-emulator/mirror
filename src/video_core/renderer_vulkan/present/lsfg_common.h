@@ -13,9 +13,10 @@
 #include <utility>
 #include <vector>
 
-#include "common/common_types.h"
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common.types;
 
 namespace Vulkan {
 

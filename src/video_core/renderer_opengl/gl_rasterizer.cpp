@@ -15,9 +15,8 @@
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/math_util.h"
 #include "common/scope_exit.h"
-#include "common/settings.h"
+
 #include "video_core/control/channel_state.h"
 #include "video_core/engines/kepler_compute.h"
 #include "video_core/engines/maxwell_3d.h"
@@ -32,6 +31,10 @@
 #include "video_core/renderer_opengl/renderer_opengl.h"
 #include "video_core/shader_cache.h"
 #include "video_core/texture_cache/texture_cache_base.h"
+
+import common.alignment;
+import common.settings;
+import common;
 
 namespace OpenGL {
 

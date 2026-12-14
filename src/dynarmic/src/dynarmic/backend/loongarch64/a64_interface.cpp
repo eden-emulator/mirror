@@ -7,8 +7,9 @@
 #include <utility>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "dynarmic/interface/A64/a64.h"
+
+import common.types;
 
 namespace Dynarmic::A64 {
 

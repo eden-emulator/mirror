@@ -12,7 +12,6 @@
 
 #include <boost/container/small_vector.hpp>
 
-#include "common/common_types.h"
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/renderer_vulkan/vk_descriptor_pool.h"
 #include "video_core/renderer_vulkan/vk_update_descriptor.h"
@@ -20,6 +19,8 @@
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
 #include "video_core/texture_cache/accelerated_swizzle.h"
+
+import common.types;
 
 namespace VideoCommon {
 struct SwizzleParameters;

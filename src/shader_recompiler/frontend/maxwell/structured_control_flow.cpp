@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <memory>
 #include <string>
-#include "common/container/unordered_map.h"
 #include <utility>
 #include <vector>
 
@@ -23,6 +22,8 @@
 #include "shader_recompiler/frontend/maxwell/translate/translate.h"
 #include "shader_recompiler/host_translate_info.h"
 #include "shader_recompiler/object_pool.h"
+
+import common.container;
 
 namespace Shader::Maxwell {
 namespace {

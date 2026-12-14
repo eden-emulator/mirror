@@ -17,6 +17,8 @@
 #include "audio_core/errors.h"
 #include "audio_core/host.h"
 
+import common.endian;
+
 namespace Kernel {
 class KEvent;
 class KProcess;

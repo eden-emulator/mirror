@@ -9,7 +9,7 @@ module;
 #include <memory>
 #include <string>
 
-#include "common/web_result.h"
+import common;
 
 export module web_service:backend;
 

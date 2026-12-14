@@ -9,10 +9,10 @@
 #include <thread>
 #include <chrono>
 
-#include "common/steady_clock.h"
-#include "common/polyfill_thread.h"
-#include "common/vector_math.h"
 #include "input_common/input_engine.h"
+
+import common;
+import common.time;
 
 namespace InputCommon {
 

@@ -5,22 +5,35 @@
 // SPDX-FileCopyrightText: 2014 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <algorithm>
 #include <cctype>
 #include <codecvt>
 #include <locale>
+#include <vector>
 #include <sstream>
 #include <string_view>
 
-#include "common/string_util.h"
-
 #ifdef _WIN32
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include <windows.h>
 #endif
 
+module common;
+
 #ifdef __ANDROID__
-#include <common/fs/fs_android.h>
+import common.fs;
 #endif
+
+import common.types;
+
+import :string;
 
 namespace Common {
 

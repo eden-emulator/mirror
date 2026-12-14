@@ -5,9 +5,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <format>
-#include "common/common_types.h"
 #include "core/file_sys/system_archive/ng_word.h"
 #include "core/file_sys/vfs/vfs_vector.h"
+
+import common.types;
 
 namespace FileSys::SystemArchive {
 

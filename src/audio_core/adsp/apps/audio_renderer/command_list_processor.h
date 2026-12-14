@@ -11,11 +11,10 @@
 #include "audio_core/common/common.h"
 #include "audio_core/host.h"
 #include "audio_core/renderer/command/command_list_header.h"
-#include "common/common_types.h"
 
-namespace Core::Memory {
-class GuestMemoryAccess;
-}
+import common.memory;
+import common.types;
+import common;
 
 namespace Kernel {
 class KProcess;

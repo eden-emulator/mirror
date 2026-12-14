@@ -11,7 +11,8 @@
 #include "dynarmic/backend/loongarch64/lagoon_cpp.h"
 
 #include "common/assert.h"
-#include "common/common_types.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::LoongArch64 {
 

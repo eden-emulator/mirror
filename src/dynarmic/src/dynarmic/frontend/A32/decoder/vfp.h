@@ -13,10 +13,11 @@
 #include <optional>
 #include <vector>
 
-#include "common/common_types.h"
 
 #include "dynarmic/frontend/decoder/decoder_detail.h"
 #include "dynarmic/frontend/decoder/matcher.h"
+
+import common.types;
 
 namespace Dynarmic::A32 {
 

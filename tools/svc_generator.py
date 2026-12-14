@@ -485,9 +485,10 @@ class System;
 
 #include <span>
 
-#include "common/common_types.h"
 #include "core/hle/kernel/svc_types.h"
 #include "core/hle/result.h"
+
+import common.types;
 
 namespace Kernel::Svc {
 """

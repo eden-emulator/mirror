@@ -12,11 +12,10 @@
 #include <openssl/evp.h>
 #include <openssl/core_names.h>
 
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
 #include "core/hle/service/nfc/common/amiibo_crypto.h"
+
+import common.fs;
 
 namespace Service::NFP::AmiiboCrypto {
 

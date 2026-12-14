@@ -6,14 +6,16 @@
 
 #include <algorithm>
 #include <chrono>
-#include <common/scope_exit.h>
-
 #include <ranges>
-#include "common/thread.h"
+
+#include "common/scope_exit.h"
 #include "common/assert.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/frontend/input_converter.h"
 #include "hid_core/hid_util.h"
+
+import common.thread;
+import common.uuid;
 
 namespace Core::HID {
 constexpr s32 HID_JOYSTICK_MAX = 0x7fff;

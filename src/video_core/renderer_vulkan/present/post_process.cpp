@@ -5,8 +5,6 @@
 #include <cstring>
 #include <random>
 
-#include "common/fs/fs.h"
-#include "common/fs/fs_util.h"
 #include "common/logging.h"
 #include "video_core/post_processing/fx_chain.h"
 #include "video_core/post_processing/fx_compile.h"
@@ -15,6 +13,8 @@
 #include "video_core/renderer_vulkan/present/util.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/vulkan_common/vulkan_device.h"
+
+import common.fs;
 
 namespace Vulkan {
 

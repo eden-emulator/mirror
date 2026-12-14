@@ -16,19 +16,18 @@
 
 #include <openssl/evp.h>
 
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
-#include "common/hex_util.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/string_util.h"
+#include "common/assert.h"
 #include "core/crypto/aes_util.h"
 #include "core/crypto/key_manager.h"
 #include "core/crypto/partition_data_manager.h"
 #include "core/file_sys/content_archive.h"
 #include "core/file_sys/registered_cache.h"
 #include "core/loader/loader.h"
+
+import common.fs;
+import common;
+import common.settings;
 
 namespace Core::Crypto {
 namespace {

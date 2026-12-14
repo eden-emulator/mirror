@@ -7,12 +7,13 @@
 #include <memory>
 
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/hle/service/ipc_helpers.h"
 #include "core/hle/service/nfc/nfc.h"
 #include "core/hle/service/nfc/nfc_interface.h"
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/service.h"
+
+import common.settings;
 
 namespace Service::NFC {
 

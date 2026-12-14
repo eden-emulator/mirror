@@ -10,7 +10,7 @@
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/scratch_buffer.h"
+
 #include "core/core.h"
 #include "core/hle/kernel/k_page_group.h"
 #include "core/hle/kernel/k_process.h"
@@ -18,13 +18,18 @@
 #include "core/hle/service/nvdrv/devices/nvmap.h"
 #include "core/hle/service/nvdrv/nvdrv.h"
 #include "core/hle/service/nvnflinger/buffer_queue_producer.h"
-#include "common/nvnflinger/pixel_format.h"
 #include "core/hle/service/nvnflinger/ui/graphic_buffer.h"
 #include "core/hle/service/vi/container.h"
 #include "core/hle/service/vi/shared_buffer_manager.h"
 #include "core/hle/service/vi/vi_results.h"
+
 #include "video_core/gpu.h"
 #include "video_core/host1x/host1x.h"
+
+import common.memory;
+import common.types;
+import common;
+import common.nvnflinger;
 
 namespace Service::VI {
 

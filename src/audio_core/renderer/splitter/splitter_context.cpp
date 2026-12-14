@@ -8,7 +8,8 @@
 #include "audio_core/common/workbuffer_allocator.h"
 #include "audio_core/renderer/behavior/behavior_info.h"
 #include "audio_core/renderer/splitter/splitter_context.h"
-#include "common/alignment.h"
+
+import common.alignment;
 
 namespace AudioCore::Renderer {
 

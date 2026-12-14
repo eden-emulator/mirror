@@ -7,9 +7,11 @@
 #include <array>
 #include <cmath>
 #include <span>
-#include "common/container/unordered_map.h"
 #include <bit>
 #include <numeric>
+#include <cstring>
+#include <algorithm>
+
 #include "common/assert.h"
 #include "video_core/engines/sw_blitter/converter.h"
 #include "video_core/surface.h"
@@ -20,6 +22,8 @@
 #else
 #define FORCE_INLINE inline __attribute__((always_inline))
 #endif
+
+import common.container;
 
 namespace Tegra::Engines::Blitter {
 

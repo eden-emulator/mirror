@@ -8,11 +8,12 @@
 
 #include <string>
 
-#include "common/common_types.h"
 #include "core/hle/kernel/k_client_port.h"
 #include "core/hle/kernel/k_server_port.h"
 #include "core/hle/kernel/slab_helpers.h"
 #include "common/result.h"
+
+import common.types;
 
 namespace Kernel {
 

@@ -8,8 +8,9 @@
 
 #include <memory>
 
-#include "common/frontend/emu_window.h"
 #include "yuzu_cmd/emu_window/emu_window_sdl3.h"
+
+import common.frontend;
 
 namespace Core {
 class System;

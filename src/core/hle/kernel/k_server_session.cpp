@@ -8,10 +8,8 @@
 #include <utility>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "common/logging.h"
 #include "common/scope_exit.h"
-#include "common/scratch_buffer.h"
 #include "core/core.h"
 #include "core/core_timing.h"
 #include "core/hle/kernel/k_client_port.h"
@@ -28,6 +26,10 @@
 #include "core/hle/service/hle_ipc.h"
 #include "core/hle/service/ipc_helpers.h"
 #include "core/memory.h"
+
+import common.alignment;
+import common.types;
+import common;
 
 namespace Kernel {
 

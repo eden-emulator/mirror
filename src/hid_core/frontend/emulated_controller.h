@@ -14,16 +14,15 @@
 #include <vector>
 #include <atomic>
 
-#include "common/container/unordered_map.h"
-
-#include "common/common_types.h"
-#include "common/input.h"
-#include "common/param_package.h"
-#include "common/settings.h"
-#include "common/vector_math.h"
 #include "hid_core/frontend/motion_input.h"
 #include "hid_core/hid_types.h"
 #include "hid_core/irsensor/irs_types.h"
+
+import common;
+import common.uuid;
+import common.types;
+import common.settings;
+import common.container;
 
 namespace Core::HID {
 const std::size_t max_emulated_controllers = 2;

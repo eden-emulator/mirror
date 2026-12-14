@@ -7,8 +7,9 @@
 #pragma once
 
 #include <opus.h>
+#include <type_traits>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace AudioCore::ADSP::OpusDecoder {
 using LibOpusDecoder = ::OpusDecoder;

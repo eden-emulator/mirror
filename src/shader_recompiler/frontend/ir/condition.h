@@ -10,9 +10,10 @@
 
 #include <format>
 
-#include "common/common_types.h"
 #include "shader_recompiler/frontend/ir/flow_test.h"
 #include "shader_recompiler/frontend/ir/pred.h"
+
+import common.types;
 
 namespace Shader::IR {
 

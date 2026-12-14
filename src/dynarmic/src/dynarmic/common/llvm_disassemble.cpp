@@ -15,9 +15,10 @@
 #endif
 
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/common/llvm_disassemble.h"
+
+import common.types;
 
 namespace Dynarmic::Common {
 

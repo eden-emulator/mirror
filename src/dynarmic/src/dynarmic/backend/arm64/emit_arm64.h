@@ -13,13 +13,14 @@
 #include <memory>
 #include <vector>
 
-#include "common/common_types.h"
-#include "common/container/unordered_map.h"
 
 #include "dynarmic/backend/arm64/fastmem.h"
 #include "dynarmic/interface/A32/coprocessor.h"
 #include "dynarmic/interface/optimization_flags.h"
 #include "dynarmic/ir/location_descriptor.h"
+
+import common.types;
+import common.container;
 
 namespace oaknut {
 struct CodeGenerator;

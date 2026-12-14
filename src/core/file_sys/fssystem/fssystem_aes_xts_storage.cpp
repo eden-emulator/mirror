@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
@@ -6,12 +6,17 @@
 
 #include <algorithm>
 #include <array>
+
 #include <boost/container/static_vector.hpp>
-#include "common/alignment.h"
-#include "common/swap.h"
+
+
 #include "core/file_sys/fssystem/fssystem_aes_xts_storage.h"
 #include "core/file_sys/fssystem/fssystem_nca_header.h"
 #include "core/file_sys/fssystem/fssystem_utility.h"
+
+import common;
+import common.alignment;
+import common.endian;
 
 namespace FileSys {
 

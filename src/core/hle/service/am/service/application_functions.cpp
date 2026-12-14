@@ -4,11 +4,10 @@
 // SPDX-FileCopyrightText: Copyright 2024 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <cstdlib>
+
 #include <openssl/evp.h>
 
-#include "common/hex_util.h"
-#include "common/settings.h"
-#include "common/uuid.h"
 #include "core/file_sys/common_funcs.h"
 #include "core/file_sys/control_metadata.h"
 #include "core/file_sys/patch_manager.h"
@@ -27,6 +26,10 @@
 #include "core/hle/service/ns/application_manager_interface.h"
 #include "core/hle/service/ns/service_getter_interface.h"
 #include "core/hle/service/sm/sm.h"
+
+import common;
+import common.uuid;
+import common.settings;
 
 namespace Service::AM {
 

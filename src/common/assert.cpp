@@ -3,10 +3,13 @@
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
+
 #include "common/assert.h"
 #include "common/common_funcs.h"
 #include "common/logging.h"
-#include "common/settings.h"
+
+import common.settings;
 
 #ifdef _MSC_VER
 extern "C" {

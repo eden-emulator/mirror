@@ -7,8 +7,9 @@
 #include <cstring>
 #include <utility>
 #include <vector>
-#include "common/swap.h"
 #include "core/file_sys/vfs/vfs.h"
+
+import common;
 
 namespace FileSys::Tests {
 

@@ -5,10 +5,10 @@
 #include <QString>
 #include <QUrl>
 #include <format>
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "qt_common/abstract/frontend.h"
 #include "qt_common/util/path.h"
+
+import common.fs;
 
 namespace QtCommon::Path {
 

@@ -12,10 +12,11 @@
 #include <boost/container/small_vector.hpp>
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
 #include "video_core/texture_cache/image_info.h"
 #include "video_core/texture_cache/image_view_info.h"
 #include "video_core/texture_cache/types.h"
+
+import common.types;
 
 namespace VideoCommon {
 

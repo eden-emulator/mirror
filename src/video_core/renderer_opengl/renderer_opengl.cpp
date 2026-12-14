@@ -13,8 +13,7 @@
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/frontend/emu_window.h"
+
 #include "video_core/capture.h"
 #include "video_core/present.h"
 #include "video_core/renderer_opengl/gl_blit_screen.h"
@@ -23,6 +22,9 @@
 #include "video_core/renderer_opengl/gl_shader_util.h"
 #include "video_core/renderer_opengl/renderer_opengl.h"
 #include "video_core/textures/decoders.h"
+
+import common.settings;
+import common.frontend;
 
 namespace OpenGL {
 namespace {

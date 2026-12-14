@@ -9,12 +9,15 @@
 #include <memory>
 #include <span>
 #include <vector>
+#include <algorithm>
+#include <string>
 
 #include <boost/container/small_vector.hpp>
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/common_types.h"
+
+import common.alignment;
+import common.types;
 
 namespace Service::android {
 

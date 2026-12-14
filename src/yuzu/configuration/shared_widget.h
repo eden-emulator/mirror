@@ -29,9 +29,7 @@ class QSpinBox;
 class QDoubleSpinBox;
 class QRadioButton;
 
-namespace Settings {
-class BasicSetting;
-} // namespace Settings
+import common.settings;
 
 namespace ConfigurationShared {
 

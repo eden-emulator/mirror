@@ -1,25 +1,17 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/literals.h"
-
-#include "common/memory_detect.h"
 #include "core/hle/service/filesystem/filesystem.h"
 #include "frontend_common/data_manager.h"
 #include "hid_core/hid_core.h"
 #include "network/network.h"
 #include "qt_common.h"
 
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
-#include "common/scm_rev.h"
-#include "common/cpu_features.h"
 #include "core/memory.h"
 
 #include <QGuiApplication>
 #include <QStringLiteral>
-#include "common/frontend/emu_window.h"
 #include "qt_common/util/meta.h"
 
 #include <QFile>
@@ -39,9 +31,16 @@
 #ifdef _WIN32
 #include <QSettings>
 #include <windows.h>
-#include "common/windows/timer_resolution.h"
 #include "core/core_timing.h"
+
+import common.windows;
 #endif
+
+import common;
+import common.memory;
+import common.fs;
+import common.scm;
+import common.frontend;
 
 using namespace Common::Literals;
 

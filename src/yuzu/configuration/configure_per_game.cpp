@@ -19,9 +19,6 @@
 #include <QString>
 #include <QTimer>
 
-#include "common/fs/fs_util.h"
-#include "common/settings_enums.h"
-#include "common/settings_input.h"
 #include "configuration/shared_widget.h"
 #include "core/core.h"
 #include "core/file_sys/control_metadata.h"
@@ -49,10 +46,14 @@
 #include "yuzu/util/util.h"
 
 #include <cstddef>
-#include "common/hex_util.h"
+
 #include "core/file_sys/content_archive.h"
 #include "core/file_sys/registered_cache.h"
 #include "core/loader/nso.h"
+
+import common.fs;
+import common;
+import common.settings;
 
 namespace {
 /// The build id of the game's main module as it runs (the update applied), "" when it has

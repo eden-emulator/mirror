@@ -6,9 +6,13 @@
 
 #pragma once
 
-#include "common/fs/fs.h"
+#include <filesystem>
+
 #include "common/result.h"
 #include "core/hle/service/mii/mii_database.h"
+
+import common.uuid;
+import common.fs;
 
 namespace Service::Mii {
 class CharInfo;

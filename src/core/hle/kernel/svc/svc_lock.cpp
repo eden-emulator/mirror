@@ -9,6 +9,8 @@
 #include "core/hle/kernel/k_process.h"
 #include "core/hle/kernel/svc.h"
 
+import common.alignment;
+
 namespace Kernel::Svc {
 
 /// Attempts to locks a mutex

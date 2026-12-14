@@ -3,9 +3,10 @@
 
 #pragma once
 
-#include "common/math_util.h"
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common;
 
 namespace Vulkan {
 

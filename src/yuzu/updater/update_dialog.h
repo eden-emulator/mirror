@@ -5,7 +5,8 @@
 
 
 #include <QDialog>
-#include "common/net/net.h"
+
+import common.net;
 
 class QRadioButton;
 namespace Ui {

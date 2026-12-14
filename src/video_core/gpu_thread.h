@@ -13,11 +13,12 @@
 #include <thread>
 #include <variant>
 
-#include "common/bounded_threadsafe_queue.h"
-#include "common/polyfill_thread.h"
 #include "video_core/dma_pusher.h"
 #include "video_core/framebuffer_config.h"
 #include "video_core/host.h"
+
+import common.thread;
+import common.frontend;
 
 namespace Tegra {
 struct FramebufferConfig;
@@ -25,12 +26,6 @@ namespace Control {
 class Scheduler;
 }
 } // namespace Tegra
-
-namespace Core {
-namespace Frontend {
-class GraphicsContext;
-}
-} // namespace Core
 
 namespace VideoCore {
 class RasterizerInterface;
@@ -100,7 +95,7 @@ struct CommandDataContainer {
 
 /// Struct used to synchronize the GPU thread
 struct SynchState final {
-    using CommandQueue = Common::SPSCQueue<CommandDataContainer>;
+    using CommandQueue = Common::BoundedSPSCQueue<CommandDataContainer>;
     std::mutex write_lock;
     CommandQueue queue;
     u64 last_fence{};

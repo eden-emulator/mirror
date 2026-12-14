@@ -8,9 +8,9 @@
 #include <cstring>
 #include <ctime>
 #include <format>
+
 #include "common/logging.h"
-#include "common/scm_rev.h"
-#include "common/swap.h"
+
 #include "core/core.h"
 #include "core/hle/service/fatal/fatal.h"
 #include "core/hle/service/fatal/fatal_p.h"
@@ -18,6 +18,9 @@
 #include "core/hle/service/ipc_helpers.h"
 #include "core/hle/service/server_manager.h"
 #include "core/reporter.h"
+
+import common;
+import common.scm;
 
 namespace Service::Fatal {
 

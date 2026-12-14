@@ -3,11 +3,12 @@
 
 #include <algorithm>
 #include <filesystem>
-#include "common/fs/ryujinx_compat.h"
-#include "common/fs/symlink.h"
+
 #include "fs.h"
 #include "qt_common/abstract/frontend.h"
 #include "qt_common/qt_string_lookup.h"
+
+import common.fs;
 
 namespace fs = std::filesystem;
 

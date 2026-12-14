@@ -22,16 +22,17 @@
 #endif
 
 // You must ensure this matches with src/common/x64/xbyak.h on root dir
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
-#include <boost/unordered_map.hpp>
+import common.container;
+
 #define XBYAK_STD_UNORDERED_SET ::Common::unordered_set
 #define XBYAK_STD_UNORDERED_MAP ::Common::unordered_map
-#define XBYAK_STD_UNORDERED_MULTIMAP boost::unordered_multimap
+#define XBYAK_STD_UNORDERED_MULTIMAP ::Common::unordered_multimap
 #include <xbyak/xbyak.h>
 #include <xbyak/xbyak_util.h>
 
 #include <xbyak/xbyak.h>
+
+import common.types;
 
 namespace Common::X64 {
 

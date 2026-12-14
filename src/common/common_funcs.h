@@ -10,7 +10,8 @@
 #include <iterator>
 #include <utility>
 #include <cstdlib> // for exit
-#include "common/common_types.h"
+
+import common.types;
 
 /// Textually concatenates two tokens. The double-expansion is required by the C preprocessor.
 #define CONCAT2(x, y) DO_CONCAT2(x, y)
@@ -76,21 +77,6 @@
     }
 
 namespace Common {
-
-class NonCopyable {
-protected:
-    NonCopyable() = default;
-    ~NonCopyable() = default;
-    NonCopyable(const NonCopyable&) = delete;
-    NonCopyable& operator=(const NonCopyable&) = delete;
-};
-class NonMoveable {
-protected:
-    NonMoveable() = default;
-    ~NonMoveable() = default;
-    NonMoveable(NonMoveable&&) = delete;
-    NonMoveable& operator=(NonMoveable&&) = delete;
-};
 
 [[nodiscard]] constexpr u32 MakeMagic(char a, char b, char c, char d) {
     return u32(a) | u32(b) << 8 | u32(c) << 16 | u32(d) << 24;

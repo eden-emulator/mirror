@@ -4,18 +4,20 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <cstdio>
+
 #include "common/assert.h"
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
-#include "common/string_util.h"
 
 #include "core/hle/service/mii/mii_database_manager.h"
 #include "core/hle/service/mii/mii_result.h"
 #include "core/hle/service/mii/mii_util.h"
 #include "core/hle/service/mii/types/char_info.h"
 #include "core/hle/service/mii/types/store_data.h"
+
+import common.uuid;
+import common.fs;
+import common;
 
 namespace Service::Mii {
 const char* DbFileName = "MiiDatabase.dat";

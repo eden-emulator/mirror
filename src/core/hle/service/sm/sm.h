@@ -10,13 +10,14 @@
 #include <memory>
 #include <mutex>
 #include <string>
-#include "common/container/unordered_map.h"
 #include <concepts>
 
 #include "core/hle/kernel/k_port.h"
 #include "core/hle/kernel/svc.h"
 #include "common/result.h"
 #include "core/hle/service/service.h"
+
+import common.container;
 
 namespace Core {
 class System;

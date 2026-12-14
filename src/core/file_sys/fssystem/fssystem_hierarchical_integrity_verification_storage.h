@@ -7,11 +7,12 @@
 #pragma once
 
 #include <type_traits>
-#include "common/alignment.h"
 #include "core/file_sys/fssystem/fs_i_storage.h"
 #include "core/file_sys/fssystem/fs_types.h"
 #include "core/file_sys/fssystem/fssystem_integrity_verification_storage.h"
 #include "core/file_sys/vfs/vfs_offset.h"
+
+import common.alignment;
 
 namespace FileSys {
 

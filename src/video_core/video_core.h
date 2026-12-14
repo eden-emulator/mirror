@@ -10,9 +10,7 @@
 #include <memory>
 #include <optional>
 
-namespace Core::Frontend {
-class EmuWindow;
-}
+import common.frontend;
 
 namespace Tegra {
 class GPU;

@@ -7,9 +7,10 @@
 #pragma once
 
 #include <string>
-#include "common/common_types.h"
 #include "core/file_sys/program_metadata.h"
 #include "core/loader/loader.h"
+
+import common.types;
 
 namespace Core {
 class System;

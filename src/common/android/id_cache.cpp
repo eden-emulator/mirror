@@ -1,11 +1,17 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+module;
+
 #include <jni.h>
 
-#include "common/android/id_cache.h"
 #include "common/assert.h"
-#include "common/fs/fs_android.h"
+
+module common.android;
+
+import :cache;
+
+import common.fs;
 
 static JavaVM *s_java_vm;
 static jclass s_native_library_class;

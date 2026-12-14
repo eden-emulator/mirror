@@ -12,6 +12,8 @@
 #include "core/hle/kernel/svc.h"
 #include "core/hle/kernel/svc_results.h"
 
+import common.alignment;
+
 namespace Kernel::Svc {
 
 /// Wait process wide key atomic

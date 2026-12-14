@@ -6,7 +6,7 @@
 #include <cstddef>
 #include <vector>
 
-#include "common/common_types.h"
+import common.types;
 
 /// Finds a value in the running game's memory and changes it (a live memory editor: nothing is
 /// saved as a cheat). A first scan finds every place holding the value; the next scans keep the

@@ -8,10 +8,11 @@
 
 #include <memory>
 #include <mutex>
-#include "common/container/unordered_map.h"
 
-#include "common/common_types.h"
 #include "core/hle/service/nvnflinger/binder.h"
+
+import common.types;
+import common.container;
 
 namespace Core {
 class System;

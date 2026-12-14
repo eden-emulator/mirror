@@ -9,9 +9,10 @@
 #pragma once
 
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
 
 #include "dynarmic/ir/cond.h"
+
+import common.types;
 
 namespace Dynarmic::A32 {
 

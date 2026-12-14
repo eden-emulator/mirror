@@ -7,9 +7,10 @@
 #pragma once
 
 #include <vector>
-#include "common/common_types.h"
 #include "core/hle/service/cmif_types.h"
 #include "core/hle/service/service.h"
+
+import common.types;
 
 namespace Service::FileSystem {
 

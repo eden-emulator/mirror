@@ -9,11 +9,12 @@
 #include <list>
 #include <memory>
 
-#include "common/frontend/framebuffer_layout.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/renderer_vulkan/present/layer.h"
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common.frontend;
 
 struct PresentFilters;
 
@@ -21,9 +22,7 @@ namespace Tegra {
 struct FramebufferConfig;
 }
 
-namespace Settings {
-enum class ScalingFilter : u32;
-} // namespace Settings
+import common.settings;
 
 namespace Vulkan {
 

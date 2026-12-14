@@ -11,10 +11,11 @@
 #include <string_view>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "shader_recompiler/exception.h"
 #include "shader_recompiler/frontend/maxwell/decode.h"
 #include "shader_recompiler/frontend/maxwell/opcodes.h"
+
+import common.types;
 
 namespace Shader::Maxwell {
 

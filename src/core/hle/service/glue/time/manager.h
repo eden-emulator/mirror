@@ -9,13 +9,14 @@
 #include <functional>
 #include <string>
 
-#include "common/common_types.h"
 #include "core/file_sys/vfs/vfs_types.h"
 #include "core/hle/service/glue/time/file_timestamp_worker.h"
 #include "core/hle/service/glue/time/standard_steady_clock_resource.h"
 #include "core/hle/service/glue/time/time_zone_binary.h"
 #include "core/hle/service/glue/time/worker.h"
 #include "core/hle/service/service.h"
+
+import common.types;
 
 namespace Core {
 class System;

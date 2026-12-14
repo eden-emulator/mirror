@@ -13,12 +13,13 @@
 #include <tuple>
 
 #include <format>
-#include "common/common_types.h"
 
 #include "dynarmic/frontend/A32/FPSCR.h"
 #include "dynarmic/frontend/A32/ITState.h"
 #include "dynarmic/frontend/A32/PSR.h"
 #include "dynarmic/ir/location_descriptor.h"
+
+import common.types;
 
 namespace Dynarmic::A32 {
 

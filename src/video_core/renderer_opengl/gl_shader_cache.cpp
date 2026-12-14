@@ -11,13 +11,8 @@
 #include <string>
 #include <thread>
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/thread_worker.h"
 #include "shader_recompiler/backend/glasm/emit_glasm.h"
 #include "shader_recompiler/backend/glsl/emit_glsl.h"
 #include "shader_recompiler/backend/spirv/emit_spirv.h"
@@ -36,6 +31,11 @@
 #include "video_core/shader_cache.h"
 #include "video_core/shader_environment.h"
 #include "video_core/shader_notify.h"
+
+import common.alignment;
+import common.thread;
+import common.fs;
+import common.settings;
 
 namespace OpenGL {
 namespace {

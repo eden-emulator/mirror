@@ -11,9 +11,10 @@
 #include <string>
 #include <format>
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "dynarmic/interface/A32/coprocessor_util.h"
 #include "dynarmic/ir/cond.h"
+
+import common.types;
 
 namespace Dynarmic::A32 {
 

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
@@ -8,13 +8,16 @@
 #include <cmath>
 #include <cstring>
 #include <span>
+#include <bit>
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/bit_util.h"
-#include "common/div_ceil.h"
+
 #include "video_core/gpu.h"
 #include "video_core/textures/decoders.h"
+
+import common;
+import common.alignment;
+import common.bit;
 
 namespace Tegra::Texture {
 namespace {

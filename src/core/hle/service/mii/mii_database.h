@@ -9,6 +9,8 @@
 #include "common/result.h"
 #include "core/hle/service/mii/types/store_data.h"
 
+import common.uuid;
+
 namespace Service::Mii {
 
 constexpr std::size_t MaxDatabaseLength{100};

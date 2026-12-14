@@ -6,10 +6,13 @@
 
 #include <array>
 #include <cmath>
+#include <functional>
 
-#include "common/cityhash.h"
-#include "common/settings.h"
 #include "video_core/textures/texture.h"
+
+import common.hash;
+import common.settings;
+import common;
 
 using Tegra::Texture::TICEntry;
 using Tegra::Texture::TSCEntry;

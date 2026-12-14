@@ -7,6 +7,8 @@
 #include "core/hle/service/cmif_serialization.h"
 #include "core/hle/service/olsc/daemon_controller.h"
 
+import common.uuid;
+
 namespace Service::OLSC {
 
 IDaemonController::IDaemonController(Core::System& system_)

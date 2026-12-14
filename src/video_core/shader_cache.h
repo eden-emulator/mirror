@@ -10,16 +10,18 @@
 #include <memory>
 #include <mutex>
 #include <span>
-#include "common/container/unordered_map.h"
 #include <utility>
 #include <vector>
 
-#include "common/common_types.h"
 #include <ranges>
 #include "video_core/control/channel_state_cache.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/rasterizer_interface.h"
 #include "video_core/shader_environment.h"
+
+import common.memory;
+import common.types;
+import common.container;
 
 namespace Tegra {
 class MemoryManager;

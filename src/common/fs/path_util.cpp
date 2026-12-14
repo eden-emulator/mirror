@@ -4,22 +4,22 @@
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <algorithm>
 #include <cctype>
 #include <iostream>
 #include <sstream>
-#include "common/container/unordered_map.h"
-
-#include "common/assert.h"
-#include "common/fs/fs.h"
-#ifdef __ANDROID__
-#include "common/fs/fs_android.h"
-#endif
-#include "common/fs/fs_paths.h"
-#include "common/fs/path_util.h"
-#include "common/logging.h"
+#include <filesystem>
+#include <cstring>
 
 #ifdef _WIN32
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include <shlobj.h> // Used in GetExeDirectory()
 #else
 #include <cstdlib>     // Used in Get(Home/Data)Directory()
@@ -54,6 +54,21 @@
 // This is the maximum number of UTF-8 code units permissible in all other OSes' file paths
 #define MAX_PATH 1024
 #endif
+#endif
+
+#include "common/assert.h"
+#include "common/logging.h"
+
+module common.fs;
+
+import common.container;
+
+import :fs;
+import :paths;
+import :path_util;
+
+#ifdef __ANDROID__
+import :android;
 #endif
 
 namespace Common::FS {

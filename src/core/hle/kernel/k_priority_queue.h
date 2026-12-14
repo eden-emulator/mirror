@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
@@ -12,9 +12,10 @@
 #include <concepts>
 #include <cstddef>
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/common_types.h"
+
+import common.alignment;
+import common.types;
 
 namespace Kernel {
 

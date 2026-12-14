@@ -7,8 +7,9 @@
 #pragma once
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
 #include "hid_core/hid_types.h"
+
+import common.types;
 
 namespace Core::IrSensor {
 

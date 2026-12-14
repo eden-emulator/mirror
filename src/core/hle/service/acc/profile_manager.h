@@ -8,12 +8,16 @@
 
 #include <array>
 #include <optional>
+#include <vector>
+#include <string>
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/swap.h"
-#include "common/uuid.h"
 #include "common/result.h"
+
+import common;
+import common.uuid;
+import common.types;
+import common.endian;
 
 namespace Service::Account {
 

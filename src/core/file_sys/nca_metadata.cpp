@@ -5,11 +5,14 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <cstring>
-#include "common/common_types.h"
+#include <algorithm>
+
 #include "common/logging.h"
-#include "common/swap.h"
 #include "core/file_sys/nca_metadata.h"
 #include "core/file_sys/vfs/vfs.h"
+
+import common.types;
+import common;
 
 namespace FileSys {
 
@@ -84,7 +87,7 @@ bool CNMT::UnionRecords(const CNMT& other) {
 
     bool change = false;
     for (const auto& rec : other.content_records) {
-        const auto iter = std::find_if(content_records.begin(), content_records.end(),
+        const auto iter = std::ranges::find_if(content_records,
                                        [&rec](const ContentRecord& r) {
                                            return r.nca_id == rec.nca_id && r.type == rec.type;
                                        });

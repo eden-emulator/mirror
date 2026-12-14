@@ -17,6 +17,10 @@ add_library(core STATIC
     constants.h
     core.cpp
     core.h
+    core_filesystem.cpp
+    core_host.cpp
+    core_host.h
+    core_settings.cpp
     game_settings.cpp
     game_settings.h
     core_timing.cpp
@@ -507,6 +511,9 @@ add_library(core STATIC
     hle/service/apm/apm_interface.h
     hle/service/audio/audio_controller.cpp
     hle/service/audio/audio_controller.h
+    hle/service/audio/audio_controller_output.cpp
+    hle/service/audio/audio_controller_sessions.cpp
+    hle/service/audio/audio_controller_settings.cpp
     hle/service/audio/audio_device.cpp
     hle/service/audio/audio_device.h
     hle/service/audio/audio_in_manager.cpp
@@ -1154,6 +1161,7 @@ add_library(core STATIC
     hle/service/set/setting_formats/private_settings.h
     hle/service/set/setting_formats/system_settings.cpp
     hle/service/set/setting_formats/system_settings.h
+    hle/service/set/firmware_version.h
     hle/service/set/settings.cpp
     hle/service/set/settings.h
     hle/service/set/settings_server.cpp

@@ -4,13 +4,11 @@
 #include <algorithm>
 
 #include "bundled_fx_effects.h"
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/fs_util.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
 #include "video_core/post_processing/fx_compile.h"
 #include "video_core/post_processing/fx_effect.h"
+
+import common.fs;
 
 namespace VideoCore {
 

@@ -6,7 +6,7 @@
 #include <chrono>
 #include <optional>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Vulkan {
 

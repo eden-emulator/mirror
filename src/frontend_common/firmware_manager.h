@@ -3,20 +3,15 @@
 
 #pragma once
 
-#include "common/common_types.h"
-#include "core/core.h"
-#include "core/file_sys/nca_metadata.h"
-#include "core/file_sys/content_archive.h"
-#include "core/file_sys/registered_cache.h"
-#include "core/hle/service/filesystem/filesystem.h"
 #include <algorithm>
 #include <array>
-#include <core/hle/service/am/frontend/applet_mii_edit.h>
 #include <string>
 
-#include "common/result.h"
-#include "core/hle/service/set/settings_types.h"
-#include "core/hle/service/set/system_settings_server.h"
+import common.types;
+
+namespace Core {
+class System;
+}
 
 namespace FirmwareManager {
 
@@ -63,23 +58,7 @@ enum FirmwareCheckResult {
  * \param system The system to check for firmware.
  * \return Whether or not the system has installed firmware.
  */
-inline bool CheckFirmwarePresence(Core::System &system)
-{
-    constexpr u64 MiiEditId = static_cast<u64>(Service::AM::AppletProgramId::MiiEdit);
-
-    auto bis_system = system.GetFileSystemController().GetSystemNANDContents();
-    if (!bis_system) {
-        return false;
-    }
-
-    auto mii_applet_nca = bis_system->GetEntry(MiiEditId, FileSys::ContentRecordType::Program);
-
-    if (!mii_applet_nca) {
-        return false;
-    }
-
-    return true;
-}
+bool CheckFirmwarePresence(Core::System& system);
 
 /**
  * \brief Verifies if firmware is properly installed and is in the correct version range.

@@ -10,8 +10,9 @@
 #include "audio_core/device/device_session.h"
 #include "audio_core/host.h"
 #include "audio_core/sink/sink_stream.h"
-#include "common/guest_memory_access.h"
 
+import common;
+import common.memory;
 
 namespace AudioCore {
 

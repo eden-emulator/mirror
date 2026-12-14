@@ -6,9 +6,10 @@
 
 #pragma once
 
-#include "common/common_types.h"
-#include "common/literals.h"
-#include "common/pseudo_handle.h"
+#include <cstddef>
+
+import common.types;
+import common;
 
 namespace Kernel::Svc {
 

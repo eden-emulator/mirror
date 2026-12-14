@@ -19,174 +19,283 @@ endif()
 
 include(GenerateSCMRev)
 
-add_library(
-    common STATIC
-    address_space.cpp
-    address_space.h
-    algorithm.h
-    alignment.h
-    announce_multiplayer_room.h
+add_library(common STATIC
+    # TODO: convert assert to a module
     assert.cpp
     assert.h
-    atomic_ops.h
-    bit_field.h
-    bit_util.h
-    bounded_threadsafe_queue.h
-    cityhash.cpp
-    cityhash.h
     common_funcs.h
-    common_types.h
-    concepts.h
-    container_hash.h
+    controller_console_state.cpp
     demangle.cpp
-    demangle.h
     device_power_state.cpp
-    device_power_state.h
-    div_ceil.h
     dynamic_library.cpp
-    dynamic_library.h
-    elf.h
     error.cpp
-    error.h
-    fiber.cpp
-    fiber.h
-    fixed_point.h
-    free_region_manager.h
+
     frontend/emu_window.cpp
-    frontend/emu_window.h
     frontend/framebuffer_layout.cpp
-    frontend/framebuffer_layout.h
-    frontend/graphics_context.h
+
     fs/file.cpp
-    fs/file.h
     fs/fs.cpp
-    fs/fs.h
-    fs/fs_paths.h
-    fs/fs_types.h
     fs/fs_util.cpp
-    fs/fs_util.h
     fs/path_util.cpp
-    fs/path_util.h
-    hash.h
-    heap_tracker.cpp
-    heap_tracker.h
+    fs/ryujinx_compat.cpp
+    fs/symlink.cpp
+
+    hash/cityhash.cpp
     hex_util.cpp
-    hex_util.h
-    host_memory.cpp
-    host_memory.h
-    input.h
-    intrusive_red_black_tree.h
-    literals.h
     logging.cpp
     logging.h
-    lz4_compression.cpp
-    lz4_compression.h
-    math_util.h
-    memory_detect.cpp
-    memory_detect.h
-    multi_level_page_table.cpp
-    multi_level_page_table.h
-    overflow.h
-    page_table.cpp
-    page_table.h
+    memory/address_space.cpp
+    memory/address_space.inc
+    memory/heap_tracker.cpp
+    memory/host_memory.cpp
+    memory/memory_detect.cpp
+    memory/multi_level_page_table.cpp
+    memory/page_table.cpp
+    memory/sparse_large_vector.cpp
+    overlay_panels.cpp
     param_package.cpp
-    param_package.h
-    parent_of_member.h
-    point.h
-    range_map.h
-    range_mutex.h
-    range_sets.h
-    range_sets.inc
-    ring_buffer.h
+    range/range_sets.cpp
     ${CMAKE_CURRENT_BINARY_DIR}/scm_rev.cpp
-    scm_rev.h
     scope_exit.h
-    scratch_buffer.h
-    settings.cpp
-    settings.h
-    settings_common.cpp
-    settings_common.h
-    settings_enums.h
-    settings_input.cpp
-    settings_input.h
-    settings_setting.h
-    slot_vector.h
-    socket_types.h
-    sparse_large_vector.cpp
-    sparse_large_vector.h
     stb.cpp
     stb.h
-    steady_clock.cpp
-    steady_clock.h
+    time/steady_clock.cpp
     stream.cpp
-    stream.h
     string_util.cpp
-    string_util.h
-    swap.h
-    thread.cpp
-    thread.h
     adpf.cpp
     adpf.h
-    thread_queue_list.h
-    thread_worker.h
-    threadsafe_queue.h
-    time_zone.cpp
-    time_zone.h
-    tiny_mt.h
-    tree.h
-    typed_address.h
-    uint128.h
-    unique_function.h
+    time/time_zone.cpp
     random.cpp
-    random.h
-    nvnflinger/buffer_transform_flags.h
-    nvnflinger/fence.h
-    nvnflinger/hwc_layer.h
-    nvnflinger/nvdata.h
-    nvnflinger/pixel_format.h
-    guest_memory.h
-    guest_memory_access.h
-    pseudo_handle.h
     result.h
-    uuid.cpp
-    uuid.h
-    vector_math.h
-    web_result.h
-    zstd_compression.cpp
-    zstd_compression.h
-    fs/ryujinx_compat.h fs/ryujinx_compat.cpp
-    fs/symlink.h fs/symlink.cpp
+    vector_math.cpp
     cpu_features.cpp
-    cpu_features.h
-    net/net.h net/net.cpp
-    container/unordered_map.h container/unordered_set.h)
 
-add_library(zbic_compression STATIC zbic_compression.cpp zbic_compression.h)
-target_link_libraries(zbic_compression PRIVATE zbic::zbic)
+    net/net.cpp
+
+    thread/fiber.cpp
+    thread/thread.cpp
+
+    uuid/uuid.cpp
+
+    settings/settings.cpp
+    settings/settings_common.cpp
+    settings/settings_input.cpp
+
+    compression/lz4_compression.cpp
+    compression/zstd_compression.cpp)
+
+# module sources
+target_sources(common PUBLIC FILE_SET common_modules
+    TYPE CXX_MODULES FILES
+    module.ixx
+
+    # common.fs
+    fs/file.ixx
+    fs/fs.ixx
+    fs/fs_module.ixx
+    fs/fs_paths.ixx
+    fs/fs_types.ixx
+    fs/fs_util.ixx
+    fs/path_util.ixx
+    fs/ryujinx_compat.ixx
+    fs/symlink.ixx
+
+    # common.compression
+    compression/zstd_compression.ixx
+    compression/lz4_compression.ixx
+    compression/compression_module.ixx
+
+    # common.thread
+    thread/bounded_threadsafe_queue.ixx
+    thread/fiber.ixx
+    thread/threadsafe_queue.ixx
+    thread/thread_queue_list.ixx
+    thread/thread_worker.ixx
+    thread/thread.ixx
+    thread/thread_module.ixx
+
+    # common.uuid
+    uuid/uuid.ixx
+
+    # common.logging
+    logging.ixx
+
+    # common.settings
+    settings/settings.ixx
+    settings/settings_common.ixx
+    settings/settings_enums.ixx
+    settings/settings_input.ixx
+    settings/settings_setting.ixx
+    settings/settings_module.ixx
+
+    # common.net
+    net/net.ixx
+
+    # common.container
+    container/container_module.ixx
+    container/container_hash.ixx
+    container/intrusive_list.ixx
+    container/intrusive_red_black_tree.ixx
+    container/lru_cache.ixx
+    container/parent_of_member.ixx
+    container/ring_buffer.ixx
+    container/slot_vector.ixx
+    container/tree.ixx
+    container/unordered_map.ixx
+    container/unordered_set.ixx
+
+    # common.scm
+    scm_rev.ixx
+
+    # common.bit
+    bit/bit_field.ixx
+    bit/bit_util.ixx
+    bit/bit_module.ixx
+
+    # common.endian
+    swap.ixx
+
+    # common.alignment
+    alignment.ixx
+
+    # common.hash
+    hash/cityhash.ixx
+    hash/hash.ixx
+    hash/hash_module.ixx
+
+    # common.range
+    range/range_map.ixx
+    range/range_module.ixx
+    range/range_mutex.ixx
+    range/range_sets.ixx
+
+    # common.memory
+    memory/address_space.ixx
+    memory/guest_memory.ixx
+    memory/guest_memory_access.ixx
+    memory/heap_tracker.ixx
+    memory/host_memory.ixx
+    memory/memory_detect.ixx
+    memory/memory_module.ixx
+    memory/multi_level_page_table.ixx
+    memory/page_table.ixx
+    memory/scratch_buffer.ixx
+    memory/sparse_large_vector.ixx
+
+    # common.time
+    time/steady_clock.ixx
+    time/time_module.ixx
+    time/time_zone.ixx
+
+    # common.nvnflinger
+    nvnflinger/enums.ixx
+    nvnflinger/fence.ixx
+    nvnflinger/hwc_layer.ixx
+    nvnflinger/nvdata.ixx
+    nvnflinger/nvnflinger_module.ixx
+
+    # common.frontend
+    frontend/emu_window.ixx
+    frontend/framebuffer_layout.ixx
+    frontend/graphics_context.ixx
+    frontend/frontend_module.ixx
+
+    # common
+    algorithm.ixx
+    atomic_ops.ixx
+    concepts.ixx
+    controller_console_state.ixx
+    cpu_features.ixx
+    demangle.ixx
+    device_power_state.ixx
+    div_ceil.ixx
+    dynamic_library.ixx
+    elf.ixx
+    error.ixx
+    fixed_point.ixx
+    hex_util.ixx
+    inherit.ixx
+    input.ixx
+    literals.ixx
+    math_util.ixx
+    overflow.ixx
+    overlay_panels.ixx
+    param_package.ixx
+    point.ixx
+    pseudo_handle.ixx
+    random.ixx
+    stream.ixx
+    string_util.ixx
+    tiny_mt.ixx
+    unique_function.ixx
+    vector_math.ixx
+    web_result.ixx)
+
+target_sources(common PRIVATE FILE_SET common_private_modules
+    TYPE CXX_MODULES FILES memory/free_region_manager.ixx)
+
+# used by zbic and common
+add_library(common_types STATIC)
+target_sources(common_types PUBLIC FILE_SET CXX_MODULES FILES
+    types/common_types.ixx
+    types/typed_address.ixx
+    types/uint128.ixx
+    types/types_module.ixx)
+
+target_link_libraries(common_types PUBLIC Threads::Threads)
+
+# broken libc++ header abi tags
+include(CheckCXXSymbolExists)
+
+check_cxx_symbol_exists(_LIBCPP_VERSION "version" HAS_LIBCXX)
+
+if(HAS_LIBCXX)
+    target_compile_definitions(common_types PUBLIC _LIBCPP_NO_ABI_TAG)
+endif()
+
+target_link_libraries(common PUBLIC common_types)
+
+# separate zbic to not leak its zstd impl into common
+add_library(zbic_compression STATIC compression/zbic_compression.cpp)
+target_sources(zbic_compression PUBLIC FILE_SET zbic_compression_modules
+    TYPE CXX_MODULES FILES compression/zbic_compression.ixx)
+
+target_link_libraries(zbic_compression PUBLIC common_types PRIVATE zbic::zbic)
 target_compile_options(zbic_compression PRIVATE
     "$<$<CXX_COMPILER_ID:Clang,GNU>:-Wno-unused-function;-Wno-missing-declarations;-Wno-shadow>")
 
-target_link_libraries(common PUBLIC zbic_compression)
+target_link_libraries(common INTERFACE zbic_compression)
 
 if(WIN32)
-    target_sources(common PRIVATE windows/timer_resolution.cpp
-        windows/timer_resolution.h)
+    target_sources(common PRIVATE windows/timer_resolution.cpp)
+
+    target_sources(common PUBLIC FILE_SET common_modules
+        TYPE CXX_MODULES FILES windows/timer_resolution.ixx)
+
     target_link_libraries(common PRIVATE ntdll)
 endif()
 
 if(NOT WIN32)
-    target_sources(common PRIVATE signal_chain.cpp signal_chain.h)
+    # common.signal
+    target_sources(common PRIVATE signal_chain.cpp)
+
+    target_sources(common PUBLIC FILE_SET common_modules
+        TYPE CXX_MODULES FILES signal_chain.ixx)
 endif()
 
 if(ANDROID)
-    target_sources(
-        common
-        PUBLIC fs/fs_android.cpp
-        fs/fs_android.h
+    target_sources(common PUBLIC
+        fs/fs_android.cpp
         android/android_common.cpp
-        android/android_common.h
-        android/id_cache.cpp
-        android/id_cache.h)
+        android/id_cache.cpp)
+
+    target_sources(common PUBLIC FILE_SET common_modules
+        TYPE CXX_MODULES FILES fs/fs_android.ixx
+
+        # common.android
+        android/android_common.ixx
+        android/id_cache.ixx
+        android/android_module.ixx)
 endif()
 
 if(ARCHITECTURE_x86_64)
@@ -231,9 +340,16 @@ else()
 endif()
 
 if(CXX_CLANG AND NOT MSVC)
-    target_compile_options(common PRIVATE
+    target_compile_options(common PUBLIC
         $<$<COMPILE_LANGUAGE:C,CXX>:-fsized-deallocation>
-        $<$<COMPILE_LANGUAGE:C,CXX>:-Wunreachable-code-aggressive>)
+        $<$<COMPILE_LANGUAGE:C,CXX>:-Wunreachable-code-aggressive>
+        $<$<COMPILE_LANGUAGE:C,CXX>:-Wno-c2y-extensions>)
+
+    target_compile_options(zbic_compression PUBLIC
+        $<$<COMPILE_LANGUAGE:C,CXX>:-fsized-deallocation>)
+
+    target_compile_options(common_types PUBLIC
+        $<$<COMPILE_LANGUAGE:C,CXX>:-fsized-deallocation>)
 endif()
 
 if (BOOST_NO_HEADERS)
@@ -259,6 +375,17 @@ endif()
 if(ANDROID)
     # For ASharedMemory_create
     target_link_libraries(common PRIVATE android)
+endif()
+
+# GCC module support is incomplete, GMF includes can leak when mixed with traditional includes
+# this is a <<HIGHLY>> TEMPORARY workaround
+# tbh the solution to these problems is to just use import std lmao
+if (CXX_GCC)
+    target_precompile_headers(common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/pch.h)
+    ModulePCH(common ${CMAKE_CURRENT_BINARY_DIR}/scm_rev.cpp)
+
+    # GCC LTO drops the vtable for BasicSetting when emitted from this partition.
+    set_property(SOURCE settings/settings_common.ixx APPEND PROPERTY COMPILE_OPTIONS -fno-lto)
 endif()
 
 create_target_directory_groups(common)

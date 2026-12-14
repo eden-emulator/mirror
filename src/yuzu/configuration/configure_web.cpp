@@ -11,9 +11,10 @@
 #include <QRegularExpressionValidator>
 
 #include <QtConcurrentRun>
-#include "common/settings.h"
 #include "qt_common/config/uisettings.h"
 #include "ui_configure_web.h"
+
+import common.settings;
 
 ConfigureWeb::ConfigureWeb(QWidget* parent)
     : QWidget(parent), ui(std::make_unique<Ui::ConfigureWeb>()) {

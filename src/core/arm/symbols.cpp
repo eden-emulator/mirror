@@ -4,12 +4,15 @@
 // SPDX-FileCopyrightText: Copyright 2022 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/bit_field.h"
+#include <cstring>
+
 #include "common/common_funcs.h"
-#include "common/elf.h"
 #include "core/arm/symbols.h"
 #include "core/core.h"
 #include "core/memory.h"
+
+import common;
+import common.bit;
 
 using namespace Common::ELF;
 

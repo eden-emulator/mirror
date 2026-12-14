@@ -8,8 +8,9 @@
 #include <string>
 #include <vector>
 
-#include "common/common_types.h"
 #include "effect_module.hpp"
+
+import common.types;
 
 namespace VideoCore {
 

@@ -8,8 +8,9 @@
 
 #include <memory>
 
-#include "common/common_types.h"
 #include "video_core/host1x/device_memory_manager.h"
+
+import common.types;
 
 namespace Tegra::Host1x {
 class Host1x;

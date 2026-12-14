@@ -6,8 +6,9 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "core/hle/service/set/settings_types.h"
+
+import common.types;
 
 namespace Core {
 class System;

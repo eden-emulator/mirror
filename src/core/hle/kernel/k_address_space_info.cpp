@@ -1,11 +1,18 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <array>
+#include <limits>
+#include <cstddef>
 
 #include "common/assert.h"
-#include "common/literals.h"
 #include "core/hle/kernel/k_address_space_info.h"
+
+import common.types;
+import common;
 
 namespace Kernel {
 
@@ -13,7 +20,7 @@ namespace {
 
 using namespace Common::Literals;
 
-constexpr u64 Size_Invalid = UINT64_MAX;
+constexpr u64 Size_Invalid = std::numeric_limits<u64>::max();
 
 // clang-format off
 constexpr std::array<KAddressSpaceInfo, 13> AddressSpaceInfos{{

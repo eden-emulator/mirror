@@ -6,7 +6,9 @@
 
 #pragma once
 
-#include "common/literals.h"
+#include <cstddef>
+
+import common;
 
 namespace Kernel {
 

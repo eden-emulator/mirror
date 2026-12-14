@@ -7,9 +7,10 @@
 #include <algorithm>
 #include <cmath>
 
-#include "common/input.h"
 #include "common/logging.h"
 #include "input_common/helpers/joycon_protocol/rumble.h"
+
+import common;
 
 namespace InputCommon::Joycon {
 

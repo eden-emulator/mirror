@@ -4,9 +4,10 @@
 #include <filesystem>
 #include "data_manager.h"
 #include "common/assert.h"
-#include "common/fs/path_util.h"
 #include <format>
 #include <cmath>
+
+import common.fs;
 
 namespace FrontendCommon::DataManager {
 

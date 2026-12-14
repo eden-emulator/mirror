@@ -8,7 +8,7 @@
 
 #include <string_view>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Shader::IR {
 enum class Attribute : u64;

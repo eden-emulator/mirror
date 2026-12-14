@@ -4,7 +4,6 @@
 #pragma once
 
 #include "dynarmic/backend/loongarch64/lagoon_cpp.h"
-#include "common/container/unordered_map.h"
 
 #include "dynarmic/backend/loongarch64/code_block.h"
 #include "dynarmic/backend/loongarch64/emit_loongarch64.h"
@@ -12,6 +11,8 @@
 #include "dynarmic/interface/halt_reason.h"
 #include "dynarmic/ir/basic_block.h"
 #include "dynarmic/ir/location_descriptor.h"
+
+import common.container;
 
 namespace Dynarmic::Backend::LoongArch64 {
 

@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Dynarmic::IR {
 enum class Cond;

@@ -10,12 +10,9 @@
 #include <memory>
 #include <span>
 #include <type_traits>
-#include "common/container/unordered_map.h"
 #include <utility>
 #include <vector>
 #include "video_core/renderer_vulkan/vk_texture_cache.h"
-#include "common/bit_util.h"
-#include "common/common_types.h"
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/query_cache/query_cache.h"
@@ -30,6 +27,11 @@
 #include "video_core/vulkan_common/vulkan_device.h"
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
+
+import common.alignment;
+import common.bit;
+import common.types;
+import common.container;
 
 namespace Vulkan {
 

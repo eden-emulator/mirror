@@ -4,6 +4,8 @@
 // SPDX-FileCopyrightText: Copyright 2022 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <format>
+
 #include "common/logging.h"
 #include "core/arm/debug.h"
 #include "core/arm/symbols.h"

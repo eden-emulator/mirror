@@ -16,14 +16,9 @@
 #include <span>
 #include <vector>
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/bit_util.h"
-#include "common/common_types.h"
-#include "common/div_ceil.h"
-#include "common/scratch_buffer.h"
-#include "common/settings.h"
 #include "video_core/compatible_formats.h"
+
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/guest_memory.h"
 #include "video_core/memory_manager.h"
@@ -36,6 +31,13 @@
 #include "video_core/textures/astc.h"
 #include "video_core/textures/bcn.h"
 #include "video_core/textures/decoders.h"
+
+import common.alignment;
+import common.memory;
+import common.bit;
+import common.types;
+import common.settings;
+import common;
 
 namespace VideoCommon {
 

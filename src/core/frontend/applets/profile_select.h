@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -6,9 +9,11 @@
 #include <functional>
 #include <optional>
 
-#include "common/uuid.h"
 #include "core/frontend/applets/applet.h"
 #include "core/hle/service/am/frontend/applet_profile_select.h"
+
+import common;
+import common.uuid;
 
 namespace Core::Frontend {
 

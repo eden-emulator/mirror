@@ -17,8 +17,6 @@
 #include "common/logging.h"
 #include <ranges>
 #include "common/scope_exit.h"
-#include "common/settings.h"
-#include "common/frontend/graphics_context.h"
 #include "video_core/capture.h"
 #include "video_core/gpu.h"
 #include "video_core/present.h"
@@ -43,6 +41,10 @@
 #ifdef __ANDROID__
 #include <jni.h>
 #endif
+
+import common.settings;
+import common.frontend;
+
 namespace Vulkan {
 namespace {
 

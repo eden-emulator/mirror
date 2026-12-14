@@ -10,10 +10,11 @@
 #include <span>
 #include <variant>
 #include <vector>
-#include "common/container/unordered_map.h"
-#include "common/bit_field.h"
-#include "common/common_types.h"
 #include "video_core/host.h"
+
+import common.bit;
+import common.types;
+import common.container;
 
 namespace Tegra {
 

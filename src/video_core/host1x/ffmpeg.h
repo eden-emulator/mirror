@@ -12,9 +12,10 @@
 #include <vector>
 #include <queue>
 
-#include "common/common_funcs.h"
-#include "common/common_types.h"
 #include "video_core/host1x/nvdec_common.h"
+
+import common;
+import common.types;
 
 extern "C" {
 #if defined(__GNUC__) || defined(__clang__)

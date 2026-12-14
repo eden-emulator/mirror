@@ -9,9 +9,10 @@
 #include <initializer_list>
 #include <map>
 
-#include "common/common_types.h"
 #include "shader_recompiler/frontend/ir/basic_block.h"
 #include "shader_recompiler/frontend/ir/value.h"
+
+import common.types;
 
 namespace Shader::IR {
 

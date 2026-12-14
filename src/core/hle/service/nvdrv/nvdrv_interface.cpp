@@ -7,15 +7,17 @@
 
 #include "common/logging.h"
 #include "common/scope_exit.h"
-#include "common/string_util.h"
+
 #include "core/core.h"
 #include "core/hle/kernel/k_event.h"
 #include "core/hle/kernel/k_process.h"
 #include "core/hle/kernel/k_readable_event.h"
 #include "core/hle/service/ipc_helpers.h"
-#include "common/nvnflinger/nvdata.h"
 #include "core/hle/service/nvdrv/nvdrv.h"
 #include "core/hle/service/nvdrv/nvdrv_interface.h"
+
+import common;
+import common.nvnflinger;
 
 namespace Service::Nvidia {
 

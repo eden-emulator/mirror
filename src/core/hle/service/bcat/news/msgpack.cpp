@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <cstdint>
 
 // This file is a partial MsgPack implementation, only implementing the features
 // needed for the News service. Can be extended but enough for the news use case.

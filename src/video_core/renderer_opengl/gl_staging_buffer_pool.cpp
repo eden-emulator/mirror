@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
@@ -10,11 +10,12 @@
 
 #include <glad/glad.h>
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/bit_util.h"
 #include "video_core/renderer_opengl/gl_staging_buffer_pool.h"
 
+
+import common.alignment;
+import common.bit;
 
 namespace OpenGL {
 

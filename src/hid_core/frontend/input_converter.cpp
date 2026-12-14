@@ -7,9 +7,10 @@
 #include <algorithm>
 #include <random>
 
-#include "common/random.h"
-#include "common/input.h"
+#include "common/logging.h"
 #include "hid_core/frontend/input_converter.h"
+
+import common;
 
 namespace Core::HID {
 

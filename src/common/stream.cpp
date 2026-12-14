@@ -1,9 +1,18 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <stdexcept>
-#include "common/common_types.h"
-#include "common/stream.h"
+
+module common;
+
+import :stream;
+
+import common.types;
 
 namespace Common {
 

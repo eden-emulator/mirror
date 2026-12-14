@@ -5,18 +5,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <algorithm>
-#include <thread>
 
 #include "common/assert.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
-#include "common/string_util.h"
+
 #include "core/core.h"
-#include "core/hle/service/sm/sm.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
 #include "hid_core/hid_types.h"
-#include "core/hle/service/hid/resources/npad/npad.h"
 #include "qt_common/qt_compat.h"
 #include "ui_qt_controller.h"
 #include "yuzu/applets/qt_controller.h"
@@ -25,8 +20,10 @@
 #include "yuzu/configuration/configure_motion_touch.h"
 #include "yuzu/configuration/configure_vibration.h"
 #include "yuzu/configuration/input_profiles.h"
-#include "yuzu/main_window.h"
 #include "yuzu/util/controller_navigation.h"
+
+import common;
+import common.settings;
 
 namespace {
 
@@ -751,33 +748,5 @@ void QtControllerSelectorDialog::DisableUnsupportedPlayers() {
         connected_controller_checkboxes[index]->setDisabled(true);
         connected_controller_labels[index]->hide();
         connected_controller_checkboxes[index]->hide();
-    }
-}
-
-QtControllerSelector::QtControllerSelector(MainWindow& parent) {
-    connect(this, &QtControllerSelector::MainWindowReconfigureControllers, &parent,
-            &MainWindow::ControllerSelectorReconfigureControllers, Qt::QueuedConnection);
-    connect(this, &QtControllerSelector::MainWindowRequestExit, &parent,
-            &MainWindow::ControllerSelectorRequestExit, Qt::QueuedConnection);
-    connect(&parent, &MainWindow::ControllerSelectorReconfigureFinished, this,
-            &QtControllerSelector::MainWindowReconfigureFinished, Qt::QueuedConnection);
-}
-
-QtControllerSelector::~QtControllerSelector() = default;
-
-void QtControllerSelector::Close() const {
-    callback = {};
-    emit MainWindowRequestExit();
-}
-
-void QtControllerSelector::ReconfigureControllers(
-    ReconfigureCallback callback_, const Core::Frontend::ControllerParameters& parameters) const {
-    callback = std::move(callback_);
-    emit MainWindowReconfigureControllers(parameters);
-}
-
-void QtControllerSelector::MainWindowReconfigureFinished(bool is_success) {
-    if (callback) {
-        callback(is_success);
     }
 }

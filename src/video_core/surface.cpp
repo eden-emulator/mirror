@@ -4,10 +4,11 @@
 // SPDX-FileCopyrightText: 2014 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/common_types.h"
-#include "common/math_util.h"
-#include "common/settings.h"
 #include "video_core/surface.h"
+
+import common.types;
+import common.settings;
+import common;
 
 namespace VideoCore::Surface {
 

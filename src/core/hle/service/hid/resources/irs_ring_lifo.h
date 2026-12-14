@@ -8,7 +8,7 @@
 
 #include <array>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Service::IRS {
 

@@ -6,8 +6,6 @@
 
 #include <memory>
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
 #include "core/core.h"
 #include "qt_common/config/uisettings.h"
 #include "qt_common/util/vk.h"
@@ -31,6 +29,8 @@
 #include "yuzu/configuration/configure_ui.h"
 #include "yuzu/configuration/configure_web.h"
 #include "yuzu/hotkeys.h"
+
+import common.settings;
 
 ConfigureDialog::ConfigureDialog(QWidget* parent, HotkeyRegistry& registry_,
                                  InputCommon::InputSubsystem* input_subsystem,

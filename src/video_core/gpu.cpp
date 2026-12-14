@@ -13,11 +13,7 @@
 #include <utility>
 
 #include "common/assert.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
-#include "common/frontend/emu_window.h"
-#include "common/frontend/graphics_context.h"
-#include "common/nvnflinger/nvdata.h"
+
 #include "video_core/cdma_pusher.h"
 #include "video_core/control/channel_state.h"
 #include "video_core/control/scheduler.h"
@@ -35,6 +31,10 @@
 #include "video_core/memory_manager.h"
 #include "video_core/renderer_base.h"
 #include "video_core/shader_notify.h"
+
+import common.settings;
+import common.nvnflinger;
+import common.frontend;
 
 namespace Tegra {
 

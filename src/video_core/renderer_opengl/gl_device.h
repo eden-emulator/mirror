@@ -9,9 +9,10 @@
 #include <cstddef>
 #include <string>
 
-#include "common/common_types.h"
-#include "common/frontend/emu_window.h"
 #include "shader_recompiler/stage.h"
+
+import common.types;
+import common.frontend;
 
 namespace OpenGL {
 

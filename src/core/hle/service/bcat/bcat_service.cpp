@@ -4,8 +4,6 @@
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/hex_util.h"
-#include "common/string_util.h"
 #include "core/core.h"
 #include "core/file_sys/errors.h"
 #include "core/hle/service/bcat/backend/backend.h"
@@ -15,6 +13,8 @@
 #include "core/hle/service/bcat/delivery_cache_progress_service.h"
 #include "core/hle/service/bcat/delivery_cache_storage_service.h"
 #include "core/hle/service/cmif_serialization.h"
+
+import common;
 
 namespace Service::BCAT {
 

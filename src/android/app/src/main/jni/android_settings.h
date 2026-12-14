@@ -6,13 +6,14 @@
 
 #pragma once
 
-#include <common/settings_common.h>
-#include "common/common_types.h"
-#include "common/settings_setting.h"
-#include "common/settings_enums.h"
+#include <string>
+#include <vector>
+#include <utility>
+
+import common.types;
+import common.settings;
 
 namespace AndroidSettings {
-
     struct GameDir {
         std::string path;
         bool deep_scan = false;

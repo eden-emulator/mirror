@@ -4,12 +4,20 @@
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <cmath>
+#include <algorithm>
 
 #include "common/assert.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
-#include "common/frontend/framebuffer_layout.h"
+
+module common.frontend;
+
+import :framebuffer;
+
+import common.settings;
+import common.types;
+import common;
 
 namespace Layout {
 

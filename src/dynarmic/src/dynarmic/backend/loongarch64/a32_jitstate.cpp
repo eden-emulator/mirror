@@ -4,7 +4,8 @@
 #include "dynarmic/backend/loongarch64/a32_jitstate.h"
 
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::LoongArch64 {
 

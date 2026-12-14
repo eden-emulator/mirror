@@ -6,7 +6,6 @@
 
 #include <vector>
 
-#include "common/common_types.h"
 #include "core/core.h"
 #include "core/file_sys/common_funcs.h"
 #include "core/file_sys/content_archive.h"
@@ -21,6 +20,8 @@
 #include "core/loader/deconstructed_rom_directory.h"
 #include "core/loader/nca.h"
 #include "core/loader/nsp.h"
+
+import common.types;
 
 namespace Loader {
 

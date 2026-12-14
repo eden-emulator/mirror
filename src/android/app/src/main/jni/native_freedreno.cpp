@@ -23,9 +23,10 @@
 
 #include <jni.h>
 
-#include "common/android/android_common.h"
 #include "common/logging.h"
 #include "native.h"
+
+import common.android;
 
 namespace {
 

@@ -12,19 +12,13 @@
 #include <memory>
 #include <thread>
 
-#include "common/fiber.h"
-#include "common/polyfill_thread.h"
-#include "common/thread.h"
 #include "core/hardware_properties.h"
+
+import common.thread;
 
 namespace Kernel {
 class KernelCore;
 }
-
-namespace Common {
-class Event;
-class Fiber;
-} // namespace Common
 
 namespace Core {
 

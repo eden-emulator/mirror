@@ -8,11 +8,12 @@
 #include <bit>
 #include <numeric>
 
-#include "common/alignment.h"
 #include "common/assert.h"
 #include "video_core/host1x/codecs/vp9.h"
 #include "video_core/host1x/host1x.h"
 #include "video_core/memory_manager.h"
+
+import common.alignment;
 
 namespace Tegra::Decoders {
 namespace {

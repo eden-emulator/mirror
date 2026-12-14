@@ -10,13 +10,14 @@
 #include <span>
 #include <boost/container/small_vector.hpp>
 
-#include "common/common_types.h"
-#include "common/scratch_buffer.h"
-
 #include "video_core/surface.h"
 #include "video_core/texture_cache/image_base.h"
 #include "video_core/texture_cache/types.h"
 #include "video_core/textures/texture.h"
+
+import common.memory;
+import common.types;
+import common;
 
 namespace VideoCommon {
 

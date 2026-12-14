@@ -19,9 +19,9 @@
 #include <deque>
 #include <map>
 #include <span>
-#include "common/container/unordered_map.h"
 #include <variant>
 #include <vector>
+#include <unordered_map>
 
 #include "shader_recompiler/frontend/ir/basic_block.h"
 #include "shader_recompiler/frontend/ir/opcodes.h"
@@ -29,6 +29,8 @@
 #include "shader_recompiler/frontend/ir/reg.h"
 #include "shader_recompiler/frontend/ir/value.h"
 #include "shader_recompiler/ir_opt/passes.h"
+
+import common.container;
 
 namespace Shader::Optimization {
 namespace {

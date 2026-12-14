@@ -6,13 +6,15 @@
 
 #pragma once
 
-#include "common/uuid.h"
 #include "core/hle/service/am/am_types.h"
 #include "core/hle/service/cmif_types.h"
 #include "core/hle/service/ns/ns_types.h"
 #include "core/hle/service/service.h"
 
 #include <memory>
+
+import common;
+import common.uuid;
 
 namespace PlayTime {
 class PlayTimeManager;

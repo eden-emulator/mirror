@@ -8,9 +8,11 @@
 
 #include <vector>
 
-#include "common/common_types.h"
 #include "core/hle/service/kernel_helpers.h"
 #include "core/hle/service/nvnflinger/hardware_composer.h"
+
+import common.types;
+import common.endian;
 
 namespace Core {
 class System;
@@ -27,7 +29,6 @@ namespace Service::Nvnflinger {
 
 struct Display;
 class HosBinderDriverServer;
-enum class LayerBlending : u32;
 struct Layer;
 
 class SurfaceFlinger {

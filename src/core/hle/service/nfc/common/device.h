@@ -8,12 +8,13 @@
 
 #include <span>
 
-#include "common/common_types.h"
 #include "core/hle/service/kernel_helpers.h"
 #include "core/hle/service/nfc/mifare_types.h"
 #include "core/hle/service/nfc/nfc_types.h"
 #include "core/hle/service/nfp/nfp_types.h"
 #include "core/hle/service/service.h"
+
+import common.types;
 
 namespace Kernel {
 class KEvent;

@@ -15,9 +15,10 @@
 #include <vector>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "dynarmic/frontend/A32/translate/translate_callbacks.h"
 #include "dynarmic/interface/A32/a32.h"
+
+import common.types;
 
 template<typename InstructionType_, u32 infinite_loop_u32>
 class A32TestEnv : public Dynarmic::A32::UserCallbacks {

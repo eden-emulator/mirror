@@ -15,19 +15,16 @@
 #include <vector>
 #include <span>
 
-#include "common/common_types.h"
-#include "common/guest_memory_access.h"
-#include "common/range_mutex.h"
-#include "common/scratch_buffer.h"
-#include "common/sparse_large_vector.h"
+import common.memory;
+import common.range;
+import common.types;
+import common;
 
 namespace Core {
 
 constexpr size_t DEVICE_PAGEBITS = 12ULL;
 constexpr size_t DEVICE_PAGESIZE = 1ULL << DEVICE_PAGEBITS;
 constexpr size_t DEVICE_PAGEMASK = DEVICE_PAGESIZE - 1ULL;
-
-
 
 template <typename DTraits>
 struct DeviceMemoryManagerAllocator;

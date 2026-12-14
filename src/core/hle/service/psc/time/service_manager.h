@@ -16,6 +16,8 @@
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/service.h"
 
+import common.uuid;
+
 namespace Core {
 class System;
 }

@@ -8,9 +8,11 @@
 
 #include <memory>
 
-#include "common/scratch_buffer.h"
 #include "core/hle/service/nvdrv/nvdrv.h"
 #include "core/hle/service/service.h"
+
+import common;
+import common.memory;
 
 namespace Service::Nvidia {
 

@@ -10,13 +10,14 @@
 #include <cstddef>
 #include <optional>
 #include <vector>
-#include "common/bit_field.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
 #include "video_core/engines/engine_interface.h"
 #include "video_core/engines/engine_upload.h"
 #include "video_core/host.h"
 #include "video_core/textures/texture.h"
+
+import common.bit;
+import common.types;
 
 namespace Tegra {
 class MemoryManager;

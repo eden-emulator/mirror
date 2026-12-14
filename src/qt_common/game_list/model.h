@@ -9,9 +9,10 @@
 #include <QStringList>
 #include <QVector>
 
-#include "common/common_types.h"
 #include "core/play_time_manager.h"
 #include "qt_common/config/uisettings.h"
+
+import common.types;
 
 namespace Core {
 class System;

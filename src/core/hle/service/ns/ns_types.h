@@ -6,9 +6,13 @@
 
 #pragma once
 
+#include <cstring>
+
 #include "common/common_funcs.h"
-#include "common/uuid.h"
 #include "core/file_sys/romfs_factory.h"
+
+import common;
+import common.uuid;
 
 namespace Service::NS {
 

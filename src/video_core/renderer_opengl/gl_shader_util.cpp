@@ -5,12 +5,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <string_view>
+#include <string>
 #include <vector>
+#include <cstring>
 #include <glad/glad.h>
 
 #include "common/logging.h"
-#include "common/settings.h"
 #include "video_core/renderer_opengl/gl_shader_util.h"
+
+import common.settings;
 
 namespace OpenGL {
 

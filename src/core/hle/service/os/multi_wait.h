@@ -8,6 +8,9 @@
 
 #include "core/hle/service/os/multi_wait_holder.h"
 
+import common.container;
+import common.types;
+
 namespace Kernel {
 class KernelCore;
 }

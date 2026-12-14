@@ -9,9 +9,10 @@
 #include <memory>
 #include <queue>
 
-#include "common/swap.h"
 #include "core/hle/service/am/applet.h"
 #include "core/frontend/applets/net_connect.h"
+
+import common;
 
 union Result;
 

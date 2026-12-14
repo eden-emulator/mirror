@@ -7,7 +7,6 @@
 #include <format>
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/core.h"
 #include "core/hle/ipc.h"
 #include "core/hle/kernel/kernel.h"
@@ -15,6 +14,8 @@
 #include "core/hle/service/service.h"
 #include "core/hle/service/sm/sm.h"
 #include "core/reporter.h"
+
+import common.settings;
 
 namespace Service {
 

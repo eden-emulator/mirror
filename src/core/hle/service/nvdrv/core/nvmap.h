@@ -12,13 +12,14 @@
 #include <memory>
 #include <mutex>
 #include <optional>
-#include "common/container/unordered_map.h"
 #include <assert.h>
 
-#include "common/bit_field.h"
-#include "common/common_types.h"
 #include "core/hle/service/nvdrv/core/container.h"
-#include "common/nvnflinger/nvdata.h"
+
+import common.bit;
+import common.types;
+import common.container;
+import common.nvnflinger;
 
 namespace Tegra {
 

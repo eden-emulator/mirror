@@ -6,11 +6,12 @@
 
 #pragma once
 
-#include "common/math_util.h"
 #include "core/hle/service/cmif_types.h"
-#include "common/nvnflinger/fence.h"
 #include "core/hle/service/service.h"
 #include "core/hle/service/vi/shared_buffer_manager.h"
+
+import common;
+import common.nvnflinger;
 
 namespace Service::VI {
 struct DisplayMode;

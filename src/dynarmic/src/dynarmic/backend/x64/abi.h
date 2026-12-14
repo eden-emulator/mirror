@@ -10,8 +10,9 @@
 #include <array>
 #include <bitset>
 
-#include "common/common_types.h"
 #include "dynarmic/backend/x64/hostloc.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 

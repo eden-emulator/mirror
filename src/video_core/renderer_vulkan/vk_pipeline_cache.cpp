@@ -14,16 +14,14 @@
 #include <vector>
 #include <bit>
 #include <numeric>
-#include "common/cityhash.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
-#include "common/thread_worker.h"
+
 #include "shader_recompiler/backend/spirv/emit_spirv.h"
 #include "shader_recompiler/environment.h"
 #include "shader_recompiler/frontend/maxwell/control_flow.h"
 #include "shader_recompiler/frontend/maxwell/translate_program.h"
 #include "shader_recompiler/ir_opt/passes.h"
 #include "shader_recompiler/program_header.h"
+
 #include "video_core/engines/kepler_compute.h"
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/memory_manager.h"
@@ -48,6 +46,11 @@
 #ifdef __ANDROID__
 #include "../../android/app/src/main/jni/android_settings.h"
 #endif
+
+import common.hash;
+import common.thread;
+import common.fs;
+import common;
 
 namespace Vulkan {
 

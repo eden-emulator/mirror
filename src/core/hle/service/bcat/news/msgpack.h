@@ -9,7 +9,7 @@
 #include <type_traits>
 #include <vector>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Service::News {
 

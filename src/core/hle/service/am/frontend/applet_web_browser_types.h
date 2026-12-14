@@ -7,12 +7,14 @@
 #pragma once
 
 #include <array>
-#include "common/container/unordered_map.h"
 #include <vector>
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/swap.h"
+
+import common.types;
+import common;
+import common.container;
+import common.endian;
 
 namespace Service::AM::Frontend {
 

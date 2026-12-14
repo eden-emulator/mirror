@@ -18,7 +18,6 @@
 #include <print>
 
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
 
 #include "./A32/testenv.h"
 #include "./A64/testenv.h"
@@ -42,6 +41,8 @@
 
 // Must be declared last for all necessary operator<< to be declared prior to this.
 #include <format>
+
+import common.types;
 
 constexpr bool mask_fpsr_cum_bits = true;
 

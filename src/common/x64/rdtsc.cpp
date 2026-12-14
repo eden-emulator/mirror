@@ -1,11 +1,15 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <thread>
 
-#include "common/steady_clock.h"
-#include "common/uint128.h"
 #include "common/x64/rdtsc.h"
+
+import common.time;
+import common.types;
 
 namespace Common::X64 {
 

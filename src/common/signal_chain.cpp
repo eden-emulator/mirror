@@ -1,12 +1,20 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include <dlfcn.h>
+module;
 
-#include "common/assert.h"
-#include "common/dynamic_library.h"
+#include <dlfcn.h>
+#include <signal.h>
+
 #include "common/scope_exit.h"
-#include "common/signal_chain.h"
+#include "common/assert.h"
+
+module common.signal;
+
+import common;
 
 namespace Common {
 

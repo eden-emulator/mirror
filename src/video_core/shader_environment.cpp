@@ -12,20 +12,20 @@
 #include <utility>
 
 #include "common/assert.h"
-#include "common/cityhash.h"
-#include "common/common_types.h"
-#include "common/div_ceil.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include <ranges>
+
 #include "shader_recompiler/environment.h"
 #include "video_core/engines/kepler_compute.h"
 #include "video_core/memory_manager.h"
 #include "video_core/shader_environment.h"
 #include "video_core/texture_cache/format_lookup_table.h"
 #include "video_core/textures/texture.h"
+
+import common.hash;
+import common.types;
+import common.fs;
+import common.settings;
+import common;
 
 namespace VideoCommon {
 

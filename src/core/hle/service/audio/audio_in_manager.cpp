@@ -4,10 +4,11 @@
 // SPDX-FileCopyrightText: Copyright 2024 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/string_util.h"
 #include "core/hle/service/audio/audio_in.h"
 #include "core/hle/service/audio/audio_in_manager.h"
 #include "core/hle/service/cmif_serialization.h"
+
+import common;
 
 namespace Service::Audio {
 using namespace AudioCore::AudioIn;

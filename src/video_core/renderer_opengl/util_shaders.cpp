@@ -10,8 +10,6 @@
 #include <glad/glad.h>
 
 #include "common/assert.h"
-#include "common/common_types.h"
-#include "common/div_ceil.h"
 #include "video_core/host_shaders/astc_decoder_comp.h"
 #include "video_core/host_shaders/block_linear_unswizzle_2d_comp.h"
 #include "video_core/host_shaders/block_linear_unswizzle_3d_comp.h"
@@ -30,6 +28,9 @@
 #include "video_core/texture_cache/util.h"
 #include "video_core/textures/astc.h"
 #include "video_core/textures/decoders.h"
+
+import common.types;
+import common;
 
 namespace OpenGL {
 

@@ -8,10 +8,12 @@
 
 #include <memory>
 #include <vector>
-#include "common/common_types.h"
-#include "common/math_util.h"
+
 #include "core/hle/service/nvdrv/devices/nvdevice.h"
-#include "common/nvnflinger/hwc_layer.h"
+
+import common.types;
+import common;
+import common.nvnflinger;
 
 namespace Service::Nvidia::NvCore {
 class Container;

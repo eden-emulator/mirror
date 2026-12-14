@@ -12,28 +12,11 @@
 #include <string>
 #include <utility>
 #include <vector>
-#include "common/common_types.h"
-#include "common/container/unordered_map.h"
 
-namespace Common {
-class ParamPackage;
-}
-
-namespace Common::Input {
-enum class ButtonNames;
-}
-
-namespace Settings::NativeAnalog {
-enum Values : int;
-}
-
-namespace Settings::NativeButton {
-enum Values : int;
-}
-
-namespace Settings::NativeMotion {
-enum Values : int;
-}
+import common.settings;
+import common.types;
+import common.container;
+import common;
 
 namespace InputCommon {
 class Android;

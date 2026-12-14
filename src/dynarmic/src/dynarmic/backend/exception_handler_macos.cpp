@@ -20,9 +20,10 @@
 
 #include <print>
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/backend/exception_handler.h"
+
+import common.types;
 
 #if defined(ARCHITECTURE_x86_64)
 

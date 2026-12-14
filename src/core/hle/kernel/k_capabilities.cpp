@@ -4,8 +4,10 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "core/hardware_properties.h"
+#include <vector>
+
 #include "core/hle/kernel/k_capabilities.h"
+#include "core/hardware_properties.h"
 #include "core/hle/kernel/k_memory_layout.h"
 #include "core/hle/kernel/k_process_page_table.h"
 #include "core/hle/kernel/k_trace.h"

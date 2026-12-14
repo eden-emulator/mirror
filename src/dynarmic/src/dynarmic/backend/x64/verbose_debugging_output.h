@@ -10,13 +10,13 @@
 
 #include <array>
 
-#include "common/common_types.h"
-
 #include "dynarmic/backend/x64/stack_layout.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 
-enum class HostLoc : std::uint8_t;
+enum class HostLoc : u8;
 using Vector = std::array<u64, 2>;
 
 #ifdef _MSC_VER

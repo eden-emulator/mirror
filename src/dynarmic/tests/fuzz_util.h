@@ -11,7 +11,7 @@
 #include <array>
 #include <iosfwd>
 
-#include "common/common_types.h"
+import common.types;
 
 using Vector = std::array<u64, 2>;
 

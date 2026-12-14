@@ -9,12 +9,15 @@
 #include <bit>
 #include <numeric>
 #include <ranges>
-#include "common/cityhash.h"
-#include "common/common_types.h"
-#include "common/settings.h"
+
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/renderer_vulkan/fixed_pipeline_state.h"
 #include "video_core/renderer_vulkan/vk_state_tracker.h"
+
+import common.hash;
+import common.types;
+import common.settings;
+import common;
 
 namespace Vulkan {
 namespace {

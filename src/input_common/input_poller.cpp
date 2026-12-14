@@ -3,11 +3,16 @@
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/common_types.h"
-#include "common/input.h"
+#include <algorithm>
+
+#include "common/logging.h"
 
 #include "input_common/input_engine.h"
 #include "input_common/input_poller.h"
+
+import common;
+import common.uuid;
+import common.types;
 
 namespace InputCommon {
 

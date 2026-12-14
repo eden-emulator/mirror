@@ -8,9 +8,10 @@
 
 #include <boost/intrusive/rbtree.hpp>
 
-#include "common/common_funcs.h"
 #include "core/hle/kernel/k_auto_object.h"
 #include "core/hle/kernel/k_spin_lock.h"
+
+import common;
 
 namespace Kernel {
 

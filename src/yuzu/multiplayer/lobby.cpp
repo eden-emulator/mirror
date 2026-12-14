@@ -8,7 +8,6 @@
 #include <QList>
 #include <QtConcurrentRun>
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/core.h"
 #include "core/hle/service/acc/profile_manager.h"
 #include "core/internal_network/network_interface.h"
@@ -23,6 +22,8 @@
 #include "yuzu/multiplayer/message.h"
 #include "yuzu/multiplayer/state.h"
 #include "yuzu/multiplayer/validation.h"
+
+import common.settings;
 
 Lobby::Lobby(QWidget* parent, GameListModel* list,
              std::shared_ptr<Core::AnnounceMultiplayerSession> session, Core::System& system_)

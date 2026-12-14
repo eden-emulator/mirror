@@ -7,7 +7,6 @@
 #include <format>
 
 #include "common/assert.h"
-#include "common/settings.h"
 #include "video_core/surface.h"
 #include "video_core/texture_cache/format_lookup_table.h"
 #include "video_core/texture_cache/image_info.h"
@@ -15,6 +14,8 @@
 #include "video_core/texture_cache/types.h"
 #include "video_core/texture_cache/util.h"
 #include "video_core/textures/texture.h"
+
+import common.settings;
 
 namespace VideoCommon {
 

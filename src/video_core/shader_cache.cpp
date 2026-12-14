@@ -22,6 +22,8 @@
 #include "video_core/shader_environment.h"
 #include "video_core/texture_cache/util.h"
 
+import common.memory;
+
 namespace VideoCommon {
 
 void ShaderCache::InvalidateRegion(VAddr addr, size_t size) {

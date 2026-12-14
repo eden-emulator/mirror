@@ -16,6 +16,8 @@
 #include "core/hle/kernel/k_typed_address.h"
 #include "common/result.h"
 
+import common.alignment;
+
 namespace Core {
 class System;
 }

@@ -1,5 +1,9 @@
 # Development guidelines
 
+## C++20 Named Modules
+
+This codebase is in the middle of a conversion to use C++20 Named Modules. Please read the [Modules guideline](./Modules.md) for the current status. If the subsystem you are working in happens to be in the middle of a conversion, please try to follow it unless you absolutely, 100% need to use macros or other features not supported by modules.
+
 ## License Headers
 
 All commits must have proper license header accreditation.
@@ -32,7 +36,7 @@ Libraries must only depend downwards, never on a library that links them. In par
 - `audio_core`, `video_core`, `hid_core`, `network` and `input_common` must not include `core` headers or link against `core`.
 - `core` links them privately.
 
-When one of those libraries needs something from the emulated system, add it to its host interface (`AudioCore::Host` in `audio_core/host.h`, `VideoCore::Host` in `video_core/host.h`) and implement it in `Core::System`. Guest memory is reached through `Core::Memory::GuestMemoryAccess` in `common/guest_memory_access.h`. Code that needs the kernel or HLE services belongs in `core`.
+When one of those libraries needs something from the emulated system, add it to its host interface (`AudioCore::Host` in `audio_core/host.h`, `VideoCore::Host` in `video_core/host.h`) and implement it in `Core::System`. Guest memory is reached through `Core::Memory::GuestMemoryAccess` in `common/guest_memory_access.ixx`. Code that needs the kernel or HLE services belongs in `core`.
 
 ## Adding new settings
 

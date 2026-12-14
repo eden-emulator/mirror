@@ -6,7 +6,6 @@
 
 #pragma once
 
-#include "common/polyfill_thread.h"
 
 namespace Core {
 class System;

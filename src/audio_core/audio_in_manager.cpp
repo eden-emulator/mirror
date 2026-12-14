@@ -10,8 +10,9 @@
 #include "audio_core/host.h"
 #include "audio_core/in/audio_in.h"
 #include "audio_core/sink/sink_details.h"
-#include "common/settings.h"
 #include "audio_core/errors.h"
+
+import common.settings;
 
 namespace AudioCore::AudioIn {
 

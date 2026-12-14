@@ -5,7 +5,8 @@
 
 #include <memory>
 #include <QDialog>
-#include "common/common_types.h"
+
+import common.types;
 
 namespace Ui {
 class SetPlayTimeDialog;

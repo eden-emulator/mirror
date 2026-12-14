@@ -6,7 +6,6 @@
 
 #include <utility>
 
-#include "common/settings.h"
 #include "core/core.h"
 #include "core/hle/kernel/kernel.h"
 #include "core/hle/service/am/am_results.h"
@@ -15,6 +14,8 @@
 #include "core/hle/service/am/event_observer.h"
 #include "core/hle/service/am/process_creation.h"
 #include "core/hle/service/am/window_system.h"
+
+import common.settings;
 
 namespace Service::AM {
 

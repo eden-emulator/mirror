@@ -16,9 +16,10 @@
 #include <QPointer>
 #include <QWidget>
 
-#include "common/param_package.h"
-#include "common/settings.h"
 #include "ui_configure_input.h"
+
+import common.settings;
+import common;
 
 class QCheckBox;
 class QComboBox;

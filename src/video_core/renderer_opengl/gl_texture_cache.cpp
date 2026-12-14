@@ -11,9 +11,6 @@
 
 #include <glad/glad.h>
 
-#include "common/bit_util.h"
-#include "common/literals.h"
-#include "common/settings.h"
 #include "video_core/renderer_opengl/gl_device.h"
 #include "video_core/renderer_opengl/gl_shader_manager.h"
 #include "video_core/renderer_opengl/gl_state_tracker.h"
@@ -24,6 +21,11 @@
 #include "video_core/texture_cache/formatter.h"
 #include "video_core/texture_cache/samples_helper.h"
 #include "video_core/texture_cache/util.h"
+
+import common.bit;
+import common.container;
+import common.settings;
+import common;
 
 namespace OpenGL {
 namespace {

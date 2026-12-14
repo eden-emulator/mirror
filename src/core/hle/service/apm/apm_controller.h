@@ -7,7 +7,8 @@
 #pragma once
 
 #include <map>
-#include "common/common_types.h"
+
+import common.types;
 
 namespace Core::Timing {
 class CoreTiming;

@@ -14,9 +14,10 @@
 #include <utility>
 #include <boost/functional/hash.hpp>
 
-#include "common/common_types.h"
-#include "common/container/unordered_map.h"
 #include "dynarmic/backend/x64/xbyak.h"
+
+import common.types;
+import common.container;
 
 namespace Dynarmic::Backend::X64 {
 

@@ -3,6 +3,8 @@
 
 #include "common/adpf.h"
 
+import common.types;
+
 #ifdef __ANDROID__
 
 #include <algorithm>

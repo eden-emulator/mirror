@@ -6,10 +6,11 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "common/result.h"
 #include "hid_core/hid_types.h"
 #include "core/hle/service/hid/resources/shared_memory_format.h"
+
+import common.types;
 
 namespace Kernel {
 class KernelCore;

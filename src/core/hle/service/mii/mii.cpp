@@ -20,6 +20,8 @@
 #include "core/hle/service/set/system_settings_server.h"
 #include "core/hle/service/sm/sm.h"
 
+import common.uuid;
+
 namespace Service::Mii {
 
 class IDatabaseService final : public ServiceFramework<IDatabaseService> {

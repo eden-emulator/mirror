@@ -13,8 +13,6 @@
 #include <set>
 #include <tuple>
 
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 
 #include "dynarmic/backend/block_range_information.h"
 #include "dynarmic/backend/x64/a32_jitstate.h"
@@ -24,6 +22,8 @@
 #include "dynarmic/interface/A32/a32.h"
 #include "dynarmic/interface/A32/config.h"
 #include "dynarmic/ir/terminal.h"
+
+import common.container;
 
 namespace Dynarmic::Backend::X64 {
 

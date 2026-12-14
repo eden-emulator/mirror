@@ -15,13 +15,14 @@
 #include "common/assert.h"
 #include "dynarmic/mcl/bit.hpp"
 #include <bit>
-#include "common/common_types.h"
 
 #include "dynarmic/backend/arm64/abi.h"
 #include "dynarmic/backend/arm64/emit_context.h"
 #include "dynarmic/backend/arm64/fpsr_manager.h"
 #include "dynarmic/backend/arm64/verbose_debugging_output.h"
 #include "dynarmic/common/always_false.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::Arm64 {
 

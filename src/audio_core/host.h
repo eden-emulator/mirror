@@ -9,8 +9,9 @@
 #include <optional>
 #include <string>
 
-#include "common/common_types.h"
-#include "common/guest_memory_access.h"
+import common;
+import common.memory;
+import common.types;
 
 namespace Core::Timing {
 struct EventType;

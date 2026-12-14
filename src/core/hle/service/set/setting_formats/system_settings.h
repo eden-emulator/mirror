@@ -8,14 +8,15 @@
 
 #include <array>
 
-#include "common/bit_field.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/uuid.h"
-#include "common/vector_math.h"
 #include "core/hle/service/set/setting_formats/private_settings.h"
 #include "core/hle/service/set/settings_types.h"
 #include "core/hle/service/hid/resources/touch_screen/touch_types.h"
+
+import common;
+import common.bit;
+import common.uuid;
+import common.types;
 
 namespace Service::Set {
 

@@ -1,9 +1,15 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "device_power_state.h"
+module;
 
 #if defined(_WIN32)
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include <windows.h>
 
 #elif defined(__ANDROID__)
@@ -24,6 +30,10 @@ extern std::atomic<bool> g_has_battery;
 #include <string>
 #include <dirent.h>
 #endif
+
+module common;
+
+import :device_power_state;
 
 namespace Common {
 

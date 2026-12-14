@@ -11,7 +11,6 @@
 #include <tuple>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/common/fp/fpcr.h"
 #include "dynarmic/common/fp/fpsr.h"
@@ -20,6 +19,8 @@
 #include "dynarmic/common/fp/process_nan.h"
 #include "dynarmic/common/fp/unpacked.h"
 #include "dynarmic/common/math_util.h"
+
+import common.types;
 
 namespace Dynarmic::FP {
 

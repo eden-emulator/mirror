@@ -6,13 +6,14 @@
 
 #include <boost/icl/interval_set.hpp>
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/backend/loongarch64/a32_address_space.h"
 #include "dynarmic/backend/loongarch64/a32_jitstate.h"
 #include "dynarmic/common/atomic.h"
 #include "dynarmic/frontend/A32/a32_location_descriptor.h"
 #include "dynarmic/interface/A32/a32.h"
+
+import common.types;
 
 namespace Dynarmic::A32 {
 

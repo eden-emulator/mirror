@@ -13,7 +13,6 @@
 #include <memory>
 #include <type_traits>
 
-#include "common/common_types.h"
 #include "common/x64/xbyak.h"
 #include "dynarmic/mcl/bit.hpp"
 #include "dynarmic/backend/x64/xbyak.h"
@@ -25,6 +24,8 @@
 #include "dynarmic/common/cast_util.h"
 #include "dynarmic/interface/halt_reason.h"
 #include "dynarmic/ir/cond.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 

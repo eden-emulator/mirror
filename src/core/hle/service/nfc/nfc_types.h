@@ -9,7 +9,8 @@
 #include <array>
 
 #include "common/common_funcs.h"
-#include "common/common_types.h"
+
+import common.types;
 
 namespace Service::NFC {
 enum class BackendType : u32 {

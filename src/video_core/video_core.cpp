@@ -7,9 +7,7 @@
 #include <memory>
 
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/frontend/emu_window.h"
-#include "common/frontend/graphics_context.h"
+
 #include "video_core/host.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/host1x/host1x.h"
@@ -20,6 +18,9 @@
 #endif
 #include "video_core/renderer_vulkan/renderer_vulkan.h"
 #include "video_core/video_core.h"
+
+import common.settings;
+import common.frontend;
 
 namespace {
 

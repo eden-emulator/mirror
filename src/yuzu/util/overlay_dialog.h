@@ -10,7 +10,7 @@
 
 #include <QDialog>
 
-#include "common/common_types.h"
+import common.types;
 
 class InputInterpreter;
 

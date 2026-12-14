@@ -9,6 +9,7 @@
 #include <deque>
 #include <memory>
 #include <mutex>
+#include <string>
 
 #include "core/hle/service/kernel_helpers.h"
 #include "core/hle/service/os/event.h"

@@ -7,12 +7,13 @@
 #include <cctype>
 
 #include "common/logging.h"
-#include "common/settings.h"
 #include "video_core/renderer_base.h"
 
 #if defined(__APPLE__)
 #include <TargetConditionals.h>
 #endif
+
+import common.settings;
 
 namespace Core::GameSettings {
 

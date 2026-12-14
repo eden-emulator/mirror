@@ -3,9 +3,10 @@
 
 #include <string_view>
 #include "common/logging.h"
-#include "common/settings.h"
 #include "video_core/vulkan_common/vulkan_debug_callback.h"
 #include "video_core/gpu_logging/gpu_logging.h"
+
+import common.settings;
 
 namespace Vulkan {
 namespace {

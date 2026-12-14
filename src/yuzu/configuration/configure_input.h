@@ -19,7 +19,7 @@
 #include <QToolButton>
 #include <QWidget>
 
-#include "common/controller_console_state.h"
+import common;
 
 namespace Core {
 class System;

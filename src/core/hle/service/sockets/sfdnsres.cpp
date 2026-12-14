@@ -8,8 +8,6 @@
 #include <utility>
 #include <vector>
 
-#include "common/string_util.h"
-#include "common/swap.h"
 #include "core/core.h"
 #include "core/hle/service/ipc_helpers.h"
 #include "core/hle/service/sockets/sfdnsres.h"
@@ -17,6 +15,8 @@
 #include "core/hle/service/sockets/sockets_translate.h"
 #include "core/internal_network/network.h"
 #include "core/memory.h"
+
+import common;
 
 namespace Service::Sockets {
 

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Ryujinx Team and Contributors
 // SPDX-License-Identifier: MIT
 
@@ -5,7 +8,8 @@
 
 #include <mutex>
 #include <vector>
-#include "common/common_types.h"
+
+import common.types;
 
 namespace Tegra {
 

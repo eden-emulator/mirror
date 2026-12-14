@@ -7,10 +7,12 @@
 #pragma once
 
 #include <type_traits>
+#include <cstring>
 
-#include "common/literals.h"
 #include "core/file_sys/fssystem/fs_i_storage.h"
 #include "core/file_sys/fssystem/fssystem_bucket_tree.h"
+
+import common;
 
 namespace FileSys {
 

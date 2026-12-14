@@ -4,11 +4,11 @@
 #include <algorithm>
 #include <filesystem>
 #include <format>
-#include "common/fs/fs.h"
-#include "common/fs/fs_types.h"
 #include "common/logging.h"
 #include "frontend_common/data_manager.h"
 #include "mod_manager.h"
+
+import common.fs;
 
 namespace FrontendCommon {
 

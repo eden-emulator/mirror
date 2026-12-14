@@ -8,7 +8,6 @@
 
 #include <array>
 
-#include "common/common_types.h"
 #include "video_core/renderer_vulkan/present/lsfg_alpha.h"
 #include "video_core/renderer_vulkan/present/lsfg_beta.h"
 #include "video_core/renderer_vulkan/present/lsfg_common.h"
@@ -16,6 +15,8 @@
 #include "video_core/renderer_vulkan/present/lsfg_gamma.h"
 #include "video_core/renderer_vulkan/present/lsfg_generate.h"
 #include "video_core/renderer_vulkan/present/lsfg_mipmaps.h"
+
+import common.types;
 
 namespace Vulkan {
 

@@ -10,10 +10,11 @@
 #include <mutex>
 #include <memory>
 
-#include "common/bit_field.h"
-#include "common/common_types.h"
 #include "common/result.h"
 #include "core/hle/service/hid/resources/shared_memory_holder.h"
+
+import common.bit;
+import common.types;
 
 namespace Core {
 class System;

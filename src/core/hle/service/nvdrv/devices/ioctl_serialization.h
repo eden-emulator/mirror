@@ -8,9 +8,11 @@
 
 #include <span>
 #include <vector>
+#include <cstring>
 
-#include "common/concepts.h"
 #include "core/hle/service/nvdrv/devices/nvdevice.h"
+
+import common;
 
 namespace Service::Nvidia::Devices {
 

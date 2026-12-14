@@ -6,7 +6,6 @@
 
 #include <random>
 #include "common/scope_exit.h"
-#include "common/settings.h"
 #include "core/arm/dynarmic/arm_dynarmic.h"
 #include "core/arm/dynarmic/dynarmic_exclusive_monitor.h"
 #include "core/core.h"
@@ -24,6 +23,10 @@
 #ifdef HAS_NCE
 #include "core/arm/nce/arm_nce.h"
 #endif
+
+import common.alignment;
+import common.memory;
+import common.settings;
 
 namespace Kernel {
 

@@ -9,7 +9,7 @@
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/string_util.h"
+
 #include "core/core.h"
 #include "core/frontend/applets/controller.h"
 #include "common/result.h"
@@ -20,6 +20,8 @@
 #include "hid_core/hid_core.h"
 #include "hid_core/hid_types.h"
 #include "core/hle/service/hid/resources/npad/npad.h"
+
+import common;
 
 namespace Service::AM::Frontend {
 

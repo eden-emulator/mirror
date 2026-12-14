@@ -5,12 +5,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <format>
+#include <filesystem>
 
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
 #include "frontend_common/config.h"
 #include "yuzu/configuration/input_profiles.h"
+
+import common.fs;
 
 namespace FS = Common::FS;
 

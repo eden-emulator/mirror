@@ -4,8 +4,6 @@
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/string_util.h"
-
 #include "core/core.h"
 #include "common/result.h"
 #include "core/hle/service/cmif_serialization.h"
@@ -19,6 +17,8 @@
 #include "core/hle/service/ssl/ssl_backend.h"
 #include "core/internal_network/network.h"
 #include "core/internal_network/sockets.h"
+
+import common;
 
 namespace Service::SSL {
 

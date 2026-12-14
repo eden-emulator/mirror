@@ -10,7 +10,7 @@
 #include <span>
 #include <vector>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Kernel {
 class KThread;

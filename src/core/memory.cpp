@@ -14,14 +14,9 @@
 #include <vector>
 
 #include "common/assert.h"
-#include "common/atomic_ops.h"
-#include "common/common_types.h"
-#include "common/heap_tracker.h"
 #include "common/logging.h"
-#include "common/page_table.h"
 #include "common/scope_exit.h"
-#include "common/settings.h"
-#include "common/swap.h"
+
 #include "core/core.h"
 #include "core/device_memory.h"
 #include "core/gpu_dirty_memory_manager.h"
@@ -33,6 +28,12 @@
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/host1x/host1x.h"
 #include "video_core/rasterizer_download_area.h"
+
+import common.alignment;
+import common.memory;
+import common.types;
+import common;
+import common.settings;
 
 namespace Core::Memory {
 

@@ -9,10 +9,10 @@
 #include "effect_parser.hpp"
 #include "effect_preprocessor.hpp"
 
-#include "common/fs/fs.h"
-#include "common/fs/fs_util.h"
 #include "video_core/post_processing/fx_compile.h"
 #include "video_core/post_processing/fx_effect.h"
+
+import common.fs;
 
 namespace VideoCore {
 

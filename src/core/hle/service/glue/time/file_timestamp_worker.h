@@ -8,7 +8,7 @@
 
 #include <memory>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Service::PSC::Time {
 class SystemClock;

@@ -6,10 +6,12 @@
 
 #pragma once
 
-#include "common/bit_field.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/swap.h"
+
+import common.bit;
+import common.types;
+import common.endian;
+import common;
 
 namespace IPC {
 

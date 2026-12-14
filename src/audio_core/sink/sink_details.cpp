@@ -19,7 +19,8 @@
 #endif
 #include "audio_core/sink/null_sink.h"
 #include "common/logging.h"
-#include "common/settings_enums.h"
+
+import common.settings;
 
 namespace AudioCore::Sink {
 namespace {

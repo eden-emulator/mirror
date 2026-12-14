@@ -9,9 +9,10 @@
 #include <array>
 #include <cstddef>
 
-#include "common/common_types.h"
-#include "common/vector_math.h"
 #include "core/hle/service/set/settings_types.h"
+
+import common;
+import common.types;
 
 namespace Service::Set {
 struct DeviceSettings {

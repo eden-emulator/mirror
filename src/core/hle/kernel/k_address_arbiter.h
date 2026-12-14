@@ -7,9 +7,10 @@
 #pragma once
 
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "core/hle/kernel/k_condition_variable.h"
 #include "core/hle/kernel/svc_types.h"
+
+import common.types;
 
 union Result;
 

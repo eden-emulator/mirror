@@ -10,6 +10,8 @@
 #include "core/hle/kernel/k_scoped_lock.h"
 #include "core/hle/kernel/svc_types.h"
 
+import common.memory;
+
 namespace Kernel {
 
 class KProcessPageTable {

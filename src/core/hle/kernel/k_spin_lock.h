@@ -8,8 +8,9 @@
 
 #include <mutex>
 
-#include "common/common_funcs.h"
 #include "core/hle/kernel/k_scoped_lock.h"
+
+import common;
 
 namespace Kernel {
 

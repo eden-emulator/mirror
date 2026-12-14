@@ -6,7 +6,6 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "core/file_sys/errors.h"
 #include "core/file_sys/fs_directory.h"
 #include "core/file_sys/fs_file.h"
@@ -14,6 +13,8 @@
 #include "core/file_sys/savedata_factory.h"
 #include "core/file_sys/vfs/vfs.h"
 #include "common/result.h"
+
+import common.types;
 
 namespace FileSys::Fsa {
 

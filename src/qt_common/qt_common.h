@@ -8,11 +8,12 @@
 
 #include "core/core.h"
 #include "core/file_sys/registered_cache.h"
-#include "common/frontend/emu_window.h"
 
 #include "qt_common/render/emu_thread.h"
 
 #include "core/file_sys/vfs/vfs_real.h"
+
+import common.frontend;
 
 enum class StartGameType {
     Normal, // Can use custom configuration

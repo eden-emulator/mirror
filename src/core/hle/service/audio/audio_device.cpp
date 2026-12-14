@@ -5,9 +5,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "audio_core/audio_core.h"
-#include "common/string_util.h"
 #include "core/hle/service/audio/audio_device.h"
 #include "core/hle/service/cmif_serialization.h"
+
+import common;
 
 namespace Service::Audio {
 using namespace AudioCore::Renderer;

@@ -10,7 +10,6 @@
 
 #include <optional>
 
-#include "common/common_types.h"
 #include "common/assert.h"
 
 #include "dynarmic/frontend/A64/a64_location_descriptor.h"
@@ -19,6 +18,8 @@
 #include "dynarmic/ir/ir_emitter.h"
 #include "dynarmic/ir/value.h"
 #include "dynarmic/ir/opcodes.h"
+
+import common.types;
 
 namespace Dynarmic::A64 {
 

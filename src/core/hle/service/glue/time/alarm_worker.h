@@ -6,10 +6,11 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "core/hle/kernel/k_event.h"
 #include "core/hle/service/kernel_helpers.h"
 #include "core/hle/service/psc/time/common.h"
+
+import common.types;
 
 namespace Core {
 class System;

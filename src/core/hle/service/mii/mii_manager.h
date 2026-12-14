@@ -12,6 +12,8 @@
 #include "core/hle/service/mii/mii_database_manager.h"
 #include "core/hle/service/mii/mii_types.h"
 
+import common.uuid;
+
 namespace Service::Mii {
 class CharInfo;
 class CoreData;

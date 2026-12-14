@@ -12,9 +12,6 @@
 
 #include <discord_rpc.h>
 
-#include "common/common_types.h"
-#include "common/net/net.h"
-#include "common/string_util.h"
 #include "core/core.h"
 #include "core/loader/loader.h"
 
@@ -23,6 +20,10 @@
 #ifdef YUZU_BUNDLED_OPENSSL
 #include <openssl/cert.h>
 #endif
+
+import common.types;
+import common.net;
+import common;
 
 namespace DiscordRPC {
 

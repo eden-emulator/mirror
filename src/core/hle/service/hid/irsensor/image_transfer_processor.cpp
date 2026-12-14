@@ -11,6 +11,8 @@
 #include "hid_core/hid_core.h"
 #include "core/hle/service/hid/irsensor/image_transfer_processor.h"
 
+import common.types;
+
 namespace Service::IRS {
 ImageTransferProcessor::ImageTransferProcessor(Core::System& system_,
                                                Core::IrSensor::DeviceFormat& device_format,

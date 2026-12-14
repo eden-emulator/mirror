@@ -4,6 +4,8 @@
 // SPDX-FileCopyrightText: 2019 Dolphin Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <string>
 
 #ifndef _WIN32
@@ -12,15 +14,23 @@
 
 #include <utility>
 
-#include "common/dynamic_library.h"
-
 #include <format>
 
 #ifdef _WIN32
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include <windows.h>
 #else
 #include <dlfcn.h>
 #endif
+
+module common;
+
+import :dynamic_library;
 
 namespace Common {
 

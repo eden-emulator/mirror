@@ -5,9 +5,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <sstream>
+#include <filesystem>
 
-#include "common/fs/file.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
 #include "common/stb.h"
 #include "core/core.h"
@@ -17,6 +16,8 @@
 #include "core/hle/service/psc/time/system_clock.h"
 #include "core/hle/service/service.h"
 #include "core/hle/service/sm/sm.h"
+
+import common.fs;
 
 namespace Service::Capture {
 

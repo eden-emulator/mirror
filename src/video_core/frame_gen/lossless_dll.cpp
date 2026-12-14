@@ -6,13 +6,12 @@
 #include <optional>
 #include <span>
 
-#include "common/cityhash.h"
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/fs_paths.h"
-#include "common/fs/path_util.h"
 #include "video_core/frame_gen/lossless_dll.h"
 #include "video_core/frame_gen/lsfg_translate.h"
+
+import common.fs;
+import common.hash;
+import common;
 
 namespace VideoCore::FrameGen {
 

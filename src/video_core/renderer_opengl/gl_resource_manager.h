@@ -8,7 +8,8 @@
 
 #include <utility>
 #include <glad/glad.h>
-#include "common/common_funcs.h"
+
+import common;
 
 namespace OpenGL {
 

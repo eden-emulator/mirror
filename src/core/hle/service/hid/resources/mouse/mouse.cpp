@@ -5,12 +5,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "core/core_timing.h"
-#include "common/frontend/emu_window.h"
 #include "hid_core/frontend/emulated_devices.h"
 #include "hid_core/hid_core.h"
 #include "core/hle/service/hid/resources/applet_resource.h"
 #include "core/hle/service/hid/resources/mouse/mouse.h"
 #include "core/hle/service/hid/resources/shared_memory_format.h"
+
+import common.frontend;
 
 namespace Service::HID {
 

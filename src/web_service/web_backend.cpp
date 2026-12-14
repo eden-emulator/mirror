@@ -18,9 +18,9 @@ module;
 #endif
 
 #include "common/logging.h"
-#include "common/web_result.h"
 
 import hydrocarbon;
+import common;
 
 module web_service;
 

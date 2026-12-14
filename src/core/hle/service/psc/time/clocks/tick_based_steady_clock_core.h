@@ -8,8 +8,10 @@
 
 #include <mutex>
 
-#include "common/uuid.h"
 #include "core/hle/service/psc/time/clocks/steady_clock_core.h"
+
+import common;
+import common.uuid;
 
 namespace Core {
 class System;

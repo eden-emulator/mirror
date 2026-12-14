@@ -11,7 +11,7 @@
 #include <array>
 #include <cstddef>
 
-#include "common/common_types.h"
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 

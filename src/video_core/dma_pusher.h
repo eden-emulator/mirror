@@ -13,12 +13,14 @@
 #include <boost/container/small_vector.hpp>
 #include <queue>
 
-#include "common/bit_field.h"
-#include "common/common_types.h"
-#include "common/scratch_buffer.h"
 #include "video_core/engines/engine_interface.h"
 #include "video_core/engines/puller.h"
 #include "video_core/host.h"
+
+import common.bit;
+import common.memory;
+import common.types;
+import common;
 
 namespace Tegra {
 

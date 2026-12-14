@@ -16,15 +16,10 @@
 #include "video_core/renderer_opengl/present/fxaa.h"
 #include "video_core/renderer_opengl/present/fsr.h"
 
-namespace Layout {
-struct FramebufferLayout;
-}
+import common.nvnflinger;
+import common.frontend;
 
 struct PresentFilters;
-
-namespace Service::android {
-enum class PixelFormat : u32;
-};
 
 namespace Tegra {
 struct FramebufferConfig;

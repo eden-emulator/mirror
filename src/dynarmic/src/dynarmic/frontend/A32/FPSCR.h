@@ -11,9 +11,10 @@
 #include <optional>
 
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
 
 #include "dynarmic/common/fp/rounding_mode.h"
+
+import common.types;
 
 namespace Dynarmic::A32 {
 

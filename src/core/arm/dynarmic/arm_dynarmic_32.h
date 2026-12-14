@@ -12,6 +12,8 @@
 #include "core/arm/arm_interface.h"
 #include "core/arm/dynarmic/dynarmic_exclusive_monitor.h"
 
+import common.memory;
+
 namespace Core::Memory {
 class Memory;
 }

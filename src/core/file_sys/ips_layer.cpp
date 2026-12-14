@@ -8,13 +8,15 @@
 #include <utility>
 #include <span>
 #include <cctype>
-#include "common/container/unordered_map.h"
+#include <format>
 
-#include "common/hex_util.h"
 #include "common/logging.h"
-#include "common/swap.h"
 #include "core/file_sys/ips_layer.h"
 #include "core/file_sys/vfs/vfs_vector.h"
+
+import common;
+import common.container;
+import common.endian;
 
 namespace FileSys {
 

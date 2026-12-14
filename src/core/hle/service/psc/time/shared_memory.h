@@ -8,8 +8,9 @@
 
 #include <array>
 #include <type_traits>
-#include "common/common_types.h"
 #include "core/hle/service/psc/time/common.h"
+
+import common.types;
 
 namespace Core {
 class System;

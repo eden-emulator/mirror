@@ -12,9 +12,10 @@
 
 #include <format>
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/ir/cond.h"
+
+import common.types;
 
 namespace Dynarmic::A64 {
 

@@ -8,9 +8,7 @@
 #include <cstring>
 #include <utility>
 
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "common/logging.h"
 #include "core/core.h"
 #include "core/hle/service/nvdrv/core/container.h"
@@ -23,6 +21,10 @@
 #include "video_core/gpu.h"
 #include "video_core/memory_manager.h"
 #include "video_core/rasterizer_interface.h"
+
+import common.alignment;
+import common.memory;
+import common.types;
 
 namespace Service::Nvidia::Devices {
 

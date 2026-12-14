@@ -3,12 +3,13 @@
 
 #include <algorithm>
 
-#include "common/alignment.h"
 #include "common/assert.h"
 #include "common/logging.h"
 #include "video_core/renderer_vulkan/vk_descriptor_buffer.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/vulkan_common/vulkan_device.h"
+
+import common.alignment;
 
 namespace Vulkan {
 

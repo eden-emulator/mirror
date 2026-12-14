@@ -13,6 +13,8 @@
 #include "core/hle/service/os/event.h"
 #include "core/hle/service/service.h"
 
+import common.uuid;
+
 namespace Service::NS {
 
 class IApplicationManagerInterface final : public ServiceFramework<IApplicationManagerInterface> {

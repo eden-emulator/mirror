@@ -8,6 +8,8 @@
 
 #include "core/hle/service/mii/mii_types.h"
 
+import common.endian;
+
 namespace Service::Mii {
 class StoreData;
 

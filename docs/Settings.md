@@ -9,28 +9,36 @@ However, this process can be tedious for those unfamiliar; this document serves 
 
 ## Index
 
-* [Adding Debug Knobs](#adding-debug-knobs)
-  * [Advantages](#advantages)
-  * [Usage](#usage)
-    * [Accessing Debug Knobs (dev side)](#accessing-debug-knobs-dev-side)
-    * [Setting Debug Knobs (user side)](#setting-debug-knobs-user-side)
-    * [Bit Manipulation Examples](#bit-manipulation-examples)
-  * [Terminology and user communication](#terminology-and-user-communication)
-  * [Examples](#examples)
-    * [Example 1: Conditional Debug Logging](#example-1-conditional-debug-logging)
-    * [Example 2: Performance Tuning](#example-2-performance-tuning)
-    * [Example 3: Feature Gating](#example-3-feature-gating)
-  * [Best Practices](#best-practices)
-* [Adding Boolean Settings Toggles](#adding-boolean-settings-toggles)
-  * [Step 1 - Common Setting](#step-1-common-setting)
-  * [Step 2 - Qt Toggle](#step-2-qt-toggle)
-  * [Step 3 - Kotlin (Android)](#step-3-kotlin-android)
-    * [Step 3.1 - BooleanSetting.kt](#step-3-1-booleansetting-kt)
-    * [Step 3.2 - SettingsItem.kt](#step-3-2-settingsitem-kt)
-    * [Step 3.3 - SettingsFragmentPresenter.kt](#step-3-3-settingsfragmentpresenter-kt)
-    * [Step 3.4 - Localization](#step-3-4-localization)
-  * [Step 4 - Use Your Toggle](#step-4-use-your-toggle)
-  * [Best Practices](#best-practices)
+- [Settings](#settings)
+  - [Index](#index)
+  - [Adding Boolean Settings Toggles](#adding-boolean-settings-toggles)
+    - [Step 1 - Common Setting](#step-1---common-setting)
+    - [Step 2 - Qt Toggle](#step-2---qt-toggle)
+      - [Make sure to:](#make-sure-to)
+    - [Step 3 - Kotlin (Android)](#step-3---kotlin-android)
+      - [Step 3.1 - BooleanSetting.kt](#step-31---booleansettingkt)
+      - [Make sure to:](#make-sure-to-1)
+      - [Step 3.2 - SettingsItem.kt](#step-32---settingsitemkt)
+      - [Step 3.3 - SettingsFragmentPresenter.kt](#step-33---settingsfragmentpresenterkt)
+      - [Step 3.4 - Localization](#step-34---localization)
+    - [Step 4 - Use Your Toggle!](#step-4---use-your-toggle)
+    - [Best Practices](#best-practices)
+  - [Adding Debug Knobs](#adding-debug-knobs)
+    - [Advantages](#advantages)
+    - [Usage](#usage)
+      - [Accessing Debug Knobs (dev side)](#accessing-debug-knobs-dev-side)
+      - [Setting Debug Knobs (user side)](#setting-debug-knobs-user-side)
+      - [Bit Manipulation Examples](#bit-manipulation-examples)
+    - [Terminology and user communication](#terminology-and-user-communication)
+      - [Whether it's zero-based or one-based](#whether-its-zero-based-or-one-based)
+      - [Whether one is talking about the knob itself or about the entire parameter value (which represents all knobs)](#whether-one-is-talking-about-the-knob-itself-or-about-the-entire-parameter-value-which-represents-all-knobs)
+      - [Setting based terminology](#setting-based-terminology)
+      - [Knob based terminology](#knob-based-terminology)
+    - [Examples](#examples)
+      - [Example 1: Conditional Debug Logging](#example-1-conditional-debug-logging)
+      - [Example 2: Performance Tuning](#example-2-performance-tuning)
+      - [Example 3: Feature Gating](#example-3-feature-gating)
+    - [Best Practices](#best-practices-1)
 
 ## Adding Boolean Settings Toggles
 
@@ -207,7 +215,7 @@ Use the `Settings::GetDebugKnobAt(u8 i)` function to check if a specific bit is 
 
 ```cpp
 //cpp side
-#include "common/settings.h"
+import common.settings;
 
 //To use it as a general purpose uint var:
 unsigned int debug_knobs = Settings::values.debug_knobs.GetValue();
@@ -302,7 +310,7 @@ void SomeFunction() {
         LOG_DEBUG(Common, "Debug feature 0 is enabled");
         // Additional debug code here
     }
-  
+
     if (Settings::GetDebugKnobAt(1)) {
         LOG_DEBUG(Common, "Debug feature 1 is enabled");
         // Different debug behavior
@@ -324,13 +332,13 @@ bool UseOptimizedPath() {
 ```cpp
 void ExperimentalFeature() {
     static constexpr u8 EXPERIMENTAL_FEATURE_BIT = 3;
-  
+
     if (!Settings::GetDebugKnobAt(EXPERIMENTAL_FEATURE_BIT)) {
         // Fallback to stable implementation
         StableImplementation();
         return;
     }
-  
+
     // Experimental implementation
     ExperimentalImplementation();
 }

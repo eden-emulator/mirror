@@ -13,15 +13,17 @@
 
 #include <boost/container/deque.hpp>
 
-#include "common/address_space.h"
-#include "common/address_space.inc"
-#include "common/alignment.h"
 #include "common/assert.h"
-#include "common/div_ceil.h"
 #include "common/scope_exit.h"
-#include "common/settings.h"
-#include "common/guest_memory_access.h"
+
 #include "video_core/host1x/device_memory_manager.h"
+
+import common.alignment;
+import common.memory;
+import common.range;
+import common.types;
+import common.settings;
+import common;
 
 namespace Core {
 

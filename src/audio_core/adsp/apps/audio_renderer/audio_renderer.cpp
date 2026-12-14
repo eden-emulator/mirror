@@ -13,7 +13,8 @@
 #include "audio_core/host.h"
 #include "audio_core/sink/sink.h"
 #include "common/logging.h"
-#include "common/thread.h"
+
+import common.thread;
 
 namespace AudioCore::ADSP::AudioRenderer {
 

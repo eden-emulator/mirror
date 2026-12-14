@@ -10,6 +10,8 @@
 #include "hid_core/hid_core.h"
 #include "core/hle/service/hid/hidbus/hidbus_base.h"
 
+import common.types;
+
 namespace Service::HID {
 
 HidbusBase::HidbusBase(Core::System& system_, KernelHelpers::ServiceContext& service_context_)

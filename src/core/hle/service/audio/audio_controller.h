@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <string_view>
+
 #include "core/hle/service/cmif_types.h"
 #include "core/hle/service/service.h"
 #include "core/hle/service/set/settings_types.h"
@@ -26,6 +28,10 @@ public:
     ~IAudioController() override;
 
 private:
+    void InitializeSystemSettings();
+    void ApplyOutputVolume(float volume, std::string_view failure_message);
+    void ApplyAudioOutVolume(float volume);
+
     enum class ForceMutePolicy {
         Disable,
         SpeakerMuteOnHeadphoneUnplugged,

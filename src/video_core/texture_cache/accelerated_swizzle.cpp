@@ -1,16 +1,21 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <array>
 #include <bit>
 
-#include "common/alignment.h"
-#include "common/common_types.h"
-#include "common/div_ceil.h"
 #include "video_core/surface.h"
+
 #include "video_core/texture_cache/accelerated_swizzle.h"
 #include "video_core/texture_cache/util.h"
 #include "video_core/textures/decoders.h"
+
+import common.alignment;
+import common.types;
+import common;
 
 namespace VideoCommon::Accelerated {
 

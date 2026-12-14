@@ -10,7 +10,6 @@
 #include <mutex>
 #include <stack>
 
-#include "common/math_util.h"
 #include "core/hle/service/apm/apm_controller.h"
 #include "core/hle/service/caps/caps_types.h"
 #include "core/hle/service/cmif_types.h"
@@ -25,6 +24,8 @@
 #include "core/hle/service/am/lifecycle_manager.h"
 #include "core/hle/service/am/process_holder.h"
 #include "core/hle/service/am/service/storage.h"
+
+import common;
 
 namespace Service::AM {
 

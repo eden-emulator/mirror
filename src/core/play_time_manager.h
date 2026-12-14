@@ -7,10 +7,12 @@
 #pragma once
 
 #include <map>
+#include <stop_token>
+#include <thread>
+#include <string>
 
-#include "common/common_funcs.h"
-#include "common/common_types.h"
-#include <common/polyfill_thread.h>
+import common;
+import common.types;
 
 namespace Service::Account {
 class ProfileManager;

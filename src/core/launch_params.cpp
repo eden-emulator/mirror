@@ -3,12 +3,10 @@
 
 #include <regex>
 #include <cctype>
+#include <cstring>
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/string_util.h"
-#include "common/scm_rev.h"
 #include "core/core.h"
 #include "core/hle/service/acc/profile_manager.h"
 #include "core/launch_params.h"
@@ -18,6 +16,10 @@
 #ifndef _MSC_VER
 #include <unistd.h>
 #endif
+
+import common;
+import common.settings;
+import common.scm;
 
 namespace Core {
 LaunchParams ParseLaunchParams(Core::System& system, int argc, char *argv[], wchar_t *argv_w[]) noexcept {
@@ -129,11 +131,11 @@ LaunchParams ParseLaunchParams(Core::System& system, int argc, char *argv[], wch
             }
         } else {
             // only kept due to shortcuts made by Qt frontend which use "-qlaunch"
-            if (strcmp(argv[optind], "-hlaunch") == 0) {
+            if (std::strcmp(argv[optind], "-hlaunch") == 0) {
                 p.launch_hlaunch = true;
-            } else if (strcmp(argv[optind], "-qlaunch") == 0) {
+            } else if (std::strcmp(argv[optind], "-qlaunch") == 0) {
                 p.launch_qlaunch = true;
-            } else if (strcmp(argv[optind], "-setup") == 0) {
+            } else if (std::strcmp(argv[optind], "-setup") == 0) {
                 p.launch_setup = true;
             } else {
                 // qt feeds utf8 data, sdl frontend feeds raw utf16 data

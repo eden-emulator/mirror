@@ -3,8 +3,6 @@
 
 #include "qt_common/util/game.h"
 
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "core/file_sys/savedata_factory.h"
 #include "core/hle/service/am/am_types.h"
 #include "frontend_common/content_manager.h"
@@ -17,16 +15,18 @@
 #include <QUrl>
 
 #include <print>
+#include <filesystem>
 
 #ifdef _WIN32
 #include <shlobj.h>
 #include <windows.h>
 #include "common/scope_exit.h"
-#include "common/string_util.h"
-#include "common/fs/file.h"
 #else
 #include <fstream>
 #endif
+
+import common.fs;
+import common;
 
 namespace QtCommon::Game {
 

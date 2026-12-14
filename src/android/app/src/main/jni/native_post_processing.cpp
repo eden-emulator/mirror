@@ -9,11 +9,10 @@
 
 #include <jni.h>
 
-#include "common/android/android_common.h"
 #ifdef HAS_RESHADE
 #include "android_config.h"
 #include "video_core/post_processing/fx_chain.h"
-#include "common/settings.h"
+import common.settings;
 #include "video_core/post_processing/fx_effect.h"
 #include "video_core/post_processing/fx_preset.h"
 
@@ -21,6 +20,8 @@ import jacinth;
 
 extern std::unique_ptr<AndroidConfig> per_game_config;
 #endif
+
+import common.android;
 
 namespace {
 

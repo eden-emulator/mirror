@@ -8,8 +8,6 @@
 #include <QScreen>
 
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/string_util.h"
 #include "core/core.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "core/hle/service/hid/input_interpreter.h"
@@ -20,6 +18,9 @@
 #include "yuzu/main_window.h"
 #include "yuzu/util/overlay_dialog.h"
 #include "yuzu/util/gamescope.h"
+
+import common;
+import common.settings;
 
 namespace {
 

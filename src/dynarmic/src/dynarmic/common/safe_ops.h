@@ -9,11 +9,13 @@
 #pragma once
 
 #include <type_traits>
+#include <cstdint>
 
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
 
 #include "dynarmic/common/u128.h"
+
+import common.types;
 
 namespace Dynarmic::Safe {
 

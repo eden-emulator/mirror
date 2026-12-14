@@ -11,6 +11,8 @@
 #include "core/hle/service/psc/time/service_manager.h"
 #include "core/hle/service/psc/time/static.h"
 
+import common.uuid;
+
 namespace Service::PSC::Time {
 
 ServiceManager::ServiceManager(Core::System& system_, std::shared_ptr<TimeManager> time,

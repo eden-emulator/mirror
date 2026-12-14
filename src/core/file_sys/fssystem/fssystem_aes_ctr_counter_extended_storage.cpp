@@ -9,6 +9,8 @@
 #include "core/file_sys/fssystem/fssystem_nca_header.h"
 #include "core/file_sys/vfs/vfs_offset.h"
 
+import common.alignment;
+
 namespace FileSys {
 
 namespace {

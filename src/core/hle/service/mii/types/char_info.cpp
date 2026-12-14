@@ -7,6 +7,8 @@
 #include "core/hle/service/mii/types/char_info.h"
 #include "core/hle/service/mii/types/store_data.h"
 
+import common.uuid;
+
 namespace Service::Mii {
 
 void CharInfo::SetFromStoreData(const StoreData& store_data) {

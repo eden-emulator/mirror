@@ -13,7 +13,6 @@
 #endif
 
 #include <QtCore/qglobal.h>
-#include "common/settings_enums.h"
 
 #include "qt_common/config/uisettings.h"
 #include "qt_common/abstract/frontend.h"
@@ -48,13 +47,9 @@
 #include <QOpenGLContext>
 #endif
 
-#include "common/scm_rev.h"
-#include "common/settings.h"
-#include "common/settings_input.h"
 #include "core/core.h"
 #include "core/cpu_manager.h"
-#include "common/frontend/framebuffer_layout.h"
-#include "common/frontend/graphics_context.h"
+
 #include "input_common/drivers/keyboard.h"
 #include "input_common/drivers/mouse.h"
 #include "input_common/drivers/tas_input.h"
@@ -68,6 +63,10 @@
 
 #include "qt_common/render/context.h"
 #include "qt_common/render/emu_thread.h"
+
+import common.settings;
+import common.scm;
+import common.frontend;
 
 class QObject;
 class QPaintEngine;

@@ -10,6 +10,8 @@
 #include "core/hle/service/mii/mii_types.h"
 #include "core/hle/service/mii/types/core_data.h"
 
+import common.uuid;
+
 namespace Service::Mii {
 
 class StoreData {

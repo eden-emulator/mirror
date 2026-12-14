@@ -4,11 +4,11 @@
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/algorithm.h"
+#include <algorithm>
+
 #include "common/assert.h"
 #include "common/logging.h"
-#include <ranges>
-#include "common/settings.h"
+
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/engines/maxwell_dma.h"
 #include "video_core/guest_memory.h"
@@ -16,6 +16,10 @@
 #include "video_core/memory_manager.h"
 #include "video_core/renderer_base.h"
 #include "video_core/textures/decoders.h"
+
+import common.memory;
+import common.settings;
+import common;
 
 namespace Tegra::Engines {
 
@@ -157,7 +161,7 @@ void MaxwellDMA::Launch() {
 }
 
 void MaxwellDMA::CopyBlockLinearToPitch() {
-   
+
 
     u32 bytes_per_pixel = 1;
     DMA::ImageOperand src_operand;

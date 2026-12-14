@@ -8,7 +8,8 @@
 #pragma once
 
 #include <optional>
-#include "common/net/net.h"
+
+import common.net;
 
 namespace UpdateChecker {
 

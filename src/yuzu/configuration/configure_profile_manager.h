@@ -6,7 +6,6 @@
 
 #pragma once
 
-#include <functional>
 #include <memory>
 
 #include <QDialog>
@@ -14,10 +13,10 @@
 #include <QWidget>
 #include "core/file_sys/vfs/vfs_types.h"
 
+import common;
+import common.uuid;
+
 class ProfileAvatarDialog;
-namespace Common {
-struct UUID;
-}
 
 namespace Core {
 class System;

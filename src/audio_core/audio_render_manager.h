@@ -11,7 +11,6 @@
 #include <mutex>
 
 #include "audio_core/host.h"
-#include "common/polyfill_thread.h"
 
 #include "audio_core/common/common.h"
 #include "audio_core/renderer/system_manager.h"

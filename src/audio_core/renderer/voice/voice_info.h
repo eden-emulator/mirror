@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2022 yuzu Emulator Project
@@ -13,7 +13,8 @@
 #include "audio_core/common/wave_buffer.h"
 #include "audio_core/renderer/behavior/behavior_info.h"
 #include "audio_core/renderer/memory/address_info.h"
-#include "common/common_types.h"
+
+import common.types;
 
 namespace AudioCore::Renderer {
 class PoolMapper;

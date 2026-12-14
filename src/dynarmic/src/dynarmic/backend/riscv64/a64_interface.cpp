@@ -6,7 +6,6 @@
 
 #include <boost/icl/interval_set.hpp>
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/frontend/A64/a64_location_descriptor.h"
 #include "dynarmic/frontend/A64/translate/a64_translate.h"
@@ -15,6 +14,8 @@
 #include "dynarmic/common/atomic.h"
 #include "dynarmic/ir/opt_passes.h"
 #include "dynarmic/interface/A64/a64.h"
+
+import common.types;
 
 namespace Dynarmic::A64 {
 

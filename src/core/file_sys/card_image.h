@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -6,9 +9,11 @@
 #include <array>
 #include <memory>
 #include <vector>
-#include "common/common_types.h"
-#include "common/swap.h"
 #include "core/file_sys/vfs/vfs.h"
+
+import common.types;
+import common;
+import common.endian;
 
 namespace Core::Crypto {
 class KeyManager;

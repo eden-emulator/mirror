@@ -11,7 +11,6 @@
 #include <map>
 #include <bit>
 
-#include "common/container/unordered_map.h"
 #include "boost/container/small_vector.hpp"
 #include "dynarmic/frontend/A32/a32_ir_emitter.h"
 #include "dynarmic/frontend/A32/a32_location_descriptor.h"
@@ -29,6 +28,8 @@
 #include "dynarmic/ir/opt_passes.h"
 #include "dynarmic/ir/type.h"
 #include "dynarmic/mcl/bit.hpp"
+
+import common.container;
 
 namespace Dynarmic::Optimization {
 

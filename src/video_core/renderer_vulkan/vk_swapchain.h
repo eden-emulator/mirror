@@ -8,12 +8,10 @@
 
 #include <vector>
 
-#include "common/common_types.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
 
-namespace Layout {
-struct FramebufferLayout;
-}
+import common.types;
+import common.frontend;
 
 namespace Vulkan {
 

@@ -8,9 +8,10 @@
 
 #include <map>
 #include <vector>
-#include "common/common_types.h"
 #include "core/file_sys/romfs_factory.h"
 #include "common/result.h"
+
+import common.types;
 
 namespace Service::Glue {
 

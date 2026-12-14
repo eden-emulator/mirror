@@ -9,6 +9,7 @@
 #include <memory>
 #include <mutex>
 #include <span>
+#include <atomic>
 
 #include "audio_core/host.h"
 #include "audio_core/renderer/behavior/behavior_info.h"
@@ -21,8 +22,9 @@
 #include "audio_core/renderer/splitter/splitter_context.h"
 #include "audio_core/renderer/upsampler/upsampler_manager.h"
 #include "audio_core/renderer/voice/voice_context.h"
-#include "common/thread.h"
 #include "audio_core/errors.h"
+
+import common.thread;
 
 namespace Kernel {
 class KEvent;

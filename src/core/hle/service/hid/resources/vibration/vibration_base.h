@@ -6,8 +6,9 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include "common/result.h"
+
+import common.types;
 
 namespace Core::HID {
 class EmulatedController;

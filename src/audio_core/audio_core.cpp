@@ -7,7 +7,8 @@
 #include "audio_core/audio_core.h"
 #include "audio_core/host.h"
 #include "audio_core/sink/sink_details.h"
-#include "common/settings.h"
+
+import common.settings;
 
 namespace AudioCore {
 

@@ -8,8 +8,9 @@
 
 #include <span>
 
-#include "common/common_types.h"
 #include "audio_core/errors.h"
+
+import common.types;
 
 namespace Kernel {
 class KProcess;

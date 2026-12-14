@@ -9,12 +9,13 @@
 #include <ctime>
 #include <vector>
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/hle/api_version.h"
 #include "core/hle/service/ipc_helpers.h"
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/spl/spl.h"
 #include "core/hle/service/spl/spl_module.h"
+
+import common.settings;
 
 namespace Service::SPL {
 

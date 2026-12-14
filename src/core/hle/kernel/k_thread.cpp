@@ -14,13 +14,8 @@
 #include <array>
 
 #include "common/assert.h"
-#include "common/bit_util.h"
 #include "common/common_funcs.h"
-#include "common/common_types.h"
-#include "common/fiber.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/random.h"
 #include "core/core.h"
 #include "core/cpu_manager.h"
 #include "core/hardware_properties.h"
@@ -41,6 +36,12 @@
 #include "core/hle/kernel/svc_types.h"
 #include "common/result.h"
 #include "core/memory.h"
+
+import common.bit;
+import common.thread;
+import common.types;
+import common.settings;
+import common;
 
 namespace {
 

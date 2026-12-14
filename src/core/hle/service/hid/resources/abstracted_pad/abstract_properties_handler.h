@@ -8,10 +8,11 @@
 
 #include <span>
 
-#include "common/common_types.h"
 #include "common/result.h"
 #include "hid_core/hid_types.h"
 #include "core/hle/service/hid/resources/npad/npad_types.h"
+
+import common.types;
 
 namespace Kernel {
 class KernelCore;

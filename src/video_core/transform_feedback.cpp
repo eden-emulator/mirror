@@ -8,11 +8,12 @@
 #include <array>
 #include <vector>
 
-#include "common/alignment.h"
 #include "common/assert.h"
 #include <ranges>
 #include "shader_recompiler/shader_info.h"
 #include "video_core/transform_feedback.h"
+
+import common.alignment;
 
 namespace VideoCommon {
 

@@ -9,8 +9,9 @@
 #include "audio_core/host.h"
 #include "audio_core/opus/hardware_opus.h"
 #include "audio_core/opus/parameters.h"
-#include "common/common_types.h"
 #include "audio_core/errors.h"
+
+import common.types;
 
 namespace AudioCore::OpusDecoder {
 

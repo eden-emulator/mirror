@@ -4,7 +4,6 @@
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#include "common/string_util.h"
 #include "core/core.h"
 #include "core/hle/kernel/k_client_session.h"
 #include "common/result.h"
@@ -16,6 +15,8 @@
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/service.h"
 #include "core/hle/service/set/system_settings_server.h"
+
+import common;
 
 namespace Service::NGC {
 

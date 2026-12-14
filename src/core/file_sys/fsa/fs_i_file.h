@@ -6,7 +6,6 @@
 
 #pragma once
 
-#include "common/overflow.h"
 #include "core/file_sys/errors.h"
 #include "core/file_sys/fs_file.h"
 #include "core/file_sys/fs_filesystem.h"
@@ -14,6 +13,8 @@
 #include "core/file_sys/vfs/vfs.h"
 #include "core/file_sys/vfs/vfs_types.h"
 #include "common/result.h"
+
+import common;
 
 namespace FileSys::Fsa {
 

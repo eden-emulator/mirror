@@ -8,8 +8,9 @@
 
 #include <span>
 
-#include "common/common_types.h"
 #include "video_core/textures/texture.h"
+
+import common.types;
 
 namespace Tegra::Texture {
 

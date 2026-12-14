@@ -21,6 +21,8 @@
 #include "core/file_sys/vfs/vfs_offset.h"
 #include "core/file_sys/vfs/vfs_vector.h"
 
+import common.alignment;
+
 namespace FileSys {
 
 namespace {

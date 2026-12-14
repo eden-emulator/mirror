@@ -8,9 +8,10 @@
 
 #include <memory>
 
-#include "common/common_types.h"
 #include "core/file_sys/vfs/vfs_types.h"
 #include "common/result.h"
+
+import common.types;
 
 namespace Loader {
 class AppLoader;

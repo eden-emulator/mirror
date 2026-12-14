@@ -9,19 +9,21 @@
 #include <QPushButton>
 #include <QString>
 #include <QTranslator>
-#include "common/fs/path_util.h"
 #include "qt_common/qt_string_lookup.h"
 #include "user_data_migration.h"
 #include "yuzu/migration_dialog.h"
 
 // Needs to be included at the end due to https://bugreports.qt.io/browse/QTBUG-73263
 #include <filesystem>
+
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QGuiApplication>
 #include <QProgressDialog>
 #include <QRadioButton>
 #include <QThread>
+
+import common.fs;
 
 UserDataMigrator::UserDataMigrator(QMainWindow* main_window) {
     // NOTE: Logging is not initialized yet, do not produce logs here.

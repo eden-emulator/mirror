@@ -8,7 +8,6 @@
 #include <array>
 #include <cstddef>
 
-#include "common/common_types.h"
 #include "video_core/control/channel_state.h"
 #include "video_core/dirty_flags.h"
 #include "video_core/engines/maxwell_3d.h"
@@ -16,6 +15,8 @@
 
 #define OFF(field_name) MAXWELL3D_REG_INDEX(field_name)
 #define NUM(field_name) (sizeof(Maxwell3D::Regs::field_name) / (sizeof(u32)))
+
+import common.types;
 
 namespace Vulkan {
 namespace {

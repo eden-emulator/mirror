@@ -18,16 +18,16 @@
 #include <QToolButton>
 #include <QVariant>
 
-#include "common/common_types.h"
-#include "common/fs/path_util.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
 #include "core/core.h"
-#include "common/frontend/framebuffer_layout.h"
 #include "ui_configure_ui.h"
 
 #include "qt_common/config/uisettings.h"
 #include "qt_common/qt_compat.h"
+
+import common.types;
+import common.fs;
+import common.settings;
+import common.frontend;
 
 namespace {
 

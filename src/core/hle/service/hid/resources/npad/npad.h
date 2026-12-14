@@ -11,7 +11,6 @@
 #include <mutex>
 #include <span>
 
-#include "common/common_types.h"
 #include "hid_core/hid_types.h"
 #include "core/hle/service/hid/resources/abstracted_pad/abstract_pad.h"
 #include "core/hle/service/hid/resources/controller_base.h"
@@ -22,6 +21,8 @@
 #include "core/hle/service/hid/resources/vibration/n64_vibration_device.h"
 #include "core/hle/service/hid/resources/vibration/vibration_base.h"
 #include "core/hle/service/hid/resources/vibration/vibration_device.h"
+
+import common.types;
 
 namespace Core::HID {
 class EmulatedController;

@@ -6,13 +6,13 @@
 
 #include "common/assert.h"
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
 #include "core/frontend/applets/controller.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
 #include "hid_core/hid_types.h"
 #include <array>
+
+import common.settings;
 
 namespace Core::Frontend {
 

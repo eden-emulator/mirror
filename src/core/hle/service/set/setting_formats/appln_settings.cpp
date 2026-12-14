@@ -6,6 +6,8 @@
 
 #include "core/hle/service/set/setting_formats/appln_settings.h"
 
+import common.uuid;
+
 namespace Service::Set {
 
 ApplnSettings DefaultApplnSettings() {

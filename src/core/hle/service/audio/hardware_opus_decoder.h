@@ -10,6 +10,8 @@
 #include "core/hle/service/cmif_types.h"
 #include "core/hle/service/service.h"
 
+import common.memory;
+
 namespace Service::Audio {
 
 class IHardwareOpusDecoder final : public ServiceFramework<IHardwareOpusDecoder> {

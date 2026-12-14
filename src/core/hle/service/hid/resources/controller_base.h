@@ -8,9 +8,10 @@
 
 #include <memory>
 
-#include "common/common_types.h"
 #include "common/result.h"
 #include "core/hle/service/hid/resources/applet_resource.h"
+
+import common.types;
 
 namespace Core::Timing {
 class CoreTiming;

@@ -10,11 +10,12 @@
 #include <memory>
 #include <vector>
 
-#include "common/common_types.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/query_cache.h"
 #include "video_core/rasterizer_interface.h"
 #include "video_core/renderer_opengl/gl_resource_manager.h"
+
+import common.types;
 
 namespace OpenGL {
 

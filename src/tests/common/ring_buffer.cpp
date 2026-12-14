@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -7,8 +10,12 @@
 #include <numeric>
 #include <thread>
 #include <vector>
+
 #include <catch2/catch_test_macros.hpp>
-#include "common/ring_buffer.h"
+
+import common.container;
+import common.types;
+import common;
 
 namespace Common {
 

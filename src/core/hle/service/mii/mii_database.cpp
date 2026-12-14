@@ -8,6 +8,8 @@
 #include "core/hle/service/mii/mii_result.h"
 #include "core/hle/service/mii/mii_util.h"
 
+import common.uuid;
+
 namespace Service::Mii {
 
 u8 NintendoFigurineDatabase::GetDatabaseLength() const {

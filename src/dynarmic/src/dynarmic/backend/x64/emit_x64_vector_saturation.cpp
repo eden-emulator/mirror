@@ -6,7 +6,6 @@
  * SPDX-License-Identifier: 0BSD
  */
 
-#include "common/common_types.h"
 
 #include "dynarmic/backend/x64/block_of_code.h"
 #include "dynarmic/backend/x64/constants.h"
@@ -16,6 +15,8 @@
 
 #define FCODE(NAME) [&](auto... args) { if (esize == 32) code.NAME##s(args...); else code.NAME##d(args...); }
 #define ICODE(NAME) [&](auto... args) { if (esize == 32) code.NAME##d(args...); else code.NAME##q(args...); }
+
+import common.types;
 
 namespace Dynarmic::Backend::X64 {
 

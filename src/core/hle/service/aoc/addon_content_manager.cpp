@@ -9,7 +9,6 @@
 #include <vector>
 
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/core.h"
 #include "core/file_sys/common_funcs.h"
 #include "core/file_sys/content_archive.h"
@@ -25,6 +24,8 @@
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/am/am_results.h"
 #include "core/loader/loader.h"
+
+import common.settings;
 
 namespace Service::AOC {
 

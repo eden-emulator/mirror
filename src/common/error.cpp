@@ -5,15 +5,27 @@
 // SPDX-FileCopyrightText: 2014 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <cstddef>
 #ifdef _WIN32
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include <windows.h>
 #else
 #include <cerrno>
 #include <cstring>
 #endif
 
-#include "common/error.h"
+#include <string>
+
+module common;
+
+import :error;
 
 namespace Common {
 

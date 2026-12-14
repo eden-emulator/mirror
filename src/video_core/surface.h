@@ -12,10 +12,11 @@
 #include <string_view>
 #include <utility>
 #include "common/assert.h"
-#include "common/common_types.h"
 #include "common/logging.h"
 #include "video_core/gpu.h"
 #include "video_core/textures/texture.h"
+
+import common.types;
 
 namespace VideoCore::Surface {
 

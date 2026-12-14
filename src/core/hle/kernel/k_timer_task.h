@@ -6,7 +6,8 @@
 
 #pragma once
 
-#include "common/intrusive_red_black_tree.h"
+import common;
+import common.container;
 
 namespace Kernel {
 

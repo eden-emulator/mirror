@@ -23,8 +23,8 @@
 #include <qnamespace.h>
 #include <qobjectdefs.h>
 
-#include "common/common_types.h"
-#include "common/frontend/emu_window.h"
+import common.types;
+import common.frontend;
 
 class MainWindow;
 class QCamera;

@@ -8,10 +8,10 @@
 #include <cstddef>
 #include <iterator>
 #include <utility>
+#include <filesystem>
+#include <span>
+
 #include "common/assert.h"
-#include "common/fs/file.h"
-#include "common/fs/fs.h"
-#include "common/fs/path_util.h"
 #include "common/logging.h"
 #include "core/file_sys/vfs/vfs.h"
 #include "core/file_sys/vfs/vfs_real.h"
@@ -24,8 +24,9 @@
 #endif
 
 #ifdef __ANDROID__
-#include "common/fs/fs_android.h"
 #endif
+
+import common.fs;
 
 namespace FileSys {
 

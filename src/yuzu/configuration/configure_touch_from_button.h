@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: 2020 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -15,17 +18,12 @@ class QStandardItemModel;
 class QStandardItem;
 class QTimer;
 
-namespace Common {
-class ParamPackage;
-}
-
 namespace InputCommon {
 class InputSubsystem;
 }
 
-namespace Settings {
-struct TouchFromButtonMap;
-}
+import common.settings;
+import common;
 
 namespace Ui {
 class ConfigureTouchFromButton;

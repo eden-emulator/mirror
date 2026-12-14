@@ -8,9 +8,10 @@
 
 #include <memory>
 
-#include "common/common_types.h"
 #include "core/hle/service/cmif_types.h"
 #include "core/hle/service/service.h"
+
+import common.types;
 
 namespace Core {
 class System;

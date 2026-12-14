@@ -10,13 +10,10 @@
 #include <cstdint>
 #include <list>
 
-#include "common/math_util.h"
-#include "common/overlay_panels.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
 
-namespace Layout {
-struct FramebufferLayout;
-}
+import common;
+import common.frontend;
 
 namespace Tegra {
 struct FramebufferConfig;
@@ -71,7 +68,7 @@ private:
     vk::Sampler overlay_sampler;
     vk::Pipeline overlay_pipeline;
 
-    // The overlay panels (common/overlay_panels.h): a straight-alpha quad each, composited on
+    // The overlay panels (common/overlay_panels.ixx): a straight-alpha quad each, composited on
     // top of the layers, for both the accelerated and the unaccelerated present paths.
     struct OverlayQuad {
         vk::Image image;

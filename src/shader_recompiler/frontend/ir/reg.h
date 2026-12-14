@@ -8,8 +8,10 @@
 
 #include <format>
 
-#include "common/common_types.h"
 #include "shader_recompiler/exception.h"
+
+import common.alignment;
+import common.types;
 
 namespace Shader::IR {
 

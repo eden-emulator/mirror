@@ -8,7 +8,6 @@
 
 #include "dynarmic/common/fp/op/FPRSqrtEstimate.h"
 
-#include "common/common_types.h"
 
 #include "dynarmic/common/fp/fpcr.h"
 #include "dynarmic/common/fp/fpsr.h"
@@ -18,6 +17,8 @@
 #include "dynarmic/common/fp/unpacked.h"
 #include "dynarmic/common/math_util.h"
 #include "dynarmic/common/safe_ops.h"
+
+import common.types;
 
 namespace Dynarmic::FP {
 

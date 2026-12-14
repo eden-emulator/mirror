@@ -5,8 +5,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <numbers>
-#include "common/math_util.h"
+#include <cmath>
+
 #include "core/hle/service/hid/resources/touch_screen/gesture_handler.h"
+
+import common;
 
 namespace Service::HID {
 

@@ -11,8 +11,8 @@
 
 #include <memory>
 
-#include "common/common_types.h"
-#include "common/nvnflinger/fence.h"
+import common.types;
+import common.nvnflinger;
 
 namespace Service::android {
 

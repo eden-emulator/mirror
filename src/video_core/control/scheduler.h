@@ -8,9 +8,10 @@
 
 #include <memory>
 #include <mutex>
-#include "common/container/unordered_map.h"
 
 #include "video_core/dma_pusher.h"
+
+import common.container;
 
 namespace Tegra {
 

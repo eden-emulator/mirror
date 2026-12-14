@@ -10,16 +10,12 @@
 
 #include "game_settings.h"
 #include "audio_core/audio_core.h"
-#include "common/fs/fs.h"
 #include "common/logging.h"
 #include "common/adpf.h"
-#include "common/settings.h"
-#include "common/settings_enums.h"
-#include "common/string_util.h"
-#include "core/arm/exclusive_monitor.h"
 #include "core/core.h"
 
 #include "launch_timestamp_cache.h"
+#include "core/core_host.h"
 #include "core/core_timing.h"
 #include "core/cpu_manager.h"
 #include "core/debugger/debugger.h"
@@ -27,19 +23,9 @@
 #include "core/file_sys/fs_filesystem.h"
 #include "core/file_sys/patch_manager.h"
 #include "core/file_sys/registered_cache.h"
-#include "core/file_sys/romfs_factory.h"
-#include "core/file_sys/savedata_factory.h"
-#include "core/file_sys/vfs/vfs_concat.h"
 #include "core/file_sys/vfs/vfs_real.h"
 #include "core/gpu_dirty_memory_manager.h"
-#include "core/hle/kernel/k_event.h"
-#include "core/hle/kernel/k_memory_manager.h"
-#include "core/hle/kernel/k_process.h"
-#include "core/hle/kernel/k_resource_limit.h"
-#include "core/hle/kernel/k_scheduler.h"
-#include "core/hle/kernel/k_transfer_memory.h"
 #include "core/hle/kernel/kernel.h"
-#include "core/hle/kernel/physical_core.h"
 #include "core/hle/service/acc/profile_manager.h"
 #include "core/hle/service/am/applet_manager.h"
 #include "core/hle/service/am/frontend/applets.h"
@@ -47,18 +33,9 @@
 #include "core/hle/service/apm/apm_controller.h"
 #include "core/hle/service/filesystem/filesystem.h"
 #include "core/hle/service/glue/glue_manager.h"
-#include "core/hle/service/glue/time/static.h"
-#include "core/hle/service/psc/time/static.h"
-#include "core/hle/service/psc/time/steady_clock.h"
-#include "core/hle/service/psc/time/system_clock.h"
-#include "core/hle/service/psc/time/time_zone_service.h"
-#include "core/hle/service/service.h"
 #include "core/hle/service/services.h"
-#include "core/hle/service/set/system_settings_server.h"
-#include "core/hle/service/sm/sm.h"
 #include "core/internal_network/network.h"
 #include "core/loader/loader.h"
-#include "core/memory.h"
 #include "core/memory/cheat_engine.h"
 #include "core/perf_stats.h"
 #include "core/reporter.h"
@@ -66,53 +43,17 @@
 #include "core/tools/renderdoc.h"
 #include "hid_core/hid_core.h"
 #include "network/network.h"
+#include "video_core/gpu.h"
 #include "video_core/host1x/host1x.h"
-#include "video_core/renderer_base.h"
 #include "video_core/video_core.h"
 
 // This is defined by synchapi.h and conflicts with Timing::CreateEvent
 #undef CreateEvent
 
+import common.types;
+import common.settings;
+
 namespace Core {
-
-FileSys::VirtualFile GetGameFileFromPath(const FileSys::VirtualFilesystem& vfs,
-                                         const std::string& path) {
-    // To account for split 00+01+etc files.
-    std::string dir_name;
-    std::string filename;
-    Common::SplitPath(path, &dir_name, &filename, nullptr);
-
-    if (filename == "00") {
-        const auto dir = vfs->OpenDirectory(dir_name, FileSys::OpenMode::Read);
-        std::vector<FileSys::VirtualFile> concat;
-
-        for (u32 i = 0; i < 0x10; ++i) {
-            const auto file_name = std::format("{:02X}", i);
-            auto next = dir->GetFile(file_name);
-
-            if (next != nullptr) {
-                concat.push_back(std::move(next));
-            } else {
-                next = dir->GetFile(file_name);
-
-                if (next == nullptr) {
-                    break;
-                }
-
-                concat.push_back(std::move(next));
-            }
-        }
-
-        return FileSys::ConcatenatedVfsFile::MakeConcatenatedFile(dir->GetName(),
-                                                                  std::move(concat));
-    }
-
-    if (Common::FS::IsDir(path)) {
-        return vfs->OpenFile(path + "/main", FileSys::OpenMode::Read);
-    }
-
-    return vfs->OpenFile(path, FileSys::OpenMode::Read);
-}
 
 struct System::Impl {
     explicit Impl(System& system)
@@ -166,59 +107,6 @@ struct System::Impl {
             Settings::values.memory_layout_mode.GetValue() != Settings::MemoryLayout::Memory_4Gb;
 
         Initialize(system);
-    }
-
-    void RefreshTime(System& system) {
-        if (!system.IsPoweredOn()) {
-            return;
-        }
-
-        auto settings_service =
-            system.ServiceManager().GetService<Service::Set::ISystemSettingsServer>("set:sys",
-                                                                                    true);
-        auto static_service_a =
-            system.ServiceManager().GetService<Service::Glue::Time::StaticService>("time:a", true);
-
-        auto static_service_s =
-            system.ServiceManager().GetService<Service::PSC::Time::StaticService>("time:s", true);
-
-        std::shared_ptr<Service::PSC::Time::SystemClock> user_clock;
-        static_service_a->GetStandardUserSystemClock(&user_clock);
-
-        std::shared_ptr<Service::PSC::Time::SystemClock> local_clock;
-        static_service_a->GetStandardLocalSystemClock(&local_clock);
-
-        std::shared_ptr<Service::PSC::Time::SystemClock> network_clock;
-        static_service_s->GetStandardNetworkSystemClock(&network_clock);
-
-        std::shared_ptr<Service::Glue::Time::TimeZoneService> timezone_service;
-        static_service_a->GetTimeZoneService(&timezone_service);
-
-        Service::PSC::Time::LocationName name{};
-        auto new_name = Settings::GetTimeZoneString(Settings::values.time_zone_index.GetValue());
-        std::memcpy(name.data(), new_name.data(), (std::min)(name.size(), new_name.size()));
-
-        timezone_service->SetDeviceLocationName(name);
-
-        u64 time_offset = 0;
-        if (Settings::values.custom_rtc_enabled) {
-            time_offset = Settings::values.custom_rtc_offset.GetValue();
-        }
-
-        const auto posix_time = std::chrono::system_clock::now().time_since_epoch();
-        const u64 current_time =
-            +std::chrono::duration_cast<std::chrono::seconds>(posix_time).count();
-        const u64 new_time = current_time + time_offset;
-
-        Service::PSC::Time::SystemClockContext context{};
-        settings_service->SetUserSystemClockContext(context);
-        user_clock->SetCurrentTime(new_time);
-
-        local_clock->SetCurrentTime(new_time);
-
-        network_clock->GetSystemClockContext(&context);
-        settings_service->SetNetworkSystemClockContext(context);
-        network_clock->SetCurrentTime(new_time);
     }
 
     void Run() {
@@ -283,7 +171,7 @@ struct System::Impl {
 
         audio_core.emplace(system);
 
-        service_manager = std::make_shared<Service::SM::ServiceManager>(kernel);
+        service_manager = Service::Services::CreateManager(kernel);
         services.emplace(service_manager, system, stop_event.get_token());
 
         is_powered_on = true;
@@ -686,11 +574,11 @@ const Kernel::KProcess* System::ApplicationProcess() const {
 }
 
 Memory::Memory& System::ApplicationMemory() {
-    return impl->kernel.ApplicationProcess()->GetMemory();
+    return GetProcessMemory(impl->kernel);
 }
 
-const Core::Memory::Memory& System::ApplicationMemory() const {
-    return impl->kernel.ApplicationProcess()->GetMemory();
+const Memory::Memory& System::ApplicationMemory() const {
+    return GetProcessMemory(impl->kernel);
 }
 
 Tegra::GPU& System::GPU() {
@@ -765,26 +653,8 @@ const Core::SpeedLimiter& System::SpeedLimiter() const {
     return impl->speed_limiter;
 }
 
-u64 System::GetApplicationProcessProgramID() const {
-    const auto* const process = impl->kernel.ApplicationProcess();
-    return process != nullptr ? process->GetProgramId() : 0;
-}
-
 u64 System::GetProgramIdForProcessId(u64 process_id) const {
-    auto process = impl->kernel.GetProcessByProcessId(process_id);
-    return process.IsNull() ? 0 : process->GetProgramId();
-}
-
-u64 System::ResolveCallerProgramId(u64 process_id) const {
-    if (const auto program_id = this->GetProgramIdForProcessId(process_id); program_id != 0) {
-        return program_id;
-    }
-
-    const auto fallback = this->GetApplicationProcessProgramID();
-    LOG_WARNING(Core,
-                "Could not resolve caller process_id={}, falling back to application {:016X}",
-                process_id, fallback);
-    return fallback;
+    return LookupProcessProgramId(impl->kernel, process_id);
 }
 
 Loader::ResultStatus System::GetGameName(std::string& out) const {
@@ -959,65 +829,6 @@ const u8* System::DeviceMemoryBase() {
     return impl->device_memory->buffer.BackingBasePointer();
 }
 
-Memory::GuestMemoryAccess& System::ApplicationGuestMemory() {
-    return ApplicationMemory();
-}
-
-std::chrono::nanoseconds System::GlobalTimeNs() {
-    return CoreTiming().GetGlobalTimeNs();
-}
-
-std::chrono::microseconds System::GlobalTimeUs() {
-    return CoreTiming().GetGlobalTimeUs();
-}
-
-std::shared_ptr<Timing::EventType> System::CreateTimingEvent(std::string name,
-                                                             TimedCallback&& callback) {
-    return Timing::CreateEvent(std::move(name), std::move(callback));
-}
-
-void System::ScheduleLoopingEvent(std::chrono::nanoseconds start_time,
-                                  std::chrono::nanoseconds resched_time,
-                                  const std::shared_ptr<Timing::EventType>& event) {
-    CoreTiming().ScheduleLoopingEvent(start_time, resched_time, event);
-}
-
-void System::UnscheduleEvent(const std::shared_ptr<Timing::EventType>& event) {
-    CoreTiming().UnscheduleEvent(event, {});
-}
-
-void System::SignalEvent(Kernel::KEvent& event) {
-    event.Signal(Kernel());
-}
-
-void System::ClearEvent(Kernel::KEvent& event) {
-    event.Clear(Kernel());
-}
-
-void System::OpenProcess(Kernel::KProcess& process) {
-    process.Open(Kernel());
-}
-
-void System::CloseProcess(Kernel::KProcess& process) {
-    process.Close(Kernel());
-}
-
-Memory::GuestMemoryAccess& System::ProcessMemory(Kernel::KProcess& process) {
-    return process.GetMemory();
-}
-
-Common::ProcessAddress System::TransferMemoryAddress(Kernel::KTransferMemory& transfer_memory) {
-    return transfer_memory.GetSourceAddress();
-}
-
-u64 System::GPUTicks() {
-    return CoreTiming().GetGPUTicks();
-}
-
-void System::EndGameFrame() {
-    GetPerfStats().EndGameFrame();
-}
-
 void System::RegisterHostThread() {
     impl->kernel.RegisterHostThread();
 }
@@ -1122,14 +933,6 @@ void System::NotifyApplicationChanged(u64 program_id) {
 
     if (impl->application_changed_callback) {
         impl->application_changed_callback(program_id);
-    }
-}
-
-void System::ApplySettings() {
-    impl->RefreshTime(*this);
-
-    if (IsPoweredOn()) {
-        Renderer().RefreshBaseSettings();
     }
 }
 

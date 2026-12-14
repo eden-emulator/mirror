@@ -10,9 +10,10 @@
 
 #include <array>
 
-#include "common/common_types.h"
 
 #include "dynarmic/backend/arm64/stack_layout.h"
+
+import common.types;
 
 namespace oaknut {
 struct CodeGenerator;

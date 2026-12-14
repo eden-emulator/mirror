@@ -11,6 +11,8 @@
 #include "core/hle/kernel/kernel.h"
 #include "core/hle/kernel/svc.h"
 
+import common.alignment;
+
 namespace Kernel::Svc {
 namespace {
 

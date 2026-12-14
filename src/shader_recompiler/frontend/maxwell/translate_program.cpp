@@ -12,7 +12,6 @@
 #include <vector>
 #include <queue>
 
-#include "common/settings.h"
 #include "shader_recompiler/exception.h"
 #include "shader_recompiler/frontend/ir/basic_block.h"
 #include "shader_recompiler/frontend/ir/ir_emitter.h"
@@ -22,6 +21,8 @@
 #include "shader_recompiler/frontend/maxwell/translate_program.h"
 #include "shader_recompiler/host_translate_info.h"
 #include "shader_recompiler/ir_opt/passes.h"
+
+import common.settings;
 
 namespace Shader::Maxwell {
 namespace {

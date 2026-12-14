@@ -5,10 +5,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <cmath>
+#include <algorithm>
 #include <numbers>
 
-#include "common/math_util.h"
 #include "hid_core/frontend/motion_input.h"
+
+import common;
 
 namespace Core::HID {
 

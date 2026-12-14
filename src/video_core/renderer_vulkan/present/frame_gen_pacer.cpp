@@ -5,8 +5,9 @@
 #include <cmath>
 #include <utility>
 
-#include "common/settings.h"
 #include "video_core/renderer_vulkan/present/frame_gen_pacer.h"
+
+import common.settings;
 
 namespace Vulkan {
 

@@ -17,12 +17,13 @@
 #include <boost/container/static_vector.hpp>
 
 #include "common/assert.h"
-#include "common/common_types.h"
-#include "common/concepts.h"
-#include "common/swap.h"
 #include "core/hle/ipc.h"
 #include "core/hle/kernel/k_handle_table.h"
 #include "core/hle/kernel/svc_common.h"
+
+import common.memory;
+import common.types;
+import common;
 
 union Result;
 

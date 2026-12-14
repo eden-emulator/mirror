@@ -13,6 +13,8 @@
 #include "core/hle/kernel/svc_results.h"
 #include "core/hle/kernel/svc_types.h"
 
+import common.alignment;
+
 namespace Kernel::Svc {
 namespace {
 

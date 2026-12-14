@@ -7,7 +7,6 @@
 #include <string>
 
 #include <optional>
-#include "common/container/unordered_map.h"
 #include <boost/container_hash/hash.hpp>
 #include "common/logging.h"
 #include "core/core.h"
@@ -15,6 +14,8 @@
 #include "core/hle/service/lm/lm.h"
 #include "core/hle/service/server_manager.h"
 #include "core/hle/service/service.h"
+
+import common.container;
 
 namespace Service::LM {
 enum class LogSeverity : u8 {

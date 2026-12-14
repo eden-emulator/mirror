@@ -6,9 +6,7 @@
 
 #include <array>
 
-#include "common/common_types.h"
 #include "common/logging.h"
-#include "common/settings.h"
 #include "core/hle/kernel/k_shared_memory.h"
 #include "core/hle/kernel/k_transfer_memory.h"
 #include "core/hle/kernel/kernel.h"
@@ -39,6 +37,9 @@
 #include "core/hle/service/hid/resources/vibration/gc_vibration_device.h"
 #include "core/hle/service/hid/resources/vibration/n64_vibration_device.h"
 #include "core/hle/service/hid/resources/vibration/vibration_device.h"
+
+import common.types;
+import common.settings;
 
 namespace Service::HID {
 

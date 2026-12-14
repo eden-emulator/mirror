@@ -13,6 +13,8 @@
 #include "video_core/renderer_opengl/gl_device.h"
 #include "video_core/renderer_opengl/maxwell_to_gl.h"
 
+import common.alignment;
+
 namespace OpenGL {
 namespace {
 using VideoCore::Surface::PixelFormat;

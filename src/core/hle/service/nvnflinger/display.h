@@ -7,7 +7,8 @@
 #pragma once
 
 #include "core/hle/service/nvnflinger/buffer_item_consumer.h"
-#include "common/nvnflinger/hwc_layer.h"
+
+import common.nvnflinger;
 
 namespace Service::Nvnflinger {
 

@@ -23,6 +23,8 @@
 #include <cstring>
 #include <vector>
 
+import common.uuid;
+
 namespace Service::NS {
 
 IApplicationManagerInterface::IApplicationManagerInterface(Core::System& system_)

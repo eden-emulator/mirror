@@ -8,8 +8,9 @@
 #include <thread>
 
 #include "common/logging.h"
-#include "common/string_util.h"
 #include "core/frontend/applets/software_keyboard.h"
+
+import common;
 
 namespace Core::Frontend {
 

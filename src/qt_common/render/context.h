@@ -5,13 +5,14 @@
 
 #include <QSurface>
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/frontend/graphics_context.h"
 
 #ifdef HAS_OPENGL
 #include <QOffscreenSurface>
 #include <QOpenGLContext>
 #endif
+
+import common.settings;
+import common.frontend;
 
 #ifdef HAS_OPENGL
 class OpenGLSharedContext : public Core::Frontend::GraphicsContext {

@@ -5,7 +5,8 @@
 
 #include <filesystem>
 #include <optional>
-#include "common/common_types.h"
+
+import common.types;
 
 namespace QtCommon::FS {
 

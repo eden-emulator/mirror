@@ -17,3 +17,5 @@ target_link_libraries(web_service PRIVATE common hydro::carbon jacinth::jacinth)
 
 find_package(OpenSSL REQUIRED)
 target_link_libraries(web_service PRIVATE OpenSSL::SSL OpenSSL::Crypto)
+
+ModulePCH(web_service)

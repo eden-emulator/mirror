@@ -9,9 +9,11 @@
 #include <vector>
 
 #include "common/common_funcs.h"
-#include "common/uuid.h"
 #include "common/result.h"
 #include "core/hle/service/am/frontend/applets.h"
+
+import common;
+import common.uuid;
 
 namespace Core {
 class System;

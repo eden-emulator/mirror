@@ -16,8 +16,6 @@
 #include <type_traits>
 #include <vector>
 
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 #include <boost/container/stable_vector.hpp>
 #include <boost/container/small_vector.hpp>
 
@@ -28,6 +26,8 @@
 #include "dynarmic/common/fp/fpcr.h"
 #include "dynarmic/ir/location_descriptor.h"
 #include "dynarmic/ir/terminal.h"
+
+import common.container;
 
 namespace Dynarmic::IR {
 class Block;

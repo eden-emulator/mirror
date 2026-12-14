@@ -7,9 +7,11 @@
 #pragma once
 
 #include <array>
+#include <functional>
 #include "common/assert.h"
-#include "common/bit_field.h"
-#include "common/common_types.h"
+
+import common.bit;
+import common.types;
 
 namespace Tegra::Texture {
 

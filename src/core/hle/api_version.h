@@ -8,7 +8,8 @@
 
 #include <string_view>
 #include <format>
-#include "common/common_types.h"
+
+import common.types;
 
 // This file contains yuzu's HLE API version constants.
 

@@ -11,8 +11,9 @@
 #include <vector>
 
 #include "dynarmic/mcl/bit.hpp"
-#include "common/common_types.h"
 #include <oaknut/oaknut.hpp>
+
+import common.types;
 
 namespace Dynarmic::Backend::Arm64 {
 

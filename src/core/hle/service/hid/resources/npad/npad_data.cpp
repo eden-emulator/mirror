@@ -4,6 +4,8 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include <cstring>
+
 #include "hid_core/hid_util.h"
 #include "core/hle/service/hid/resources/npad/npad_data.h"
 

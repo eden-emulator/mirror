@@ -10,6 +10,8 @@
 #include "core/hle/kernel/k_thread.h"
 #include "common/result.h"
 
+import common.container;
+
 namespace Kernel {
 
 class KLightSession;

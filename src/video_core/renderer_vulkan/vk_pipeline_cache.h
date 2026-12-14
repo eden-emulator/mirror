@@ -13,17 +13,16 @@
 #include <filesystem>
 #include <memory>
 #include <type_traits>
-#include "common/container/unordered_map.h"
 #include <vector>
 
-#include "common/common_types.h"
-#include "common/thread_worker.h"
+
 #include "shader_recompiler/frontend/ir/basic_block.h"
 #include "shader_recompiler/frontend/ir/value.h"
 #include "shader_recompiler/frontend/maxwell/control_flow.h"
 #include "shader_recompiler/host_translate_info.h"
 #include "shader_recompiler/object_pool.h"
 #include "shader_recompiler/profile.h"
+
 #include "video_core/engines/maxwell_3d.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/renderer_vulkan/fixed_pipeline_state.h"
@@ -32,6 +31,10 @@
 #include "video_core/renderer_vulkan/vk_graphics_pipeline.h"
 #include "video_core/renderer_vulkan/vk_texture_cache.h"
 #include "video_core/shader_cache.h"
+
+import common.thread;
+import common.types;
+import common.container;
 
 namespace Shader::IR {
 struct Program;

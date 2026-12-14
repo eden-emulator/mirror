@@ -7,18 +7,23 @@
 #include <array>
 #include <map>
 #include <span>
+#include <cstring>
+
 #include <boost/icl/interval_set.hpp>
+
 #include <dynarmic/interface/A64/a64.h>
 #include <dynarmic/interface/A64/config.h>
 #include <dynarmic/interface/code_page.h>
 
-#include "common/alignment.h"
 #include "common/common_funcs.h"
-#include "common/div_ceil.h"
-#include "common/elf.h"
 #include "common/logging.h"
+
 #include "core/hle/service/jit/jit_context.h"
 #include "core/memory.h"
+
+import common;
+import common.alignment;
+import common.memory;
 
 using namespace Common::ELF;
 

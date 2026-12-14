@@ -12,10 +12,11 @@
 #include <utility>
 
 #include <bit>
-#include "common/common_types.h"
 #include "dynarmic/mcl/function_info.hpp"
 
 #include "dynarmic/backend/x64/callback.h"
+
+import common.types;
 
 namespace Dynarmic {
 namespace Backend::X64 {

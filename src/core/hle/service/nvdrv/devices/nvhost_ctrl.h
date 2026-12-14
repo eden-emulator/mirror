@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: 2021 yuzu Emulator Project
 // SPDX-FileCopyrightText: 2021 Skyline Team and Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -6,11 +9,13 @@
 
 #include <array>
 #include <vector>
-#include "common/bit_field.h"
-#include "common/common_types.h"
 #include "core/hle/service/nvdrv/devices/nvdevice.h"
 #include "core/hle/service/nvdrv/nvdrv.h"
 #include "video_core/host1x/syncpoint_manager.h"
+
+import common.bit;
+import common.endian;
+import common.types;
 
 namespace Service::Nvidia::NvCore {
 class Container;

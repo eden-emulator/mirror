@@ -11,15 +11,17 @@
 #include <list>
 #include <memory>
 #include <string>
-#include "common/container/unordered_map.h"
 #include <vector>
+#include <thread>
 
-#include "common/polyfill_thread.h"
+
 #include "core/hardware_properties.h"
 #include "core/hle/kernel/k_auto_object.h"
 #include "core/hle/kernel/k_slab_heap.h"
 #include "core/hle/kernel/k_typed_address.h"
 #include "core/hle/kernel/svc_common.h"
+
+import common.container;
 
 namespace Core {
 class ExclusiveMonitor;

@@ -9,6 +9,8 @@
 #include "core/hle/service/mii/types/raw_data.h"
 #include "core/hle/service/mii/types/store_data.h"
 
+import common.uuid;
+
 namespace Service::Mii {
 
 void StoreData::BuildDefault(u32 mii_index) {

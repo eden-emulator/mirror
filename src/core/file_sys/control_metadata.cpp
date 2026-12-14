@@ -11,12 +11,11 @@
 #include <span>
 #include <zlib.h>
 
-#include "common/settings.h"
-#include "common/settings_enums.h"
-#include "common/string_util.h"
-#include "common/swap.h"
 #include "core/file_sys/control_metadata.h"
 #include "core/file_sys/vfs/vfs.h"
+
+import common;
+import common.settings;
 
 namespace FileSys {
 

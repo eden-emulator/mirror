@@ -10,9 +10,9 @@
 #include <QSortFilterProxyModel>
 #include <QStandardItemModel>
 #include <QVariant>
-#include "common/container/unordered_map.h"
-#include "common/container/unordered_set.h"
 #include "network/network.h"
+
+import common.container;
 
 namespace Ui {
 class ChatRoom;

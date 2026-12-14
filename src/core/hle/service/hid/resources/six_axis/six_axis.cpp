@@ -4,7 +4,6 @@
 // SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/common_types.h"
 #include "core/core_timing.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
@@ -13,6 +12,8 @@
 #include "core/hle/service/hid/resources/npad/npad.h"
 #include "core/hle/service/hid/resources/shared_memory_format.h"
 #include "core/hle/service/hid/resources/six_axis/six_axis.h"
+
+import common.types;
 
 namespace Service::HID {
 

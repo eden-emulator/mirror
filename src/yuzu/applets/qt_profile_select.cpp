@@ -14,14 +14,17 @@
 #include <QStandardItemModel>
 #include <QTreeView>
 #include <QVBoxLayout>
-#include "common/fs/path_util.h"
-#include "common/string_util.h"
 #include "core/constants.h"
+
 #include "core/core.h"
 #include "core/hle/service/acc/profile_manager.h"
 #include "yuzu/applets/qt_profile_select.h"
 #include "yuzu/main_window.h"
 #include "yuzu/util/controller_navigation.h"
+
+import common.uuid;
+import common.fs;
+import common;
 
 namespace {
 QString FormatUserEntryText(const QString& username, Common::UUID uuid) {

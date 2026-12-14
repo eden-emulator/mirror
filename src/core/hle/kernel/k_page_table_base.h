@@ -8,9 +8,10 @@
 
 #include <memory>
 #include <type_traits>
+#include <vector>
 
 #include "common/common_funcs.h"
-#include "common/page_table.h"
+
 #include "core/core.h"
 #include "core/hle/kernel/k_dynamic_resource_manager.h"
 #include "core/hle/kernel/k_light_lock.h"
@@ -22,6 +23,11 @@
 #include "core/hle/kernel/kernel.h"
 #include "common/result.h"
 #include "core/memory.h"
+
+import common;
+import common.alignment;
+import common.memory;
+import common.types;
 
 namespace Kernel {
 

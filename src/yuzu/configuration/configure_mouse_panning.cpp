@@ -1,12 +1,16 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <QCloseEvent>
 #include <QMessageBox>
 
-#include "common/settings.h"
 #include "ui_configure_mouse_panning.h"
 #include "yuzu/configuration/configure_mouse_panning.h"
+
+import common.settings;
 
 ConfigureMousePanning::ConfigureMousePanning(QWidget* parent,
                                              InputCommon::InputSubsystem* input_subsystem_,

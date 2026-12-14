@@ -6,11 +6,12 @@
 
 #pragma once
 
-#include "common/alignment.h"
-#include "common/bit_util.h"
-#include "common/common_types.h"
-#include "common/frontend/framebuffer_layout.h"
 #include "video_core/surface.h"
+
+import common.alignment;
+import common.bit;
+import common.types;
+import common.frontend;
 
 namespace VideoCore::Capture {
 

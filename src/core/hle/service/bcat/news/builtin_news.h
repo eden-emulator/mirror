@@ -3,11 +3,12 @@
 
 #pragma once
 
-#include "common/common_types.h"
 #include <mutex>
 #include <optional>
 #include <string_view>
 #include <vector>
+
+import common.types;
 
 namespace Service::News {
 

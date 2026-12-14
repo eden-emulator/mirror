@@ -8,10 +8,10 @@
 
 #include <map>
 
-#include "common/math_util.h"
 #include "core/hle/service/nvdrv/core/container.h"
-#include "common/nvnflinger/nvdata.h"
-#include "common/nvnflinger/fence.h"
+
+import common;
+import common.nvnflinger;
 
 namespace Kernel {
 class KPageGroup;

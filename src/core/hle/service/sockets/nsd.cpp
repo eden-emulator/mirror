@@ -7,7 +7,7 @@
 #include "core/hle/service/ipc_helpers.h"
 #include "core/hle/service/sockets/nsd.h"
 
-#include "common/string_util.h"
+import common;
 
 namespace Service::Sockets {
 

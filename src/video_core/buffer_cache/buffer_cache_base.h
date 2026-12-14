@@ -16,17 +16,11 @@
 #include <span>
 #include <vector>
 
-#include "common/container/unordered_map.h"
 #include <boost/container/static_vector.hpp>
 #include <boost/container/small_vector.hpp>
 
-#include "common/common_types.h"
-#include "common/div_ceil.h"
-#include "common/literals.h"
-#include "common/lru_cache.h"
-#include "common/range_sets.h"
 #include "common/scope_exit.h"
-#include "common/slot_vector.h"
+
 #include "video_core/buffer_cache/buffer_base.h"
 #include "video_core/buffer_cache/virtual_range_cache.h"
 #include "video_core/control/channel_state_cache.h"
@@ -38,6 +32,12 @@
 #include "video_core/memory_manager.h"
 #include "video_core/surface.h"
 #include "video_core/texture_cache/types.h"
+
+import common.memory;
+import common.range;
+import common.types;
+import common.container;
+import common;
 
 namespace VideoCommon {
 

@@ -12,9 +12,10 @@
 #include <array>
 
 #include "common/assert.h"
-#include "common/common_types.h"
 
 #include "dynarmic/common/always_false.h"
+
+import common.types;
 
 namespace Dynarmic::Backend::RV64 {
 

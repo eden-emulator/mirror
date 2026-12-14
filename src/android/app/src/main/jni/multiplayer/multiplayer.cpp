@@ -1,23 +1,22 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/android/id_cache.h"
 #include "multiplayer.h"
-
-#include "common/android/android_common.h"
 
 #include "core/core.h"
 #include "network/network.h"
 #include "android/log.h"
 
 #include "common/logging.h"
-#include "common/settings.h"
-#include "common/web_result.h"
 
 #include <thread>
 #include <chrono>
 
 import web_service;
+
+import common;
+import common.settings;
+import common.android;
 
 namespace IDCache = Common::Android;
 

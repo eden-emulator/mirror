@@ -8,12 +8,14 @@
 
 #include <type_traits>
 #include <cstddef>
-#include "common/literals.h"
 
 #include "core/file_sys/errors.h"
 #include "core/file_sys/fssystem/fs_i_storage.h"
 #include "core/file_sys/fssystem/fssystem_bucket_tree.h"
 #include "core/file_sys/fssystem/fssystem_compression_common.h"
+
+import common;
+import common.alignment;
 
 namespace FileSys {
 

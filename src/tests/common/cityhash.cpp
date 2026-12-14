@@ -1,9 +1,15 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <array>
+
 #include <catch2/catch_test_macros.hpp>
 
-#include "common/cityhash.h"
+import common.hash;
+import common.types;
 
 constexpr char msg[] = "The blue frogs are singing under the crimson sky.\n"
                        "It is time to run, Robert.";

@@ -13,7 +13,6 @@
 #include <optional>
 
 #include "boost/container/small_vector.hpp"
-#include "common/common_types.h"
 #include "dynarmic/backend/x64/xbyak.h"
 #include <boost/container/static_vector.hpp>
 #include <boost/container/flat_set.hpp>
@@ -27,6 +26,8 @@
 #include "dynarmic/ir/cond.h"
 #include "dynarmic/ir/microinstruction.h"
 #include "dynarmic/ir/value.h"
+
+import common.types;
 
 namespace Dynarmic::IR {
 enum class AccType;

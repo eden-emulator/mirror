@@ -9,9 +9,10 @@
 #include <cstddef>
 #include <limits>
 
-#include "common/common_types.h"
 #include "video_core/dirty_flags.h"
 #include "video_core/engines/maxwell_3d.h"
+
+import common.types;
 
 namespace Tegra {
 namespace Control {

@@ -6,9 +6,10 @@
 
 #include <format>
 
-#include "common/settings.h"
 #include "video_core/post_processing/fx_chain.h"
 #include "video_core/post_processing/fx_effect.h"
+
+import common.settings;
 
 namespace VideoCore {
 

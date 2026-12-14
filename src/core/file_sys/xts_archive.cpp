@@ -12,9 +12,6 @@
 #include <openssl/err.h>
 #include <openssl/evp.h>
 
-#include "common/fs/path_util.h"
-#include "common/hex_util.h"
-#include "common/string_util.h"
 #include "core/crypto/aes_util.h"
 #include "core/crypto/key_manager.h"
 #include "core/crypto/xts_encryption_layer.h"
@@ -22,6 +19,11 @@
 #include "core/file_sys/vfs/vfs_offset.h"
 #include "core/file_sys/xts_archive.h"
 #include "core/loader/loader.h"
+
+#include "common/logging.h"
+
+import common.fs;
+import common;
 
 namespace FileSys {
 

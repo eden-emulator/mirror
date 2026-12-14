@@ -7,10 +7,12 @@
 #pragma once
 
 #include "common/assert.h"
-#include "common/common_funcs.h"
-#include "common/intrusive_red_black_tree.h"
+
 #include "core/hle/kernel/k_memory_region_type.h"
 #include "core/hle/kernel/k_typed_address.h"
+
+import common;
+import common.container;
 
 namespace Kernel {
 

@@ -9,7 +9,6 @@
 #include <optional>
 #include <variant>
 
-#include "common/math_util.h"
 #include "video_core/host1x/gpu_device_memory_manager.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
 #include "video_core/renderer_vulkan/present/fsr.h"
@@ -20,22 +19,15 @@
 #endif
 #include "video_core/renderer_vulkan/present/smaa.h"
 
-namespace Layout {
-struct FramebufferLayout;
-}
+import common;
+import common.settings;
+import common.nvnflinger;
+import common.frontend;
 
 struct PresentFilters;
 
 namespace Tegra {
 struct FramebufferConfig;
-}
-
-namespace Service::android {
-enum class PixelFormat : u32;
-}
-
-namespace Settings {
-enum class AntiAliasing : u32;
 }
 
 namespace Vulkan {
