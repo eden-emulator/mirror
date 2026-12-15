@@ -49,32 +49,32 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>CalibrationConfigurationDialog</name>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="26"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="27"/>
         <source>Communicating with the server...</source>
         <translation>Comunicando com o servidor...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="27"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="28"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="45"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="46"/>
         <source>Touch the top left corner &lt;br&gt;of your touchpad.</source>
         <translation>Toque no canto superior esquerdo &lt;br&gt;do seu touchpad.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="48"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="49"/>
         <source>Now touch the bottom right corner &lt;br&gt;of your touchpad.</source>
         <translation>Agora toque no canto inferior direito &lt;br&gt;do seu touchpad.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="51"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="52"/>
         <source>Configuration completed!</source>
         <translation>Configuração completa!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="59"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="60"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -2297,7 +2297,7 @@ Ao ativar, ignora esses avisos e encerra diretamente a emulação.</translation>
         <translation>Restaurar Padrões</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_camera.cpp" line="135"/>
+        <location filename="../../src/yuzu/configuration/configure_camera.cpp" line="138"/>
         <source>Auto</source>
         <translation>Automático</translation>
     </message>
@@ -3274,27 +3274,27 @@ Deseja excluir os dados de salvamento antigos?</translation>
         <translation>Restaurar Todas as Configurações</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="101"/>
+        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="102"/>
         <source>Eden</source>
         <translation>Eden</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="102"/>
+        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="103"/>
         <source>This reset all settings and remove all per-game configurations. This will not delete game directories, profiles, or input profiles. Proceed?</source>
         <translation>Isso redefinirá todas as configurações e removerá as configurações individuais de cada jogo. As pastas de jogos, perfis e perfis de controle não serão excluídos. Deseja prosseguir?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="140"/>
+        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="141"/>
         <source>Select External Content Directory...</source>
         <translation>Selecionar Diretório de Conteúdo Externo...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="153"/>
+        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="154"/>
         <source>Directory Already Added</source>
         <translation>Diretório Já Adicionado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="154"/>
+        <location filename="../../src/yuzu/configuration/configure_general.cpp" line="155"/>
         <source>This directory is already in the list.</source>
         <translation>Este diretório já está na lista.</translation>
     </message>
@@ -3419,13 +3419,13 @@ Deseja excluir os dados de salvamento antigos?</translation>
         <translation>Extensões Vulkan</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_graphics_extensions.cpp" line="49"/>
+        <location filename="../../src/yuzu/configuration/configure_graphics_extensions.cpp" line="50"/>
         <source>%</source>
         <comment>Sample Shading percentage (e.g. 50%)</comment>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_graphics_extensions.cpp" line="68"/>
+        <location filename="../../src/yuzu/configuration/configure_graphics_extensions.cpp" line="69"/>
         <source>Extended Dynamic State is disabled on macOS due to MoltenVK compatibility issues that cause black screens.</source>
         <translation>O Estado Dinâmico Estendido está desativado no macOS devido a problemas de compatibilidade com o MoltenVK que causam telas pretas.</translation>
     </message>
@@ -3594,19 +3594,19 @@ Deseja excluir os dados de salvamento antigos?</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="138"/>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="188"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="189"/>
         <source>Console Mode</source>
         <translation>Modo Console</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="159"/>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="192"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="193"/>
         <source>Docked</source>
         <translation>Modo TV (Docked)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="169"/>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="192"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="193"/>
         <source>Handheld</source>
         <translation>Portátil</translation>
     </message>
@@ -3628,8 +3628,8 @@ Deseja excluir os dados de salvamento antigos?</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="296"/>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="174"/>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="497"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="175"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="498"/>
         <source>Controllers</source>
         <translation>Controles</translation>
     </message>
@@ -3689,26 +3689,26 @@ Deseja excluir os dados de salvamento antigos?</translation>
         <translation>Limpar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="344"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="345"/>
         <source>
 Battery %1% (charging)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="345"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="346"/>
         <source>
 Battery %1%</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="346"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="347"/>
         <source>P%1: %2
 Drag left or right to change the player order</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="1026"/>
-        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="1028"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="1027"/>
+        <location filename="../../src/yuzu/configuration/configure_input.cpp" line="1029"/>
         <source>Swap with P%1</source>
         <translation type="unfinished"/>
     </message>
@@ -3987,12 +3987,12 @@ Drag left or right to change the player order</source>
         <translation>Perfil do Jogador 8</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="35"/>
+        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="39"/>
         <source>Use global input configuration</source>
         <translation>Usar configuração de entrada global</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="47"/>
+        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="51"/>
         <source>Player %1 profile</source>
         <translation>Perfil do Jogador %1</translation>
     </message>
@@ -4021,7 +4021,7 @@ Drag left or right to change the player order</source>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="177"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1244"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1248"/>
         <source>Save</source>
         <translation>Salvar</translation>
     </message>
@@ -4032,13 +4032,13 @@ Drag left or right to change the player order</source>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="209"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1257"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1261"/>
         <source>Delete</source>
         <translation>Excluir</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="272"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2026"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2030"/>
         <source>Left Stick</source>
         <translation>Analógico Esquerdo</translation>
     </message>
@@ -4148,14 +4148,14 @@ Drag left or right to change the player order</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1218"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1257"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2023"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2027"/>
         <source>ZL</source>
         <translation>ZL</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1283"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1322"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2031"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2035"/>
         <source>L</source>
         <translation>L</translation>
     </message>
@@ -4168,22 +4168,22 @@ Drag left or right to change the player order</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1418"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1457"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2022"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2026"/>
         <source>Plus</source>
         <translation>Mais (+)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1525"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1564"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2024"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2028"/>
         <source>ZR</source>
         <translation>ZR</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1590"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1629"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2025"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2032"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2029"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2036"/>
         <source>R</source>
         <translation>R</translation>
     </message>
@@ -4240,7 +4240,7 @@ Drag left or right to change the player order</source>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2328"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2027"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2031"/>
         <source>Right Stick</source>
         <translation>Analógico Direito</translation>
     </message>
@@ -4255,388 +4255,388 @@ Drag left or right to change the player order</source>
         <translation>Configurar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="432"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="517"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="615"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="710"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="436"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="521"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="619"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="714"/>
         <source>Clear</source>
         <translation>Limpar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="434"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="519"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="619"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="638"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="712"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="438"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="523"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="623"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="642"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="716"/>
         <source>[not set]</source>
         <translation>[não definido]</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="437"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="463"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="724"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="441"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="467"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="728"/>
         <source>Invert button</source>
         <translation>Inverter botão</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="443"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="715"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="447"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="719"/>
         <source>Toggle button</source>
         <translation>Alternar botão</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="449"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="453"/>
         <source>Turbo button</source>
         <translation>Botão Turbo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="457"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="666"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="461"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="670"/>
         <source>Invert axis</source>
         <translation>Inverter eixo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="469"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="473"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="526"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="477"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="530"/>
         <source>Set threshold</source>
         <translation>Definir limite (threshold)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="473"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="526"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="477"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="530"/>
         <source>Choose a value between 0% and 100%</source>
         <translation>Escolha um valor entre 0% e 100%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="485"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="489"/>
         <source>Toggle axis</source>
         <translation>Alternar eixo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="522"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="526"/>
         <source>Set gyro threshold</source>
         <translation>Definir limite do giroscópio</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="531"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="535"/>
         <source>Calibrate sensor</source>
         <translation>Calibrar sensor</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="571"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="575"/>
         <source>Map Analog Stick</source>
         <translation>Mapear Analógico</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="572"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="576"/>
         <source>After pressing OK, first move your joystick horizontally, and then vertically.
 To invert the axes, first move your joystick vertically, and then horizontally.</source>
         <translation>Após pressionar OK, mova o joystick primeiro na horizontal e depois na vertical.
 Para inverter os eixos, mova primeiro na vertical e depois na horizontal.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="640"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="644"/>
         <source>Center axis</source>
         <translation>Centralizar eixo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="748"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1725"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="752"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1729"/>
         <source>Deadzone: %1%</source>
         <translation>Zona Morta: %1%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="757"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1730"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="761"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1734"/>
         <source>Modifier Range: %1%</source>
         <translation>Alcance do Modificador: %1%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="798"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1755"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="802"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1759"/>
         <source>Pro Controller</source>
         <translation>Pro Controller</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="995"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="999"/>
         <source>P%1 plays as a sideways Joy-Con for this game</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="996"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1000"/>
         <source>P%1 plays as an upright Joy-Con for this game</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="998"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1002"/>
         <source>: its controls are set automatically. Pick a controller type to set them yourself.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1231"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1235"/>
         <source>Mapping Profile</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1239"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1243"/>
         <source>No profile</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1243"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1247"/>
         <source>Picking a profile applies it to this player at once.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1254"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1258"/>
         <source>Save as New</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1254"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1258"/>
         <source>Keep this mapping as a new profile</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1255"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1259"/>
         <source>Rename</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1255"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1259"/>
         <source>Rename the selected profile</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1256"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1260"/>
         <source>Duplicate</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1256"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1260"/>
         <source>Copy the selected profile under a new name</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1257"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1261"/>
         <source>Delete the selected profile; this player keeps its current mapping</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1261"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1265"/>
         <source>Remove the profile from this player</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1372"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1376"/>
         <source>Applies to this player&apos;s controller, whichever one it is.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1379"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1383"/>
         <source>Keep this mapping as a new profile (asks for its name)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1381"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1385"/>
         <source>No profile: this player uses its usual controls. Changes made here last for this session; Save as New keeps them.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1386"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1390"/>
         <source>Save this mapping to “%1”</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1389"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1393"/>
         <source>● Unsaved changes · %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1392"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1396"/>
         <source>✓ Saved · %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1446"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1450"/>
         <source>Rename Profile</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1446"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1450"/>
         <source>Enter a new name:</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1454"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1458"/>
         <source>Rename Input Profile</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1455"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1459"/>
         <source>Could not rename “%1” to “%2”.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1466"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1470"/>
         <source>%1 copy</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1468"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1472"/>
         <source>%1 copy %2</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1471"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1475"/>
         <source>Duplicate Input Profile</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1472"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1476"/>
         <source>Could not duplicate “%1”.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1483"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2272"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1487"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2276"/>
         <source>Delete Input Profile</source>
         <translation>Excluir Perfil de Entrada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1484"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1488"/>
         <source>Delete the profile “%1”? This player keeps its current mapping.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1759"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1763"/>
         <source>Dual Joycons</source>
         <translation>Joy-Cons Duplos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1763"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1767"/>
         <source>Left Joycon</source>
         <translation>Joy-Con Esquerdo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1767"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1771"/>
         <source>Right Joycon</source>
         <translation>Joy-Con Direito</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1771"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1775"/>
         <source>Handheld</source>
         <translation>Portátil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1775"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1779"/>
         <source>GameCube Controller</source>
         <translation>Controle do GameCube</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1784"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1788"/>
         <source>Poke Ball Plus</source>
         <translation>Poké Ball Plus</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1788"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1792"/>
         <source>NES Controller</source>
         <translation>Controle de NES</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1792"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1796"/>
         <source>SNES Controller</source>
         <translation>Controle de SNES</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1796"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1800"/>
         <source>N64 Controller</source>
         <translation>Controle de N64</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1800"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1804"/>
         <source>Sega Genesis</source>
         <translation>Sega Genesis</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2030"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2034"/>
         <source>Start / Pause</source>
         <translation>Start / Pausar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2033"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2037"/>
         <source>Z</source>
         <translation>Z</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2034"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2038"/>
         <source>Control Stick</source>
         <translation>Control Stick</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2035"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2039"/>
         <source>C-Stick</source>
         <translation>C-Stick</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2136"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2140"/>
         <source>Shake!</source>
         <translation>Agitar!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2138"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2142"/>
         <source>[waiting]</source>
         <translation>[aguardando]</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2235"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2239"/>
         <source>New Profile</source>
         <translation>Novo Perfil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2235"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2239"/>
         <source>Enter a profile name:</source>
         <translation>Digite um nome para o perfil:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2243"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2251"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2247"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2255"/>
         <source>Create Input Profile</source>
         <translation>Criar Perfil de Entrada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2244"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2248"/>
         <source>The given profile name is not valid!</source>
         <translation>O nome de perfil fornecido não é válido!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2252"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2256"/>
         <source>Failed to create the input profile &quot;%1&quot;</source>
         <translation>Falha ao criar o perfil de entrada &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2273"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2277"/>
         <source>Failed to delete the input profile &quot;%1&quot;</source>
         <translation>Falha ao excluir o perfil de entrada &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2300"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2304"/>
         <source>Load Input Profile</source>
         <translation>Carregar Perfil de Entrada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2301"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2305"/>
         <source>Failed to load the input profile &quot;%1&quot;</source>
         <translation>Falha ao carregar o perfil de entrada &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2329"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2333"/>
         <source>Save Input Profile</source>
         <translation>Salvar Perfil de Entrada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2330"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2334"/>
         <source>Failed to save the input profile &quot;%1&quot;</source>
         <translation>Falha ao salvar o perfil de entrada &quot;%1&quot;</translation>
     </message>
@@ -4662,12 +4662,12 @@ Para inverter os eixos, mova primeiro na vertical e depois na horizontal.</trans
 <context>
     <name>ConfigureModernPerGame</name>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_modern_per_game.cpp" line="18"/>
+        <location filename="../../src/yuzu/configuration/configure_modern_per_game.cpp" line="19"/>
         <source>Modern Console</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_modern_per_game.cpp" line="20"/>
+        <location filename="../../src/yuzu/configuration/configure_modern_per_game.cpp" line="21"/>
         <source>For this game only. Each option follows the one in Emulation &gt; Configure &gt; Controls &gt; Controllers until it is set here.</source>
         <translation type="unfinished"/>
     </message>
@@ -4697,7 +4697,7 @@ Para inverter os eixos, mova primeiro na vertical e depois na horizontal.</trans
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="46"/>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="73"/>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="235"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="236"/>
         <source>Configure</source>
         <translation>Configurar</translation>
     </message>
@@ -4728,7 +4728,7 @@ Para inverter os eixos, mova primeiro na vertical e depois na horizontal.</trans
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="194"/>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="258"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="259"/>
         <source>Test</source>
         <translation>Testar</translation>
     </message>
@@ -4743,77 +4743,77 @@ Para inverter os eixos, mova primeiro na vertical e depois na horizontal.</trans
         <translation>Remover Servidor</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="161"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="162"/>
         <source>%1:%2</source>
         <translation>%1:%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="166"/>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="170"/>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="174"/>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="180"/>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="186"/>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="280"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="167"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="171"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="175"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="181"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="187"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="281"/>
         <source>Eden</source>
         <translation>Eden</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="166"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="167"/>
         <source>Port number has invalid characters</source>
         <translation>O número da porta contém caracteres inválidos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="170"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="171"/>
         <source>Port has to be in range 0 and 65353</source>
         <translation>A porta deve estar entre 0 e 65353</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="174"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="175"/>
         <source>IP address is not valid</source>
         <translation>O endereço IP não é válido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="180"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="181"/>
         <source>This UDP server already exists</source>
         <translation>Este servidor UDP já existe</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="186"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="187"/>
         <source>Unable to add more than 8 servers</source>
         <translation>Não é possível adicionar mais de 8 servidores</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="202"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="203"/>
         <source>Testing</source>
         <translation>Testando</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="218"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="219"/>
         <source>Configuring</source>
         <translation>Configurando</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="249"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="250"/>
         <source>Test Successful</source>
         <translation>Teste Bem-Sucedido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="250"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="251"/>
         <source>Successfully received data from the server.</source>
         <translation>Dados recebidos do servidor com sucesso.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="252"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="253"/>
         <source>Test Failed</source>
         <translation>Teste Falhou</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="253"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="254"/>
         <source>Could not receive valid data from the server.&lt;br&gt;Please verify that the server is set up correctly and the address and port are correct.</source>
         <translation>Não foi possível receber dados válidos do servidor.&lt;br&gt;Por favor, verifique se o servidor está configurado corretamente e se o endereço e a porta estão corretos.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="281"/>
+        <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="282"/>
         <source>UDP Test or calibration configuration is in progress.&lt;br&gt;Please wait for them to finish.</source>
         <translation>O teste UDP ou a configuração de calibração estão em andamento.&lt;br&gt;Por favor, aguarde a conclusão.</translation>
     </message>
@@ -4895,24 +4895,24 @@ Para inverter os eixos, mova primeiro na vertical e depois na horizontal.</trans
         <translation>Padrão</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="43"/>
+        <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="47"/>
         <source>Mouse panning works better with a deadzone of 0% and a range of 100%.
 Current values are %1% and %2% respectively.</source>
         <translation>A movimentação por mouse funciona melhor com zona morta de 0% e alcance de 100%.
 Os valores atuais são %1% e %2%, respectivamente.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="50"/>
+        <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="54"/>
         <source>Emulated mouse is enabled. This is incompatible with mouse panning.</source>
         <translation>O mouse emulado está ativado. Isso é incompatível com a movimentação por mouse.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="83"/>
+        <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="87"/>
         <source>Emulated mouse is enabled</source>
         <translation>Mouse emulado está ativado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="84"/>
+        <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="88"/>
         <source>Real mouse input and mouse panning are incompatible. Please disable the emulated mouse in input advanced settings to allow mouse panning.</source>
         <translation>A entrada de mouse real e a movimentação por mouse são incompatíveis. Desative o mouse emulado nas configurações avançadas de entrada para permitir a movimentação por mouse.</translation>
     </message>
@@ -5008,67 +5008,67 @@ Os valores atuais são %1% e %2%, respectivamente.</translation>
         <translation>Algumas configurações só estão disponíveis quando nenhum jogo está em execução.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="108"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="109"/>
         <source>Add-Ons</source>
         <translation>Add-ons</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="109"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="110"/>
         <source>System</source>
         <translation>Sistema</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="110"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="111"/>
         <source>CPU</source>
         <translation>CPU</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="111"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="112"/>
         <source>Graphics</source>
         <translation>Gráficos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="112"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="113"/>
         <source>Adv. Graphics</source>
         <translation>Gráficos Avançados</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="113"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="114"/>
         <source>Ext. Graphics</source>
         <translation>Gráficos Extras</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="114"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="115"/>
         <source>Audio</source>
         <translation>Áudio</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="116"/>
         <source>Input Profiles</source>
         <translation>Perfis de Entrada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="116"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="117"/>
         <source>Network</source>
         <translation>Rede</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="117"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="118"/>
         <source>Applets</source>
         <translation>Applets</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="118"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="119"/>
         <source>Modern Console</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="121"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="122"/>
         <source>Properties</source>
         <translation>Propriedades</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="200"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="201"/>
         <source>Build ID: %1
 Cheat files for it: %2.txt</source>
         <translation type="unfinished"/>
@@ -5107,22 +5107,22 @@ Cheat files for it: %2.txt</source>
         <translation>Versão</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="153"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="168"/>
         <source>Mod Install Succeeded</source>
         <translation>Instalação do Mod Bem-Sucedida</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="154"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="169"/>
         <source>Successfully installed all mods.</source>
         <translation>Todos os mods foram instalados com sucesso.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="163"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="172"/>
         <source>Mod Install Failed</source>
         <translation>Falha na Instalação do Mod</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="164"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="173"/>
         <source>Failed to install the following mods:
 	%1
 Check the log for details.</source>
@@ -5131,68 +5131,68 @@ Check the log for details.</source>
 Verifique o log para mais detalhes.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="183"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="192"/>
         <source>Mod Folder</source>
         <translation>Pasta de Mods</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="194"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="202"/>
         <source>Zipped Mod Location</source>
         <translation>Localização do Mod Compactado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="196"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="204"/>
         <source>Zipped Archives (*.zip)</source>
         <translation>Arquivos Compactados (*.zip)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="214"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="252"/>
         <source>Invalid Selection</source>
         <translation>Seleção Inválida</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="215"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="253"/>
         <source>Only mods, cheats, and patches can be deleted.
 To delete NAND-installed updates, right-click the game in the game list and click Remove -&gt; Remove Installed Update.</source>
         <translation>Apenas mods, cheats e patches podem ser excluídos.
 Para excluir atualizações instaladas na NAND, clique com o botão direito no jogo na lista e selecione Remover -&gt; Remover Atualização Instalada.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="221"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="259"/>
         <source>You are about to delete the following installed mods:
 </source>
         <translation>Você está prestes a excluir os seguintes mods instalados:
 </translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="227"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="265"/>
         <source>
 Once deleted, these can NOT be recovered. Are you 100% sure you want to delete them?</source>
         <translation>
 Uma vez excluídos, eles NÃO poderão ser recuperados. Tem certeza absoluta de que deseja excluí-los?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="232"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="270"/>
         <source>Delete add-on(s)?</source>
         <translation>Excluir add-on(s)?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="243"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="281"/>
         <source>Successfully deleted</source>
         <translation>Excluído com Sucesso</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="244"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="282"/>
         <source>Successfully deleted all selected mods.</source>
         <translation>Todos os mods selecionados foram excluídos com sucesso.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="267"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="305"/>
         <source>&amp;Delete</source>
         <translation>&amp;Excluir</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="274"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="312"/>
         <source>&amp;Open in File Manager</source>
         <translation>&amp;Abrir no Gerenciador de Arquivos</translation>
     </message>
@@ -5200,513 +5200,513 @@ Uma vez excluídos, eles NÃO poderão ser recuperados. Tem certeza absoluta de 
 <context>
     <name>ConfigurePlayerAssignment</name>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="523"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="524"/>
         <source>Controller Assignment Handler</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="527"/>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="886"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="528"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="887"/>
         <source>Modern Console</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="527"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="528"/>
         <source>Manual</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="540"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="541"/>
         <source>Controller Applet</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="544"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="545"/>
         <source>What a game sees when it asks for its players. These are the legacy ways of handling controllers: they do not have Modern Console&apos;s features, such as players assigned automatically, the overlay and the hints.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="554"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="555"/>
         <source>Disabled</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="554"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="555"/>
         <source>Custom Frontend</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="554"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="555"/>
         <source>Real Hardware</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="560"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="561"/>
         <source>In Manual, each player&apos;s controller is set by hand in its player tab (P1 to P8) and stays until you change it. The same choices are in System &gt; Applets, also per game.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="586"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="587"/>
         <source>Portable Handheld Gaming Device with Built-in Controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="591"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="592"/>
         <source>For a handheld with its own controls, like a Steam Deck, Legion Go or ROG Ally: connected controllers take the players first, and the built-in controls play only when no other controller is connected.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="602"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="603"/>
         <source>On: this is a handheld with its own controls</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="615"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="616"/>
         <source>Steam Input</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="622"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="623"/>
         <source>Bypass Steam Input</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="625"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="626"/>
         <source>Eden reads your controllers directly instead of through Steam&apos;s virtual controllers, so Steam Input layouts don&apos;t apply in Eden. Try this if a controller doesn&apos;t work under Steam, such as the Steam Controller or a newer controller. Takes effect after restarting Eden; connected controllers may be assigned to different players.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="633"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="634"/>
         <source>Restart Eden to apply this change.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="638"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="639"/>
         <source>On: Eden reads the controllers directly</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="651"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="652"/>
         <source>Assign Handheld Controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="654"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="655"/>
         <source>Handheld&apos;s controller:</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="656"/>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1053"/>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1134"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="657"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1054"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1135"/>
         <source>Auto-detect</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="658"/>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1082"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="659"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1083"/>
         <source>Identify</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="665"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="666"/>
         <source>Not the handheld&apos;s controller: remove it. Auto-detect will not pick it again until you allow it.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="676"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="677"/>
         <source>Allow Again</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="694"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="695"/>
         <source>Connected Players</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="707"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="708"/>
         <source>Gameplay</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="715"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="716"/>
         <source>Use Any Controller as Joy-Cons</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="716"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="717"/>
         <source>When a game only takes Joy-Cons, such as one Joy-Con per player, your controllers act as Joy-Cons automatically, with the buttons arranged to fit. A controller type picked in a player&apos;s tab is left as it is.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="727"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="728"/>
         <source>By Position</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="727"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="728"/>
         <source>By Label</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="728"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="729"/>
         <source>Button Layout</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="729"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="730"/>
         <source>For Xbox and PlayStation style controllers. By Position: the button where the Switch has A acts as A. By Label: the button marked A acts as A. Nintendo controllers already match both ways.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="739"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="740"/>
         <source>Pause When a Controller Disconnects</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="740"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="741"/>
         <source>Pauses the game when a player&apos;s controller is turned off, or has been gone for 3 seconds, and resumes when a controller takes that player again. Press + on another controller to go on without that player.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="750"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="751"/>
         <source>Player Lights</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="751"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="752"/>
         <source>Controllers&apos; player lights and light bars show their player, in its colour. Under Steam, Steam sets the lights of the controllers it handles.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="761"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="762"/>
         <source>On-Screen Display</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="774"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="775"/>
         <source>Controller Overlay</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="775"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="776"/>
         <source>The players, their controllers and their last buttons in the top-left corner.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="786"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="787"/>
         <source>Button History</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="787"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="788"/>
         <source>The last buttons each player pressed, beside their row. Buttons pressed together show as one input.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="820"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="821"/>
         <source>Inputs kept</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="820"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="821"/>
         <source>%1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="822"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="823"/>
         <source>Expire after</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="822"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="823"/>
         <source>%1 s</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="823"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="824"/>
         <source>Time Between Presses</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="824"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="825"/>
         <source>The milliseconds between inputs, never more than the expire time.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="848"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="849"/>
         <source>Controller Hints</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="849"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="850"/>
         <source>Names a controller in the bottom-left corner for a moment when it joins as a player or leaves.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="858"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="859"/>
         <source>Troubleshooting</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="861"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="862"/>
         <source>Debug Probes</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="862"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="863"/>
         <source>Writes detailed controller traces to the log several times a second, for bug reports. Connected controllers are always described in the log.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="872"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="873"/>
         <source>How It Works</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="887"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="888"/>
         <source>Controllers are assigned like on the console: each one that connects becomes the next player, with nothing to set up. Players keep their own controls when they swap, and a profile picked for a player is used again next time. Its mappings are its own: each controller starts with its standard mapping, and the Manual modes&apos; players are never changed. Keyboard and mouse: use Manual.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="892"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="893"/>
         <source>Handheld Console</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="893"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="894"/>
         <source>For a handheld PC with built-in controls. The same as Modern Console, but the built-in controls always come last: connect a controller and it becomes Player 1, so a docked handheld plays like a console.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="896"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="897"/>
         <source>Steam Controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="897"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="898"/>
         <source>Under Steam, turn on Bypass Steam Input (Steam Input card) so Eden reads the Steam Controller itself. Steam Input layouts then don&apos;t apply in Eden.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="991"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="992"/>
         <source>Controller assignment is automatic. Each controller is assigned to the next available player when it connects.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="995"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="996"/>
         <source>Controller assignment is automatic, with the handheld&apos;s own controls last.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="999"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1000"/>
         <source>Controllers are assigned in each player&apos;s tab. Games use the configured players without showing a controller applet.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1003"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1004"/>
         <source>Controllers are assigned in each player&apos;s tab. When a game requests controller setup, the console&apos;s own controller applet is shown. This requires the system firmware.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1008"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1009"/>
         <source>Controllers are assigned in each player&apos;s tab. When a game requests controller setup, Eden&apos;s controller applet is shown.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1058"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1059"/>
         <source>Other controllers</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1077"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1078"/>
         <source>Waiting for a button press (%1 seconds)...</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1079"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1080"/>
         <source>Press a button...</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1112"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1113"/>
         <source>Handheld controller not detected — working like Modern until it is. Pick it above, or use Identify.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1116"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1117"/>
         <source>Not set. Pick the handheld&apos;s controller above, or use Identify.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1120"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1121"/>
         <source>not set</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1122"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1123"/>
         <source>Handheld: %1 (%2). %3</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1124"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1125"/>
         <source>declared</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1124"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1125"/>
         <source>auto-detected</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1126"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1127"/>
         <source>Takes no player while external controllers are connected.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1127"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1128"/>
         <source>Not currently connected.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1133"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1134"/>
         <source>%1 (auto-detected)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1150"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1151"/>
         <source>Auto-detect is off for %1: it will not be picked as the handheld&apos;s controller.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1151"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1152"/>
         <source>the removed controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1227"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1228"/>
         <source>Click to rumble this controller. Hold, then drop on another player to swap them.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1235"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1236"/>
         <source>Drag onto another player to swap</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1261"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1262"/>
         <source>This controller came back without a way to tell which one it is. Swap it if it&apos;s in the wrong place.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1270"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1271"/>
         <source>Started as P%1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1280"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1281"/>
         <source>Name this controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1296"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1297"/>
         <source>Name P%1&apos;s controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1297"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1298"/>
         <source>Apply the name</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1298"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1299"/>
         <source>Remove the name</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1342"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1343"/>
         <source>Battery %1% (charging)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1343"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1344"/>
         <source>Battery %1%</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1370"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1371"/>
         <source>No profile</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1375"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1376"/>
         <source>Mapping profile for P%1&apos;s controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1396"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1397"/>
         <source>Take the profile off P%1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1409"/>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1418"/>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1438"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1410"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1419"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1439"/>
         <source>Swap with P%1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1434"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1435"/>
         <source>Swap</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1436"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1437"/>
         <source>Cancel</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1445"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1446"/>
         <source>Config</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1448"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1449"/>
         <source>Open P%1&apos;s tab</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1462"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1463"/>
         <source>Turn Off</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1475"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1476"/>
         <source>Turns off P%1&apos;s controller and frees the player. Turn the controller on to join again.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1478"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1479"/>
         <source>Press a button on this controller first, so Eden can tell it from the others like it.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1502"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1503"/>
         <source>%1 (built-in, not a player while other controllers are connected)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1556"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1557"/>
         <source>Switching...</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1558"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1559"/>
         <source>No controller is a player right now.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1560"/>
+        <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1561"/>
         <source>Press a button on a controller to see its player. Swaps last for this session and do not change your saved controls.</source>
         <translation type="unfinished"/>
     </message>
@@ -5714,124 +5714,124 @@ Uma vez excluídos, eles NÃO poderão ser recuperados. Tem certeza absoluta de 
 <context>
     <name>ConfigurePostProcessing</name>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="67"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="68"/>
         <source>Post-Processing Effects</source>
         <translation>Efeitos de Pós-Processamento</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="74"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="75"/>
         <source>Changes apply immediately while a game is running.</source>
         <translation>As alterações são aplicadas imediatamente enquanto o jogo está em execução.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="78"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="79"/>
         <source>Enable post-processing</source>
         <translation>Ativar pós-processamento</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="86"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="87"/>
         <source>Preset:</source>
         <translation>Predefinição:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="91"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="92"/>
         <source>Apply</source>
         <translation>Aplicar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="102"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="103"/>
         <source>Reset Values</source>
         <translation>Redefinir Valores</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="103"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="104"/>
         <source>Return every effect to the values the preset ships with.</source>
         <translation>Retorna todos os efeitos para os valores originais da predefinição.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="114"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="115"/>
         <source>Save As...</source>
         <translation>Salvar Como...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="118"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="119"/>
         <source>Save Preset</source>
         <translation>Salvar Predefinição</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="118"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="119"/>
         <source>Preset name:</source>
         <translation>Nome da predefinição:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="129"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="130"/>
         <source>Clear</source>
         <translation>Limpar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="130"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="131"/>
         <source>Remove every effect in use and deselect the preset.</source>
         <translation>Remove todos os efeitos em uso e desmarca a predefinição.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="155"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="156"/>
         <source>Add Effect</source>
         <translation>Adicionar Efeito</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="202"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="203"/>
         <source>None</source>
         <translation>Nenhum</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="231"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="232"/>
         <source>No effects in use. Pick a preset and press Apply, or add effects one by one.</source>
         <translation>Nenhum efeito em uso. Escolha uma predefinição e clique em Aplicar, ou adicione os efeitos um por um.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="235"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="236"/>
         <source>Custom chain. Pick a preset above and press Apply to replace it.</source>
         <translation>Cadeia personalizada. Escolha uma predefinição acima e clique em Aplicar para substituí-la.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="241"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="242"/>
         <source>Active preset: %1 (modified). Press Reset Values to go back to how it ships.</source>
         <translation>Predefinição ativa: %1 (modificada). Pressione Redefinir Valores para voltar ao padrão original.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="246"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="247"/>
         <source>Active preset: %1</source>
         <translation>Predefinição ativa: %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="307"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="308"/>
         <source>Enabled</source>
         <translation>Ativado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="308"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="309"/>
         <source>Disabled</source>
         <translation>Desativado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="420"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="421"/>
         <source>Reset to defaults</source>
         <translation>Redefinir para os padrões</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="455"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="456"/>
         <source>Effect &apos;%1&apos; was not found.</source>
         <translation>O efeito &apos;%1&apos; não foi encontrado.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="464"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="465"/>
         <source>Effect failed to compile:
 %1</source>
         <translation>Falha ao compilar o efeito:
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="505"/>
+        <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="506"/>
         <source>No usable ReShade FX effects were found. Place .fx files in the post_shaders folder.</source>
         <translation>Nenhum efeito ReShade FX utilizável foi encontrado. Coloque os arquivos .fx na pasta post_shaders.</translation>
     </message>
@@ -5874,7 +5874,7 @@ Uma vez excluídos, eles NÃO poderão ser recuperados. Tem certeza absoluta de 
         <translation>O gerenciamento de perfis só está disponível quando nenhum jogo está em execução.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="58"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="60"/>
         <source>%1
 %2</source>
         <comment>%1 is the profile username, %2 is the formatted UUID (e.g. 00112233-4455-6677-8899-AABBCCDDEEFF))</comment>
@@ -5882,62 +5882,62 @@ Uma vez excluídos, eles NÃO poderão ser recuperados. Tem certeza absoluta de 
 %2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="139"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="141"/>
         <source>Users</source>
         <translation>Usuários</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="194"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="196"/>
         <source>Error deleting image</source>
         <translation>Erro ao excluir a imagem</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="195"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="197"/>
         <source>Error occurred attempting to overwrite previous image at: %1.</source>
         <translation>Ocorreu um erro ao tentar substituir a imagem anterior em: %1.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="203"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="205"/>
         <source>Error deleting file</source>
         <translation>Erro ao excluir o arquivo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="204"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="206"/>
         <source>Unable to delete existing file: %1.</source>
         <translation>Não foi possível excluir o arquivo existente: %1.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="211"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="213"/>
         <source>Error creating user image directory</source>
         <translation>Erro ao criar o diretório de imagens do usuário</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="212"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="214"/>
         <source>Unable to create directory %1 for storing user images.</source>
         <translation>Não foi possível criar o diretório %1 para armazenar as imagens do usuário.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="217"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="219"/>
         <source>Error saving user image</source>
         <translation>Erro ao salvar a imagem do usuário</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="218"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="220"/>
         <source>Unable to save image to file</source>
         <translation>Não foi possível salvar a imagem no arquivo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="230"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="232"/>
         <source>&amp;Edit</source>
         <translation>&amp;Editar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="231"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="233"/>
         <source>&amp;Delete</source>
         <translation>&amp;Excluir</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="291"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="293"/>
         <source>Edit User</source>
         <translation>Editar Usuário</translation>
     </message>
@@ -5945,17 +5945,17 @@ Uma vez excluídos, eles NÃO poderão ser recuperados. Tem certeza absoluta de 
 <context>
     <name>ConfigureProfileManagerDeleteDialog</name>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="359"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="361"/>
         <source>Delete this user? All of the user&apos;s save data will be deleted.</source>
         <translation>Excluir este usuário? Todos os dados de salvamento do usuário serão excluídos.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="374"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="376"/>
         <source>Confirm Delete</source>
         <translation>Confirmar Exclusão</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="397"/>
+        <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="399"/>
         <source>Name: %1
 UUID: %2</source>
         <translation>Nome: %1
@@ -6109,7 +6109,7 @@ UUID: %2</translation>
         <translation>Núcleo (Core)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_system.cpp" line="71"/>
+        <location filename="../../src/yuzu/configuration/configure_system.cpp" line="72"/>
         <source>Warning: &quot;%1&quot; is not a valid language for region &quot;%2&quot;</source>
         <translation>Aviso: &quot;%1&quot; não é um idioma válido para a região &quot;%2&quot;</translation>
     </message>
@@ -6230,54 +6230,54 @@ Arraste os pontos para alterar a posição ou dê um duplo clique nas células d
         <translation>Excluir Ponto</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="78"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="80"/>
         <source>Button</source>
         <translation>Botão</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="78"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="80"/>
         <source>X</source>
         <comment>X axis</comment>
         <translation>X</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="78"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="80"/>
         <source>Y</source>
         <comment>Y axis</comment>
         <translation>Y</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="195"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="197"/>
         <source>New Profile</source>
         <translation>Novo Perfil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="195"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="197"/>
         <source>Enter the name for the new profile.</source>
         <translation>Insira o nome para o novo perfil.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="206"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="208"/>
         <source>Delete Profile</source>
         <translation>Excluir Perfil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="206"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="208"/>
         <source>Delete profile %1?</source>
         <translation>Excluir o perfil %1?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="219"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="221"/>
         <source>Rename Profile</source>
         <translation>Renomear Perfil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="219"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="221"/>
         <source>New name:</source>
         <translation>Novo nome:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="231"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="233"/>
         <source>[press key]</source>
         <translation>[pressione uma tecla]</translation>
     </message>
@@ -6606,13 +6606,13 @@ Arraste os pontos para alterar a posição ou dê um duplo clique nas células d
         <translation>Mostrar o Jogo Atual no seu Status do Discord</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_web.cpp" line="74"/>
+        <location filename="../../src/yuzu/configuration/configure_web.cpp" line="75"/>
         <source>All Good</source>
         <comment>Tooltip</comment>
         <translation>Tudo certo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_web.cpp" line="77"/>
+        <location filename="../../src/yuzu/configuration/configure_web.cpp" line="78"/>
         <source>Must be between 4-20 characters</source>
         <comment>Tooltip</comment>
         <translation>Deve ter entre 4 e 20 caracteres</translation>
@@ -6621,12 +6621,12 @@ Arraste os pontos para alterar a posição ou dê um duplo clique nas células d
 <context>
     <name>ControllerDialog</name>
     <message>
-        <location filename="../../src/yuzu/debugger/controller.cpp" line="23"/>
+        <location filename="../../src/yuzu/debugger/controller.cpp" line="24"/>
         <source>Controller P1</source>
         <translation>Controle P1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/debugger/controller.cpp" line="60"/>
+        <location filename="../../src/yuzu/debugger/controller.cpp" line="61"/>
         <source>&amp;Controller P1</source>
         <translation>&amp;Controle P1</translation>
     </message>
@@ -6781,12 +6781,12 @@ Arraste os pontos para alterar a posição ou dê um duplo clique nas células d
 <context>
     <name>DirectConnectWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="123"/>
+        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="124"/>
         <source>Connecting</source>
         <translation>Conectando</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="128"/>
+        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="129"/>
         <source>Connect</source>
         <translation>Conectar</translation>
     </message>
@@ -6906,50 +6906,50 @@ Vá em Configurar -&gt; Sistema -&gt; Rede e faça uma seleção.</translation>
 <context>
     <name>GRenderWindow</name>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="845"/>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="862"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="844"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="861"/>
         <source>OpenGL not available!</source>
         <translation>OpenGL não disponível!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="846"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="845"/>
         <source>OpenGL shared contexts are not supported.</source>
         <translation>Contextos compartilhados de OpenGL não são suportados.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="863"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="862"/>
         <source>Eden has not been compiled with OpenGL support.</source>
         <translation>O Eden não foi compilado com suporte a OpenGL.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="887"/>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="905"/>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="915"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="886"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="904"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="914"/>
         <source>Error while initializing OpenGL!</source>
         <translation>Erro ao inicializar o OpenGL!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="888"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="887"/>
         <source>Your GPU may not support OpenGL, or you do not have the latest graphics driver.</source>
         <translation>Sua GPU pode não suportar OpenGL ou você não está com o driver gráfico mais recente.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="897"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="896"/>
         <source>Error while initializing OpenGL 4.6!</source>
         <translation>Erro ao inicializar o OpenGL 4.6!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="898"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="897"/>
         <source>Your GPU may not support OpenGL 4.6, or you do not have the latest graphics driver.&lt;br&gt;&lt;br&gt;GL Renderer:&lt;br&gt;%1</source>
         <translation>Sua GPU pode não suportar o OpenGL 4.6 ou você não possui o driver gráfico mais recente.&lt;br&gt;&lt;br&gt;Renderizador GL:&lt;br&gt;%1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="906"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="905"/>
         <source>Your GPU may not support one or more required OpenGL extensions. Please ensure you have the latest graphics driver.&lt;br&gt;&lt;br&gt;GL Renderer:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;Unsupported extensions:&lt;br&gt;%2</source>
         <translation>Sua GPU pode não suportar uma ou mais extensões de OpenGL necessárias. Certifique-se de ter o driver gráfico mais recente.&lt;br&gt;&lt;br&gt;Renderizador GL:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;Extensões não suportadas:&lt;br&gt;%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/bootmanager.cpp" line="916"/>
+        <location filename="../../src/yuzu/bootmanager.cpp" line="915"/>
         <source>This build doesn&apos;t have OpenGL support.</source>
         <translation>Esta compilação não possui suporte a OpenGL.</translation>
     </message>
@@ -6957,173 +6957,173 @@ Vá em Configurar -&gt; Sistema -&gt; Rede e faça uma seleção.</translation>
 <context>
     <name>GameList</name>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="454"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="455"/>
         <source>&amp;Add New Game Directory</source>
         <translation>&amp;Adicionar Novo Diretório de Jogos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="490"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="491"/>
         <source>Favorite</source>
         <translation>Favorito</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="492"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="493"/>
         <source>Start Game</source>
         <translation>Iniciar Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="494"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="495"/>
         <source>Start Game without Custom Configuration</source>
         <translation>Iniciar Jogo sem Configuração Personalizada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="496"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="497"/>
         <source>Open Save Data Location</source>
         <translation>Abrir Localização dos Dados Salvos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="497"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="498"/>
         <source>Open Mod Data Location</source>
         <translation>Abrir Localização dos Dados de Mod</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="499"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="500"/>
         <source>Open Transferable Pipeline Cache</source>
         <translation>Abrir Cache de Pipeline Transferível</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="500"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="501"/>
         <source>Link to Ryujinx</source>
         <translation>Vincular ao Ryujinx</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="502"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="503"/>
         <source>Remove</source>
         <translation>Remover</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="503"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="504"/>
         <source>Remove Installed Update</source>
         <translation>Remover Atualização Instalada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="504"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="505"/>
         <source>Remove All Installed DLC</source>
         <translation>Remover Todos os DLCs Instalados</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="505"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="506"/>
         <source>Remove Custom Configuration</source>
         <translation>Remover Configuração Personalizada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="506"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="507"/>
         <source>Remove Cache Storage</source>
         <translation>Remover Armazenamento de Cache</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="507"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="508"/>
         <source>Remove OpenGL Pipeline Cache</source>
         <translation>Remover Cache de Pipeline OpenGL</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="508"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="509"/>
         <source>Remove Vulkan Pipeline Cache</source>
         <translation>Remover Cache de Pipeline Vulkan</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="510"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="511"/>
         <source>Remove All Pipeline Caches</source>
         <translation>Remover Todos os Caches de Pipeline</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="511"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="512"/>
         <source>Remove All Installed Contents</source>
         <translation>Remover Todos os Conteúdos Instalados</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="512"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="513"/>
         <source>Manage Play Time</source>
         <translation>Gerenciar Tempo de Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="513"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="514"/>
         <source>Edit Play Time Data</source>
         <translation>Editar Dados de Tempo de Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="514"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="515"/>
         <source>Remove Play Time Data</source>
         <translation>Remover Dados de Tempo de Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="515"/>
         <location filename="../../src/yuzu/game/game_list.cpp" line="516"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="517"/>
         <source>Dump RomFS</source>
         <translation>Despejar RomFS</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="517"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="518"/>
         <source>Dump RomFS to SDMC</source>
         <translation>Despejar RomFS para o SDMC</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="518"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="519"/>
         <source>Verify Integrity</source>
         <translation>Verificar Integridade</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="519"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="520"/>
         <source>Copy Title ID to Clipboard</source>
         <translation>Copiar ID do Título para a Área de Transferência</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="521"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="522"/>
         <source>Create Shortcut</source>
         <translation>Criar Atalho</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="522"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="523"/>
         <source>Add to Desktop</source>
         <translation>Adicionar à Área de Trabalho</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="524"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="525"/>
         <source>Add to Applications Menu</source>
         <translation>Adicionar ao Menu de Aplicativos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="527"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="528"/>
         <source>Configure Game</source>
         <translation>Configurar Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="620"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="621"/>
         <source>Scan Subfolders</source>
         <translation>Escanear Subpastas</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="621"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="622"/>
         <source>Remove Game Directory</source>
         <translation>Remover Diretório de Jogos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="640"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="641"/>
         <source>▲ Move Up</source>
         <translation>▲ Mover para Cima</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="641"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="642"/>
         <source>▼ Move Down</source>
         <translation>▼ Mover para Baixo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="642"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="643"/>
         <source>Open Directory Location</source>
         <translation>Abrir Localização do Diretório</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="682"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="683"/>
         <source>Clear</source>
         <translation>Limpar</translation>
     </message>
@@ -7131,62 +7131,62 @@ Vá em Configurar -&gt; Sistema -&gt; Rede e faça uma seleção.</translation>
 <context>
     <name>GameListItemCompat</name>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="195"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="197"/>
         <source>Ingame</source>
         <translation>Em Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="195"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="197"/>
         <source>Game starts, but crashes or major glitches prevent it from being completed.</source>
         <translation>O jogo inicia, mas travamentos ou falhas graves impedem que seja concluído.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="197"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="199"/>
         <source>Perfect</source>
         <translation>Perfeito</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="197"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="199"/>
         <source>Game can be played without issues.</source>
         <translation>O jogo pode ser jogado sem problemas.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="198"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="200"/>
         <source>Playable</source>
         <translation>Jogável</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="198"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="200"/>
         <source>Game functions with minor graphical or audio glitches and is playable from start to finish.</source>
         <translation>O jogo funciona com pequenos problemas gráficos ou de áudio e é jogável do início ao fim.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="201"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="203"/>
         <source>Intro/Menu</source>
         <translation>Introdução/Menu</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="201"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="203"/>
         <source>Game loads, but is unable to progress past the Start Screen.</source>
         <translation>O jogo carrega, mas não consegue avançar além da tela inicial.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="202"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="204"/>
         <source>Won&apos;t Boot</source>
         <translation>Não Inicia</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="202"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="204"/>
         <source>The game crashes when attempting to startup.</source>
         <translation>O jogo fecha sozinho ao tentar iniciar.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="203"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="205"/>
         <source>Not Tested</source>
         <translation>Não Testado</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="203"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="205"/>
         <source>The game has not yet been tested.</source>
         <translation>O jogo ainda não foi testado.</translation>
     </message>
@@ -7194,27 +7194,27 @@ Vá em Configurar -&gt; Sistema -&gt; Rede e faça uma seleção.</translation>
 <context>
     <name>GameListModel</name>
     <message>
-        <location filename="../../src/qt_common/game_list/model.cpp" line="194"/>
+        <location filename="../../src/qt_common/game_list/model.cpp" line="195"/>
         <source>Name</source>
         <translation>Nome</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/model.cpp" line="195"/>
+        <location filename="../../src/qt_common/game_list/model.cpp" line="196"/>
         <source>Add-ons</source>
         <translation>Add-ons</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/model.cpp" line="196"/>
+        <location filename="../../src/qt_common/game_list/model.cpp" line="197"/>
         <source>File type</source>
         <translation>Tipo de arquivo</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/model.cpp" line="197"/>
+        <location filename="../../src/qt_common/game_list/model.cpp" line="198"/>
         <source>Size</source>
         <translation>Tamanho</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/model.cpp" line="198"/>
+        <location filename="../../src/qt_common/game_list/model.cpp" line="199"/>
         <source>Play time</source>
         <translation>Tempo de jogo</translation>
     </message>
@@ -7222,7 +7222,7 @@ Vá em Configurar -&gt; Sistema -&gt; Rede e faça uma seleção.</translation>
 <context>
     <name>GameListPlaceholder</name>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="824"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="825"/>
         <source>Double-click to add a new folder to the game list</source>
         <translation>Clique duas vezes para adicionar uma nova pasta à lista de jogos</translation>
     </message>
@@ -7248,7 +7248,7 @@ Vá em Configurar -&gt; Sistema -&gt; Rede e faça uma seleção.</translation>
 <context>
     <name>Gamescope::FolderBrowser</name>
     <message>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="481"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="482"/>
         <source>Close</source>
         <translation type="unfinished"/>
     </message>
@@ -7256,34 +7256,34 @@ Vá em Configurar -&gt; Sistema -&gt; Rede e faça uma seleção.</translation>
 <context>
     <name>Gamescope::GamescopeDialogs</name>
     <message>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="182"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="183"/>
         <source>Close</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="188"/>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="241"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="189"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="242"/>
         <source>Expand</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="189"/>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="243"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="190"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="244"/>
         <source>Fill the screen</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="241"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="242"/>
         <source>Shrink</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="242"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="243"/>
         <source>Back to its own size</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/util/gamescope.cpp" line="399"/>
+        <location filename="../../src/yuzu/util/gamescope.cpp" line="400"/>
         <source>Back</source>
         <translation type="unfinished"/>
     </message>
@@ -7359,12 +7359,12 @@ Vá em Configurar -&gt; Sistema -&gt; Rede e faça uma seleção.</translation>
 <context>
     <name>HostRoomWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="172"/>
+        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="173"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="173"/>
+        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="174"/>
         <source>Failed to announce the room to the public lobby. In order to host a room publicly, you must have a valid Eden account configured in Emulation -&gt; Configure -&gt; Web. If you do not want to publish a room in the public lobby, then select Unlisted instead.
 Debug Message: </source>
         <translation>Falha ao anunciar a sala no lobby público. Para hospedar uma sala publicamente, você deve ter uma conta válida do Eden configurada em Emulação -&gt; Configurar -&gt; Web. Se não quiser publicar a sala no lobby público, selecione Não Listada.
@@ -7639,22 +7639,22 @@ Mensagem de Depuração: </translation>
         <translation>Tempo Estimado: 5m 4s</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/loading_screen.cpp" line="86"/>
+        <location filename="../../src/yuzu/loading_screen.cpp" line="88"/>
         <source>Loading...</source>
         <translation>Carregando...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/loading_screen.cpp" line="87"/>
+        <location filename="../../src/yuzu/loading_screen.cpp" line="89"/>
         <source>Loading Shaders %1 / %2</source>
         <translation>Carregando Shaders %1 / %2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/loading_screen.cpp" line="88"/>
+        <location filename="../../src/yuzu/loading_screen.cpp" line="90"/>
         <source>Launching...</source>
         <translation>Iniciando...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/loading_screen.cpp" line="173"/>
+        <location filename="../../src/yuzu/loading_screen.cpp" line="175"/>
         <source>Estimated Time %1</source>
         <translation>Tempo Estimado %1</translation>
     </message>
@@ -7703,42 +7703,42 @@ Mensagem de Depuração: </translation>
         <translation>Atualizar Lobby</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="126"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="127"/>
         <source>Password Required to Join</source>
         <translation>Senha Necessária para Entrar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="126"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="127"/>
         <source>Password:</source>
         <translation>Senha:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="217"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="218"/>
         <source>Players</source>
         <translation>Jogadores</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="218"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="219"/>
         <source>Room Name</source>
         <translation>Nome da Sala</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="219"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="220"/>
         <source>Preferred Game</source>
         <translation>Jogo Preferencial</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="220"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="221"/>
         <source>Host</source>
         <translation>Host</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="227"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="228"/>
         <source>Refreshing</source>
         <translation>Atualizando</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="284"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="285"/>
         <source>Refresh List</source>
         <translation>Atualizar Lista</translation>
     </message>
@@ -7892,7 +7892,7 @@ Mensagem de Depuração: </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="288"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="7673"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7658"/>
         <source>&amp;Pause</source>
         <translation>&amp;Pausar</translation>
     </message>
@@ -8043,7 +8043,7 @@ Mensagem de Depuração: </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="488"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10229"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10127"/>
         <source>&amp;Start</source>
         <translation>&amp;Iniciar</translation>
     </message>
@@ -8054,7 +8054,7 @@ Mensagem de Depuração: </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="504"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10230"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10128"/>
         <source>R&amp;ecord</source>
         <translation>G&amp;ravar</translation>
     </message>
@@ -8145,8 +8145,8 @@ Mensagem de Depuração: </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="600"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="376"/>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="31"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="361"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="32"/>
         <source>None</source>
         <translation>Nenhum</translation>
     </message>
@@ -8201,515 +8201,496 @@ Mensagem de Depuração: </translation>
         <translation>Ativar Todos os Cheats</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="377"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="362"/>
         <source>Small (32x32)</source>
         <translation>Pequeno (32x32)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="378"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="363"/>
         <source>Standard (64x64)</source>
         <translation>Padrão (64x64)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="379"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="364"/>
         <source>Large (128x128)</source>
         <translation>Grande (128x128)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="380"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="365"/>
         <source>Full Size (256x256)</source>
         <translation>Tamanho Completo (256x256)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="784"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="769"/>
         <source>Message</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="907"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="892"/>
         <source>Broken Vulkan Installation Detected</source>
         <translation>Detectada Instalação Defeituosa do Vulkan</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="908"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="893"/>
         <source>Vulkan initialization failed during boot.</source>
         <translation>A inicialização do Vulkan falhou durante a inicialização.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="929"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="914"/>
         <source>Running a game</source>
         <extracomment>TRANSLATORS: This string is shown to the user to explain why yuzu needs to prevent the computer from sleeping</extracomment>
         <translation>Executando um jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1215"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1200"/>
         <source>Loading Web Applet...</source>
         <translation>Carregando Applet da Web...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1265"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="1268"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1250"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1253"/>
         <source>Disable Web Applet</source>
         <translation>Desativar Applet da Web</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1269"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1254"/>
         <source>Disabling the web applet can lead to undefined behavior and should only be used with Super Mario 3D All-Stars. Are you sure you want to disable the web applet?
 (This can be re-enabled in the Debug settings.)</source>
         <translation>Desativar o applet da web pode causar comportamentos indesejados e deve ser usado apenas com o Super Mario 3D All-Stars. Tem certeza de que deseja desativar o applet da web?
 (Isso pode ser reativado nas configurações de Depuração.)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1384"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1369"/>
         <source>The amount of shaders currently being built</source>
         <translation>A quantidade de shaders sendo compilados no momento</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1386"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1371"/>
         <source>The current selected resolution scaling multiplier.</source>
         <translation>O multiplicador de escala de resolução selecionado no momento.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1389"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1374"/>
         <source>Current emulation speed. Values higher or lower than 100% indicate emulation is running faster or slower than a Switch.</source>
         <translation>Velocidade atual da emulação. Valores maiores ou menores que 100% indicam que a emulação está rodando mais rápido ou mais devagar que um Switch.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1392"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1377"/>
         <source>How many frames per second the game is currently displaying. This will vary from game to game and scene to scene.</source>
         <translation>Quantos quadros por segundo o jogo está exibindo no momento. Isso varia de jogo para jogo e de cena para cena.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1396"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1381"/>
         <source>Time taken to emulate a Switch frame, not counting framelimiting or v-sync. For full-speed emulation this should be at most 16.67 ms.</source>
         <translation>Tempo necessário para emular um quadro do Switch, sem contar a limitação de quadros ou v-sync. Para uma emulação em velocidade máxima, isso deve ser de no máximo 16,67 ms.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1457"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1442"/>
         <source>Unmute</source>
         <translation>Ativar Som</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1457"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1442"/>
         <source>Mute</source>
         <translation>Silenciar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1462"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
         <source>Reset Volume</source>
         <translation>Redefinir Volume</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1500"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1485"/>
         <source>Configure Effects...</source>
         <translation>Configurar Efeitos...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1672"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1657"/>
         <source>&amp;Clear Recent Files</source>
         <translation>&amp;Limpar Arquivos Recentes</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1939"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1924"/>
         <source>Memory editor</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1939"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1924"/>
         <source>Value:</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3523"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3508"/>
         <source>%1 joined</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3525"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3510"/>
         <source>%1 turned off</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3526"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3511"/>
         <source>%1 left</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3777"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3762"/>
         <source>Name</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3869"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3854"/>
         <source>Turn Off</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3870"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3855"/>
         <source>Config</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="5626"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="5611"/>
         <source>Assign Handheld Controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="5627"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="5612"/>
         <source>Unknown handheld detected.
 
 Careful: a less popular controller could be labeled as a handheld.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6146"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6170"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6131"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6155"/>
         <source>P%1 plays as a sideways Joy-Con</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6147"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6171"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6132"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6156"/>
         <source>P%1 plays as an upright Joy-Con</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6158"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6143"/>
         <source>P%1 plays as a Pro Controller again</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6169"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6154"/>
         <source>P%1 plays as Dual Joy-Cons</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6435"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6420"/>
         <source>No controller: connect one, or use Manual for keyboard and mouse</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6611"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6662"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6596"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6647"/>
         <source>P%1 is on the built-in controls now: press a button on them, or reconnect a controller, to go on</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6636"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6621"/>
         <source>%1 disconnected: reconnect to go on</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6637"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6622"/>
         <source>%1 disconnected: reconnect, or press + on another controller to go on without %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6717"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6702"/>
         <source>Going on without %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7059"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7044"/>
         <source>%1: battery low (%2%)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7671"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7656"/>
         <source>&amp;Continue</source>
         <translation>&amp;Continuar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7837"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7822"/>
         <source>Warning: Outdated Game Format</source>
         <translation>Aviso: Formato de Jogo Desatualizado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7838"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7823"/>
         <source>You are using the deconstructed ROM directory format for this game, which is an outdated format that has been superseded by others such as NCA, NAX, XCI, or NSP. Deconstructed ROM directories lack icons, metadata, and update support.&lt;br&gt;For an explanation of the various Switch formats Eden supports, out our user handbook. This message will not be shown again.</source>
         <translation>Você está usando o formato de diretório de ROM desconstruído para este jogo, um formato obsoleto que foi substituído por outros como NCA, NAX, XCI ou NSP. Diretórios de ROM desconstruídos não possuem ícones, metadados e suporte a atualizações.&lt;br&gt;Para uma explicação sobre os vários formatos de Switch compatíveis com o Eden, confira nosso manual do usuário. Esta mensagem não será exibida novamente.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7849"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="7882"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7834"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7867"/>
         <source>Error while loading ROM!</source>
         <translation>Erro ao carregar a ROM!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7850"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7835"/>
         <source>The ROM format is not supported.</source>
         <translation>O formato da ROM não é compatível.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7854"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7839"/>
         <source>An error occurred initializing the video core.</source>
         <translation>Ocorreu um erro ao inicializar o núcleo de vídeo.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7855"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7840"/>
         <source>This is usually caused by outdated GPU drivers. Please see the log for more details. See: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;How to access log files&lt;/a&gt;.</source>
         <translation>Isso geralmente é causado por drivers de GPU desatualizados. Consulte o log para mais detalhes. Veja: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;Como acessar arquivos de log&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7868"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7853"/>
         <source>Error while loading ROM! %1</source>
         <comment>%1 signifies a numeric error code.</comment>
         <translation>Erro ao carregar a ROM! %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7874"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7859"/>
         <source>%1&lt;br&gt;Please redump your files or ask on Discord/Stoat for help.</source>
         <comment>%1 signifies an error string.</comment>
         <translation>%1&lt;br&gt;Faça um novo dump dos seus arquivos ou peça ajuda no Discord/Stoat.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7883"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7868"/>
         <source>An unknown error occurred. Please see the log for more details.</source>
         <translation>Ocorreu um erro desconhecido. Consulte o log para mais detalhes.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8057"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10142"/>
-        <source>(64-bit)</source>
-        <translation>(64 bits)</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8057"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10142"/>
-        <source>(32-bit)</source>
-        <translation>(32 bits)</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8058"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10144"/>
-        <source>%1 %2</source>
-        <comment>%1 is the title name. %2 indicates if the title is 64-bit or 32-bit</comment>
-        <translation>%1 %2</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8136"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8096"/>
         <source>Closing software...</source>
         <translation>Fechando software...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8302"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8262"/>
         <source>Save Data</source>
         <translation>Dados Salvos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8333"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8293"/>
         <source>Mod Data</source>
         <translation>Dados de Mod</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8346"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8306"/>
         <source>Error Opening %1 Folder</source>
         <translation>Erro ao Abrir a Pasta %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8347"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8680"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8307"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8640"/>
         <source>Folder does not exist!</source>
         <translation>A pasta não existe!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8425"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8385"/>
         <source>Remove Installed Game Contents?</source>
         <translation>Remover Conteúdos Instalados do Jogo?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8427"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8387"/>
         <source>Remove Installed Game Update?</source>
         <translation>Remover Atualização Instalada do Jogo?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8429"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8389"/>
         <source>Remove Installed Game DLC?</source>
         <translation>Remover DLC Instalada do Jogo?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8435"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8395"/>
         <source>Remove Entry</source>
         <translation>Remover Entrada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8465"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8425"/>
         <source>Delete OpenGL Transferable Shader Cache?</source>
         <translation>Excluir Cache de Shaders Transferíveis OpenGL?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8467"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8427"/>
         <source>Delete Vulkan Transferable Shader Cache?</source>
         <translation>Excluir Cache de Shaders Transferíveis Vulkan?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8469"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8429"/>
         <source>Delete All Transferable Shader Caches?</source>
         <translation>Excluir Todos os Caches de Shaders Transferíveis?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8471"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8431"/>
         <source>Remove Custom Game Configuration?</source>
         <translation>Remover Configuração Personalizada do Jogo?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8473"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8433"/>
         <source>Remove Cache Storage?</source>
         <translation>Remover Armazenamento de Cache?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8479"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8439"/>
         <source>Remove File</source>
         <translation>Remover Arquivo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8516"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8476"/>
         <source>Remove Play Time Data</source>
         <translation>Remover Dados de Tempo de Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8516"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8476"/>
         <source>Reset play time?</source>
         <translation>Redefinir o tempo de jogo?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8529"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8614"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8489"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8574"/>
         <source>RomFS Extraction Failed!</source>
         <translation>Falha na Extração do RomFS!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8530"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8490"/>
         <source>There was an error copying the RomFS files or the user cancelled the operation.</source>
         <translation>Ocorreu um erro ao copiar os arquivos do RomFS ou o usuário cancelou a operação.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8589"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8549"/>
         <source>Full</source>
         <translation>Completo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8589"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8549"/>
         <source>Skeleton</source>
         <translation>Esqueleto</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8591"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8551"/>
         <source>Select RomFS Dump Mode</source>
         <translation>Selecionar Modo de Dump do RomFS</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8592"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8552"/>
         <source>Please select the how you would like the RomFS dumped.&lt;br&gt;Full will copy all of the files into the new directory while &lt;br&gt;skeleton will only create the directory structure.</source>
         <translation>Selecione como deseja que o RomFS seja extraído.&lt;br&gt;A opção Completo copiará todos os arquivos para o novo diretório, enquanto &lt;br&gt;esqueleto criará apenas a estrutura de diretórios.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8615"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8575"/>
         <source>There is not enough free space at %1 to extract the RomFS. Please free up space or select a different dump directory at Emulation &gt; Configure &gt; System &gt; Filesystem &gt; Dump Root</source>
         <translation>Não há espaço livre suficiente em %1 para extrair o RomFS. Libere espaço ou selecione um diretório de dump diferente em Emulação &gt; Configurar &gt; Sistema &gt; Sistema de Arquivos &gt; Raiz do Dump</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8622"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8582"/>
         <source>Extracting RomFS...</source>
         <translation>Extraindo RomFS...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8622"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8864"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8582"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8824"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8632"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8592"/>
         <source>RomFS Extraction Succeeded!</source>
         <translation>Extração do RomFS Bem-Sucedida!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8633"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8593"/>
         <source>The operation completed successfully.</source>
         <translation>A operação foi concluída com sucesso.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8679"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8639"/>
         <source>Error Opening %1</source>
         <translation>Erro ao Abrir %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8688"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8648"/>
         <source>Select Directory</source>
         <translation>Selecionar Diretório</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8717"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8677"/>
         <source>Properties</source>
         <translation>Propriedades</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8718"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8678"/>
         <source>The game properties could not be loaded.</source>
         <translation>Não foi possível carregar as propriedades do jogo.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8780"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8740"/>
         <source>Switch Executable (%1);;All Files (*.*)</source>
         <comment>%1 is an identifier for the Switch executable file extensions.</comment>
         <translation>Executável do Switch (%1);;Todos os Arquivos (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8784"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8744"/>
         <source>Load File</source>
         <translation>Carregar Arquivo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8797"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8757"/>
         <source>Open Extracted ROM Directory</source>
         <translation>Abrir Diretório da ROM Extraída</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8808"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8768"/>
         <source>Invalid Directory Selected</source>
         <translation>Diretório Selecionado Inválido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8809"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8769"/>
         <source>The directory you have selected does not contain a &apos;main&apos; file.</source>
         <translation>O diretório selecionado não contém um arquivo &apos;main&apos;.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8819"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8779"/>
         <source>Installable Switch File (*.nca *.nsp *.nsz *.xci *.xcz);;Nintendo Content Archive (*.nca);;Nintendo Submission Package (*.nsp *.nsz);;NX Cartridge Image (*.xci *.xcz)</source>
         <translation>Arquivo Instalável do Switch (*.nca *.nsp *.nsz *.xci *.xcz);;Nintendo Content Archive (*.nca);;Nintendo Submission Package (*.nsp *.nsz);;NX Cartridge Image (*.xci *.xcz)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8824"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8784"/>
         <source>Install Files</source>
         <translation>Instalar Arquivos</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8871"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8831"/>
         <source>%n file(s) remaining</source>
         <translation><numerusform>%n arquivo restante</numerusform><numerusform>%n arquivos restantes</numerusform><numerusform>%n arquivos restantes</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8873"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8833"/>
         <source>Installing file &quot;%1&quot;...</source>
         <translation>Instalando o arquivo &quot;%1&quot;...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8930"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8944"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8890"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8904"/>
         <source>Install Results</source>
         <translation>Resultados da Instalação</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8931"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8891"/>
         <source>To avoid possible conflicts, we discourage users from installing base games to the NAND.
 Please, only use this feature to install updates and DLC.</source>
         <translation>Para evitar possíveis conflitos, desaconselhamos os usuários a instalar jogos base na NAND.
 Por favor, use esse recurso apenas para instalar atualizações e DLCs.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8937"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8897"/>
         <source>%n file(s) were newly installed
 </source>
         <translation><numerusform>%n arquivo foi instalado recentemente
@@ -8718,7 +8699,7 @@ Por favor, use esse recurso apenas para instalar atualizações e DLCs.</transla
 </numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8940"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8900"/>
         <source>%n file(s) were overwritten
 </source>
         <translation><numerusform>%n arquivo foi sobrescrito
@@ -8727,7 +8708,7 @@ Por favor, use esse recurso apenas para instalar atualizações e DLCs.</transla
 </numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8942"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8902"/>
         <source>%n file(s) failed to install
 </source>
         <translation><numerusform>Falha ao instalar %n arquivo
@@ -8736,361 +8717,330 @@ Por favor, use esse recurso apenas para instalar atualizações e DLCs.</transla
 </numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8952"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8912"/>
         <source>System Application</source>
         <translation>Aplicativo do Sistema</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8953"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8913"/>
         <source>System Archive</source>
         <translation>Arquivo do Sistema</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8954"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8914"/>
         <source>System Application Update</source>
         <translation>Atualização de Aplicativo do Sistema</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8955"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8915"/>
         <source>Firmware Package (Type A)</source>
         <translation>Pacote de Firmware (Tipo A)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8956"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8916"/>
         <source>Firmware Package (Type B)</source>
         <translation>Pacote de Firmware (Tipo B)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8957"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8917"/>
         <source>Game</source>
         <translation>Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8958"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8918"/>
         <source>Game Update</source>
         <translation>Atualização do Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8959"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8919"/>
         <source>Game DLC</source>
         <translation>DLC do Jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8960"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8920"/>
         <source>Delta Title</source>
         <translation>Título Delta</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8963"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8923"/>
         <source>Select NCA Install Type...</source>
         <translation>Selecionar Tipo de Instalação do NCA...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8964"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8924"/>
         <source>Please select the type of title you would like to install this NCA as:
 (In most instances, the default &apos;Game&apos; is fine.)</source>
         <translation>Selecione o tipo de título como o qual deseja instalar este NCA:
 (Na maioria dos casos, o padrão &apos;Jogo&apos; é adequado.)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8970"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8930"/>
         <source>Failed to Install</source>
         <translation>Falha ao Instalar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8971"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8931"/>
         <source>The title type you selected for the NCA is invalid.</source>
         <translation>O tipo de título selecionado para o NCA é inválido.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9006"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8966"/>
         <source>File not found</source>
         <translation>Arquivo não encontrado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9007"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8967"/>
         <source>File &quot;%1&quot; not found</source>
         <translation>Arquivo &quot;%1&quot; não encontrado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9147"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9107"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9165"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9125"/>
         <source>Function Disabled</source>
         <translation>Função Desativada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9166"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9126"/>
         <source>Compatibility list reporting is currently disabled. Check back later!</source>
         <translation>O envio de relatórios da lista de compatibilidade está desativado no momento. Volte mais tarde!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9208"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9168"/>
         <source>Error opening URL</source>
         <translation>Erro ao abrir URL</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9209"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9169"/>
         <source>Unable to open the URL &quot;%1&quot;.</source>
         <translation>Não foi possível abrir a URL &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9609"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9569"/>
         <source>TAS Recording</source>
         <translation>Gravação TAS</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9609"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9569"/>
         <source>Overwrite file of player 1?</source>
         <translation>Sobrescrever o arquivo do jogador 1?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9633"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9593"/>
         <source>Invalid config detected</source>
         <translation>Configuração inválida detectada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9634"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9594"/>
         <source>Handheld controller can&apos;t be used on docked mode. Pro controller will be selected.</source>
         <translation>O controle no modo portátil não pode ser usado no modo dock. O Pro Controller será selecionado.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9807"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9858"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9767"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
         <source>Amiibo</source>
         <translation>Amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9807"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9858"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9767"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
         <source>The current amiibo has been removed</source>
         <translation>O amiibo atual foi removido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9812"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9812"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9870"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9830"/>
         <source>The current game is not looking for amiibos</source>
         <translation>O jogo atual não está procurando por amiibos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9778"/>
         <source>Amiibo File (%1);; All Files (*.*)</source>
         <translation>Arquivo Amiibo (%1);; Todos os Arquivos (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9819"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9779"/>
         <source>Load Amiibo</source>
         <translation>Carregar Amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9854"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9814"/>
         <source>Error loading Amiibo data</source>
         <translation>Erro ao carregar dados do Amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9864"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9824"/>
         <source>The selected file is not a valid amiibo</source>
         <translation>O arquivo selecionado não é um amiibo válido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9867"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9827"/>
         <source>The selected file is already on use</source>
         <translation>O arquivo selecionado já está em uso</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9873"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9833"/>
         <source>An unknown error occurred</source>
         <translation>Ocorreu um erro desconhecido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9993"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9953"/>
         <source>No firmware available</source>
         <translation>Nenhum firmware disponível</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9997"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9957"/>
         <source>Firmware Corrupted</source>
         <translation>Firmware Corrompido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10063"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10023"/>
         <source>Unknown applet</source>
         <translation>Applet desconhecido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10064"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10024"/>
         <source>Applet doesn&apos;t map to a known value.</source>
         <translation>O applet não corresponde a um valor conhecido.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10067"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10027"/>
         <source>Record not found</source>
         <translation>Registro não encontrado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10068"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10028"/>
         <source>Applet not found. Please reinstall firmware.</source>
         <translation>Applet não encontrado. Reinstale o firmware.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10100"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10060"/>
         <source>Capture Screenshot</source>
         <translation>Capturar Tela</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10101"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10061"/>
         <source>PNG Image (*.png)</source>
         <translation>Imagem PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10205"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10103"/>
         <source>TAS state: Running %1/%2</source>
         <translation>Estado do TAS: Executando %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10209"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10107"/>
         <source>TAS state: Recording %1</source>
         <translation>Estado do TAS: Gravando %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10211"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10109"/>
         <source>TAS state: Idle %1/%2</source>
         <translation>Estado do TAS: Ocioso %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10215"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10113"/>
         <source>TAS State: Invalid</source>
         <translation>Estado do TAS: Inválido</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10229"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10127"/>
         <source>&amp;Stop Running</source>
         <translation>&amp;Parar Execução</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10230"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10128"/>
         <source>Stop R&amp;ecording</source>
         <translation>Parar G&amp;ravação</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="10255"/>
-        <source>Building: %n shader(s)</source>
-        <translation><numerusform>Compilando: %n shader</numerusform><numerusform>Compilando: %n shaders</numerusform><numerusform>Compilando: %n shaders</numerusform></translation>
-    </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10264"/>
-        <source>Scale: %1x</source>
-        <comment>%1 is the resolution scaling factor</comment>
-        <translation>Escala: %1x</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10267"/>
-        <source>Speed: %1% / %2%</source>
-        <translation>Velocidade: %1% / %2%</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10271"/>
-        <source>Speed: %1%</source>
-        <translation>Velocidade: %1%</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10274"/>
-        <source>Game: %1 FPS</source>
-        <translation>Jogo: %1 FPS</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10280"/>
-        <source>Frame: %1 ms</source>
-        <translation>Quadro: %1 ms</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10321"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10167"/>
         <source>NO AA</source>
         <translation>SEM AA</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10331"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10177"/>
         <source>NO FX</source>
         <translation>SEM FX</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10337"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10183"/>
         <source>FX</source>
         <translation>FX</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10350"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10196"/>
         <source>VOLUME: MUTE</source>
         <translation>VOLUME: MUDO</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10353"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10199"/>
         <source>VOLUME: %1%</source>
         <comment>Volume percentage (e.g. 50%)</comment>
         <translation>VOLUME: %1%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10416"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10262"/>
         <source>Derivation Components Missing</source>
         <translation>Componentes de Derivação Ausentes</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10417"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10263"/>
         <source>Decryption keys are missing. Install them now?</source>
         <translation>As chaves de descriptografia estão ausentes. Deseja instalá-las agora?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10461"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10277"/>
         <source>Slow</source>
         <translation>Lento</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10464"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10280"/>
         <source>Turbo</source>
         <translation>Turbo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10468"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10284"/>
         <source>Unlocked</source>
         <translation>Desbloqueado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10518"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10334"/>
         <source>Select RomFS Dump Target</source>
         <translation>Selecionar Destino do Dump do RomFS</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10519"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10335"/>
         <source>Please select which RomFS you would like to dump.</source>
         <translation>Selecione qual RomFS deseja extrair.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10542"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10358"/>
         <source>Are you sure you want to close Eden?</source>
         <translation>Tem certeza de que deseja fechar o Eden?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10543"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10646"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10658"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10359"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10462"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10474"/>
         <source>Eden</source>
         <translation>Eden</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10647"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10463"/>
         <source>Are you sure you want to stop the emulation? Any unsaved progress will be lost.</source>
         <translation>Tem certeza de que deseja parar a emulação? Qualquer progresso não salvo será perdido.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10655"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10471"/>
         <source>The currently running application has requested Eden to not exit.
 
 Would you like to bypass this and exit anyway?</source>
@@ -9099,132 +9049,182 @@ Would you like to bypass this and exit anyway?</source>
 Deseja ignorar isso e sair mesmo assim?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="32"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="51"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="80"/>
+        <source>(64-bit)</source>
+        <translation>(64 bits)</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="51"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="80"/>
+        <source>(32-bit)</source>
+        <translation>(32 bits)</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="52"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="82"/>
+        <source>%1 %2</source>
+        <comment>%1 is the title name. %2 indicates if the title is 64-bit or 32-bit</comment>
+        <translation>%1 %2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/yuzu/main_window_status.cpp" line="140"/>
+        <source>Building: %n shader(s)</source>
+        <translation><numerusform>Compilando: %n shader</numerusform><numerusform>Compilando: %n shaders</numerusform><numerusform>Compilando: %n shaders</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="149"/>
+        <source>Scale: %1x</source>
+        <comment>%1 is the resolution scaling factor</comment>
+        <translation>Escala: %1x</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="152"/>
+        <source>Speed: %1% / %2%</source>
+        <translation>Velocidade: %1% / %2%</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="156"/>
+        <source>Speed: %1%</source>
+        <translation>Velocidade: %1%</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="159"/>
+        <source>Game: %1 FPS</source>
+        <translation>Jogo: %1 FPS</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="165"/>
+        <source>Frame: %1 ms</source>
+        <translation>Quadro: %1 ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="33"/>
         <source>FXAA</source>
         <translation>FXAA</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="33"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="34"/>
         <source>SMAA</source>
         <translation>SMAA</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="38"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="39"/>
         <source>Nearest</source>
         <translation>Mais Próximo</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="40"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="41"/>
         <source>Bilinear</source>
         <translation>Bilinear</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="41"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="42"/>
         <source>Bicubic</source>
         <translation>Bicúbico</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="43"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="44"/>
         <source>Zero-Tangent</source>
         <translation>Tangente Zero</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="44"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="45"/>
         <source>B-Spline</source>
         <translation>B-Spline</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="46"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="47"/>
         <source>Mitchell</source>
         <translation>Mitchell</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="47"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="48"/>
         <source>Spline-1</source>
         <translation>Spline-1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="49"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="50"/>
         <source>Gaussian</source>
         <translation>Gaussiano</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="50"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="51"/>
         <source>Lanczos</source>
         <translation>Lanczos</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="52"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="53"/>
         <source>ScaleForce</source>
         <translation>ScaleForce</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="53"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="54"/>
         <source>FSR</source>
         <translation>FSR</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="54"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="55"/>
         <source>Area</source>
         <translation>Área</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="55"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="56"/>
         <source>MMPX</source>
         <translation>MMPX</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="56"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="57"/>
         <source>SGSR</source>
         <translation>SGSR</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="57"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="58"/>
         <source>SGSR EdgeDir</source>
         <translation>SGSR EdgeDir</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="61"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="62"/>
         <source>Docked</source>
         <translation>Modo TV (Docked)</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="62"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="63"/>
         <source>Handheld</source>
         <translation>Portátil</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="66"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="67"/>
         <source>Fast</source>
         <translation>Rápido</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="67"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="68"/>
         <source>Accurate</source>
         <translation>Preciso</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="71"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="72"/>
         <source>Vulkan</source>
         <translation>Vulkan</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="73"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="74"/>
         <source>OpenGL GLSL</source>
         <translation>OpenGL GLSL</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="75"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="76"/>
         <source>OpenGL SPIRV</source>
         <translation>OpenGL SPIRV</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="77"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="78"/>
         <source>OpenGL GLASM</source>
         <translation>OpenGL GLASM</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/config/shared_translation.h" line="78"/>
+        <location filename="../../src/qt_common/config/shared_translation.h" line="79"/>
         <source>Null</source>
         <translation>Nulo</translation>
     </message>
@@ -9232,14 +9232,14 @@ Deseja ignorar isso e sair mesmo assim?</translation>
 <context>
     <name>MigrationWorker</name>
     <message>
-        <location filename="../../src/yuzu/migration_worker.cpp" line="52"/>
+        <location filename="../../src/yuzu/migration_worker.cpp" line="51"/>
         <source>Linking the old directory failed. You may need to re-run with administrative privileges on Windows.
 OS gave error: %1</source>
         <translation>Falha ao vincular o diretório antigo. Talvez seja necessário executar com privilégios administrativos no Windows.
 Erro retornado pelo SO: %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/migration_worker.cpp" line="70"/>
+        <location filename="../../src/yuzu/migration_worker.cpp" line="69"/>
         <source>
 
 Note that your configuration and data will be shared with %1.
@@ -9256,7 +9256,7 @@ Caso não deseje isso, exclua os seguintes arquivos:
 %4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/migration_worker.cpp" line="110"/>
+        <location filename="../../src/yuzu/migration_worker.cpp" line="109"/>
         <source>
 
 If you wish to clean up the files which were left in the old data location, you can do so by deleting the following directory:
@@ -9267,7 +9267,7 @@ Se deseja limpar os arquivos que restaram no local de dados antigo, você pode f
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/migration_worker.h" line="73"/>
+        <location filename="../../src/yuzu/migration_worker.h" line="74"/>
         <source>Data was migrated successfully.</source>
         <translation>Os dados foram migrados com sucesso.</translation>
     </message>
@@ -9281,8 +9281,8 @@ Se deseja limpar os arquivos que restaram no local de dados antigo, você pode f
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/addon/mod_select_dialog.ui" line="20"/>
-        <source>The specified folder or archive contains the following mods. Select which ones to install.</source>
-        <translation>A pasta ou arquivo compactado especificado contém os seguintes mods. Selecione quais deseja instalar.</translation>
+        <source>The following mods were found. Select which ones to install. Double-click a name to rename it.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -9413,7 +9413,7 @@ Deseja prosseguir mesmo assim?</translation>
     <name>NewUserDialog</name>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="14"/>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="61"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="62"/>
         <source>New User</source>
         <translation>Novo Usuário</translation>
     </message>
@@ -9453,86 +9453,86 @@ Deseja prosseguir mesmo assim?</translation>
         <translation>Gerar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="138"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="139"/>
         <source>Select User Image</source>
         <translation>Selecionar Imagem do Usuário</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="139"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="140"/>
         <source>Image Formats (*.jpg *.jpeg *.png *.bmp)</source>
         <translation>Formatos de Imagem (*.jpg *.jpeg *.png *.bmp)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="171"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="172"/>
         <source>No firmware available</source>
         <translation>Nenhum firmware disponível</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="172"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="173"/>
         <source>Please install the firmware to use firmware avatars.</source>
         <translation>Instale o firmware para usar os avatares do firmware.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="177"/>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="184"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="178"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="185"/>
         <source>Error loading archive</source>
         <translation>Erro ao carregar o arquivo compactado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="178"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="179"/>
         <source>Archive is not available. Please install/reinstall firmware.</source>
         <translation>O arquivo compactado não está disponível. Instale ou reinstale o firmware.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="185"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="186"/>
         <source>Could not locate RomFS. Your file or decryption keys may be corrupted.</source>
         <translation>Não foi possível localizar o RomFS. Seu arquivo ou suas chaves de descriptografia podem estar corrompidos.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="191"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="192"/>
         <source>Error extracting archive</source>
         <translation>Erro ao extrair o arquivo compactado</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="192"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="193"/>
         <source>Could not extract RomFS. Your file or decryption keys may be corrupted.</source>
         <translation>Não foi possível extrair o RomFS. Seu arquivo ou suas chaves de descriptografia podem estar corrompidos.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="197"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="198"/>
         <source>Error finding image directory</source>
         <translation>Erro ao localizar o diretório de imagens</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="198"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="199"/>
         <source>Failed to find image directory in the archive.</source>
         <translation>Falha ao localizar o diretório de imagens no arquivo compactado.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="218"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="219"/>
         <source>No images found</source>
         <translation>Nenhuma imagem encontrada</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="219"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="220"/>
         <source>No avatar images were found in the archive.</source>
         <translation>Nenhuma imagem de avatar foi encontrada no arquivo compactado.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="338"/>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="346"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="339"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="347"/>
         <source>All Good</source>
         <comment>Tooltip</comment>
         <translation>Tudo Certo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="341"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="342"/>
         <source>Must be 32 hex characters (0-9, a-f)</source>
         <comment>Tooltip</comment>
         <translation>Deve ter 32 caracteres hexadecimais (0-9, a-f)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="349"/>
+        <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="350"/>
         <source>Must be between 1 and 32 characters</source>
         <comment>Tooltip</comment>
         <translation>Deve ter entre 1 e 32 caracteres</translation>
@@ -9679,59 +9679,59 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="629"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="614"/>
         <source>
 Battery %1% (charging)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="630"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="615"/>
         <source>
 Battery %1%</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="634"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="619"/>
         <source>P%1: %2
 Click: rumble and open its settings
 Arrows, or hold then drag: change the player order</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="638"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="623"/>
         <source>P%1: %2
 Click: rumble and open its settings</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="43"/>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="119"/>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="146"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="45"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="121"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="148"/>
         <source>Migration</source>
         <translation>Migração</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="57"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="59"/>
         <source>Clear Shader Cache</source>
         <translation>Limpar Cache de Shaders</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="64"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="66"/>
         <source>Keep Old Data</source>
         <translation>Manter Dados Antigos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="65"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="67"/>
         <source>Clear Old Data</source>
         <translation>Excluir Dados Antigos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="66"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="68"/>
         <source>Link Old Directory</source>
         <translation>Vincular Diretório Antigo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="96"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="98"/>
         <source>
 
 </source>
@@ -9740,243 +9740,243 @@ Click: rumble and open its settings</source>
 </translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="100"/>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="106"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="102"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="108"/>
         <source>No</source>
         <translation>Não</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="120"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="122"/>
         <source>You can manually re-trigger this prompt by deleting the new config directory:
 %1</source>
         <translation>Você pode reativar manualmente este aviso excluindo o novo diretório de configuração:
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="131"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="133"/>
         <source>Migrating</source>
         <translation>Migrando</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/user_data_migration.cpp" line="132"/>
+        <location filename="../../src/yuzu/user_data_migration.cpp" line="134"/>
         <source>Migrating, this may take a while...</source>
         <translation>Migrando, isso pode levar algum tempo...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="21"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="23"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="35"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="54"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="58"/>
         <source>Shift</source>
         <translation>Shift</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="23"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="25"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="37"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="56"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="60"/>
         <source>Ctrl</source>
         <translation>Ctrl</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="25"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="27"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="39"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="58"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="62"/>
         <source>Alt</source>
         <translation>Alt</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="35"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="37"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="396"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="462"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="192"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="260"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="196"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="264"/>
         <source>[not set]</source>
         <translation>[não configurado]</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="47"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="49"/>
         <source>Hat %1 %2</source>
         <translation>Hat %1 %2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="54"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="56"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="485"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="489"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="493"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="497"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="283"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="287"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="291"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="295"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="299"/>
         <source>Axis %1%2</source>
         <translation>Eixo %1%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="60"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="62"/>
         <source>Button %1</source>
         <translation>Botão %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="66"/>
+        <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="68"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="456"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="470"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="500"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="254"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="268"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="298"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="258"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="272"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="302"/>
         <source>[unknown]</source>
         <translation>[desconhecido]</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="50"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="69"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="157"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="73"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="161"/>
         <source>Left</source>
         <translation>Esquerda</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="52"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="71"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="160"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="75"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="164"/>
         <source>Right</source>
         <translation>Direita</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="54"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="73"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="166"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="77"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="170"/>
         <source>Down</source>
         <translation>Baixo</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="56"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="75"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="163"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="79"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="167"/>
         <source>Up</source>
         <translation>Cima</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="58"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="77"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="81"/>
         <source>Z</source>
         <translation>Z</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="60"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="79"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="83"/>
         <source>R</source>
         <translation>R</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="62"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="81"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="85"/>
         <source>L</source>
         <translation>L</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="64"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="95"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="99"/>
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="66"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="97"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="101"/>
         <source>B</source>
         <translation>B</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="68"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="99"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="103"/>
         <source>X</source>
         <translation>X</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="70"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="101"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="105"/>
         <source>Y</source>
         <translation>Y</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="72"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="103"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="107"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="74"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="113"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="117"/>
         <source>L1</source>
         <translation>L1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="76"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="119"/>
         <source>L2</source>
         <translation>L2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="78"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="117"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="121"/>
         <source>L3</source>
         <translation>L3</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="80"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="119"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="123"/>
         <source>R1</source>
         <translation>R1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="82"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="121"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="125"/>
         <source>R2</source>
         <translation>R2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="84"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="123"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="127"/>
         <source>R3</source>
         <translation>R3</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="86"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="125"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="129"/>
         <source>Circle</source>
         <translation>Círculo</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="88"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="127"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="131"/>
         <source>Cross</source>
         <translation>Cruz</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="90"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="129"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="133"/>
         <source>Square</source>
         <translation>Quadrado</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="92"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="131"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="135"/>
         <source>Triangle</source>
         <translation>Triângulo</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="94"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="133"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="137"/>
         <source>Share</source>
         <translation>Compartilhar</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="96"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="135"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="139"/>
         <source>Options</source>
         <translation>Opções</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="98"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="151"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="155"/>
         <source>[undefined]</source>
         <translation>[indefinido]</translation>
     </message>
@@ -9987,7 +9987,7 @@ Click: rumble and open its settings</source>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="410"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="208"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="212"/>
         <source>[invalid]</source>
         <translation>[inválido]</translation>
     </message>
@@ -10001,19 +10001,19 @@ Click: rumble and open its settings</source>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="424"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="447"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="450"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="248"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="252"/>
         <source>%1%2Axis %3</source>
         <translation>%1%2Eixo %3</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="430"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="228"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="232"/>
         <source>%1%2Axis %3,%4,%5</source>
         <translation>%1%2Eixo %3,%4,%5</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="434"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="232"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="236"/>
         <source>%1%2Motion %3</source>
         <translation>%1%2Movimento %3</translation>
     </message>
@@ -10025,112 +10025,112 @@ Click: rumble and open its settings</source>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="480"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="278"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="282"/>
         <source>[unused]</source>
         <translation>[não utilizado]</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="83"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="87"/>
         <source>ZR</source>
         <translation>ZR</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="85"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="89"/>
         <source>ZL</source>
         <translation>ZL</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="87"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="91"/>
         <source>SR</source>
         <translation>SR</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="89"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="93"/>
         <source>SL</source>
         <translation>SL</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="91"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="95"/>
         <source>Stick L</source>
         <translation>Analógico L</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="93"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="97"/>
         <source>Stick R</source>
         <translation>Analógico R</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="105"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="109"/>
         <source>Plus</source>
         <translation>Mais</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="107"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="111"/>
         <source>Minus</source>
         <translation>Menos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="109"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="137"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="113"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="141"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="111"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="115"/>
         <source>Capture</source>
         <translation>Capturar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="139"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="143"/>
         <source>Touch</source>
         <translation>Toque</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="141"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="145"/>
         <source>Wheel</source>
         <comment>Indicates the mouse wheel</comment>
         <translation>Roda do Mouse</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="143"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="147"/>
         <source>Backward</source>
         <translation>Para Trás</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="145"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="149"/>
         <source>Forward</source>
         <translation>Para Frente</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="147"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="151"/>
         <source>Task</source>
         <translation>Tarefa</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="149"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="153"/>
         <source>Extra</source>
         <translation>Extra</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="204"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="208"/>
         <source>%1%2%3%4</source>
         <translation>%1%2%3%4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="218"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="242"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="222"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="246"/>
         <source>%1%2%3Hat %4</source>
         <translation>%1%2%3Hat %4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="222"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="245"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="226"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="249"/>
         <source>%1%2%3Axis %4</source>
         <translation>%1%2%3Eixo %4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="236"/>
-        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="251"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="240"/>
+        <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="255"/>
         <source>%1%2%3Button %4</source>
         <translation>%1%2%3Botão %4</translation>
     </message>
@@ -10140,12 +10140,12 @@ Click: rumble and open its settings</source>
         <translation>Não está jogando nenhum jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby_p.h" line="263"/>
+        <location filename="../../src/yuzu/multiplayer/lobby_p.h" line="264"/>
         <source>%1 is not playing a game</source>
         <translation>%1 não está jogando nenhum jogo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby_p.h" line="265"/>
+        <location filename="../../src/yuzu/multiplayer/lobby_p.h" line="266"/>
         <source>%1 is playing %2</source>
         <translation>%1 está jogando %2</translation>
     </message>
@@ -10389,47 +10389,47 @@ Click: rumble and open its settings</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="96"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="98"/>
         <source>Play Time: %1</source>
         <translation>Tempo de Jogo: %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="99"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="101"/>
         <source>Never Played</source>
         <translation>Nunca Jogado</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="107"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="109"/>
         <source>Version: %1</source>
         <translation>Versão: %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="109"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="111"/>
         <source>Version: 1.0.0</source>
         <translation>Versão: 1.0.0</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="314"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="316"/>
         <source>Installed SD Titles</source>
         <translation>Títulos Instalados no SD</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="318"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="320"/>
         <source>Installed NAND Titles</source>
         <translation>Títulos Instalados na NAND</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="322"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="324"/>
         <source>System Titles</source>
         <translation>Títulos do Sistema</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="359"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="361"/>
         <source>Add New Game Directory</source>
         <translation>Adicionar Novo Diretório de Jogos</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/game_list/game_list_p.h" line="377"/>
+        <location filename="../../src/qt_common/game_list/game_list_p.h" line="379"/>
         <source>Favorites</source>
         <translation>Favoritos</translation>
     </message>
@@ -10522,27 +10522,27 @@ Click: rumble and open its settings</source>
         <translation>Caminho do Arquivo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="204"/>
+        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="203"/>
         <source>No game data present</source>
         <translation>Nenhum dado de jogo presente</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="244"/>
+        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="243"/>
         <source>The following amiibo data will be formatted:</source>
         <translation>Os seguintes dados do amiibo serão formatados:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="247"/>
+        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="246"/>
         <source>The following game data will removed:</source>
         <translation>Os seguintes dados de jogo serão removidos:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="250"/>
+        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="249"/>
         <source>Set nickname and owner:</source>
         <translation>Definir apelido e proprietário:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="253"/>
+        <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="252"/>
         <source>Do you wish to restore this amiibo?</source>
         <translation>Deseja restaurar este amiibo?</translation>
     </message>
@@ -10550,47 +10550,47 @@ Click: rumble and open its settings</source>
 <context>
     <name>QtCommon::Content</name>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="31"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="33"/>
         <source>Game Requires Firmware</source>
         <translation>O Jogo Requer Firmware</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="32"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="34"/>
         <source>This game may require firmware to function properly, and you don&apos;t have any installed. Please install firmware before launching, or press &quot;OK&quot; to launch anyways.</source>
         <translation>Este jogo pode exigir firmware para funcionar corretamente e você não tem nenhum instalado. Instale o firmware antes de iniciar ou clique em &quot;OK&quot; para iniciar mesmo assim.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="45"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="47"/>
         <source>Installing Firmware...</source>
         <translation>Instalando Firmware...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="45"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="213"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="269"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="392"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="455"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="47"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="215"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="271"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="57"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="59"/>
         <source>Firmware Install Failed</source>
         <translation>Falha na Instalação do Firmware</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="58"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="60"/>
         <source>Firmware Install Succeeded</source>
         <translation>Instalação do Firmware Bem-Sucedida</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="171"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="173"/>
         <source>Firmware integrity verification failed!</source>
         <translation>Falha na verificação de integridade do firmware!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="172"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="300"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="174"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="302"/>
         <source>Verification failed for the following files:
 
 %1</source>
@@ -10599,235 +10599,235 @@ Click: rumble and open its settings</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="213"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="269"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="215"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="271"/>
         <source>Verifying integrity...</source>
         <translation>Verificando integridade...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="228"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="287"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="230"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="289"/>
         <source>Integrity verification succeeded!</source>
         <translation>Verificação de integridade bem-sucedida!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="229"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="288"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="231"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="290"/>
         <source>The operation completed successfully.</source>
         <translation>A operação foi concluída com sucesso.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="232"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="299"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="234"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="301"/>
         <source>Integrity verification failed!</source>
         <translation>Falha na verificação de integridade!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="233"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="235"/>
         <source>File contents may be corrupt or missing.</source>
         <translation>O conteúdo do arquivo pode estar corrompido ou ausente.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="237"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="239"/>
         <source>Integrity verification couldn&apos;t be performed</source>
         <translation>Não foi possível realizar a verificação de integridade</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="238"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="240"/>
         <source>Firmware installation cancelled, firmware may be in a bad state or corrupted. File contents could not be checked for validity.</source>
         <translation>Instalação do firmware cancelada; o firmware pode estar em um estado ruim ou corrompido. Não foi possível verificar a validade do conteúdo dos arquivos.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="245"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="247"/>
         <source>Select Dumped Keys Location</source>
         <translation>Selecionar Local das Chaves Extraídas (Dumped)</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="258"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="260"/>
         <source>Decryption Keys install succeeded</source>
         <translation>Instalação das Chaves de Descriptografia bem-sucedida</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="261"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="263"/>
         <source>Decryption Keys install failed</source>
         <translation>Falha na instalação das Chaves de Descriptografia</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="339"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="341"/>
         <source>Orphaned Profiles Detected!</source>
         <translation>Perfis Órfãos Detectados!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="340"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="342"/>
         <source>UNEXPECTED BAD THINGS MAY HAPPEN IF YOU DON&apos;T READ THIS!&lt;br&gt;Eden has detected the following save directories with no attached profile:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;The following profiles are valid:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;Click &quot;OK&quot; to open your save folder and fix up your profiles.&lt;br&gt;Hint: copy the contents of the largest or last-modified folder elsewhere, delete all orphaned profiles, and move your copied contents to the good profile.&lt;br&gt;&lt;br&gt;Still confused? See the &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt;help page&lt;/a&gt;.&lt;br&gt;</source>
         <translation>COISAS MUITO RUINS E INEXPERADAS PODEM ACONTECER SE VOCÊ NÃO LER ISTO! &lt;br&gt;O Eden detectou os seguintes diretórios de salvamento sem nenhum perfil associado:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;Os seguintes perfis são válidos:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;Clique em &quot;OK&quot; para abrir a sua pasta de salvamentos e corrigir os seus perfis.&lt;br&gt;Dica: copie o conteúdo da pasta maior ou modificada mais recentemente para outro local, elimine todos os perfis órfãos e mova o conteúdo copiado para o perfil correto.&lt;br&gt;&lt;br&gt;Ainda com dúvidas? Consulte a&lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt; página de ajuda&lt;/a&gt;.&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="359"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="361"/>
         <source>Really clear data?</source>
         <translation>Realmente limpar os dados?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="359"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="361"/>
         <source>Important data may be lost!</source>
         <translation>Dados importantes podem ser perdidos!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="364"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="366"/>
         <source>Are you REALLY sure?</source>
         <translation>Você tem CERTEZA absoluta?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="365"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="367"/>
         <source>Once deleted, your data will NOT come back!
 Only do this if you&apos;re 100% sure you want to delete this data.</source>
         <translation>Uma vez excluídos, seus dados NÃO poderão ser recuperados!
 Faça isso apenas se tiver 100% de certeza de que deseja excluir esses dados.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="372"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="374"/>
         <source>Clearing...</source>
         <translation>Limpando...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="386"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
         <source>Select Export Location</source>
         <translation>Selecionar Local de Exportação</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="386"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
         <source>%1.zip</source>
         <translation>%1.zip</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="386"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="440"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="536"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="442"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="538"/>
         <source>Zipped Archives (*.zip)</source>
         <translation>Arquivos Compactados (*.zip)</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="392"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
         <source>Exporting data. This may take a while...</source>
         <translation>Exportando dados. Isso pode levar algum tempo...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="396"/>
         <source>Exporting</source>
         <translation>Exportando</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="415"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
         <source>Exported Successfully</source>
         <translation>Exportado com Sucesso</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="415"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
         <source>Data was exported successfully.</source>
         <translation>Os dados foram exportados com sucesso.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="419"/>
         <source>Export Cancelled</source>
         <translation>Exportação Cancelada</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="419"/>
         <source>Export was cancelled by the user.</source>
         <translation>A exportação foi cancelada pelo usuário.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="420"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="422"/>
         <source>Export Failed</source>
         <translation>Falha na Exportação</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="421"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="423"/>
         <source>Ensure you have write permissions on the targeted directory and try again.</source>
         <translation>Certifique-se de ter permissões de gravação no diretório de destino e tente novamente.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="440"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="442"/>
         <source>Select Import Location</source>
         <translation>Selecionar Local de Importação</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="446"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="448"/>
         <source>Import Warning</source>
         <translation>Aviso de Importação</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="447"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="449"/>
         <source>All previous data in this directory will be deleted. Are you sure you wish to proceed?</source>
         <translation>Todos os dados anteriores neste diretório serão excluídos. Tem certeza de que deseja continuar?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="455"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
         <source>Importing data. This may take a while...</source>
         <translation>Importando dados. Isso pode levar algum tempo...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="459"/>
         <source>Importing</source>
         <translation>Importando</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="490"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
         <source>Imported Successfully</source>
         <translation>Importado com Sucesso</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="490"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
         <source>Data was imported successfully.</source>
         <translation>Os dados foram importados com sucesso.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
         <source>Import Cancelled</source>
         <translation>Importação Cancelada</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
         <source>Import was cancelled by the user.</source>
         <translation>A importação foi cancelada pelo usuário.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="496"/>
         <source>Import Failed</source>
         <translation>Falha na Importação</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="495"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="497"/>
         <source>Ensure you have read permissions on the targeted directory and try again.</source>
         <translation>Certifique-se de ter permissões de leitura no diretório de destino e tente novamente.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="512"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="514"/>
         <source>Keys not installed</source>
         <translation>Chaves não instaladas</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="513"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="515"/>
         <source>Install decryption keys and restart Eden before attempting to install firmware.</source>
         <translation>Instale as chaves de descriptografia e reinicie o Eden antes de tentar instalar o firmware.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="525"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="527"/>
         <source>Select Dumped Firmware Source Location</source>
         <translation>Selecionar Local de Origem do Firmware Extraído (Dump)</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="536"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="538"/>
         <source>Select Dumped Firmware ZIP</source>
         <translation>Selecionar ZIP do Firmware Extraído (Dump)</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="553"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="555"/>
         <source>Firmware cleanup failed</source>
         <translation>Falha na limpeza do firmware</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="554"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="556"/>
         <source>Failed to clean up extracted firmware cache.
 Check write permissions in the system temp directory and try again.
 OS reported error: %1</source>
@@ -10839,22 +10839,22 @@ O SO relatou o erro: %1</translation>
 <context>
     <name>QtCommon::FS</name>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="23"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="24"/>
         <source>Linked Save Data</source>
         <translation>Dados Salvos Vinculados</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="23"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="24"/>
         <source>Save data has been linked.</source>
         <translation>Os dados salvos foram vinculados.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="26"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="27"/>
         <source>Failed to link save data</source>
         <translation>Falha ao vincular dados salvos</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="27"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="28"/>
         <source>Could not link directory:
 	%1
 To:
@@ -10865,48 +10865,48 @@ Ao:
 	%2</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="40"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="41"/>
         <source>Already Linked</source>
         <translation>Já Vinculado</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="41"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="42"/>
         <source>This title is already linked to Ryujinx. Would you like to unlink it?</source>
         <translation>Este título já está vinculado ao Ryujinx. Deseja desvinchular?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="68"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="69"/>
         <source>Failed to unlink old directory</source>
         <translation>Falha ao desvincular o diretório antigo</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="69"/>
-        <location filename="../../src/qt_common/util/fs.cpp" line="79"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="70"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="80"/>
         <source>OS returned error: %1</source>
         <translation>O SO retornou o erro: %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="78"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="79"/>
         <source>Failed to copy save data</source>
         <translation>Falha ao copiar dados salvos</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="83"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="84"/>
         <source>Unlink Successful</source>
         <translation>Desvinculação Bem-Sucedida</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="84"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="85"/>
         <source>Successfully unlinked Ryujinx save data. Save data has been kept intact.</source>
         <translation>Dados salvos do Ryujinx desvinculados com sucesso. Os dados salvos foram mantidos intactos.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="97"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="98"/>
         <source>Could not find Ryujinx installation</source>
         <translation>Não foi possível encontrar a instalação do Ryujinx</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="98"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="99"/>
         <source>Could not find a valid Ryujinx installation. This may typically occur if you are using Ryujinx in portable mode.
 
 Would you like to manually select a portable folder to use?</source>
@@ -10915,23 +10915,23 @@ Would you like to manually select a portable folder to use?</source>
 Deseja selecionar manualmente uma pasta portátil para usar?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="105"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="106"/>
         <source>Ryujinx Portable Location</source>
         <translation>Localização Portátil do Ryujinx</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="122"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="123"/>
         <source>Not a valid Ryujinx directory</source>
         <translation>Não é um diretório válido do Ryujinx</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="123"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="124"/>
         <source>The specified directory does not contain valid Ryujinx data.</source>
         <translation>O diretório especificado não contém dados válidos do Ryujinx.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/fs.cpp" line="141"/>
-        <location filename="../../src/qt_common/util/fs.cpp" line="145"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="142"/>
+        <location filename="../../src/qt_common/util/fs.cpp" line="146"/>
         <source>Could not find Ryujinx save data</source>
         <translation>Não foi possível encontrar os dados salvos do Ryujinx</translation>
     </message>
@@ -11156,37 +11156,42 @@ Deseja selecionar manualmente uma pasta portátil para usar?</translation>
 <context>
     <name>QtCommon::Mod</name>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="48"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="54"/>
         <source>Mod Name</source>
         <translation>Nome do Mod</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="48"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="54"/>
         <source>What should this mod be called?</source>
         <translation>Qual deve ser o nome deste mod?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="58"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="65"/>
         <source>RomFS</source>
         <translation>RomFS</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="59"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="66"/>
         <source>ExeFS/Patch</source>
         <translation>ExeFS/Patch</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="60"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="67"/>
         <source>Cheat</source>
         <translation>Cheat</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="64"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="72"/>
         <source>Mod Type</source>
         <translation>Tipo de Mod</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="65"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="72"/>
+        <source>Mod Type: %1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/mod.cpp" line="73"/>
         <source>Could not detect mod type automatically. Please manually specify the type of mod you downloaded.
 
 Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</source>
@@ -11195,18 +11200,18 @@ Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</sourc
 A maioria dos mods é do tipo RomFS, mas patches (.pchtxt) normalmente são do tipo ExeFS.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="127"/>
         <location filename="../../src/qt_common/util/mod.cpp" line="140"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="154"/>
         <source>Mod Extract Failed</source>
         <translation>Falha na Extração do Mod</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="128"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="141"/>
         <source>Failed to create temporary directory %1</source>
         <translation>Falha ao criar o diretório temporário %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="141"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="155"/>
         <source>Zip file %1 is empty</source>
         <translation>O arquivo ZIP %1 está vazio</translation>
     </message>
@@ -11318,22 +11323,22 @@ OS returned error: %2</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="376"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="375"/>
         <source>Download Complete</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="377"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="376"/>
         <source>Would you like to keep the old version of Eden in a separate folder (%1)?</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="391"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="390"/>
         <source>Failed to create staging directory</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="392"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="391"/>
         <source>Could not create the staging directory %1.
 
 OS returned error: %2
@@ -11342,38 +11347,38 @@ Ensure you have write permissions in the current app directory, or try manually 
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="408"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="407"/>
         <source>Extracting...</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="422"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="421"/>
         <source>Extraction cancelled</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="423"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="422"/>
         <source>Extraction was cancelled by the user.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="443"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="442"/>
         <source>Failed to extract downloaded file</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="444"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="443"/>
         <source>No valid files were successfully extracted from %1.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="469"/>
-        <location filename="../../src/qt_common/util/net.cpp" line="493"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="468"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="492"/>
         <source>Failed to run updater</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="470"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="469"/>
         <source>Could not copy the updater executable (%1) to the local cache directory (%2).
 OS returned error: %3
 
@@ -11381,7 +11386,7 @@ The new release is extracted in %4.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/net.cpp" line="494"/>
+        <location filename="../../src/qt_common/util/net.cpp" line="493"/>
         <source>Could not run the updater executable (%1)
 
 The new release is extracted in %4.</source>
@@ -11597,7 +11602,7 @@ Isso é recomendado se você quiser compartilhar dados entre emuladores.</transl
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="1656"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="1857"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2054"/>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="470"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="467"/>
         <source>Pro Controller</source>
         <translation>Pro Controller</translation>
     </message>
@@ -11610,7 +11615,7 @@ Isso é recomendado se você quiser compartilhar dados entre emuladores.</transl
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="1661"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="1862"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2059"/>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="474"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="471"/>
         <source>Dual Joycons</source>
         <translation>Par de Joy-Cons</translation>
     </message>
@@ -11623,7 +11628,7 @@ Isso é recomendado se você quiser compartilhar dados entre emuladores.</transl
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="1666"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="1867"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2064"/>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="478"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="475"/>
         <source>Left Joycon</source>
         <translation>Joy-Con Esquerdo</translation>
     </message>
@@ -11636,7 +11641,7 @@ Isso é recomendado se você quiser compartilhar dados entre emuladores.</transl
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="1671"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="1872"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2069"/>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="482"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="479"/>
         <source>Right Joycon</source>
         <translation>Joy-Con Direito</translation>
     </message>
@@ -11665,7 +11670,7 @@ Isso é recomendado se você quiser compartilhar dados entre emuladores.</transl
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="932"/>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2303"/>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="486"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="483"/>
         <source>Handheld</source>
         <translation>Portátil</translation>
     </message>
@@ -11786,32 +11791,32 @@ Isso é recomendado se você quiser compartilhar dados entre emuladores.</transl
         <translation>Controles insuficientes</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="490"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="487"/>
         <source>GameCube Controller</source>
         <translation>Controle do GameCube</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="499"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="496"/>
         <source>Poke Ball Plus</source>
         <translation>Poké Ball Plus</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="503"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="500"/>
         <source>NES Controller</source>
         <translation>Controle do NES</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="507"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="504"/>
         <source>SNES Controller</source>
         <translation>Controle do SNES</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="511"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="508"/>
         <source>N64 Controller</source>
         <translation>Controle do Nintendo 64</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="515"/>
+        <location filename="../../src/yuzu/applets/qt_controller.cpp" line="512"/>
         <source>Sega Genesis</source>
         <translation>Sega Genesis</translation>
     </message>
@@ -11856,7 +11861,7 @@ Tente novamente ou entre em contato com o desenvolvedor do software.</translatio
 <context>
     <name>QtProfileSelectionDialog</name>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="28"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="31"/>
         <source>%1
 %2</source>
         <comment>%1 is the profile username, %2 is the formatted UUID (e.g. 00112233-4455-6677-8899-AABBCCDDEEFF))</comment>
@@ -11864,78 +11869,78 @@ Tente novamente ou entre em contato com o desenvolvedor do software.</translatio
 %2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="90"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="93"/>
         <source>Users</source>
         <translation>Usuários</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="169"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="172"/>
         <source>Profile Creator</source>
         <translation>Criador de Perfil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="172"/>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="190"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="175"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="193"/>
         <source>Profile Selector</source>
         <translation>Seletor de Perfil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="175"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="178"/>
         <source>Profile Icon Editor</source>
         <translation>Editor de Ícone de Perfil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="178"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="181"/>
         <source>Profile Nickname Editor</source>
         <translation>Editor de Apelido de Perfil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="200"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="203"/>
         <source>Who will receive the points?</source>
         <translation>Quem receberá os pontos?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="203"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="206"/>
         <source>Who is using Nintendo eShop?</source>
         <translation>Quem está usando a Nintendo eShop?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="206"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="209"/>
         <source>Who is making this purchase?</source>
         <translation>Quem está fazendo esta compra?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="209"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="212"/>
         <source>Who is posting?</source>
         <translation>Quem está publicando?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="212"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="215"/>
         <source>Select a user to link to a Nintendo Account.</source>
         <translation>Selecione um usuário para vincular a uma Conta Nintendo.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="215"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="218"/>
         <source>Change settings for which user?</source>
         <translation>Alterar configurações de qual usuário?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="218"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="221"/>
         <source>Format data for which user?</source>
         <translation>Formatar dados de qual usuário?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="221"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="224"/>
         <source>Which user will be transferred to another console?</source>
         <translation>Qual usuário será transferido para outro console?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="224"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="227"/>
         <source>Send save data for which user?</source>
         <translation>Enviar dados salvos de qual usuário?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="228"/>
+        <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="231"/>
         <source>Select a user:</source>
         <translation>Selecione um usuário:</translation>
     </message>
@@ -11966,13 +11971,13 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_software_keyboard.cpp" line="410"/>
-        <location filename="../../src/yuzu/applets/qt_software_keyboard.cpp" line="420"/>
+        <location filename="../../src/yuzu/applets/qt_software_keyboard.cpp" line="411"/>
+        <location filename="../../src/yuzu/applets/qt_software_keyboard.cpp" line="421"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/applets/qt_software_keyboard.cpp" line="420"/>
+        <location filename="../../src/yuzu/applets/qt_software_keyboard.cpp" line="421"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -12064,7 +12069,7 @@ Ao selecionar &quot;Do Eden&quot;, os dados salvos anteriores armazenados no Ryu
     </message>
     <message>
         <location filename="../../src/yuzu/updater/update_dialog.ui" line="20"/>
-        <location filename="../../src/yuzu/updater/update_dialog.cpp" line="31"/>
+        <location filename="../../src/yuzu/updater/update_dialog.cpp" line="32"/>
         <source>&lt;a href=&quot;%1&quot;&gt;View on Forgejo&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;%1&quot;&gt;Ver no Forgejo&lt;/a&gt;</translation>
     </message>
@@ -12080,7 +12085,7 @@ Ao selecionar &quot;Do Eden&quot;, os dados salvos anteriores armazenados no Ryu
     </message>
     <message>
         <location filename="../../src/yuzu/updater/update_dialog.ui" line="58"/>
-        <location filename="../../src/yuzu/updater/update_dialog.cpp" line="29"/>
+        <location filename="../../src/yuzu/updater/update_dialog.cpp" line="30"/>
         <source>%1 is available for download.</source>
         <translation>%1 está disponível para download.</translation>
     </message>
