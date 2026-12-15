@@ -280,6 +280,19 @@ size_t Maxwell3D::EstimateIndexBufferSize() {
 }
 
 u32 Maxwell3D::ProcessShadowRam(u32 method, u32 argument) {
+    if (!pending_indirect_states.empty()) {
+        for (size_t i = 0; i < indirect_state_methods.size(); ++i) {
+            if (method != indirect_state_methods[i]) {
+                continue;
+            }
+            if (shadow_state.shadow_ram_control == Regs::ShadowRamControl::Replay) {
+                ResolveIndirectState();
+            } else if (shadow_state.shadow_ram_control == Regs::ShadowRamControl::Track ||
+                       shadow_state.shadow_ram_control == Regs::ShadowRamControl::TrackWithFilter) {
+                ++indirect_shadow_versions[i];
+            }
+        }
+    }
     // Keep track of the register value in shadow_state when requested.
     auto const c = shadow_state.shadow_ram_control;
     if (c == Regs::ShadowRamControl::Track || c == Regs::ShadowRamControl::TrackWithFilter)
@@ -293,12 +306,12 @@ void Maxwell3D::ConsumeSinkImpl(VideoCore::Host& system) {
     const auto control = shadow_state.shadow_ram_control;
     if (control == Regs::ShadowRamControl::Track || control == Regs::ShadowRamControl::TrackWithFilter) {
         for (auto [method, value] : method_sink) {
-            shadow_state.reg_array[method] = value;
+            ProcessShadowRam(method, value);
             ProcessDirtyRegisters(method, value);
         }
     } else if (control == Regs::ShadowRamControl::Replay) {
         for (auto [method, value] : method_sink)
-            ProcessDirtyRegisters(method, shadow_state.reg_array[method]);
+            ProcessDirtyRegisters(method, ProcessShadowRam(method, value));
     } else {
         for (auto [method, value] : method_sink)
             ProcessDirtyRegisters(method, value);
@@ -307,6 +320,13 @@ void Maxwell3D::ConsumeSinkImpl(VideoCore::Host& system) {
 }
 
 void Maxwell3D::ProcessDirtyRegisters(u32 method, u32 argument) {
+    if (!pending_indirect_states.empty()) {
+        for (size_t i = 0; i < indirect_state_methods.size(); ++i) {
+            if (method == indirect_state_methods[i]) {
+                ++indirect_register_versions[i];
+            }
+        }
+    }
     regs.reg_array[method] = argument;
     for (auto const& table : dirty.tables)
         dirty.flags[table[method]] = true;
@@ -618,20 +638,28 @@ void Maxwell3D::ProcessCBBind(size_t stage_index) {
     rasterizer->BindGraphicsUniformBuffer(stage_index, bind_data.shader_slot, gpu_addr, size);
 }
 
+void Maxwell3D::SetConstBufferOffset(u32 offset) {
+    ProcessDirtyRegisters(MAXWELL3D_REG_INDEX(const_buffer.offset), offset);
+}
+
 void Maxwell3D::ProcessCBMultiData(const u32* start_base, u32 amount) {
+    if (amount == 0) {
+        return;
+    }
+    const u32 offset = GetRegisterValue(MAXWELL3D_REG_INDEX(const_buffer.offset));
     // Write the input value to the current const buffer at the current position.
     const GPUVAddr buffer_address = regs.const_buffer.Address();
     ASSERT(buffer_address != 0);
 
     // Don't allow writing past the end of the buffer.
-    ASSERT(regs.const_buffer.offset <= regs.const_buffer.size);
+    ASSERT(offset <= regs.const_buffer.size);
 
-    const GPUVAddr address{buffer_address + regs.const_buffer.offset};
+    const GPUVAddr address{buffer_address + offset};
     const size_t copy_size = amount * sizeof(u32);
     memory_manager.WriteBlockCached(address, start_base, copy_size);
 
     // Increment the current buffer position.
-    regs.const_buffer.offset += static_cast<u32>(copy_size);
+    SetConstBufferOffset(offset + static_cast<u32>(copy_size));
 }
 
 void Maxwell3D::ProcessCBData(u32 value) {
@@ -663,9 +691,129 @@ Texture::TSCEntry Maxwell3D::GetTSCEntry(u32 tsc_index) const {
     return tsc_entry;
 }
 
-u32 Maxwell3D::GetRegisterValue(u32 method) const {
+u32 Maxwell3D::GetRegisterValue(u32 method) {
     ASSERT(method < Regs::NUM_REGS && "Invalid Maxwell3D register");
+    for (size_t i = 0; !pending_indirect_states.empty() && i < indirect_state_methods.size(); ++i) {
+        if (method == indirect_state_methods[i]) {
+            for (const auto& pending : pending_indirect_states) {
+                const bool affects_register = pending.indexed ? i >= 5 : i < 5;
+                if (affects_register &&
+                    pending.register_versions[i] == indirect_register_versions[i]) {
+                    ResolveIndirectState();
+                    break;
+                }
+            }
+        }
+    }
     return regs.reg_array[method];
+}
+
+void Maxwell3D::DeferIndirectState(IndirectStateReader reader, u32 topology,
+                                   Regs::PrimitiveTopology draw_topology, bool indexed) {
+    ResolveIndirectState(false);
+    // Bound retained snapshots if the guest never observes the resulting registers.
+    if (pending_indirect_states.size() >= 64) {
+        ResolveIndirectState();
+    }
+    pending_indirect_states.push_back({
+        std::move(reader),
+        indirect_register_versions,
+        indirect_shadow_versions,
+        indirect_draw_version,
+        indirect_geometry_version,
+        topology,
+        draw_topology,
+        regs.index_buffer,
+        regs.global_base_vertex_index,
+        shadow_state.shadow_ram_control == Regs::ShadowRamControl::Track ||
+            shadow_state.shadow_ram_control == Regs::ShadowRamControl::TrackWithFilter,
+        indexed,
+    });
+}
+
+void Maxwell3D::ResolveIndirectState(bool wait) {
+    if (pending_indirect_states.empty()) {
+        return;
+    }
+    std::array<u32, 8> data{};
+    if (wait) {
+        // Waiting for the newest snapshot also completes all earlier snapshots.
+        pending_indirect_states.back().reader(true, data);
+    }
+    size_t consumed{};
+    for (auto& pending : pending_indirect_states) {
+        if (!pending.reader(false, data)) {
+            break;
+        }
+        ++consumed;
+        if (data[1] == 0) {
+            continue;
+        }
+        const u32 subsequent = (pending.topology & ~(3U << 26)) | (1U << 26);
+        const std::array values{
+            subsequent, data[2], data[4], data[5] > 1 ? subsequent : pending.topology,
+            0U,         0x648U,  data[7]};
+        for (size_t i = 0; i < indirect_state_methods.size(); ++i) {
+            if (pending.indexed ? i < 5 : i >= 5 || (i >= 2 && data[5] == 0)) {
+                continue;
+            }
+            const u32 method = indirect_state_methods[i];
+            if (pending.register_versions[i] == indirect_register_versions[i]) {
+                // CB data advances the live offset without updating its shadow register.
+                regs.reg_array[method] = i == 5 ? 0x64C : values[i];
+                for (const auto& table : dirty.tables) {
+                    dirty.flags[table[method]] = true;
+                }
+            }
+            if (pending.track_shadow && pending.shadow_versions[i] == indirect_shadow_versions[i]) {
+                shadow_state.reg_array[method] = values[i];
+            }
+        }
+        if (pending.indexed && pending.geometry_version == indirect_geometry_version) {
+            auto& draw_state = draw_manager.draw_state;
+            draw_state.topology = pending.draw_topology;
+            draw_state.index_buffer = pending.index_buffer;
+            draw_state.index_buffer.first = data[2];
+            draw_state.index_buffer.count = data[3];
+            dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
+            draw_state.base_index = data[4];
+            draw_state.base_instance = data[5];
+        } else if (!pending.indexed && data[5] != 0 &&
+                   pending.draw_version == indirect_draw_version) {
+            auto& draw_state = draw_manager.draw_state;
+            draw_state.draw_mode =
+                data[5] > 1 ? DrawManager::DrawMode::Instance : DrawManager::DrawMode::General;
+            if (pending.geometry_version == indirect_geometry_version) {
+                draw_state.topology = pending.draw_topology;
+                draw_state.vertex_buffer.first = data[5] > 1 ? data[2] : data[3];
+                draw_state.vertex_buffer.count = data[4];
+                draw_state.base_instance = data[5] > 1 ? 0 : data[6];
+                draw_state.base_index = pending.base_index;
+                draw_state.draw_indexed = false;
+            }
+            draw_state.instance_count = 0;
+        }
+    }
+    pending_indirect_states.erase(pending_indirect_states.begin(),
+                                  pending_indirect_states.begin() + consumed);
+}
+
+void Maxwell3D::ResolveIndirectDrawState() {
+    for (const auto& pending : pending_indirect_states) {
+        if (pending.draw_version == indirect_draw_version) {
+            ResolveIndirectState();
+            return;
+        }
+    }
+}
+
+void Maxwell3D::DiscardIndirectDrawState() {
+    ++indirect_draw_version;
+    ++indirect_geometry_version;
+}
+
+void Maxwell3D::DiscardIndirectGeometryState() {
+    ++indirect_geometry_version;
 }
 
 void Maxwell3D::SetHLEReplacementAttributeType(u32 bank, u32 offset,

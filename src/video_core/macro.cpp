@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cstring>
 #include <fstream>
+#include <limits>
 #include <optional>
 #include <span>
 #include <format>
@@ -63,6 +64,78 @@ bool IsTopologySafe(Maxwell3D::Regs::PrimitiveTopology topology) {
     default:
         return false;
     }
+}
+
+bool TryDrawMultiIndirectCount(VideoCore::Host& system, Maxwell3D& maxwell3d,
+                               std::span<const u32> parameters, bool indexed) {
+    if (parameters.size() < 5) {
+        return false;
+    }
+    maxwell3d.RefreshParameters(0, 4);
+    const u32 first = parameters[0];
+    const u32 end = parameters[1];
+    const u64 stride = (4ULL + indexed + parameters[3]) * sizeof(u32);
+    if (first >= end || (indexed && first == 0) || stride > (std::numeric_limits<u32>::max)()) {
+        return false;
+    }
+    const u64 words = (u64{end - first - 1} * stride) / sizeof(u32) + 4 + indexed;
+    const auto topology = Maxwell3D::Regs::PrimitiveTopology(parameters[2]);
+    const auto& draw_state = maxwell3d.draw_manager.draw_state;
+    const u32 draw_mask = maxwell3d.GetRegisterValue(0xD1B);
+    if (!IsTopologySafe(topology) || words == 0 || words > parameters.size() - 5 ||
+        draw_mask == 0 || (indexed && draw_mask != 0xFFFFFFFFU) ||
+        maxwell3d.shadow_state.shadow_ram_control == Maxwell3D::Regs::ShadowRamControl::Replay ||
+        draw_state.instance_count != 0 || (!indexed && draw_state.draw_indexed) ||
+        draw_state.draw_mode == Maxwell3D::DrawManager::DrawMode::InlineIndex) {
+        return false;
+    }
+    const GPUVAddr cb_address = maxwell3d.regs.const_buffer.Address();
+    if (cb_address == 0 || maxwell3d.regs.const_buffer.size < 0x64C) {
+        return false;
+    }
+    for (const auto& stage : maxwell3d.state.shader_stages) {
+        const auto& cb = stage.const_buffers[0];
+        if (cb.enabled && (cb.address != cb_address || cb.size < 0x64C)) {
+            return false;
+        }
+    }
+    const GPUVAddr count = maxwell3d.GetMacroAddress(4);
+    const GPUVAddr records = maxwell3d.GetMacroAddress(5, static_cast<size_t>(words));
+    if (count == 0 || records == 0) {
+        return false;
+    }
+    const auto old_hint = maxwell3d.engine_state;
+    auto replacements = std::move(maxwell3d.replace_table);
+    SCOPE_EXIT {
+        maxwell3d.engine_state = old_hint;
+        maxwell3d.replace_table = std::move(replacements);
+    };
+    maxwell3d.engine_state = indexed ? Maxwell3D::EngineHint::OnHLEMultiDrawIndexed
+                                     : Maxwell3D::EngineHint::OnHLEMultiDrawArrays;
+    if (indexed) {
+        maxwell3d.SetHLEReplacementAttributeType(
+            0, 0x640, Maxwell3D::HLEReplacementAttributeType::BaseVertex);
+    }
+    maxwell3d.SetHLEReplacementAttributeType(0, 0x644,
+                                             Maxwell3D::HLEReplacementAttributeType::BaseInstance);
+    maxwell3d.SetHLEReplacementAttributeType(0, 0x648,
+                                             Maxwell3D::HLEReplacementAttributeType::DrawID);
+    if (!indexed) {
+        maxwell3d.CallMethod(system, 0xD08, parameters[2], true);
+    }
+    if (!maxwell3d.Rasterizer().DrawMultiIndirectCount(
+            count, records, first, end, static_cast<u32>(stride), parameters[2], indexed)) {
+        return false;
+    }
+    if (indexed) {
+        maxwell3d.regs.vertex_id_base = 0;
+    } else {
+        maxwell3d.CallMethod(system, 0x50E, 0, true);
+        maxwell3d.CallMethod(system, 0x8E3, 0x644, true);
+        maxwell3d.CallMethod(system, 0x8E4, 0, true);
+        maxwell3d.CallMethod(system, 0x8E5, 0, true);
+    }
+    return true;
 }
 
 } // Anonymous namespace
@@ -200,6 +273,9 @@ void HLE_MultiLayerClear::Execute(VideoCore::Host& system, Engines::Maxwell3D& m
     maxwell3d.draw_manager.Clear(maxwell3d, num_layers);
 }
 void HLE_MultiDrawIndexedIndirectCount::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
+    if (TryDrawMultiIndirectCount(system, maxwell3d, parameters, true)) {
+        return;
+    }
     const auto topology = Maxwell3D::Regs::PrimitiveTopology(parameters[2]);
     const u32 start_indirect = parameters[0];
     const u32 end_indirect = parameters[1];
@@ -280,6 +356,9 @@ void HLE_MultiDrawIndexedIndirectCount::Fallback(VideoCore::Host& system, Engine
 }
 void HLE_MultiDrawArraysIndirectCount::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d,
                                              std::span<const u32> parameters, u32 method) {
+    if (TryDrawMultiIndirectCount(system, maxwell3d, parameters, false)) {
+        return;
+    }
     const auto fallback = [&] {
         maxwell3d.RefreshParameters(0, parameters.size());
         MacroInterpreterImpl{code}.Execute(system, maxwell3d, parameters, method);
@@ -360,7 +439,7 @@ void HLE_C713C83D8F63CCF3::Execute(VideoCore::Host& system, Engines::Maxwell3D& 
     const_buffer.size = 0x7000;
     const_buffer.address_high = (address >> 24) & 0xFF;
     const_buffer.address_low = address << 8;
-    const_buffer.offset = offset;
+    maxwell3d.SetConstBufferOffset(offset);
 }
 void HLE_D7333D26E0A93EDE::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
     maxwell3d.RefreshParameters();
@@ -412,7 +491,7 @@ void HLE_ClearConstBuffer::Execute(VideoCore::Host& system, Engines::Maxwell3D& 
     regs.const_buffer.size = u32(base_size);
     regs.const_buffer.address_high = parameters[0];
     regs.const_buffer.address_low = parameters[1];
-    regs.const_buffer.offset = 0;
+    maxwell3d.SetConstBufferOffset(0);
     maxwell3d.ProcessCBMultiData(zeroes.data(), parameters[2] * 4);
 }
 void HLE_ClearMemory::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
@@ -826,6 +905,8 @@ struct MacroJITx64Impl final : public Xbyak::CodeGenerator, public DynamicCached
 
 void MacroJITx64Impl::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, u32 method) {
     ASSERT_OR_EXECUTE(program != nullptr, { return; });
+    // JIT register reads access reg_array directly.
+    maxwell3d.ResolveIndirectState();
     JITState state{};
     state.maxwell3d = &maxwell3d;
     state.system = &system;

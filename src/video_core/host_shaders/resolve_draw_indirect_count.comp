@@ -1,0 +1,70 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#version 460
+
+layout(local_size_x = 64) in;
+layout(std430, binding = 0) readonly buffer Count { uint counts[]; };
+layout(std430, binding = 1) readonly buffer Records { uint records[]; };
+layout(std430, binding = 2) writeonly buffer Output { uint output_data[]; };
+layout(std430, binding = 3) writeonly buffer DrawId { uint draw_ids[]; };
+layout(push_constant) uniform Parameters {
+    uint first;
+    uint end;
+    uint stride;
+    uint count_offset;
+    uint record_offset;
+    uint indexed;
+    uint draw_id_offset;
+};
+
+void main() {
+    uint id = gl_GlobalInvocationID.x;
+    if (id >= end) {
+        return;
+    }
+    uint count = counts[count_offset];
+    // Arrays MME compares the sign of a wrapping subtraction, including at the signed boundary.
+    uint limit = indexed != 0 ? min(end, count) : (int(end - count) < 0 ? end : count);
+    uint current = indexed != 0 ? (first < limit ? limit - first : 0)
+                               : (int(first - limit) < 0 ? limit - first : 0);
+    // Empty prefix commands preserve the macro's absolute draw ID for each window.
+    bool enabled = id >= first && id - first < current;
+    uint words = 4 + indexed;
+    uint base = record_offset + (enabled ? id - first : 0) * stride;
+    for (uint word = 0; word < words; ++word) {
+        output_data[8 + id * words + word] = enabled ? records[base + word] : 0;
+    }
+    if (id != 0) {
+        return;
+    }
+    output_data[0] = current != 0 ? first + current : 0;
+    output_data[1] = current;
+    for (uint word = 2; word < 8; ++word) {
+        output_data[word] = 0;
+    }
+    if (indexed != 0) {
+        if (current != 0) {
+            uint last = record_offset + (current - 1) * stride;
+            output_data[2] = records[last + 2];
+            output_data[3] = records[last];
+            output_data[4] = records[last + 3];
+            output_data[5] = records[last + 4];
+            output_data[7] = first + current - 1;
+            draw_ids[draw_id_offset] = first + current - 1;
+        }
+        return;
+    }
+    output_data[2] = current != 0 ? records[record_offset + (current - 1) * stride + 2] : 0;
+    // Retain only the state left by the last record that executes a begin/end pair.
+    for (uint draw = current; draw != 0; --draw) {
+        uint base = record_offset + (draw - 1) * stride;
+        if (records[base + 1] != 0) {
+            output_data[3] = records[base + 2];
+            output_data[4] = records[base];
+            output_data[5] = records[base + 1];
+            output_data[6] = records[base + 3];
+            break;
+        }
+    }
+}
