@@ -119,6 +119,9 @@ struct WordManager {
     /// @param size          Size in bytes to mark or unmark as modified
     /// @param keep_tracking Keep CPU-modified pages protected for subsequent native writes.
     void ChangeRegionState(Type type, bool enable, u64 dirty_addr, u64 size, bool keep_tracking = false) noexcept {
+        if (enable && (type == Type::CPU || type == Type::CachedCPU || type == Type::Untracked)) {
+            cpu_uploads_clean = false;
+        }
         std::span<u64> state_words = Span(type);
         [[maybe_unused]] std::span<u64> untracked_words = Span(Type::Untracked);
         [[maybe_unused]] std::span<u64> cached_words = Span(Type::CachedCPU);
@@ -155,6 +158,9 @@ struct WordManager {
     /// @param func            Function to call for each turned off region
     template <typename Func>
     void ForEachModifiedRange(Type type, bool clear, VAddr query_cpu_range, s64 size, Func&& func) {
+        if (type == Type::CPU && cpu_uploads_clean) {
+            return;
+        }
         //static_assert(type != Type::Untracked);
         std::span<u64> state_words = Span(type);
         std::span<u64> untracked_words = Span(Type::Untracked);
@@ -202,6 +208,12 @@ struct WordManager {
         }
         if (!ranges.empty()) {
             ApplyCollectedRanges(ranges, 1);
+        }
+        if (type == Type::CPU && clear && query_cpu_range == cpu_addr &&
+            size >= static_cast<s64>(size_bytes)) {
+            const auto is_clean = [](u64 word) { return word == 0; };
+            cpu_uploads_clean = std::ranges::all_of(state_words, is_clean) &&
+                                std::ranges::all_of(untracked_words, is_clean);
         }
     }
 
@@ -253,6 +265,9 @@ struct WordManager {
         std::vector<std::pair<VAddr, u64>> ranges;
         for (u64 word_index = 0; word_index < num_words; ++word_index) {
             const u64 cached_bits = cached_words[word_index];
+            if (cached_bits != 0) {
+                cpu_uploads_clean = false;
+            }
             CollectChangedRanges(false, word_index, untracked_words[word_index], cached_bits, ranges);
             untracked_words[word_index] |= cached_bits;
             cpu_words[word_index] |= cached_bits;
@@ -325,6 +340,7 @@ struct WordManager {
     std::array<u64, size_t(Type::Max) * num_words> heap = {};
     DeviceTracker* tracker = nullptr;
     VAddr cpu_addr = 0;
+    bool cpu_uploads_clean = false;
 };
 
 } // namespace VideoCommon
