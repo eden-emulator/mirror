@@ -564,6 +564,7 @@ private:
     void LazyRelease(DAddr device_addr, u64 size);
     void LazyUpdateProtect(std::vector<u64>& pages, s32 delta);
     Common::unordered_set<u64> lazy_pages;
+    Common::unordered_set<u64> lazy_hot_pages;
 
     // Async Buffers
     Common::OverlapRangeSet<DAddr> async_downloads;

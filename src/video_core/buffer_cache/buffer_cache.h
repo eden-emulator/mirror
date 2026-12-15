@@ -601,6 +601,28 @@ void BufferCache<P>::CommitAsyncFlushesHigh() {
     }
 
     if constexpr (!IS_OPENGL) {
+        Common::RangeSet<DAddr> eager;
+        if (!lazy_hot_pages.empty()) {
+            for (Common::RangeSet<DAddr>& range_set : committed_gpu_modified_ranges) {
+                range_set.ForEach([&](DAddr start, DAddr end) {
+                    for (u64 page = start >> Core::DEVICE_PAGEBITS;
+                         page <= (end - 1) >> Core::DEVICE_PAGEBITS; ++page) {
+                        if (!lazy_hot_pages.contains(page)) {
+                            continue;
+                        }
+                        const DAddr page_start = page << Core::DEVICE_PAGEBITS;
+                        const DAddr s0 = (std::max)(start, page_start);
+                        const DAddr e0 = (std::min)(end, page_start + Core::DEVICE_PAGESIZE);
+                        eager.Add(s0, e0 - s0);
+                    }
+                });
+            }
+            eager.ForEach([&](DAddr start, DAddr end) {
+                for (Common::RangeSet<DAddr>& range_set : committed_gpu_modified_ranges) {
+                    range_set.Subtract(start, end - start);
+                }
+            });
+        }
         std::vector<u64> pages;
         for (const Common::RangeSet<DAddr>& range_set : committed_gpu_modified_ranges) {
             range_set.ForEach([&](DAddr start, DAddr end) {
@@ -619,8 +641,11 @@ void BufferCache<P>::CommitAsyncFlushesHigh() {
         }
         LazyUpdateProtect(pages, 1);
         committed_gpu_modified_ranges.clear();
-        async_buffers.emplace_back(std::optional<Async_Buffer>{});
-        return;
+        if (eager.Empty()) {
+            async_buffers.emplace_back(std::optional<Async_Buffer>{});
+            return;
+        }
+        committed_gpu_modified_ranges.emplace_back(std::move(eager));
     } else {
         auto it = committed_gpu_modified_ranges.begin();
         while (it != committed_gpu_modified_ranges.end()) {
@@ -2079,6 +2104,9 @@ bool BufferCache<P>::HasLazyReadback(DAddr device_addr, u64 size) {
     for (u64 page = first; page <= last; ++page) {
         if (!lazy_pages.contains(page)) {
             continue;
+        }
+        for (u64 hot = first; hot <= last; ++hot) {
+            lazy_hot_pages.insert(hot);
         }
         return true;
     }
