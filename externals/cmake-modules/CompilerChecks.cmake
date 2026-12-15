@@ -51,9 +51,15 @@ if (id MATCHES "Clang")
 endif()
 
 # MSVC must be 2026+ (19.50+)
-if (id MATCHES "MSVC" AND ver VERSION_LESS 19.50)
-    message(FATAL_ERROR "Unsupported MSVC version ${ver}. Only 2026 and "
-        "up (19.50+) are supported.")
+# if (id MATCHES "MSVC" AND ver VERSION_LESS 19.50)
+#     message(FATAL_ERROR "Unsupported MSVC version ${ver}. Only 2026 and "
+#         "up (19.50+) are supported.")
+# endif()
+
+# MSVC is presently unsupported
+if (id MATCHES "MSVC" AND NOT I_WANT_A_BROKEN_MSVC_BUILD)
+    message(FATAL_ERROR "The MSVC frontend is unsupported. If you want to bypass this anyways, pass "
+        "-DI_WANT_A_BROKEN_MSVC_BUILD=ON to the command line, or switch to clang-cl.")
 endif()
 
 # MinGW must use UCRT and POSIX threads
