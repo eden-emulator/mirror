@@ -484,7 +484,13 @@ create_target_directory_groups(yuzu)
 if (WIN32 AND ENABLE_UPDATE_CHECKER)
     add_executable(updater updater/updater.cpp)
     set_target_properties(updater PROPERTIES OUTPUT_NAME "eden-updater")
-    target_link_libraries(updater PRIVATE Boost::process Boost::asio ws2_32)
+    target_link_libraries(updater PRIVATE Boost::process ws2_32)
+
+    if (BOOST_NO_HEADERS)
+        target_link_libraries(updater PRIVATE Boost::asio)
+    else()
+        target_link_libraries(updater PRIVATE Boost::headers)
+    endif()
 
     RemovePGO(updater)
 
