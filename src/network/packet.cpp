@@ -13,17 +13,19 @@
 #include <string>
 #include "network/packet.h"
 
+import common.types;
+
 namespace Network {
 
 #ifndef htonll
 static u64 htonll(u64 x) {
-    return ((uint64_t)htonl((x)&0xFFFFFFFF) << 32) | htonl((x) >> 32);
+    return ((u64) htonl((x)&0xFFFFFFFF) << 32) | htonl((x) >> 32);
 }
 #endif
 
 #ifndef ntohll
 static u64 ntohll(u64 x) {
-    return ((uint64_t)ntohl((x)&0xFFFFFFFF) << 32) | ntohl((x) >> 32);
+    return ((u64) ntohl((x)&0xFFFFFFFF) << 32) | ntohl((x) >> 32);
 }
 #endif
 

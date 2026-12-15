@@ -633,6 +633,10 @@
 #ifndef NOMINMAX
 #define NOMINMAX 1
 #endif
+#if defined(__cplusplus) && defined(__clang__) && defined(__MINGW32__)
+// Clang's intrinsics can reach <cstdlib> from inside winnt.h's extern "C" block.
+#include <cstdlib>
+#endif
 #include <windows.h>
 #endif
 
