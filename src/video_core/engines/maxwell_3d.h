@@ -6,9 +6,11 @@
 
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <bitset>
 #include <cmath>
+#include <functional>
 #include <limits>
 #include <optional>
 #include <type_traits>
@@ -3098,6 +3100,8 @@ public:
     enum class EngineHint : u32 {
         None = 0x0,
         OnHLEMacro = 0x1,
+        OnHLEMultiDrawArrays = 0x2,
+        OnHLEMultiDrawIndexed = 0x3,
     };
 
     EngineHint engine_state{EngineHint::None};
@@ -3126,7 +3130,17 @@ public:
     State state{};
 
     /// Reads a register value located at the input method address
-    u32 GetRegisterValue(u32 method) const;
+    u32 GetRegisterValue(u32 method);
+
+    void SetConstBufferOffset(u32 offset);
+
+    using IndirectStateReader = std::function<bool(bool, std::array<u32, 8>&)>;
+    void DeferIndirectState(IndirectStateReader reader, u32 topology,
+                            Regs::PrimitiveTopology draw_topology, bool indexed);
+    void ResolveIndirectState(bool wait = true);
+    void ResolveIndirectDrawState();
+    void DiscardIndirectDrawState();
+    void DiscardIndirectGeometryState();
 
     /// Write the value to the register identified by method.
     void CallMethod(VideoCore::Host& system, u32 method, u32 method_argument, bool is_last_call) override;
@@ -3157,23 +3171,35 @@ public:
 
     DrawManager draw_manager;
 
-    GPUVAddr GetMacroAddress(size_t index) const {
+    GPUVAddr GetMacroAddress(size_t index, size_t count = 1) const {
         size_t base = 0;
-        for (const auto& [addr, count] : macro_segments) {
-            if (index < base + count) {
-                return addr + (index - base) * sizeof(u32);
+        GPUVAddr address = 0;
+        GPUVAddr expected_address = 0;
+        for (const auto& [addr, segment_count] : macro_segments) {
+            if (index < base + segment_count) {
+                if (addr == 0) {
+                    return 0;
+                }
+                const GPUVAddr segment_address = addr + (index - base) * sizeof(u32);
+                if (address == 0) {
+                    address = segment_address;
+                } else if (segment_address != expected_address) {
+                    return 0;
+                }
+                const size_t words = (std::min)(count, base + segment_count - index);
+                count -= words;
+                if (count == 0) {
+                    return address;
+                }
+                index += words;
+                expected_address = segment_address + words * sizeof(u32);
             }
-            base += count;
+            base += segment_count;
         }
         return 0;
     }
 
-    void RefreshParameters() {
-        if (!current_macro_dirty) {
-            return;
-        }
-        RefreshParametersImpl();
-    }
+    void RefreshParameters(size_t first = 0, size_t count = (std::numeric_limits<size_t>::max)());
 
     bool AnyParametersDirty() const {
         return current_macro_dirty;
@@ -3246,8 +3272,6 @@ private:
     /// Handles writes to syncing register.
     void ProcessSyncPoint();
 
-    void RefreshParametersImpl();
-
     bool IsMethodExecutable(u32 method);
 
     MemoryManager& memory_manager;
@@ -3271,6 +3295,27 @@ private:
 
     std::vector<std::pair<GPUVAddr, size_t>> macro_segments;
     bool current_macro_dirty{};
+
+    static constexpr std::array<u32, 7> indirect_state_methods{0xD09, 0x35D, 0x35E, 0x586,
+                                                               0x585, 0x8E3, 0x8E4};
+    struct PendingIndirectState {
+        IndirectStateReader reader;
+        std::array<u64, 7> register_versions;
+        std::array<u64, 7> shadow_versions;
+        u64 draw_version;
+        u64 geometry_version;
+        u32 topology;
+        Regs::PrimitiveTopology draw_topology;
+        Regs::IndexBuffer index_buffer;
+        u32 base_index;
+        bool track_shadow;
+        bool indexed;
+    };
+    std::vector<PendingIndirectState> pending_indirect_states;
+    std::array<u64, 7> indirect_register_versions{};
+    std::array<u64, 7> indirect_shadow_versions{};
+    u64 indirect_draw_version{};
+    u64 indirect_geometry_version{};
 };
 
 #define ASSERT_REG_POSITION(field_name, position)                                                  \
