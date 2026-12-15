@@ -3201,6 +3201,9 @@ public:
 
     void RefreshParameters(size_t first = 0, size_t count = (std::numeric_limits<size_t>::max)());
 
+    bool IsMacroRangeGpuModified(size_t first, size_t count) const;
+    std::optional<u32> GetMacroIndexBufferSize(size_t first, size_t count = 1, size_t stride = 5);
+
     u32 GetMaxCurrentVertices();
 
     size_t EstimateIndexBufferSize();

@@ -523,10 +523,13 @@ bool RasterizerVulkan::DrawMultiIndirectCount(GPUVAddr count, GPUVAddr records, 
         restore();
     };
     if (indexed) {
+        const auto index_count = maxwell3d->GetMacroIndexBufferSize(5, end - first, stride / sizeof(u32));
+        if (!index_count) {
+            return false;
+        }
         manager.draw_state.index_buffer = maxwell3d->regs.index_buffer;
         manager.draw_state.index_buffer.first = 0;
-        manager.draw_state.index_buffer.count =
-            static_cast<u32>(maxwell3d->EstimateIndexBufferSize());
+        manager.draw_state.index_buffer.count = *index_count;
         maxwell3d->dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
     }
     manager.draw_state.topology = static_cast<Maxwell::PrimitiveTopology>(topology & 0xFFFF);

@@ -147,6 +147,11 @@ void HLE_DrawArraysIndirect::Execute(VideoCore::Host& system, Engines::Maxwell3D
         Fallback(system, maxwell3d, parameters);
         return;
     }
+    const u32 instance_mask = maxwell3d.GetRegisterValue(0xD1B);
+    if (instance_mask != 0xFFFFFFFFU && (maxwell3d.IsMacroRangeGpuModified(1, 4) || (instance_mask & parameters[2]) != parameters[2])) {
+        Fallback(system, maxwell3d, parameters);
+        return;
+    }
 
     auto& params = maxwell3d.draw_manager.indirect_state;
     params.is_byte_count = false;
@@ -207,8 +212,16 @@ void HLE_DrawIndexedIndirect::Execute(VideoCore::Host& system, Engines::Maxwell3
         Fallback(system, maxwell3d, parameters);
         return;
     }
-
-    const u32 estimate = u32(maxwell3d.EstimateIndexBufferSize());
+    const u32 instance_mask = maxwell3d.GetRegisterValue(0xD1B);
+    if (instance_mask != 0xFFFFFFFFU && (maxwell3d.IsMacroRangeGpuModified(1, 5) || (instance_mask & parameters[2]) != parameters[2])) {
+        Fallback(system, maxwell3d, parameters);
+        return;
+    }
+    const auto index_count = maxwell3d.GetMacroIndexBufferSize(1);
+    if (!index_count) {
+        Fallback(system, maxwell3d, parameters);
+        return;
+    }
     const u32 element_base = parameters[4];
     const u32 base_instance = parameters[5];
     maxwell3d.regs.vertex_id_base = element_base;
@@ -230,7 +243,7 @@ void HLE_DrawIndexedIndirect::Execute(VideoCore::Host& system, Engines::Maxwell3
     params.max_draw_counts = 1;
     params.stride = 0;
     maxwell3d.dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
-    maxwell3d.draw_manager.DrawIndexedIndirect(maxwell3d, topology, 0, estimate);
+    maxwell3d.draw_manager.DrawIndexedIndirect(maxwell3d, topology, 0, *index_count);
     maxwell3d.regs.vertex_id_base = 0x0;
     maxwell3d.regs.global_base_vertex_index = 0x0;
     maxwell3d.regs.global_base_instance_index = 0x0;
@@ -286,28 +299,34 @@ void HLE_MultiDrawIndexedIndirectCount::Execute(VideoCore::Host& system, Engines
             // Nothing to do.
             return;
         }
-        const u32 padding = parameters[3]; // padding is in words
-        // size of each indirect segment
-        const u32 indirect_words = 5 + padding;
-        const u32 stride = indirect_words * sizeof(u32);
-        const std::size_t draw_count = end_indirect - start_indirect;
-        const u32 estimate = u32(maxwell3d.EstimateIndexBufferSize());
+        const u64 indirect_words = 5ULL + parameters[3];
+        const u64 stride = indirect_words * sizeof(u32);
+        const u64 words = u64{end_indirect - 1} * indirect_words + 5;
+        const GPUVAddr count_address = maxwell3d.GetMacroAddress(4);
+        const GPUVAddr commands_address = words <= parameters.size() - 5 ? maxwell3d.GetMacroAddress(5, words) : 0;
+        const u32 active_draws = maxwell3d.IsMacroRangeGpuModified(4, 1) ? end_indirect : (std::min)(end_indirect, parameters[4]);
+        const auto index_count = maxwell3d.GetMacroIndexBufferSize(5, active_draws, indirect_words);
+        if (stride > (std::numeric_limits<u32>::max)() || words > (std::numeric_limits<u32>::max)() / sizeof(u32) || count_address == 0 || commands_address == 0 || !index_count) {
+            Fallback(system, maxwell3d, parameters);
+            return;
+        }
+        const u32 draw_count = end_indirect;
         maxwell3d.dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
         auto& params = maxwell3d.draw_manager.indirect_state;
         params.is_byte_count = false;
         params.is_indexed = true;
         params.include_count = true;
-        params.count_start_address = maxwell3d.GetMacroAddress(4);
-        params.indirect_start_address = maxwell3d.GetMacroAddress(5);
-        params.buffer_size = stride * draw_count;
+        params.count_start_address = count_address;
+        params.indirect_start_address = commands_address;
+        params.buffer_size = static_cast<u32>(words * sizeof(u32));
         params.max_draw_counts = draw_count;
-        params.stride = stride;
+        params.stride = static_cast<u32>(stride);
         maxwell3d.dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
         maxwell3d.engine_state = Maxwell3D::EngineHint::OnHLEMacro;
         maxwell3d.SetHLEReplacementAttributeType(0, 0x640, Maxwell3D::HLEReplacementAttributeType::BaseVertex);
         maxwell3d.SetHLEReplacementAttributeType(0, 0x644, Maxwell3D::HLEReplacementAttributeType::BaseInstance);
         maxwell3d.SetHLEReplacementAttributeType(0, 0x648, Maxwell3D::HLEReplacementAttributeType::DrawID);
-        maxwell3d.draw_manager.DrawIndexedIndirect(maxwell3d, topology, 0, estimate);
+        maxwell3d.draw_manager.DrawIndexedIndirect(maxwell3d, topology, 0, *index_count);
         maxwell3d.engine_state = Maxwell3D::EngineHint::None;
         maxwell3d.replace_table.clear();
     } else {

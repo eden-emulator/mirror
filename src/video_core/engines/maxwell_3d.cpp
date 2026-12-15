@@ -240,6 +240,38 @@ void Maxwell3D::RefreshParameters(size_t first, size_t count) {
     }
 }
 
+bool Maxwell3D::IsMacroRangeGpuModified(size_t first, size_t count) const {
+    const GPUVAddr address = GetMacroAddress(first, count);
+    return address != 0 && memory_manager.IsMemoryDirty(address, count * sizeof(u32));
+}
+
+std::optional<u32> Maxwell3D::GetMacroIndexBufferSize(size_t first, size_t count, size_t stride) {
+    if (count == 0) {
+        return 0;
+    }
+    if (stride < 5 || first > macro_params.size() || macro_params.size() - first < 5 || count - 1 > (macro_params.size() - first - 5) / stride) {
+        return std::nullopt;
+    }
+    const size_t words = (count - 1) * stride + 5;
+    if (GetMacroAddress(first, words) == 0) {
+        return std::nullopt;
+    }
+    if (IsMacroRangeGpuModified(first, words)) {
+        return static_cast<u32>(EstimateIndexBufferSize());
+    }
+    u64 index_end = 0;
+    for (size_t draw = 0; draw < count; ++draw) {
+        const size_t base = first + draw * stride;
+        if (macro_params[base] != 0 && macro_params[base + 1] != 0) {
+            index_end = (std::max)(index_end, u64{macro_params[base + 2]} + macro_params[base]);
+        }
+    }
+    if (index_end > (std::numeric_limits<u32>::max)() / regs.index_buffer.FormatSizeInBytes()) {
+        return std::nullopt;
+    }
+    return static_cast<u32>(index_end);
+}
+
 u32 Maxwell3D::GetMaxCurrentVertices() {
     u32 num_vertices = 0;
     for (size_t index = 0; index < Regs::NumVertexArrays; ++index) {
