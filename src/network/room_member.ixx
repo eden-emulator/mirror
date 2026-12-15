@@ -4,19 +4,22 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#pragma once
+module;
 
 #include <functional>
 #include <memory>
 #include <string>
 #include <vector>
-#include "network/announce_multiplayer_room.h"
-#include "network/socket_types.h"
-#include "network/room.h"
+
+export module network:member;
+
+export import :announce;
+export import :room;
+export import :types;
 
 import common.types;
 
-namespace Network {
+export namespace Network {
 
 using AnnounceMultiplayerRoom::GameInfo;
 using AnnounceMultiplayerRoom::RoomInformation;

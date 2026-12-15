@@ -5,19 +5,27 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 add_library(network STATIC
-    announce_multiplayer_room.h
     announce_multiplayer_session.cpp
-    announce_multiplayer_session.h
     network.cpp
-    network.h
     packet.cpp
-    packet.h
     room.cpp
-    room.h
-    room_member.cpp
-    room_member.h
-    socket_types.h
-)
+    room_member.cpp)
+
+# module sources
+target_sources(network PUBLIC FILE_SET network_modules
+    TYPE CXX_MODULES FILES
+    module.ixx
+
+    announce_multiplayer_room.ixx
+    announce_multiplayer_session.ixx
+    network.ixx
+    packet.ixx
+    room.ixx
+    room_member.ixx
+    web_result.ixx
+    socket_types.ixx)
+
+ModulePCH(network)
 
 create_target_directory_groups(network)
 

@@ -13,7 +13,8 @@ target_sources(web_service PUBLIC
     FILES announce_room_json.ixx web_backend.ixx module.ixx)
 
 create_target_directory_groups(web_service)
-target_link_libraries(web_service PRIVATE common hydro::carbon jacinth::jacinth)
+target_link_libraries(web_service PRIVATE common hydro::carbon jacinth::jacinth
+    PUBLIC network)
 
 find_package(OpenSSL REQUIRED)
 target_link_libraries(web_service PRIVATE OpenSSL::SSL OpenSSL::Crypto)

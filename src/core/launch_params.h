@@ -5,8 +5,8 @@
 
 #include <string>
 #include <optional>
-#include "network/room.h"
 
+import network;
 import common.types;
 
 namespace Core {

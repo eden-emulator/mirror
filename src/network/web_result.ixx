@@ -8,7 +8,7 @@ module;
 
 #include <string>
 
-export module common:web_result;
+export module network:web_result;
 
 import common.types;
 

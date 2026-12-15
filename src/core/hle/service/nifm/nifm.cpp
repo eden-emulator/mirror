@@ -17,7 +17,6 @@
 #include "core/internal_network/network.h"
 #include "core/internal_network/network_interface.h"
 #include "core/internal_network/wifi_scanner.h"
-#include "network/network.h"
 
 #include <atomic>
 #include <chrono>
@@ -39,6 +38,7 @@
 
 import common.settings;
 import common.container;
+import network;
 
 namespace {
 

@@ -11,12 +11,11 @@
 #include <vector>
 #include <variant>
 
-#include "network/socket_types.h"
 #include "core/hle/service/service.h"
 #include "core/hle/service/sockets/sockets.h"
-#include "network/network.h"
 
 import common.types;
+import network;
 
 namespace Core {
 class System;

@@ -4,18 +4,21 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#pragma once
+module;
 
 #include <array>
 #include <memory>
 #include <string>
 #include <vector>
-#include "network/announce_multiplayer_room.h"
-#include "network/socket_types.h"
+
+export module network:room;
+
+export import :announce;
+export import :types;
 
 import common.types;
 
-namespace Network {
+export namespace Network {
 
 using AnnounceMultiplayerRoom::GameInfo;
 using AnnounceMultiplayerRoom::Member;
@@ -28,7 +31,7 @@ constexpr u16 DefaultRoomPort = 24872;
 constexpr u32 MaxMessageSize = 500;
 
 /// Maximum number of concurrent connections allowed to this room.
-static constexpr u32 MaxConcurrentConnections = 254;
+constexpr u32 MaxConcurrentConnections = 254;
 
 constexpr std::size_t NumChannels = 1; // Number of channels used for the connection
 

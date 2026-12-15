@@ -4,7 +4,6 @@
 #include "multiplayer.h"
 
 #include "core/core.h"
-#include "network/network.h"
 #include "android/log.h"
 
 #include "common/logging.h"
@@ -17,6 +16,7 @@ import web_service;
 import common;
 import common.settings;
 import common.android;
+import network;
 
 namespace IDCache = Common::Android;
 

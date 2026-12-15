@@ -10,9 +10,9 @@
 #include <optional>
 #include <vector>
 #include <variant>
+#include <string>
 
 #include "common/common_funcs.h"
-#include "network/socket_types.h"
 
 #ifdef _WIN32
 #include <winsock2.h>
@@ -21,6 +21,7 @@
 #endif
 
 import common.types;
+import network;
 
 namespace Common {
 template <typename T, typename E>

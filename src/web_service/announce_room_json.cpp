@@ -11,8 +11,6 @@ module;
 #include <memory>
 #include <stop_token>
 
-#include "network/announce_multiplayer_room.h"
-
 #include "common/logging.h"
 
 import jacinth;
@@ -20,6 +18,9 @@ import jacinth;
 module web_service;
 
 import common.settings;
+import common.types;
+
+import network;
 
 import :announce;
 import :backend;

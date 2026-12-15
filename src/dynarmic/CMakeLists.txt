@@ -89,7 +89,7 @@ else()
         list(APPEND DYNARMIC_CXX_FLAGS
             -Wno-array-bounds
             -Wno-missing-declarations
-            -Wstack-usage=4096)
+            -Wstack-usage=16384)
     endif()
 
     if (CXX_CLANG)

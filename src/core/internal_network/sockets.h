@@ -20,8 +20,6 @@ import common.types;
 
 namespace Network {
 
-struct ProxyPacket;
-
 class SocketBase : Common::NonCopyable, Common::NonMoveable {
 public:
 #ifndef _WIN32

@@ -12,12 +12,14 @@
 #include <QMetaType>
 #include <QTime>
 #include <QtConcurrentRun>
+
 #include "common/logging.h"
 #include "core/core.h"
 #include "core/internal_network/network_interface.h"
-#include "network/announce_multiplayer_session.h"
+
 #include "qt_common/config/uisettings.h"
 #include "qt_common/game_list/model.h"
+
 #include "ui_host_room.h"
 #include "qt_common/game_list/game_list_p.h"
 #include "yuzu/main_window.h"
@@ -27,6 +29,7 @@
 #include "yuzu/multiplayer/validation.h"
 
 import common.settings;
+import network;
 
 HostRoomWindow::HostRoomWindow(QWidget* parent, GameListModel* list,
                                std::shared_ptr<Core::AnnounceMultiplayerSession> session,

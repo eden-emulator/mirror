@@ -12,13 +12,16 @@
 #include <QTime>
 #include <QtConcurrentRun>
 #include "common/logging.h"
-#include "network/announce_multiplayer_session.h"
+
 #include "ui_client_room.h"
 #include "qt_common/game_list/game_list_p.h"
+
 #include "yuzu/multiplayer/client_room.h"
 #include "yuzu/multiplayer/message.h"
 #include "yuzu/multiplayer/moderation_dialog.h"
 #include "yuzu/multiplayer/state.h"
+
+import network;
 
 ClientRoomWindow::ClientRoomWindow(QWidget* parent)
     : QDialog(parent, Qt::WindowTitleHint | Qt::WindowCloseButtonHint | Qt::WindowSystemMenuHint),

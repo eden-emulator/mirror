@@ -4,17 +4,51 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <thread>
 #include <string>
 #include <chrono>
 #include <future>
 #include <utility>
 #include <vector>
+#include <functional>
 
-#include "announce_multiplayer_session.h"
-#include "network/announce_multiplayer_room.h"
 #include "common/assert.h"
-#include "network/network.h"
+
+module network;
+
+import :session;
+import :announce;
+import :network;
+
+import common;
+import common.types;
+
+namespace AnnounceMultiplayerRoom {
+namespace {
+
+// Discards announcements when no web backend is available.
+class NullBackend final : public Backend {
+public:
+    void SetRoomInformation(const std::string&, const std::string&, u16, u32, u32, bool,
+                            const GameInfo&) override {}
+    void AddPlayer(const Member&) override {}
+    WebService::WebResult Update() override {
+        return {WebService::WebResult::Code::NoWebservice, "WebService is missing", ""};
+    }
+    WebService::WebResult Register() override {
+        return {WebService::WebResult::Code::NoWebservice, "WebService is missing", ""};
+    }
+    void ClearPlayers() override {}
+    RoomList GetRoomList() override {
+        return {};
+    }
+    void Delete() override {}
+};
+
+} // namespace
+} // namespace AnnounceMultiplayerRoom
 
 namespace Core {
 

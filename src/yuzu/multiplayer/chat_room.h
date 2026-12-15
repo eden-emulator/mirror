@@ -10,16 +10,13 @@
 #include <QSortFilterProxyModel>
 #include <QStandardItemModel>
 #include <QVariant>
-#include "network/network.h"
 
 import common.container;
+import common.types;
+import network;
 
 namespace Ui {
 class ChatRoom;
-}
-
-namespace Core {
-class AnnounceMultiplayerSession;
 }
 
 class ConnectionError;

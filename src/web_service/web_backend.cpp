@@ -20,7 +20,7 @@ module;
 #include "common/logging.h"
 
 import hydrocarbon;
-import common;
+import network;
 
 module web_service;
 

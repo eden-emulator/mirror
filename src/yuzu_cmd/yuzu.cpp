@@ -30,7 +30,6 @@
 #include "core/loader/loader.h"
 #include "frontend_common/config.h"
 #include "input_common/main.h"
-#include "network/network.h"
 #include "sdl_config.h"
 #include "video_core/gpu.h"
 #include "video_core/rasterizer_interface.h"
@@ -52,6 +51,7 @@ import common.windows;
 import common;
 import common.settings;
 import common.scm;
+import network;
 
 #ifdef _WIN32
 extern "C" {

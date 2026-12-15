@@ -10,8 +10,8 @@
 #include <format>
 
 #include "common/common_funcs.h"
-#include "network/network.h"
 
+import network;
 import common.types;
 
 namespace Service::LDN {

@@ -3,12 +3,24 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <cstdlib>
+#include <memory>
 
 #include "common/assert.h"
 #include "common/logging.h"
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include "enet/enet.h"
-#include "network/network.h"
+
+module network;
+
+import :network;
 
 namespace Network {
 

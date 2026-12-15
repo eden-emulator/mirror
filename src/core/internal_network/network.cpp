@@ -29,11 +29,11 @@
 #include "core/internal_network/network.h"
 #include "core/internal_network/network_interface.h"
 #include "core/internal_network/sockets.h"
-#include "network/network.h"
 
 import common;
 import common.types;
 import common.settings;
+import network;
 
 namespace Network {
 

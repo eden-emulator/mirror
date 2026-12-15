@@ -10,8 +10,11 @@
 #include <QSortFilterProxyModel>
 #include <QStandardItemModel>
 #include <QVariant>
+
 #include "yuzu/multiplayer/chat_room.h"
 #include "yuzu/multiplayer/validation.h"
+
+import network;
 
 namespace Ui {
 class HostRoom;
@@ -19,7 +22,6 @@ class HostRoom;
 
 namespace Core {
 class System;
-class AnnounceMultiplayerSession;
 } // namespace Core
 
 class GameListModel;

@@ -42,7 +42,6 @@
 #include "core/tools/freezer.h"
 #include "core/tools/renderdoc.h"
 #include "hid_core/hid_core.h"
-#include "network/network.h"
 #include "video_core/gpu.h"
 #include "video_core/host1x/host1x.h"
 #include "video_core/video_core.h"
@@ -52,6 +51,7 @@
 
 import common.types;
 import common.settings;
+import network;
 
 namespace Core {
 

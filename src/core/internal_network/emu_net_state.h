@@ -2,9 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
+
 #include <atomic>
-#include <network/socket_types.h>
 #include <mutex>
+
+import network;
+import common.types;
 
 namespace Network {
 

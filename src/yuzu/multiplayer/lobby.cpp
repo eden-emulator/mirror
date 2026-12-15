@@ -11,11 +11,12 @@
 #include "core/core.h"
 #include "core/hle/service/acc/profile_manager.h"
 #include "core/internal_network/network_interface.h"
-#include "network/network.h"
+
 #include "qt_common/config/uisettings.h"
 #include "qt_common/game_list/model.h"
 #include "ui_lobby.h"
 #include "qt_common/game_list/game_list_p.h"
+
 #include "yuzu/main_window.h"
 #include "yuzu/multiplayer/lobby.h"
 #include "yuzu/multiplayer/lobby_p.h"
@@ -24,6 +25,7 @@
 #include "yuzu/multiplayer/validation.h"
 
 import common.settings;
+import network;
 
 Lobby::Lobby(QWidget* parent, GameListModel* list,
              std::shared_ptr<Core::AnnounceMultiplayerSession> session, Core::System& system_)

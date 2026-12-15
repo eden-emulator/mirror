@@ -20,13 +20,13 @@
 #include <thread>
 
 #include "common/logging.h"
-#include "network/socket_types.h"
 #include "common/result.h"
 #include "core/hle/service/ldn/ldn_results.h"
 #include "core/hle/service/ldn/ldn_types.h"
-#include "network/network.h"
 
 import common.container;
+
+import network;
 
 namespace Service::LDN {
 

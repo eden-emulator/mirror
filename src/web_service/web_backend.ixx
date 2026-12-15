@@ -9,9 +9,9 @@ module;
 #include <memory>
 #include <string>
 
-import common;
-
 export module web_service:backend;
+
+import network;
 
 export namespace WebService {
 

@@ -13,7 +13,6 @@
 #include "core/internal_network/network.h"
 #include "core/internal_network/network_interface.h"
 #include "core/internal_network/socket_proxy.h"
-#include "network/network.h"
 
 #ifdef __unix__
 #include <sys/socket.h>
@@ -21,6 +20,7 @@
 
 import common;
 import common.compression;
+import network;
 
 namespace Network {
 

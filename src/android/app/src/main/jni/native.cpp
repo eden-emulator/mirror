@@ -89,7 +89,6 @@ extern "C" {
 #include "video_core/vulkan_common/vulkan_instance.h"
 #include "video_core/vulkan_common/vulkan_surface.h"
 #include "video_core/shader_notify.h"
-#include "network/announce_multiplayer_session.h"
 
 #ifdef ENABLE_UPDATE_CHECKER
 #include "frontend_common/update_checker.h"
@@ -106,6 +105,8 @@ import common;
 import common.settings;
 import common.scm;
 import common.android;
+
+import network;
 
 #define jconst [[maybe_unused]] const auto
 #define jauto [[maybe_unused]] auto

@@ -10,7 +10,6 @@
 // Other platforms do, and thus have conflicting VulkanMemoryAllocator symbols
 #include <cmath>
 #include <sstream>
-#include "core/launch_params.h"
 #if defined(QT_STATICPLUGIN) && !defined(__APPLE__)
 #undef VMA_IMPLEMENTATION
 #endif
@@ -33,7 +32,6 @@
 #endif
 
 #include "main_window.h"
-#include "network/network.h"
 #include "qt_common/discord/discord.h"
 #include "ui_main.h"
 
@@ -62,6 +60,9 @@
 #include "applets/qt_profile_select.h"
 #include "applets/qt_software_keyboard.h"
 #include "applets/qt_web_browser.h"
+
+// GCC can ICE if launch_params.h imports network before the profile applet headers.
+#include "core/launch_params.h"
 
 #include "configuration/configure_dialog.h"
 #include "configuration/configure_input.h"
@@ -147,6 +148,7 @@
 #endif
 
 import common.settings;
+import network;
 
 // These are wrappers to avoid the calls to CreateDirectory and CreateFile because of the Windows
 // defines.

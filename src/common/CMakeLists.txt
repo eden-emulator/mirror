@@ -228,8 +228,7 @@ target_sources(common PUBLIC FILE_SET common_modules
     string_util.ixx
     tiny_mt.ixx
     unique_function.ixx
-    vector_math.ixx
-    web_result.ixx)
+    vector_math.ixx)
 
 target_sources(common PRIVATE FILE_SET common_private_modules
     TYPE CXX_MODULES FILES memory/free_region_manager.ixx)

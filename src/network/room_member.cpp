@@ -3,16 +3,33 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <atomic>
 #include <list>
 #include <mutex>
 #include <set>
 #include <thread>
+#include <functional>
+#include <memory>
+#include <optional>
+
 #include "common/assert.h"
-#include "network/socket_types.h"
+
+// broken GCC workaround(?)
+#if defined(__MINGW32__) && defined(ARCHITECTURE_x86_64)
+#include <immintrin.h>
+#endif
+
 #include "enet/enet.h"
-#include "network/packet.h"
-#include "network/room_member.h"
+
+module network;
+
+import :packet;
+import :member;
+import :types;
+
+import common.types;
 
 namespace Network {
 

@@ -4,16 +4,19 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#pragma once
+module;
 
 #include <string>
 #include <vector>
-#include "network/socket_types.h"
 
-import common;
+export module network:announce;
+
 import common.types;
 
-namespace AnnounceMultiplayerRoom {
+import :types;
+import :web_result;
+
+export namespace AnnounceMultiplayerRoom {
 
 struct GameInfo {
     std::string name{""};
@@ -105,34 +108,6 @@ public:
      * Sends a delete message to the announce service
      */
     virtual void Delete() = 0;
-};
-
-/**
- * Empty implementation of AnnounceMultiplayerRoom interface that drops all data. Used when a
- * functional backend implementation is not available.
- */
-class NullBackend : public Backend {
-public:
-    ~NullBackend() = default;
-    void SetRoomInformation(const std::string& /*name*/, const std::string& /*description*/,
-                            const u16 /*port*/, const u32 /*max_player*/, const u32 /*net_version*/,
-                            const bool /*has_password*/,
-                            const GameInfo& /*preferred_game*/) override {}
-    void AddPlayer(const Member& /*member*/) override {}
-    WebService::WebResult Update() override {
-        return WebService::WebResult{WebService::WebResult::Code::NoWebservice,
-                                     "WebService is missing", ""};
-    }
-    WebService::WebResult Register() override {
-        return WebService::WebResult{WebService::WebResult::Code::NoWebservice,
-                                     "WebService is missing", ""};
-    }
-    void ClearPlayers() override {}
-    RoomList GetRoomList() override {
-        return RoomList{};
-    }
-
-    void Delete() override {}
 };
 
 } // namespace AnnounceMultiplayerRoom

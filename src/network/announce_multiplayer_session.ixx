@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright 2017 Citra Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#pragma once
+module;
 
 #include <atomic>
 #include <functional>
@@ -11,17 +11,17 @@
 #include <mutex>
 #include <set>
 #include <thread>
+#include <optional>
 
-#include "network/announce_multiplayer_room.h"
+export module network:session;
 
 import common.thread;
 import common.types;
+import :web_result;
 
-namespace Network {
-class Room;
-} // namespace Network
+export import :room;
 
-namespace Core {
+export namespace Core {
 
 /**
  * Instruments AnnounceMultiplayerRoom::Backend.
