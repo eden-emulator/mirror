@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -37,6 +40,10 @@ bool OffsetVfsFile::Resize(std::size_t new_size) {
 
 VirtualDir OffsetVfsFile::GetContainingDirectory() const {
     return nullptr;
+}
+
+bool OffsetVfsFile::Flush() {
+    return file->Flush();
 }
 
 bool OffsetVfsFile::IsWritable() const {

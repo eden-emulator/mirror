@@ -160,6 +160,10 @@ bool VfsFilesystem::DeleteDirectory(std::string_view path_) {
 
 VfsFile::~VfsFile() = default;
 
+bool VfsFile::Flush() {
+    return true;
+}
+
 std::string VfsFile::GetExtension() const {
     return std::string(Common::FS::GetExtensionFromFilename(GetName()));
 }
@@ -280,6 +284,43 @@ VirtualDir VfsDirectory::GetSubdirectory(std::string_view name) const {
     const auto iter = std::find_if(subs.begin(), subs.end(),
                                    [&name](const auto& file1) { return name == file1->GetName(); });
     return iter == subs.end() ? nullptr : *iter;
+}
+
+bool VfsDirectory::IsSymlink(std::string_view name) const {
+    return false;
+}
+
+std::optional<std::string> VfsDirectory::GetCanonicalHostPath() const {
+    return std::nullopt;
+}
+
+std::optional<bool> VfsDirectory::RenameEntry(std::string_view src, std::string_view dest,
+                                            VfsEntryType type) {
+    return std::nullopt;
+}
+
+bool VfsDirectory::RenameFile(std::string_view src, std::string_view dest) {
+    const auto parent = [](std::string_view path) {
+        const auto pos = path.find_last_of("/\\");
+        return pos == std::string_view::npos ? std::string_view{} : path.substr(0, pos);
+    };
+    if (parent(src) != parent(dest) || GetFileRelative(dest) || GetDirectoryRelative(dest)) {
+        return false;
+    }
+    const auto file = GetFileRelative(src);
+    return file && file->Rename(Common::FS::GetFilename(dest));
+}
+
+bool VfsDirectory::RenameDirectory(std::string_view src, std::string_view dest) {
+    const auto parent = [](std::string_view path) {
+        const auto pos = path.find_last_of("/\\");
+        return pos == std::string_view::npos ? std::string_view{} : path.substr(0, pos);
+    };
+    if (parent(src) != parent(dest) || GetFileRelative(dest) || GetDirectoryRelative(dest)) {
+        return false;
+    }
+    const auto dir = GetDirectoryRelative(src);
+    return dir && dir->Rename(Common::FS::GetFilename(dest));
 }
 
 bool VfsDirectory::IsRoot() const {

@@ -15,41 +15,30 @@ namespace Core {
 
 FileSys::VirtualFile GetGameFileFromPath(const FileSys::VirtualFilesystem& vfs,
                                         const std::string& path) {
-    // To account for split 00+01+etc files.
-    std::string dir_name;
-    std::string filename;
-    Common::SplitPath(path, &dir_name, &filename, nullptr);
+    if (vfs->GetEntryType(path) == FileSys::VfsEntryType::Directory) {
+        const auto dir = vfs->OpenDirectory(path, FileSys::OpenMode::Read);
+        return dir ? dir->GetFile("main") : nullptr;
+    }
 
-    if (filename == "00") {
-        const auto dir = vfs->OpenDirectory(dir_name, FileSys::OpenMode::Read);
-        std::vector<FileSys::VirtualFile> concat;
+    auto file = vfs->OpenFile(path, FileSys::OpenMode::Read);
+    if (!file || file->GetName() != "00") {
+        return file;
+    }
 
-        for (u32 i = 0; i < 0x10; ++i) {
-            const auto file_name = std::format("{:02X}", i);
-            auto next = dir->GetFile(file_name);
-
-            if (next != nullptr) {
-                concat.push_back(std::move(next));
-            } else {
-                next = dir->GetFile(file_name);
-
-                if (next == nullptr) {
-                    break;
-                }
-
-                concat.push_back(std::move(next));
-            }
+    // Resolve split parts through the VFS, including providers with opaque document IDs.
+    const auto dir = file->GetContainingDirectory();
+    if (!dir) {
+        return nullptr;
+    }
+    std::vector<FileSys::VirtualFile> concat{std::move(file)};
+    for (u32 i = 1; i < 0x10; ++i) {
+        auto next = dir->GetFile(std::format("{:02X}", i));
+        if (!next) {
+            break;
         }
-
-        return FileSys::ConcatenatedVfsFile::MakeConcatenatedFile(dir->GetName(),
-                                                                std::move(concat));
+        concat.push_back(std::move(next));
     }
-
-    if (Common::FS::IsDir(path)) {
-        return vfs->OpenFile(path + "/main", FileSys::OpenMode::Read);
-    }
-
-    return vfs->OpenFile(path, FileSys::OpenMode::Read);
+    return FileSys::ConcatenatedVfsFile::MakeConcatenatedFile(dir->GetName(), std::move(concat));
 }
 
 } // namespace Core

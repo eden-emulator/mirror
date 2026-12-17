@@ -199,6 +199,7 @@ struct System::Impl {
         }
 
         const auto file = GetGameFileFromPath(virtual_filesystem, filepath);
+        fs_controller.SetSDMCSessionOverlay(file);
 
         // Create the application process
         Loader::ResultStatus load_result{};
@@ -212,6 +213,7 @@ struct System::Impl {
 
         if (!app_loader) {
             LOG_CRITICAL(Core, "Failed to obtain loader for {}!", filepath);
+            ShutdownMainProcess();
             return SystemResultStatus::ErrorGetLoader;
         }
 

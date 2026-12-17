@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: 2023 yuzu Emulator Project
@@ -114,36 +114,9 @@ object FileUtil {
      * @return CheapDocument lists.
      */
     fun listFiles(uri: Uri): Array<MinimalDocumentFile> {
-        val resolver = context.contentResolver
-        val columns = arrayOf(
-            DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-            DocumentsContract.Document.COLUMN_DISPLAY_NAME,
-            DocumentsContract.Document.COLUMN_MIME_TYPE
-        )
-        var c: Cursor? = null
-        val results: MutableList<MinimalDocumentFile> = ArrayList()
-        try {
-            val docId: String = if (isRootTreeUri(uri)) {
-                DocumentsContract.getTreeDocumentId(uri)
-            } else {
-                DocumentsContract.getDocumentId(uri)
-            }
-            val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(uri, docId)
-            c = resolver.query(childrenUri, columns, null, null, null)
-            while (c!!.moveToNext()) {
-                val documentId = c.getString(0)
-                val documentName = c.getString(1)
-                val documentMimeType = c.getString(2)
-                val documentUri = DocumentsContract.buildDocumentUriUsingTree(uri, documentId)
-                val document = MinimalDocumentFile(documentName, documentMimeType, documentUri)
-                results.add(document)
-            }
-        } catch (e: Exception) {
-            Log.error("[FileUtil]: Cannot list file error: " + e.message)
-        } finally {
-            closeQuietly(c)
-        }
-        return results.toTypedArray()
+        return SafDocuments.listChildren(uri)?.map {
+            MinimalDocumentFile(it.name, it.mimeType, Uri.parse(it.uri))
+        }?.toTypedArray() ?: emptyArray()
     }
 
     /**

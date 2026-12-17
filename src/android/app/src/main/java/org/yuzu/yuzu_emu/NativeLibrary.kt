@@ -23,6 +23,8 @@ import org.yuzu.yuzu_emu.fragments.CoreErrorDialogFragment
 import org.yuzu.yuzu_emu.utils.DocumentsTree
 import org.yuzu.yuzu_emu.utils.FileUtil
 import org.yuzu.yuzu_emu.utils.Log
+import org.yuzu.yuzu_emu.utils.SafDocumentEntry
+import org.yuzu.yuzu_emu.utils.SafDocuments
 import org.yuzu.yuzu_emu.model.InstallResult
 import org.yuzu.yuzu_emu.model.Patch
 import org.yuzu.yuzu_emu.model.GameVerificationResult
@@ -122,8 +124,17 @@ object NativeLibrary {
         if (DocumentsTree.isNativePath(path)) {
             YuzuApplication.documentsTree!!.getParentDirectory(path)
         } else {
-            path
+            SafDocuments.getParent(Uri.parse(path))?.toString() ?: ""
         }
+
+    @Keep
+    @JvmStatic
+    fun getDocumentEntry(path: String): SafDocumentEntry? = SafDocuments.getEntry(Uri.parse(path))
+
+    @Keep
+    @JvmStatic
+    fun getDocumentChildren(path: String): Array<SafDocumentEntry>? =
+        SafDocuments.listChildren(Uri.parse(path))
 
     @Keep
     @JvmStatic

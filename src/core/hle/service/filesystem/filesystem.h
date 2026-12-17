@@ -130,6 +130,8 @@ public:
 
     void InitTempStorage();
 
+    void SetSDMCSessionOverlay(const FileSys::VirtualFile& rom);
+
     void Reset();
 
 private:
@@ -145,6 +147,7 @@ private:
     std::map<ProcessId, Registration> registrations;
 
     std::unique_ptr<FileSys::SDMCFactory> sdmc_factory;
+    FileSys::VirtualDir session_sdmc;
     std::unique_ptr<FileSys::BISFactory> bis_factory;
 
     std::unique_ptr<FileSys::ExternalContentProvider> external_provider;

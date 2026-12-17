@@ -6,6 +6,8 @@
 
 module;
 
+#include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -48,5 +50,15 @@ bool IsDirectory(const std::string& filepath);
 bool Exists(const std::string& filepath);
 std::string GetParentDirectory(const std::string& filepath);
 std::string GetFilename(const std::string& filepath);
+
+struct DocumentEntry {
+    std::string uri;
+    std::string name;
+    bool is_directory;
+    std::optional<std::uint64_t> size;
+};
+
+std::optional<DocumentEntry> GetDocumentEntry(const std::string& uri);
+std::optional<std::vector<DocumentEntry>> GetDocumentChildren(const std::string& uri);
 
 } // namespace Common::FS::Android
