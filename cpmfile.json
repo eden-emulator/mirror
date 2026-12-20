@@ -165,49 +165,47 @@
         "version": "v2.0.3"
     },
     "openssl": {
-        "hash": "29002ce50cb95a4f4f1d0e9d3f684401fbd4eac34203dc2eef3b6334af5d44aa46bf788b63a6f5c139c383eafb7269ae87a58a9a3ad5912903b9773e545ccc0a",
-        "min_version": "3.0.0",
+        "hash": "c59f19c3cc2a24d533a467609acc209d2778746e0662da0a61bedf012ea3e485c186b5d6c04dc617a63498d4455733933a416f83018e1da4b5565fd628a65c7a",
+        "min_version": "4.0.0",
         "package": "OpenSSL",
         "patches": [
             "0001-add-bundled-cert.patch"
         ],
         "repo": "openssl/openssl",
-        "version": "openssl-3.6.2"
+        "version": "openssl-4.1.1"
     },
     "openssl-ci": {
         "ci": true,
         "hashes": {
-            "android-aarch64": "7b35c505c7e57c2bb792ff191ed3f1412b1b0575e1ce278681d48678b8cf8c17d8fee0fc276c074e5a141adc5bafd7a54073f223d8aff40d3e0f938a76363b5e",
-            "android-amd64": "1dcb151c4387c72bb15fd971c0fc717b3ba59d50554200a0902d90ed5fa0f8e0f93b4c2b241e08c20587853b6dbc0638dbe420019928f08ed09ab05acc62d8d9",
-            "ios-aarch64": "f6a16d72af48de31ce244a54628ba6c2503685f8cf78f6cfd765f51f8cc83334899f9da9b0f5983ac5b6ed92766c0f3aba47e7fc43f8fefd811f173a974cd344",
-            "linux-aarch64": "24146f12981fd1fd425f70b53a9438565ac47fb52714b03a95e0503e99890b63471a00bd717c832ff2a0ba41b76ce6575e2602d59004031b88ec5f3cc325289b",
-            "linux-amd64": "309572b02281c769dc0d8953e7b3768b23fb897d7565dd3c9a2e72615c8f2c7cde5f88265cff5754de45cda3098e318cde0c2c0336b206933825475450de7297",
-            "macos-aarch64": "b91d61cf356625b2a983aa1e116b7701b34bd594a76ff74f19819df0bf10c17c68dd136604d7bc607b63b5aca0555f0b6d8b0576643442195e99abaa912da9e5",
-            "mingw-aarch64": "5577796354e0c94a8d2bef2b2c8dd1be6a7a8cf1a88a3bd9d1795899b9a600c5dd68d474d93b3d6f7b1999e53ef6f4ad359e41670828224695e240a42b268b88",
-            "mingw-amd64": "b88330d64e041c0d8695d746668056114012ed727f29895d03771b887ca7c7bdc71f25db29b970d24a070304826194efa7a8901ab56a97355f62a4196b25a322",
-            "windows-aarch64": "2494a15f629f374619b35edad2366df2a574a21a5773b74e5c46974e17a586b2120ef4f761c81413882437cad5ff6796efb09237638104cbd92e392926631492",
-            "windows-amd64": "5467341b43af681606e5d82414a033d3c1531ad94f5e80d37869b23155ab7679c35b522f2ebc2bdc4125e282f9def654045918e30f225f60f739fae84eb5104c"
+            "android-aarch64": "f9e4177f090ad003284fd0053326b83ba789faeeb54c0fff9ae05a42cc5645007378ef770c843f5913a11d67e830cda4caf4f3f0aafec7c01a393a6930d8e7b0",
+            "android-amd64": "c20e56b55ee5bc3f6352f8c9454f31a97a88de8b1631d3f0c453bd7a6464779d597525ba84d5696ed8eaa149a9b4b9881abfafa52eda5ed81681bb8509c03fcf",
+            "ios-aarch64": "40f02e7ea67035226e2686e418c531cffdf66cb1094439d14c0ca4f3c677ddc704fef7e0909d689929eeb59dc05985934f83eb917937570b7055c4532acebd8e",
+            "linux-aarch64": "d59e436b1df504ed69b112fe60247fd3f6e432459347c7910a8b2838935b1eadc325995cae6af83a7b5f1fe248df37eaa19582abac49832336d5426335bdea89",
+            "linux-amd64": "a72bd7ec8ef2ec3492d56b968753fdc1b832b48cf0c46a8cc52d47f6f941eaf52a82599afa865f275eb68cf464fa2077aff6cacafab7049683e04246fccc7a98",
+            "macos-aarch64": "b091c453c751642534c4fedcbc61463f4381e9adaf0cbcc238232e012abe1662e50ca4c1faa4bfc7f8767ff75099cbae81936a9da3d763084ed6deda93fc78c5",
+            "mingw-aarch64": "da43678329638e3e1b531b0036c9b4f87b2be93a246fdca55f4dec9dd5bda0f19ce46c5677ff6256bc174a4ebbe5f7c51291509a62831639d79864dacb5f4f1b",
+            "mingw-amd64": "48adec19ff115d7e38fd1d024e5c363eb75d0bba320ac2d2559714d374d8dda2866abe3a754f194de7affd6baa20adacd58e038284861ddc51866c5d05575370",
+            "windows-aarch64": "58f446ec4b6f3ca7f996318fb5ba0b631b741e7d0657bd3c24cad29be66c0d8a9cb494491f22ad77518b7f2c588edd634ff819a454c98225665973fbb039f1c9",
+            "windows-amd64": "b96abe100b0a66737978fc1eed49f63ca347e6e31a579123d6c628151d2027b8dd13277921ceb119b318cc5584feed62d70ab0a5a7823e1ccbaea388687a0c14"
         },
         "name": "openssl",
         "package": "OpenSSL",
         "repo": "crueter-ci/OpenSSL",
-        "version": "4.0.1-1789774337-b64f68a94e"
+        "version": "4.1.1-1797747850-e6d19b7ea8"
     },
     "openssl-cmake": {
         "bundled": true,
-        "hash": "2cc185c924fd70e7d886257ca0caa42b3b8f7f712f2052b4f94dde74759e27022de76178460e18c9bdfc57c366583999e198fbb6052d4e7d91c099d15a0ca63e",
+        "hash": "249608febb988bcfaea229b800482d963f5d735bad501e99853677c7443b22dd67d8daa71fb3beb153e68ce7b0cae30aff59c7f8a1c5ee4599426d5f83501160",
         "options": [
             "OPENSSL_CONFIGURE_OPTIONS threads"
         ],
         "patches": [
-            "0001-cpmutil-compat.patch",
-            "0002-use-ccache.patch",
-            "0003-use-cmake-compiler-flags.patch",
-            "0004-use-shell-wrapper.patch",
-            "0005-cross-compile.patch"
+            "0001-CPMUtil-compat.patch",
+            "0002-ccache.patch",
+            "0003-use-cmake-compiler-flags.patch"
         ],
         "repo": "jimmy-park/openssl-cmake",
-        "version": "3.6.2"
+        "version": "4.1.0"
     },
     "opus": {
         "find_args": "MODULE",

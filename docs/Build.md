@@ -144,8 +144,7 @@ cmake -S . -B build -GNinja -DCMAKE_C_COMPILER="$(brew --prefix llvm)/bin/clang"
 1. Install `"x64 Native Tools Command Prompt"` for VS from the installer and also install `cmake-gui`.
 2. Open `"x64 Native Tools Command Prompt"` and type `cmake-gui`.
 3. Click configure choose ninja generator > specify native compilers.
-4. Put `"C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin/clang-cl.exe"` as your C/C++ compiler path.
-5. Open `Visual studio > Open project` or Solution > Change to search for the CMake project file (`CMakeList.txt`) file on the cloned directory, and then build.
+4. Open `Visual studio > Open project` or Solution > Change to search for the CMake project file (`CMakeList.txt`) file on the cloned directory, and then build.
 </details>
 
 ## Troubleshooting

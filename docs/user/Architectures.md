@@ -50,14 +50,7 @@ IA-64 (Itanium) support is completely unknown. Existing amd64 packages will not 
 
 # Platforms
 
-The vast majority of Eden's testing is done on Windows, Linux, and Android. However, first-class support is also provided for:
-
-- FreeBSD (amd64, aarch64)
-- HaikuOS (amd64)
-- OpenBSD (amd64)
-- NetBSD (amd64)
-- macOS (aarch64)
-- OpenIndiana aka. OpenSolaris (amd64)
+The vast majority of Eden's testing is done on Windows, Linux, and Android. However, first-class support is also provided for macOS.
 
 ## Linux
 
@@ -88,6 +81,7 @@ Adreno 6xx and 7xx GPUs with Turnip drivers will always have the best compatibil
 Android 16 is always recommended, as it brought major improvements to Vulkan requirements and compatibility, *plus* significant performance gains. Some users reported an over 50% performance gain on some Pixel phones after updating.
 
 Mali, PowerVR, Xclipse, and other GPU vendors generally lack in performance and compatibility. Notably:
+
 - No PowerVR GPUs *except* the DXT-48-1536 are known to work with Eden at all.
 - No Xclipse GPUs *except* the very latest (e.g. Xclipse 950) are known to work with Eden at all.
 - Mali has especially bad performance, though the Mali-G715 (Tensor G4) and Immortalis-G925 are known to generally run surprisingly well, especially on Android 16.
@@ -95,26 +89,28 @@ Mali, PowerVR, Xclipse, and other GPU vendors generally lack in performance and 
 - Note that these GPUs generally don't play well with driver injection. If you choose to inject custom drivers via a rooted system (Panfrost, RADV, etc), you may see good results.
 
 Qualcomm Snapdragon SoCs are generally the most well supported.
+
 - Google Tensor chips have pretty terrible performance, but even the G1 has been proven to be able to run some games well on the Pixel 6 Pro.
-  * The Tensor G4 is the best-supported at the time. How the G5 currently fares is unknown, but on paper, it should do about as well as a Snapdragon 8 Gen 2 with stock drivers.
+  - The Tensor G4 is the best-supported at the time. How the G5 currently fares is unknown, but on paper, it should do about as well as a Snapdragon 8 Gen 2 with stock drivers.
 - Samsung Exynos chips made before 2022 are not supported.
 - MediaTek Dimensity chips are extremely weak and most before mid-2023 don't work at all.
-  * This means that most budget phones won't work, as they tend to use old MediaTek SoCs.
-  * Generally, if your phone doesn't cost *at least* as much as a Switch itself, it will not *emulate* the Switch very well.
+  - This means that most budget phones won't work, as they tend to use old MediaTek SoCs.
+  - Generally, if your phone doesn't cost *at least* as much as a Switch itself, it will not *emulate* the Switch very well.
 - Snapdragon 865 and other old-ish SoCs may benefit from the Legacy build. These will reduce performance but *should* drastically improve compatibility.
 - If you're not sure how powerful your SoC is, check [NanoReview](https://nanoreview.net/en/soc-compare) - e.g. [Tensor G5](https://archive.is/ylC4Z).
-  * A good base to compare to is the Snapdragon 865--e.g. [Tensor vs SD865](https://archive.is/M1P58)
-  * Some benchmarks may be misleading due to thermal throttling OR RAM requirements.
+  - A good base to compare to is the Snapdragon 865--e.g. [Tensor vs SD865](https://archive.is/M1P58)
+  - Some benchmarks may be misleading due to thermal throttling OR RAM requirements.
     - For example, a Pixel 6a (Tensor G1) performs about 1/3 as well as an 865 due to its lack of RAM and poor thermals.
-  * Remember--always use a cooler if you can, and you MUST have *at least* 8GB of RAM!
+  - Remember--always use a cooler if you can, and you MUST have *at least* 8GB of RAM!
 - If you're not sure what SoC you have, check [GSMArena](https://www.gsmarena.com) - e.g. [Pixel 9 Pro](https://archive.ph/91VhA)
 
 Custom ROMs are recommended, *as long as* you know what you're doing.
+
 - For most devices, [LineageOS](https://lineageos.org/) is preferred.
 - [CalyxOS](https://calyxos.org/) is available as well.
 - For Google Pixel devices ONLY... and [soon another OEM](https://archive.ph/cPpMd)... [GrapheneOS](https://grapheneos.org/) is highly recommended.
-  * As of October 5, 2025, the Pixel 10 line is unsupported, however, [it will be](https://archive.is/viAUl) in the very near future!
-  * Keep checking the [FAQ page](https://grapheneos.org/faq#supported-devices) for news.
+  - As of October 5, 2025, the Pixel 10 line is unsupported, however, [it will be](https://archive.is/viAUl) in the very near future!
+  - Keep checking the [FAQ page](https://grapheneos.org/faq#supported-devices) for news.
 - Custom ROMs will likely be exclusively recommended in the future due to Google's upcoming [draconian](https://archive.is/hGIjZ), [anti-privacy, anti-user](https://archive.is/mc1CJ) verification requirements.
 
 Eden is currently unavailable on F-Droid or the Play Store. Check back occasionally.
@@ -122,21 +118,6 @@ Eden is currently unavailable on F-Droid or the Play Store. Check back occasiona
 ## macOS
 
 macOS is relatively stable, with only the occasional crash and bug. Compatibility may suffer due to the MoltenVK layer, however.
-
-Do note that building the GUI version with Qt versions higher than 6.7.3 will cause mysterious bugs, Vulkan errors, and crashes, alongside the cool feature of freezing the entire system UI randomly; we recommend you build with 6.7.3 (via aqtinstall) or earlier as the CI does.
-
-## *BSD, Solaris
-
-BSD and Solaris distributions tend to lag behind Linux in terms of Vulkan and ports. For example, OpenIndiana (Solaris) does not properly package Qt, meaning the recommended method of usage is to use `eden-cli` for now. Solaris also generally works better with OpenGL.
-
-AMD GPU support on these platforms is limited or nonexistent, bar for OpenBSD which has a dedicated AMD GPU stack.
-
-## HaikuOS
-
-HaikuOS supports (see below) Vulkan 1.3 and has Mesa 24.0. Because OpenGL ES is used instead of the desktop flavour of OpenGL the OpenGL backend is actually worse than the Vulkan one in terms of stability and system support. OpenGL is highly not recommended due to it being out of tree builds of Mesa and generally unstable ones at that. Users are advised to use Vulkan instead.
-
-- Additionally system drivers for NVIDIA and Intel iGPUs exist and provide a native Vulkan ICD with the `Xcb` interface as opposed to the native `BView`
-- In order to obtain Vulkan 1.3 support with native `BView` support; Swiftshader can be compiled from source [see this thread](https://discuss.haiku-os.org/t/swiftshader-vulkan-software-renderer-on-haiku/11526/6).
 
 ## VMs
 

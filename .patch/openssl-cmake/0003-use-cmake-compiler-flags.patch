@@ -1,17 +1,27 @@
-From 4a3cc92a7abad403529ed1cb4255ca63d9252de4 Mon Sep 17 00:00:00 2001
+From 658b9f5fac4e7be92f93bfa141f85c43062c5724 Mon Sep 17 00:00:00 2001
 From: crueter <crueter@eden-emu.dev>
-Date: Sat, 30 May 2026 21:48:42 -0400
-Subject: [PATCH 2/2] use cmake compiler flags
+Date: Sun, 20 Dec 2026 01:06:40 -0500
+Subject: [PATCH] use cmake compiler flags
 
 ---
+ .cpm_patch_key               | 2 +-
  cmake/ConfigureOpenSSL.cmake | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
+diff --git a/.cpm_patch_key b/.cpm_patch_key
+index 373341f..c86c3f3 100644
+--- a/.cpm_patch_key
++++ b/.cpm_patch_key
+@@ -1 +1 @@
+-65fd80dbe501e7af8de61492a926dda086dd93a68044247eed1674d18a721b696e8ee8b12a958bb17262c0219c3e9db00a8b0b09573c35ab0eda9bcbf09e80e3
+\ No newline at end of file
++none
+\ No newline at end of file
 diff --git a/cmake/ConfigureOpenSSL.cmake b/cmake/ConfigureOpenSSL.cmake
-index 3d8cbed..3012e05 100644
+index c186c16..222e9c2 100644
 --- a/cmake/ConfigureOpenSSL.cmake
 +++ b/cmake/ConfigureOpenSSL.cmake
-@@ -135,7 +135,10 @@ function(configure_openssl)
+@@ -147,7 +147,10 @@ function(configure_openssl)
      endif()
  
      execute_process(
@@ -24,5 +34,5 @@ index 3d8cbed..3012e05 100644
          ${VERBOSE_OPTION}
          COMMAND_ERROR_IS_FATAL ANY
 -- 
-2.54.0
+2.56.1
 

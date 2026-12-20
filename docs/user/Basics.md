@@ -19,8 +19,8 @@ If your GPU doesn't support or is just behind by a minor version, see Mesa envir
 ## Releases and versions
 
 - Stable releases/Versioned releases: Has a version number and it's the versions we expect 3rd party repositories to host (package managers and such), these are, well, stable, have low amount of regressions (wrt. to master and nightlies) and generally focus on "keeping things without regressions", recommended for the average user.
-    - RC releases: Release candidate, generally "less stable but still stable" versions.
-    - Full release: "The stablest possible you could get".
+  - RC releases: Release candidate, generally "less stable but still stable" versions.
+  - Full release: "The stablest possible you could get".
 - Nightly: Builds done around 2PM UTC (if there are any changes), generally stable, but not recommended for the average user. These contain daily updates and may contain critical fixes for some games.
 - Master: Unstable builds, can range from games working exceptionally well to instantly crashing. These contain straight from the oven fixes, don't use them unless you plan to contribute something! They're very experimental! Still 95% of the time they will work just fine.
 - PR builds: Highly experimental builds, testers may grab from these. The average user should treat them the same as master builds.
@@ -33,8 +33,7 @@ Eden will store configuration files in the following directories:
 
 - **Windows**: `%AppData%\Roaming`.
 - **Android**: Data is stored internally.
-- **Linux, macOS, FreeBSD, Solaris, OpenBSD**: `$XDG_DATA_HOME`, `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`.
-- **HaikuOS**: `/boot/home/config/settings/eden`
+- **Linux, macOS, UNIXes**: `$XDG_DATA_HOME`, `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`.
 
 If a `user` directory is present in the current working directory, that will override all global configuration directories and the emulator will use the `user` directory instead.
 

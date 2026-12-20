@@ -4,9 +4,9 @@ To build Eden, you MUST have a C++ compiler. Clang 19+ and GCC 16+ are supported
 
 - On Linux, this is usually GCC or Clang. Install it through your distribution's package manager.
 - On Windows, you have two options:
-  - Install [Visual Studio](https://visualstudio.microsoft.com/downloads) and select `Desktop development with C++` and `C++ Clang tools for Windows`. You will need to set your C/C++ compiler to `clang-cl`.
-    - The default MSVC frontend might work for 2026 and newer, but it's completely untested and unsupported.
-    - You must also ensure that your CMake version is >= 4.4.0 in this scenario.
+  - Install [Visual Studio](https://visualstudio.microsoft.com/downloads) and select `Desktop development with C++`. You will need to set your C/C++ compiler to `clang-cl`.
+    - The default MSVC frontend is entirely unsupported.
+    - You will need to install LLVM/Clang **23+** from its [releases page](https://github.com/llvm/llvm-project/releases).
   - Install [MSYS2](https://msys2.org) and use Clang or GCC. UCRT64 and CLANGARM64 are the only two supported environments for now.
 - On macOS, you must use [Homebrew](https://brew.sh)'s Clang (`brew install llvm`).
   - The default Apple Clang (`xcode-select --install`) is currently incompatible.
@@ -16,51 +16,56 @@ To build Eden, you MUST have a C++ compiler. Clang 19+ and GCC 16+ are supported
 The following additional tools are also required:
 
 - **[CMake](https://www.cmake.org/)** 3.31+
-  - **[Ninja](https://ninja-build.org/)** 1.11+ is also required, and is the ONLY supported generator!
+  - **[Ninja](https://ninja-build.org/)** 1.11+ is also required
 - **[Git](https://git-scm.com/)** for version control
   - **[Windows installer](https://gitforwindows.org)**
-- **[Python3](https://www.python.org/downloads/)** 3.10+
 - On Windows, you must install the **[Vulkan SDK](https://vulkan.lunarg.com/sdk/home#windows)** as well
   - *A convenience script to install the latest SDK is provided in:*
     - `tools/windows/install-vulkan-sdk.ps1` (for PowerShell 5+)
     - `tools/windows/install-vulkan-sdk.sh` (for Git Bash, etc)
 
-If you are on desktop and plan to use the Qt frontend, you *must* install Qt >=6.6, and optionally Qt Creator (the recommended IDE for building)
+If building the Qt frontend:
 
-- On Linux, *BSD and macOS, this can be done by the package manager
-  - If you wish to use Qt Creator, append `qtcreator` or `qt-creator` to the commands seen below.
-- MSVC/clang-cl users on Windows must install through the official [Qt](https://www.qt.io/download-qt-installer-oss) installer
-- Linux and macOS users may choose to use the installer as well.
-- MSYS2 can also install Qt 6 via the package manager
+- CMake must be >=4.5.0.
+- Qt must be installed on the system, or `YUZU_USE_BUNDLED_QT=ON` must be set.
+  - Linux, BSD, macOS, and MSYS2 can install this through the package manager.
+  - MSVC will always have a bundled Qt available, but if you wish to use a system Qt, use the official [Qt Installer](https://www.qt.io/download-qt-installer-oss).
 
-- For help setting up Qt Creator, run `./install.sh -h qtcreator`
+If you're using `clang-cl`:
 
-- If you're using clang-cl and want to still use MSVC
-  - Check the option to add "C++ clang compiler for Windows" on Visual Studio installer and uncheck "x64/x86 build tool for MSVC" while selecting "C++ desktop development tools" and change Visual Studio to 2026, from 2022.
-  - For Qt Creator, ensure the generator is set to Ninja, and your selected kit uses clang-cl.
-  - Finally, to use clang-cl: `cmake -S . -B build -G Ninja -T ClangCL`
+- For Qt Creator, ensure the generator is set to Ninja, and your selected kit uses clang-cl.
+- Or from the command line: `cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl`
 
 If you are on **Windows** and building with **MSVC** or **clang-cl**, you may go [back home](Build.md) and continue.
 
 ## Externals
 
-The following are handled by Eden's externals:
+All dependencies will use system packages if available, but will otherwise be fetched and built by CPMUtil.
 
 - [FFmpeg](https://ffmpeg.org/)
-- [SDL3](https://www.libsdl.org/download-2.0.php) 3.2.10+
-
-All other dependencies will be downloaded and built by CPM, but will always use system dependencies if available (UNIX-like only):
-
+  - You will also need [nasm](https://www.nasm.us/) if building from source.
+- [SDL3](https://www.libsdl.org/) 3.2.10+
+- [OpenSSL](https://www.openssl.org/source/) 4.0+
 - [Boost](https://www.boost.org/users/download/) 1.87.0+
 - [Catch2](https://github.com/catchorg/Catch2) 3.0.1 if `YUZU_TESTS` or `DYNARMIC_TESTS` are on
 - [lz4](http://www.lz4.org)
-- [OpenSSL](https://www.openssl.org/source/) 3+
 - [ZLIB](https://www.zlib.net/) 1.2+
 - [zstd](https://facebook.github.io/zstd/) 1.5+
 - [enet](http://enet.bespin.org/) 1.3+
 - [Opus](https://opus-codec.org/) 1.3+
 - [Jacinth](https://github.com/crueter/jacinth) 0.1.0+
 - [Hydrocarbon](https://github.com/crueter/hydrocarbon) 0.1.1+
+- [SimpleIni](https://github.com/brofield/simpleini)
+- [DiscordRPC](https://github.com/eden-emulator/discord-rpc)
+- [cubeb](https://github.com/mozilla/cubeb)
+- [libusb](https://github.com/libusb/libusb)
+- [VulkanMemoryAllocator](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator)
+- [sirit](https://github.com/eden-emulator/sirit)
+- [glslang](https://github.com/khronosGroup/glslang)
+
+If Qt is enabled:
+
+- [QuaZip](https://github.com/stachenov/quazip) 1.3+
 
 Vulkan 1.4.317+ is also needed:
 
@@ -68,18 +73,9 @@ Vulkan 1.4.317+ is also needed:
 - [VulkanHeaders](https://github.com/KhronosGroup/Vulkan-Headers)
 - [SPIRV-Headers](https://github.com/KhronosGroup/SPIRV-Headers)
 
-System packages *can* be used for these libraries, but many are either not packaged by most distributions OR have issues when used by the system:
-
-- [SimpleIni](https://github.com/brofield/simpleini)
-- [DiscordRPC](https://github.com/eden-emulator/discord-rpc)
-- [cubeb](https://github.com/mozilla/cubeb)
-- [libusb](https://github.com/libusb/libusb)
-- [VulkanMemoryAllocator](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator)
-- [sirit](https://github.com/eden-emulator/sirit)
-
 On amd64:
 
-- [xbyak](https://github.com/herumi/xbyak) - 7.22 or earlier is recommended
+- [xbyak](https://github.com/herumi/xbyak)
 
 On aarch64 OR if `DYNARMIC_TESTS` is on:
 
@@ -88,6 +84,10 @@ On aarch64 OR if `DYNARMIC_TESTS` is on:
 On riscv64:
 
 - [biscuit](https://github.com/lioncash/biscuit) 0.9.1+
+
+On loongarch64:
+
+- [lagoon](http://github.com/loongson-community/lagoon)
 
 ## Commands
 
@@ -124,7 +124,7 @@ sudo emerge -a \
     dev-cpp/simpleini dev-cpp/jacinth dev-cpp/hydrocarbon \
     games-util/gamemode \
     net-wireless/wireless-tools \
-    dev-qt/qtbase:6 dev-libs/quazip \
+    dev-qt/qtbase:6 dev-qt/qtcharts:6 dev-libs/quazip \
     virtual/pkgconfig
 ```
 
@@ -147,7 +147,7 @@ Required USE flags:
 <summary>Arch Linux</summary>
 
 ```sh
-sudo pacman -Syu --needed base-devel boost catch2 cmake enet ffmpeg git glslang libzip lz4 ninja openssl opus qt6-base qt6-multimedia qt6-charts sdl3 zlib zstd zip unzip vulkan-headers vulkan-utility-libraries libusb spirv-headers
+sudo pacman -Syu --needed base-devel boost catch2 cmake enet ffmpeg git glslang lz4 ninja openssl opus qt6-base qt6-multimedia qt6-charts sdl3 zlib zstd zip unzip vulkan-headers vulkan-utility-libraries libusb spirv-headers
 ```
 
 - Building with QT Web Engine requires `qt6-webengine` as well.
@@ -157,47 +157,29 @@ sudo pacman -Syu --needed base-devel boost catch2 cmake enet ffmpeg git glslang 
 </details>
 
 <details>
-<summary>Ubuntu, Debian, Mint Linux</summary>
+<summary>Ubuntu Derivatives</summary>
 
 ```sh
 sudo apt-get install autoconf cmake g++-16 gcc-16 git glslang-tools libglu1-mesa-dev libhidapi-dev libpulse-dev libtool libudev-dev libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libxext-dev libxkbcommon-x11-0 mesa-common-dev nasm ninja-build qt6-base-private-dev catch2 liblz4-dev libzstd-dev libssl-dev libavfilter-dev libavcodec-dev libswscale-dev pkg-config zlib1g-dev libva-dev libvdpau-dev qt6-tools-dev qt6-charts-dev libvulkan-dev spirv-headers libusb-1.0-0-dev libxbyak-dev libboost-dev libboost-fiber-dev libboost-context-dev libsdl3-dev libopus-dev libasound2t64 vulkan-utility-libraries-dev
 ```
 
-Ubuntu 26.10 or later is required.
+Ubuntu 26.10 or later is required. Debian and Mint are unsupported until they get GCC 16 and CMake 4.5.0.
 
 </details>
 
 <details>
-<summary>AlmaLinux, Fedora, Red Hat Linux</summary>
-
-Fedora:
+<summary>Fedora</summary>
 
 ```sh
 sudo dnf install autoconf cmake gcc{,-c++} glslang hidapi-devel json-devel libtool libusb1-devel libzstd-devel lz4-devel nasm ninja-build openssl-devel pulseaudio-libs-devel qt6-linguist qt6-qtbase{-private,}-devel qt6-qtwebengine-devel qt6-qtmultimedia-devel qt6-charts-devel speexdsp-devel wayland-devel zlib-devel ffmpeg-devel libXext-devel boost jq
 ```
 
-AlmaLinux (use `YUZU_USE_CPM=ON`):
-
-```sh
-# vvv - Only if RPMfusion is not installed or EPEL isn't either
-sudo dnf install epel-release dnf-utils
-# (run rpmfusion installation afterwards)
-# vvv - This will work for most systems
-sudo dnf install autoconf cmake libtool libudev cmake gcc gcc-c++ qt6-qtbase-devel zlib-devel openssl-devel boost SDL3 ffmpeg-devel libdrm glslang jq patch
-# Qt6 private GUI must be taken from CRB repos
-sudo dnf config-manager --enable crb
-sudo dnf install qt6-qtbase-private-devel
-```
-
-For systems like OpenEuler or derivates, don't forget to also install: `SDL3-devel pkg-config`.
-
-- [RPM Fusion](https://rpmfusion.org/Configuration) is required for `ffmpeg-devel`
-- Fedora 42 or later is required.
+Fedora 44 or later is required.
 
 </details>
 
 <details>
-<summary>Alpine Linux</summary>
+<summary>Alpine</summary>
 
 This is currently unsupported until GCC 16 is added.
 
@@ -206,8 +188,9 @@ First, enable the community repository; [see here](https://wiki.alpinelinux.org/
 ```sh
 # Enable the community repository
 setup-apkrepos -c
+
 # Install
-apk add g++ git cmake make mesa-dev qt6-qtbase-dev qt6-qtbase-private-dev libquazip1-qt6 ffmpeg-dev qt6-charts-dev libusb-dev libtool boost-dev sdl3-dev zstd-dev vulkan-utility-libraries openssl-dev lz4-dev opus-dev jq patch
+apk add g++ git cmake make mesa-dev qt6-qtbase-dev qt6-qtbase-private-dev libquazip1-qt6 ffmpeg-dev qt6-charts-dev libusb-dev libtool boost-dev sdl3-dev zstd-dev vulkan-utility-libraries openssl-dev lz4-dev opus-dev jq patch glslang
 ```
 
 </details>
@@ -228,6 +211,7 @@ A convenience script is provided on the root of this project [shell.nix](../shel
 If you're going for a pure build (i.e no downloaded deps), use `-DYUZU_USE_CPM=ON -DCPMUTIL_FORCE_SYSTEM=ON`.
 
 </details>
+
 <details>
 <summary>macOS</summary>
 
@@ -240,8 +224,11 @@ brew install autoconf automake boost ffmpeg glslang hidapi libtool libusb lz4 ni
 [Caveats](./Caveats.md#macos).
 
 </details>
+
 <details>
 <summary>FreeBSD</summary>
+
+FreeBSD is currently unsupported due to lacking CMake 4.5.0. You can still build without the Qt frontend, however.
 
 As root run:
 
@@ -249,68 +236,12 @@ As root run:
 pkg install devel/cmake devel/sdl3 devel/boost-libs devel/catch2 devel/ninja devel/nasm devel/autoconf devel/pkgconf devel/qt6-base x11-toolkits/qt6-charts devel/simpleini net/enet multimedia/ffnvcodec-headers multimedia/ffmpeg audio/opus archivers/liblz4 lang/gcc16 graphics/glslang graphics/vulkan-utility-libraries graphics/vulkan-utility-libraries graphics/vulkan-headers graphics/spirv-headers quazip-qt6
 ```
 
-FreeBSD 15 or later is required.
+FreeBSD 15.2 or later is required.
 
 [Caveats](./Caveats.md#freebsd).
 
 </details>
-<details>
-<summary>NetBSD</summary>
 
-For NetBSD +10.1:
-
-```sh
-pkgin install git cmake boost SDL3 catch2 spirv-headers ffmpeg7 libva jq libopus qt6-qtbase qt6-qtcharts qt6-qtmultimedia qt6-qttools lz4 vulkan-headers nasm autoconf enet pkg-config libusb1 libcxx
-```
-
-[Caveats](./Caveats.md#netbsd).
-
-</details>
-<details>
-<summary>OpenBSD</summary>
-
-```sh
-pkg_add -u
-pkg_add cmake nasm git boost unzip--iconv autoconf-2.72p0 bash ffmpeg glslang gmake qt6 jq enet boost vulkan-utility-libraries vulkan-headers spirv-headers catch2 sdl3 libusb1-1.0.29 quazip-qt6
-```
-
-[Caveats](./Caveats.md#openbsd).
-
-</details>
-<details>
-<summary>DragonFlyBSD</summary>
-
-```sh
-pkg install gcc16 git cmake unzip nasm autoconf bash pkgconf ffmpeg glslang gmake jq enet sdl3 vulkan-utility-libraries vulkan-headers catch2 openssl liblz4 boost-libs qt6-base qt6-charts quazip-qt6 libva-vdpau-driver libva-utils libva-intel-driver
-```
-
-[Caveats](./Caveats.md#dragonflybsd).
-
-</details>
-<details>
-<summary>OpenIndiana</summary>
-
-OpenIndiana is currently unsupported due to its GCC version being too old. When GCC 16 gets added to the main repositories:
-
-```sh
-sudo pkg install git cmake qt6 boost glslang libzip library/lz4 libusb-1 openssl opus sdl3 zlib compress/zstd unzip pkg-config nasm autoconf mesa library/libdrm header-drm gcc-16
-```
-
-[Caveats](./Caveats.md#openindiana).
-
-</details>
-<details>
-<summary>OmniOS</summary>
-
-OmniOS is currently unsupported due to its GCC version being too old. When GCC 16 gets added to the main repositories:
-
-```sh
-sudo pkgin install git cmake autoconf build-essential libusb-1 nasm gcc16
-```
-
-[Caveats](./Caveats.md#omnios).
-
-</details>
 <details>
 <summary>MSYS2</summary>
 
@@ -320,42 +251,19 @@ sudo pkgin install git cmake autoconf build-essential libusb-1 nasm gcc16
 ```sh
 pacman -Syu
 pacman -S --needed git make autoconf libtool automake-wrapper jq patch pactoys
-pacboy -S --needed qt6-base qt6-charts qt6-tools qt6-translations qt6-svg cmake toolchain clang python-pip openssl vulkan-memory-allocator vulkan-devel glslang boost lz4 zlib zstd enet opus libusb openssl SDL3
+pacboy -S --needed qt6-base qt6-charts qt6-tools qt6-translations qt6-svg cmake toolchain clang vulkan-memory-allocator vulkan-devel glslang boost lz4 zlib zstd enet opus libusb openssl SDL3 ffmpeg
 ```
 
-- Notes:
-  - You can omit `qt6` entirely and choose to enable `-DYUZU_USE_BUNDLED_QT=ON`.
-  - Add `qt-creator` to the `MINGW` variable to install Qt Creator. You can then create a Start Menu shortcut to the MinGW Qt Creator by running `powershell "\$s=(New-Object -COM WScript.Shell).CreateShortcut('C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Qt Creator.lnk');\$s.TargetPath='C:\\msys64\\mingw64\\bin\\qtcreator.exe';\$s.Save()"` in Git Bash or MSYS2.
-- Add MinGW binaries to the PATH if they aren't already:
-  - `echo 'PATH=/$MSYSTEM/bin:$PATH' >> ~/.bashrc`
-  - or `echo 'PATH=/$MSYSTEM/bin:$PATH' >> ~/.zshrc`
+Notes:
+
+- You can omit `qt6` entirely and choose to enable `-DYUZU_USE_BUNDLED_QT=ON`.
+  - If you do this, you can also safely omit `ffmpeg`, `openssl`, and `SDL3`.
+- Add `qt-creator` to the `MINGW` variable to install Qt Creator. You can then create a Start Menu shortcut to the MinGW Qt Creator by running `powershell "\$s=(New-Object -COM WScript.Shell).CreateShortcut('C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Qt Creator.lnk');\$s.TargetPath='C:\\msys64\\mingw64\\bin\\qtcreator.exe';\$s.Save()"` in Git Bash or MSYS2.
 
 [Caveats](./Caveats.md#msys2).
 
 </details>
 <details>
-<summary>HaikuOS</summary>
-
-```sh
-pkgman install git cmake patch lz4_devel opus_devel boost1.90_devel vulkan_devel qt6_base_devel qt6_declarative_devel libsdl3_devel ffmpeg7_devel libx11_devel enet_devel catch2_devel quazip1_qt5_devel qt6_5compat_devel glslang qt6_devel qt6_charts_devel cubeb_devel simpleini quazip_qt6_devel
-```
-
-[Caveats](./Caveats.md#haikuos).
-
-</details>
-<details>
-<summary>RedoxOS</summary>
-
-```sh
-sudo pkg update
-sudo pkg install git cmake ffmpeg6 zlib llvm18
-```
-
-RedoxOS currently does not support SDL3. You will have to compile it yourself and pray.
-
-[Caveats](./Caveats.md#redoxos).
-
-</details>
 
 ## All Done
 

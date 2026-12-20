@@ -1,15 +1,25 @@
-From d46675fbb61eb6d51e478023ce4075e545ad4cfd Mon Sep 17 00:00:00 2001
+From 5bf50803e975da67565b3fdccbe87c423ca4e052 Mon Sep 17 00:00:00 2001
 From: crueter <crueter@eden-emu.dev>
-Date: Sat, 30 May 2026 21:11:55 -0400
-Subject: [PATCH] use ccache
+Date: Sun, 20 Dec 2026 01:06:13 -0500
+Subject: [PATCH] ccache
 
 ---
+ .cpm_patch_key               |  2 +-
  CMakeLists.txt               |  1 -
- cmake/ConfigureOpenSSL.cmake | 12 +++---------
- 2 files changed, 3 insertions(+), 10 deletions(-)
+ cmake/ConfigureOpenSSL.cmake | 10 ++--------
+ 3 files changed, 3 insertions(+), 10 deletions(-)
 
+diff --git a/.cpm_patch_key b/.cpm_patch_key
+index 71b7eb2..c86c3f3 100644
+--- a/.cpm_patch_key
++++ b/.cpm_patch_key
+@@ -1 +1 @@
+-44bc574c87814ddc84ee0af9c2d76b1580c00a1611ef735737fe321fb17419192170c3681424fcb42c36f7715cd6dafbceabbaf26182db41a2c3413c339b10a8
+\ No newline at end of file
++none
+\ No newline at end of file
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 9ffd5a0..9ff14c8 100644
+index c5fcf5a..500c630 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -28,7 +28,6 @@ option(OPENSSL_ENABLE_PARALLEL "Build and test in parallel if possible" ON)
@@ -21,11 +31,11 @@ index 9ffd5a0..9ff14c8 100644
  if("${OPENSSL_BUILD_TARGET}" STREQUAL "")
      # Makefile target for build
 diff --git a/cmake/ConfigureOpenSSL.cmake b/cmake/ConfigureOpenSSL.cmake
-index 211c18b..3d8cbed 100644
+index be8d651..c186c16 100644
 --- a/cmake/ConfigureOpenSSL.cmake
 +++ b/cmake/ConfigureOpenSSL.cmake
-@@ -69,15 +69,9 @@ function(apply_ccache FILE)
-         message(FATAL_ERROR "Couldn't find Makefile")
+@@ -77,15 +77,9 @@ function(apply_ccache FILE)
+         )
      endif()
  
 -    if(OPENSSL_USE_CCACHE)
@@ -42,13 +52,6 @@ index 211c18b..3d8cbed 100644
  
          if(MSVC)
              string(REPLACE "/Zi /Fdossl_static.pdb " "" MAKEFILE "${MAKEFILE}")
-@@ -171,4 +165,4 @@ function(configure_openssl)
-         string(REPLACE "/W3" "/W0" MAKEFILE "${MAKEFILE}")
-         file(WRITE ${OPENSSL_MAKEFILE} "${MAKEFILE}")
-     endif()
--endfunction()
-\ No newline at end of file
-+endfunction()
 -- 
-2.54.0
+2.56.1
 
