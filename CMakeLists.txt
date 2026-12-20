@@ -88,6 +88,11 @@ cmake_dependent_option(YUZU_USE_QT_WEB_ENGINE "Use QtWebEngine for web applet im
 set(YUZU_QT_MIRROR "" CACHE STRING "What mirror to use for downloading the bundled Qt libraries")
 cmake_dependent_option(YUZU_USE_BUNDLED_QT "Download bundled Qt binaries" "${MSVC}" "ENABLE_QT" OFF)
 
+# CMake <4.5 doesn't mark moc targets as scannable
+if (ENABLE_QT AND CMAKE_VERSION VERSION_LESS 4.5)
+    message(FATAL_ERROR "Enabling Qt requires CMake 4.5.0+, you are on ${CMAKE_VERSION}. Please update CMake or disable Qt.")
+endif()
+
 option(ENABLE_DEBUG_TOOLS "Enable debugging tools (maxwell disassembler, SPIRV translator, etc)" OFF)
 option(ENABLE_WERROR "Enable -Werror diagnostics" ON)
 

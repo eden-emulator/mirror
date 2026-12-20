@@ -13,9 +13,15 @@ xwin --accept-license --arch x86_64 --manifest-version 18 \
 set(CMAKE_SYSTEM_NAME Windows)
 set(CMAKE_SYSTEM_PROCESSOR x86_64)
 
-set(CMAKE_C_COMPILER clang-cl)
-set(CMAKE_CXX_COMPILER clang-cl)
-set(CMAKE_EXE_LINKER clang-cl)
+if (NOT DEFINED CLANG_CL)
+    set(CMAKE_C_COMPILER clang-cl)
+    set(CMAKE_CXX_COMPILER clang-cl)
+    set(CMAKE_EXE_LINKER clang-cl)
+else()
+    set(CMAKE_C_COMPILER ${CLANG_CL})
+    set(CMAKE_CXX_COMPILER ${CLANG_CL})
+    set(CMAKE_EXE_LINKER ${CLANG_CL})
+endif()
 
 # you should define an XWIN_PATH
 if (NOT DEFINED CMAKE_SYSROOT AND NOT DEFINED XWIN_PATH)

@@ -47,6 +47,12 @@ if (id MATCHES "Clang")
             message(FATAL_ERROR "clang-cl requires CMake 4.4 or newer for "
                 "C++20 module support")
         endif()
+
+        # and must be >=23
+        if (ver VERSION_LESS 23)
+            message(FATAL_ERROR "clang-cl must be version 23 or greater. Please update LLVM "
+                "at https://github.com/llvm/llvm-project/releases.")
+        endif()
     endif()
 endif()
 
