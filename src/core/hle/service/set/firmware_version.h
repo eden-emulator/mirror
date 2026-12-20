@@ -8,9 +8,7 @@
 #include "common/result.h"
 #include "core/hle/service/set/settings_types.h"
 
-namespace Core {
-class System;
-}
+#include "core/core.h"
 
 namespace Service::Set {
 

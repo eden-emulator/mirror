@@ -26,6 +26,7 @@ This code base is currently in the middle of a conversion to use C++20 Named Mod
     - [Frontend](#frontend)
     - [The Rest](#the-rest)
   - [Network](#network)
+  - [Frontend Common](#frontend-common)
 
 ## Web Service
 
@@ -173,3 +174,17 @@ Exports symbols:
 - Room/RoomMember utilities and structs
 - Network socket/protocol types
 - `WebService::WebResult`
+
+## Frontend Common
+
+`import frontend;`
+
+Exports symbols:
+
+- `Config` (abstract base class for ini config files)
+- `ContentManager` - Remove DLC/updates/etc, install NSPs/NCAs, verify content etc.
+- `FrontendCommon::DataManager` - data directory management, `ReadableBytesSize`
+- `FirmwareManager` - key/firmware verification and management
+- `FrontendCommon::{GetModFolder,InstallMod}`
+- `FrontendCommon::GenerateSettings`
+- `UpdateChecker::GetUpdate`

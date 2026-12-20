@@ -26,9 +26,7 @@
 #include <QTranslator>
 #include <qaction.h>
 
-#include "frontend_common/content_manager.h"
 #include "input_common/drivers/tas_input.h"
-#include "qt_common/config/qt_config.h"
 #include "qt_common/qt_common.h"
 #include "qt_common/util/game.h"
 #include "yuzu/hotkeys.h"
@@ -44,12 +42,19 @@
 #ifdef ENABLE_UPDATE_CHECKER
 #include <QFuture>
 #include <QFutureWatcher>
+#endif
+
+#include "qt_common/config/qt_config.h"
+
+#ifdef ENABLE_UPDATE_CHECKER
 import common.net;
 #endif
 
 import common.uuid;
 import common.types;
 import common.settings;
+
+import frontend.content;
 
 class QtConfig;
 class EmuThread;

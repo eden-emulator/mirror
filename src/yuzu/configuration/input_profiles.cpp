@@ -8,10 +8,12 @@
 #include <filesystem>
 
 #include "common/logging.h"
-#include "frontend_common/config.h"
+
 #include "yuzu/configuration/input_profiles.h"
 
 import common.fs;
+
+import frontend;
 
 namespace FS = Common::FS;
 

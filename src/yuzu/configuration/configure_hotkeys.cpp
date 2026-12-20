@@ -12,12 +12,14 @@
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
 
-#include "frontend_common/config.h"
 #include "qt_common/config/uisettings.h"
+
 #include "ui_configure_hotkeys.h"
 #include "yuzu/configuration/configure_hotkeys.h"
 #include "yuzu/hotkeys.h"
 #include "yuzu/util/sequence_dialog/sequence_dialog.h"
+
+import frontend;
 
 constexpr int name_column = 0;
 constexpr int hotkey_column = 1;

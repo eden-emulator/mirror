@@ -25,11 +25,12 @@
 #include "core/file_sys/patch_manager.h"
 #include "core/file_sys/xts_archive.h"
 #include "core/loader/loader.h"
-#include "frontend_common/config.h"
+
 #include "qt_common/config/uisettings.h"
 #include "qt_common/qt_common.h"
 #include "qt_common/util/vk.h"
 #include "ui_configure_per_game.h"
+
 #include "yuzu/configuration/configuration_shared.h"
 #include "yuzu/configuration/configure_applets.h"
 #include "yuzu/configuration/configure_audio.h"
@@ -54,6 +55,8 @@
 import common.fs;
 import common;
 import common.settings;
+
+import frontend;
 
 namespace {
 /// The build id of the game's main module as it runs (the update applied), "" when it has

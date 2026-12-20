@@ -4,20 +4,31 @@
 // SPDX-FileCopyrightText: 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+module;
+
 #include <algorithm>
 #include <array>
 #include <filesystem>
 
-#include "common/logging.h"
-#include "config.h"
-
 #include <boost/algorithm/string/replace.hpp>
 
+// May be defined on command line by system provided packages (FreeBSD devel/simpleini)
+// but if building from source, it will not be defined, so just do it conditionally.
+// Should probably define on CMake anyways but eh
+#ifndef SI_NO_CONVERSION
+#   define SI_NO_CONVERSION 1
+#endif
+#include <SimpleIni.h>
+
+#include "common/logging.h"
 #include "common/assert.h"
 
 import common.fs;
 import common;
 import common.settings;
+import common.types;
+
+module frontend.config;
 
 namespace FS = Common::FS;
 

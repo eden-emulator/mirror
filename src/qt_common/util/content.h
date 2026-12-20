@@ -4,11 +4,12 @@
 #pragma once
 
 #include <QObject>
-#include "frontend_common/data_manager.h"
-#include "frontend_common/firmware_manager.h"
+
 #include "qt_common/qt_string_lookup.h"
 
 import common.types;
+
+import frontend.data;
 
 namespace QtCommon::Content {
 
@@ -25,15 +26,6 @@ enum class FirmwareInstallResult {
 
 inline const QString GetFirmwareInstallResultString(FirmwareInstallResult result) {
     return LOOKUP_ENUM(result, FwInstallSuccess);
-}
-
-/**
- * \brief Get a string representation of a result from InstallKeys.
- * \param result The result code.
- * \return A string representation of the passed result code.
- */
-inline const QString GetKeyInstallResultString(FirmwareManager::KeyInstallResult result) {
-    return LOOKUP_ENUM(result, KeyInstallSuccess);
 }
 
 void InstallFirmware(const QString& location, bool recursive);

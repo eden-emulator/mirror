@@ -4,8 +4,12 @@
 #include "qt_common/util/game.h"
 
 #include "core/file_sys/savedata_factory.h"
+#include "core/file_sys/content_archive.h"
+#include "core/file_sys/patch_manager.h"
+#include "core/hle/service/filesystem/filesystem.h"
+#include "core/loader/loader.h"
 #include "core/hle/service/am/am_types.h"
-#include "frontend_common/content_manager.h"
+
 #include "qt_common/abstract/frontend.h"
 #include "qt_common/config/uisettings.h"
 #include "qt_common/qt_common.h"
@@ -27,6 +31,8 @@
 
 import common.fs;
 import common;
+
+import frontend;
 
 namespace QtCommon::Game {
 

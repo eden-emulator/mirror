@@ -10,6 +10,13 @@ include_directories(.)
 # Stuff in here may or may not use modules.
 set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 
+# GCC 16 fails to import fortified inline defs on MinGW
+if (MINGW AND CXX_GCC AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 16 AND
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 17)
+    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-U_FORTIFY_SOURCE>)
+endif()
+
 # CMake seems to only define _DEBUG on Windows
 set_property(DIRECTORY APPEND PROPERTY
     COMPILE_DEFINITIONS $<$<CONFIG:Debug>:_DEBUG> $<$<NOT:$<CONFIG:Debug>>:NDEBUG>)

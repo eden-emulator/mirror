@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "core/core.h"
-#include "frontend_common/config.h"
+
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
 #include "ui_configure_input_per_game.h"
@@ -13,6 +13,8 @@
 #include "yuzu/configuration/input_profiles.h"
 
 import common.settings;
+
+import frontend;
 
 ConfigureInputPerGame::ConfigureInputPerGame(Core::System& system_, QtConfig* config_,
                                              QWidget* parent)

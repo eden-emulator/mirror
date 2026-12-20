@@ -20,8 +20,6 @@ namespace Core {
 class System;
 } // namespace Core
 
-class Config;
-
 class ConfigureInputPerGame : public QWidget {
     Q_OBJECT
 

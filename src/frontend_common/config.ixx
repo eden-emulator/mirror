@@ -4,7 +4,7 @@
 // SPDX-FileCopyrightText: 2023 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-#pragma once
+module;
 
 #include <memory>
 #include <string>
@@ -16,6 +16,7 @@
 #   define SI_NO_CONVERSION 1
 #endif
 #include <SimpleIni.h>
+
 #include <boost/algorithm/string/replace.hpp>
 
 import common.settings;
@@ -29,11 +30,9 @@ import common.types;
 #undef CreateDirectory
 #undef MoveFile
 
-namespace Core {
-class System;
-}
+export module frontend.config;
 
-class Config {
+export class Config {
 public:
     enum class ConfigType {
         GlobalConfig,
@@ -41,7 +40,7 @@ public:
         InputProfile,
     };
 
-    virtual ~Config() = default;
+    virtual ~Config();
 
     void ClearControlPlayerValues() const;
 
@@ -241,3 +240,6 @@ private:
     std::vector<ConfigArray> array_stack;
     std::vector<std::string> key_stack;
 };
+
+// Define the key function in the interface so GCC emits the module's vtable here.
+Config::~Config() = default;

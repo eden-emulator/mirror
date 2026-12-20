@@ -1,13 +1,17 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include <random>
+module;
 
-#include "settings_generator.h"
+#include <random>
 
 import common.settings;
 import common.types;
 import common;
+
+module frontend;
+
+import :generator;
 
 namespace FrontendCommon {
 

@@ -1,21 +1,22 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#pragma once
+module;
 
 #include <algorithm>
 #include <array>
 #include <string>
+#include <format>
+
+#include "core/core.h"
 
 import common.types;
 
-namespace Core {
-class System;
-}
+export module frontend:firmware;
 
-namespace FirmwareManager {
+export namespace FirmwareManager {
 
-static constexpr std::array<u64, 1> FIRMWARE_REQUIRED_GAMES = {
+inline constexpr std::array<u64, 1> FIRMWARE_REQUIRED_GAMES = {
     0x0100152000022000ULL, // MK8DX
 };
 

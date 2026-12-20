@@ -17,6 +17,7 @@ module;
 #include <sstream>
 #include <thread>
 #include <format>
+#include <cstring>
 
 #include "common/logging.h"
 

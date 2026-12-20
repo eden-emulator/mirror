@@ -28,7 +28,7 @@
 #include "core/hle/service/am/applet_manager.h"
 #include "core/hle/service/filesystem/filesystem.h"
 #include "core/loader/loader.h"
-#include "frontend_common/config.h"
+
 #include "input_common/main.h"
 #include "sdl_config.h"
 #include "video_core/gpu.h"
@@ -51,7 +51,9 @@ import common.windows;
 import common;
 import common.settings;
 import common.scm;
+
 import network;
+import frontend;
 
 #ifdef _WIN32
 extern "C" {

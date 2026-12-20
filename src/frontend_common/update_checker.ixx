@@ -5,13 +5,15 @@
 // Licensed under GPLv2 or any later version
 // Refer to the license.txt file included.
 
-#pragma once
+module;
 
 #include <optional>
 
 import common.net;
 
-namespace UpdateChecker {
+export module frontend:update;
+
+export namespace UpdateChecker {
 
 std::optional<Common::Net::Release> GetUpdate();
 

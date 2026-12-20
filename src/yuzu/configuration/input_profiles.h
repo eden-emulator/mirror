@@ -17,8 +17,6 @@ namespace Core {
 class System;
 }
 
-class Config;
-
 class InputProfiles {
 
 public:

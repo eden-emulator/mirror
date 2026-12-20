@@ -23,12 +23,10 @@
 #include "core/hle/service/set/setting_formats/system_settings.h"
 #include "core/hle/service/set/settings_types.h"
 
+#include "core/core.h"
+
 import common;
 import common.uuid;
-
-namespace Core {
-class System;
-}
 
 namespace Service::Set {
 

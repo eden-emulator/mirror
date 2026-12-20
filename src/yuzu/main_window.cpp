@@ -23,9 +23,9 @@
 #endif
 
 #include <boost/algorithm/string/split.hpp>
-#include "frontend_common/firmware_manager.h"
-#include "frontend_common/settings_generator.h"
+#include <boost/algorithm/string/replace.hpp>
 #include "render/performance_overlay.h"
+
 #ifdef HAS_RESHADE
 #include "configuration/configure_post_processing.h"
 #include "video_core/post_processing/fx_preset.h"
@@ -165,9 +165,7 @@ static FileSys::VirtualFile VfsDirectoryCreateFileWrapper(const FileSys::Virtual
 // Frontend //
 #include "core/play_time_manager.h"
 
-#ifdef ENABLE_UPDATE_CHECKER
-#include "frontend_common/update_checker.h"
-#endif
+import frontend;
 
 // Common //
 import common.fs;
@@ -185,14 +183,19 @@ import common;
 #include "core/hle/service/acc/profile_manager.h"
 #include "core/hle/service/am/applet_manager.h"
 #include "core/hle/service/am/frontend/applet_web_browser_types.h"
+#include "core/hle/service/filesystem/filesystem.h"
 
 #include "core/file_sys/common_funcs.h"
+#include "core/file_sys/content_archive.h"
 #include "core/file_sys/romfs.h"
 #include "core/file_sys/savedata_factory.h"
+#include "core/file_sys/patch_manager.h"
+
+#include "core/loader/loader.h"
+
 #include "core/memory/dmnt_cheat_types.h"
 
 #include "core/tools/renderdoc.h"
-
 
 #include "core/crypto/key_manager.h"
 

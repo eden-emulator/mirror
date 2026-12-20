@@ -2,15 +2,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <ranges>
+
 #include "core/file_sys/card_image.h"
-#include "qt_common/util/content.h"
+#include "core/file_sys/content_archive.h"
+#include "core/file_sys/submission_package.h"
+#include "core/loader/loader.h"
+
 #include "qt_common/util/game.h"
 
 #include "core/hle/service/acc/profile_manager.h"
+#include "core/hle/service/filesystem/filesystem.h"
 #include "core/hle/service/set/system_settings_server.h"
-#include "frontend_common/content_manager.h"
-#include "frontend_common/data_manager.h"
-#include "frontend_common/firmware_manager.h"
 
 #include "compress.h"
 #include "qt_common/abstract/frontend.h"
@@ -22,7 +24,11 @@
 #include <QFutureWatcher>
 #include <QtConcurrentRun>
 
+#include "qt_common/util/content.h"
+
 import common.fs;
+
+import frontend;
 
 namespace QtCommon::Content {
 
@@ -254,7 +260,7 @@ void InstallKeys() {
 
     system->GetFileSystemController().CreateFactories(*QtCommon::vfs);
 
-    const QString resMsg = GetKeyInstallResultString(result);
+    const QString resMsg = LOOKUP_ENUM(result, KeyInstallSuccess);
     switch (result) {
     case FirmwareManager::KeyInstallResult::Success:
         QtCommon::Frontend::Information(tr("Decryption Keys install succeeded"), resMsg);

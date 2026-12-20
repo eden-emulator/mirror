@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: 2023 yuzu Emulator Project
@@ -8,7 +8,9 @@
 
 #include <QMetaType>
 
-#include "frontend_common/config.h"
+import common.settings;
+
+import frontend.config;
 
 class QtConfig final : public Config {
 public:

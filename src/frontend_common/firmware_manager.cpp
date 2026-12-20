@@ -1,11 +1,21 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "firmware_manager.h"
+module;
+
+#include <atomic>
+#include <cstring>
 #include <filesystem>
+#include <map>
+#include <set>
+#include <utility>
+#include <variant>
 
+#include <boost/container/flat_map.hpp>
 
-#include "common/logging.h"
+#ifdef __ANDROID__
+#include <jni.h>
+#endif
 
 #include "core/core.h"
 #include "core/crypto/key_manager.h"
@@ -15,14 +25,18 @@
 #include "core/hle/service/am/am_types.h"
 #include "core/hle/service/filesystem/filesystem.h"
 #include "core/hle/service/set/system_settings_server.h"
-#include "frontend_common/content_manager.h"
+#include "common/logging.h"
 
 #ifdef __ANDROID__
-#include <jni.h>
 import common.android;
 #endif
 
 import common.fs;
+
+module frontend;
+
+import :firmware;
+import frontend.content;
 
 FirmwareManager::KeyInstallResult
 FirmwareManager::InstallKeys(std::string location, std::string extension) {

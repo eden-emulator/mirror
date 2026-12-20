@@ -1,13 +1,18 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+module;
+
 #include <filesystem>
-#include "data_manager.h"
-#include "common/assert.h"
 #include <format>
 #include <cmath>
 
+#include "common/assert.h"
+
 import common.fs;
+import common.types;
+
+module frontend.data;
 
 namespace FrontendCommon::DataManager {
 

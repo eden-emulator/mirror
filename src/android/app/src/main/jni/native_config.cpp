@@ -9,8 +9,7 @@
 #include "android_config.h"
 #include "android_settings.h"
 #include "common/logging.h"
-#include "frontend_common/config.h"
-#include "frontend_common/settings_generator.h"
+
 #include "native.h"
 #ifdef HAS_RESHADE
 #include "video_core/post_processing/fx_chain.h"
@@ -19,6 +18,8 @@
 import common.fs;
 import common.settings;
 import common.android;
+
+import frontend;
 
 std::unique_ptr<AndroidConfig> global_config;
 std::unique_ptr<AndroidConfig> per_game_config;

@@ -8,6 +8,7 @@
 
 #include "main_window.h"
 #include "common/logging.h"
+
 #include "core/core.h"
 #include "core/file_sys/control_metadata.h"
 #include "core/file_sys/patch_manager.h"
@@ -17,7 +18,7 @@
 #include "core/loader/loader.h"
 #include "core/perf_stats.h"
 #include "core/play_time_manager.h"
-#include "frontend_common/firmware_manager.h"
+
 #include "ui_main.h"
 #include "video_core/gpu.h"
 #include "video_core/renderer_base.h"
@@ -27,6 +28,8 @@ import common;
 import common.fs;
 import common.scm;
 import common.settings;
+
+import frontend;
 
 void MainWindow::UpdateBootGameTitle(const QString& filename, u64 title_id) {
     std::string title_name;

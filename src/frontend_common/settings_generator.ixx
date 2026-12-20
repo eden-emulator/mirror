@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#pragma once
+export module frontend:generator;
 
-namespace FrontendCommon {
+export namespace FrontendCommon {
 
 /**
  * @brief GenerateSettings Generate platform-specific or randomized settings.

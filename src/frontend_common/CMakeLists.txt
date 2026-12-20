@@ -6,21 +6,33 @@
 
 add_library(frontend_common STATIC
     config.cpp
-    config.h
-    content_manager.h
-    firmware_manager.h
+    content_manager.cpp
     firmware_manager.cpp
-    data_manager.h data_manager.cpp
-    settings_generator.h settings_generator.cpp
-    mod_manager.h mod_manager.cpp)
+    data_manager.cpp
+    settings_generator.cpp
+    mod_manager.cpp)
+
+target_sources(frontend_common PUBLIC FILE_SET frontend_common_modules
+    TYPE CXX_MODULES FILES
+    module.ixx
+
+    config.ixx
+    content_manager.ixx
+    firmware_manager.ixx
+    data_manager.ixx
+    settings_generator.ixx
+    mod_manager.ixx)
 
 if (ENABLE_UPDATE_CHECKER)
-    target_sources(frontend_common PRIVATE
-        update_checker.cpp
-        update_checker.h)
+    target_compile_definitions(frontend_common PRIVATE ENABLE_UPDATE_CHECKER)
+    target_sources(frontend_common PRIVATE update_checker.cpp)
+    target_sources(frontend_common PUBLIC FILE_SET frontend_common_modules
+        TYPE CXX_MODULES FILES update_checker.ixx)
 endif()
 
 create_target_directory_groups(frontend_common)
 target_link_libraries(frontend_common
     PUBLIC core SimpleIni::SimpleIni
     PRIVATE common Boost::headers)
+
+ModulePCH(frontend_common)
