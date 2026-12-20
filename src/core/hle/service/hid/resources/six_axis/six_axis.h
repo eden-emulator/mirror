@@ -64,12 +64,32 @@ public:
 private:
     static constexpr std::size_t NPAD_COUNT = 10;
 
+    // Nothing reads the IC information from the controller, so report the sensor ranges and
+    // limits the 2022 implementation used (b644fc33fb). They were lost when the struct became
+    // trivial; with zero ranges Nintendo Switch Sports aborts in its gyro pointing setup.
+    static constexpr Core::HID::SixAxisSensorIcInformation DefaultIcInformation() {
+        return {
+            .angular_rate = 2000.0f,
+            .unknown_gyro_data1 = {-10.0f, -10.0f, -10.0f, 10.0f, 10.0f, 10.0f},
+            .unknown_gyro_data2 = {0.95f, -0.003f, -0.003f, -0.003f, 0.95f, -0.003f, -0.003f,
+                                   -0.003f, 0.95f},
+            .unknown_gyro_data3 = {1.05f, 0.003f, 0.003f, 0.003f, 1.05f, 0.003f, 0.003f, 0.003f,
+                                   1.05f},
+            .acceleration_range = 8.0f,
+            .unknown_accel_data1 = {-0.0612f, -0.0612f, -0.0612f, 0.0612f, 0.0612f, 0.0612f},
+            .unknown_accel_data2 = {0.95f, -0.003f, -0.003f, -0.003f, 0.95f, -0.003f, -0.003f,
+                                    -0.003f, 0.95f},
+            .unknown_accel_data3 = {1.05f, 0.003f, 0.003f, 0.003f, 1.05f, 0.003f, 0.003f, 0.003f,
+                                    1.05f},
+        };
+    }
+
     struct SixaxisParameters {
         bool is_fusion_enabled{true};
         bool unaltered_passthrough{false};
         Core::HID::SixAxisSensorFusionParameters fusion{};
         Core::HID::SixAxisSensorCalibrationParameter calibration{};
-        Core::HID::SixAxisSensorIcInformation ic_information{};
+        Core::HID::SixAxisSensorIcInformation ic_information{DefaultIcInformation()};
         Core::HID::GyroscopeZeroDriftMode gyroscope_zero_drift_mode{
             Core::HID::GyroscopeZeroDriftMode::Standard};
     };
