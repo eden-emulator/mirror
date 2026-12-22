@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
+    <string name="app_disclaimer">Ce logiciel permet de jouer à des jeux de la console Nintendo Switch. Aucun titre ni clé de jeu n\'est inclus.<br /><br />Avant de commencer, veuillez localiser votre fichier <![CDATA[<b> prod.keys </b>]]> sur le stockage de votre appareil.<br /><br /><![CDATA[<a href=\"https://yuzu-mirror.github.io/help/quickstart\">En savoir plus</a>]]></string>
     <string name="notice_notification_channel_name">Avis et erreurs</string>
     <string name="notice_notification_channel_description">Affiche des notifications en cas de problème.</string>
     <string name="notification_permission_not_granted">Permission de notification non accordée !</string>
@@ -25,6 +26,7 @@
     <string name="overlay_grid_size">Taille de la grille</string>
     <string name="overlay_grid_size_description">Taille des cellules de la grille en pixels</string>
     <string name="input_overlay_behavior">Comportement</string>
+    <string name="overlay_color">Changer la couleur de l\'overlay</string>
     <string name="overlay_auto_hide">Masquage automatique de l\'overlay</string>
     <string name="overlay_auto_hide_description">Masquer automatiquement l\'overlay des contrôles tactiles après le temps d\'inactivité spécifié.</string>
     <string name="enable_input_overlay_auto_hide">Activer le masquage automatique de l\'overlay</string>
@@ -1067,6 +1069,8 @@
     <string name="profile_max_users_title">Nombre d\'Utilisateurs Maximum Atteint</string>
     <string name="profile_max_users_message">Vous ne pouvez pas créer plus du 8 profils utilisateurs. Veuillez supprimer un des profils existants pour en créer un nouveau.</string>
     <string name="profile_delete_confirm_title">Supprimer le profil \?</string>
+    <string name="profile_delete_confirm_message">Êtes-vous sûr.e de vouloir supprimer %1$s \? Toutes les données pour cet utilisateur vont être supprimées.</string>
+    <string name="profile_delete_current_user_message">Êtes-vous sûr.e de vouloir supprimer %1$s \? Cet utilisateur est actuellement sélectionné. Le premier utilisateur disponible sera utilisé à la place.</string>
     <string name="profile_create_failed">Échec de la création du profil utilisateur</string>
     <string name="profile_update_failed">Échec de la mise à jour du profil utilisateur</string>
     <string name="profile_image_load_error">Échec du chargement de l\'image : %1$s</string>

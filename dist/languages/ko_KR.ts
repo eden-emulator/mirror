@@ -97,73 +97,73 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>메시지 보내기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="184"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="186"/>
         <source>Members</source>
         <translation>멤버</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="319"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="321"/>
         <source>%1 has joined</source>
         <translation>%1이(가) 참여하였습니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="322"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="324"/>
         <source>%1 has left</source>
         <translation>%1이(가) 떠났습니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="325"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="327"/>
         <source>%1 has been kicked</source>
         <translation>%1이(가) 추방되었습니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="328"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="330"/>
         <source>%1 has been banned</source>
         <translation>%1이(가) 차단되었습니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="331"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="333"/>
         <source>%1 has been unbanned</source>
         <translation>%1이(가) 차단 해제되었습니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="419"/>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="429"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="421"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="431"/>
         <source>Block Player</source>
         <translation>차단된 플레이어</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="430"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="432"/>
         <source>When you block a player, you will no longer receive chat messages from them.&lt;br&gt;&lt;br&gt;Are you sure you would like to block %1?</source>
         <translation>플레이어를 차단하면 해당 플레이어로부터 더 이상 채팅 메시지를 받지 못하게 됩니다.&lt;br&gt;&lt;br&gt;%1을(를) 차단하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="443"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="445"/>
         <source>Kick</source>
         <translation>강퇴</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="444"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="446"/>
         <source>Ban</source>
         <translation>차단</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="448"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="450"/>
         <source>Kick Player</source>
         <translation>강퇴된 플레이어</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="449"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="451"/>
         <source>Are you sure you would like to &lt;b&gt;kick&lt;/b&gt; %1?</source>
         <translation>정말 %1을(를) &lt;b&gt;강퇴&lt;/b&gt;시키겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="457"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="459"/>
         <source>Ban Player</source>
         <translation>차단된 플레이어</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="458"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="460"/>
         <source>Are you sure you would like to &lt;b&gt;kick and ban&lt;/b&gt; %1?
 
 This would ban both their username and their IP address.</source>
@@ -196,17 +196,17 @@ This would ban both their username and their IP address.</source>
 <context>
     <name>ClientRoomWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="80"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="83"/>
         <source>Connected</source>
         <translation>연결됨</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="89"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="92"/>
         <source>Disconnected</source>
         <translation>연결 끊김</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="102"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="105"/>
         <source>%1 - %2 (%3/%4 members) - connected</source>
         <translation>%1 - %2 (%3/%4 멤버) - 연결됨</translation>
     </message>
@@ -3466,75 +3466,75 @@ Would you like to delete the old save data?</source>
         <translation>기본값 복원</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Action</source>
         <translation>액션</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Hotkey</source>
         <translation>단축키</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Controller Hotkey</source>
         <translation>컨트롤러 단축키</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="155"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="181"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="421"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="157"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="183"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="423"/>
         <source>Conflicting Key Sequence</source>
         <translation>키 시퀀스 충돌</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="156"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="182"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="158"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="184"/>
         <source>The entered key sequence is already assigned to: %1</source>
         <translation>입력된 키 시퀀스는 이미 다음에 할당되었습니다: %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="194"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="196"/>
         <source>[waiting]</source>
         <translation>[대기중]</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="271"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="273"/>
         <source>Invalid</source>
         <translation>무효</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="343"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="345"/>
         <source>Invalid hotkey settings</source>
         <translation>유효하지 않은 단축키 설정</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="344"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="346"/>
         <source>An error occurred. Please report this issue on github.</source>
         <translation>오류가 발생했습니다. 이 문제를 깃허브에 신고해 주세요.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="384"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="386"/>
         <source>Restore Default</source>
         <translation>기본값 복원</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="385"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="387"/>
         <source>Clear</source>
         <translation>지우기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="406"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="408"/>
         <source>Conflicting Button Sequence</source>
         <translation>키 시퀀스 충돌</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="407"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="409"/>
         <source>The default button sequence is already assigned to: %1</source>
         <translation>기본 버튼 시퀀스가 이미 다음에 할당되었습니다: %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="422"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="424"/>
         <source>The default key sequence is already assigned to: %1</source>
         <translation>기본 키 시퀀스가 이미 다음에 할당되었습니다: %1</translation>
     </message>
@@ -3995,12 +3995,12 @@ Drag left or right to change the player order</source>
         <translation>플레이어 8 프로필</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="39"/>
+        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="41"/>
         <source>Use global input configuration</source>
         <translation>글로벌 입력 구성 사용</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="51"/>
+        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="53"/>
         <source>Player %1 profile</source>
         <translation>플레이어 %1 프로필</translation>
     </message>
@@ -5015,67 +5015,67 @@ Current values are %1% and %2% respectively.</source>
         <translation>일부 설정은 게임이 실행 중이 아닐 때만 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="109"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="112"/>
         <source>Add-Ons</source>
         <translation>부가 기능</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="110"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="113"/>
         <source>System</source>
         <translation>시스템</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="111"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="114"/>
         <source>CPU</source>
         <translation>CPU</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="112"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="115"/>
         <source>Graphics</source>
         <translation>그래픽</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="113"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="116"/>
         <source>Adv. Graphics</source>
         <translation>고급 그래픽</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="114"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="117"/>
         <source>Ext. Graphics</source>
         <translation>그래픽 별도 기능</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="118"/>
         <source>Audio</source>
         <translation>오디오</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="116"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="119"/>
         <source>Input Profiles</source>
         <translation>입력 프로파일</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="117"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="120"/>
         <source>Network</source>
         <translation>네트워크</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="118"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="121"/>
         <source>Applets</source>
         <translation>애플릿</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="119"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="122"/>
         <source>Modern Console</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="122"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="125"/>
         <source>Properties</source>
         <translation>속성</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="201"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="204"/>
         <source>Build ID: %1
 Cheat files for it: %2.txt</source>
         <translation type="unfinished"/>
@@ -5104,32 +5104,32 @@ Cheat files for it: %2.txt</source>
         <translation>폴더에서 모드 불러오기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="56"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="59"/>
         <source>Patch Name</source>
         <translation>패치 이름</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="57"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="60"/>
         <source>Version</source>
         <translation>버전</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="168"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="171"/>
         <source>Mod Install Succeeded</source>
         <translation>모드 설치 성공</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="169"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="172"/>
         <source>Successfully installed all mods.</source>
         <translation>모든 모드가 성공적으로 설치되었습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="172"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="175"/>
         <source>Mod Install Failed</source>
         <translation>모드 설치 실패</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="173"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="176"/>
         <source>Failed to install the following mods:
 	%1
 Check the log for details.</source>
@@ -5138,68 +5138,68 @@ Check the log for details.</source>
 자세한 내용은 로그를 확인하세요.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="192"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="195"/>
         <source>Mod Folder</source>
         <translation>모드 폴더</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="202"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="205"/>
         <source>Zipped Mod Location</source>
         <translation>압축된 모드 위치</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="204"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="207"/>
         <source>Zipped Archives (*.zip)</source>
         <translation>압축된 아카이브(*.zip)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="252"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="255"/>
         <source>Invalid Selection</source>
         <translation>유효하지 않은 선택</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="253"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="256"/>
         <source>Only mods, cheats, and patches can be deleted.
 To delete NAND-installed updates, right-click the game in the game list and click Remove -&gt; Remove Installed Update.</source>
         <translation>모드, 치트, 패치만 삭제할 수 있습니다.
 NAND에 설치된 업데이트를 삭제하려면 게임 목록에서 게임을 우클릭한 후 제거 -&gt; 설치된 업데이트 제거를 클릭하세요.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="259"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="262"/>
         <source>You are about to delete the following installed mods:
 </source>
         <translation>다음 설치된 모드를 삭제하려고 합니다:
 </translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="265"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="268"/>
         <source>
 Once deleted, these can NOT be recovered. Are you 100% sure you want to delete them?</source>
         <translation>
 삭제한 후에는 복구할 수 없습니다. 정말 100% 삭제하고 싶으신 건가요?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="270"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="273"/>
         <source>Delete add-on(s)?</source>
         <translation>부가 기능을 삭제하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="281"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="284"/>
         <source>Successfully deleted</source>
         <translation>성공적으로 삭제됨</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="282"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="285"/>
         <source>Successfully deleted all selected mods.</source>
         <translation>선택한 모드가 모두 성공적으로 삭제되었습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="305"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="308"/>
         <source>&amp;Delete</source>
         <translation>삭제(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="312"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="315"/>
         <source>&amp;Open in File Manager</source>
         <translation>파일 관리자에서 열기(&amp;O)</translation>
     </message>
@@ -6788,12 +6788,12 @@ Drag points to change position, or double-click table cells to edit values.</sou
 <context>
     <name>DirectConnectWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="124"/>
+        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="127"/>
         <source>Connecting</source>
         <translation>연결 중</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="129"/>
+        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="132"/>
         <source>Connect</source>
         <translation>연결</translation>
     </message>
@@ -6964,173 +6964,173 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
 <context>
     <name>GameList</name>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="455"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="459"/>
         <source>&amp;Add New Game Directory</source>
         <translation>새 게임 디렉터리 추가(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="491"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="495"/>
         <source>Favorite</source>
         <translation>즐겨찾는 게임</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="493"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="497"/>
         <source>Start Game</source>
         <translation>게임 시작</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="495"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="499"/>
         <source>Start Game without Custom Configuration</source>
         <translation>맞춤 구성 없이 게임 시작</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="497"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="501"/>
         <source>Open Save Data Location</source>
         <translation>저장 데이터 위치 열기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="498"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="502"/>
         <source>Open Mod Data Location</source>
         <translation>모드 데이터 위치 열기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="500"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="504"/>
         <source>Open Transferable Pipeline Cache</source>
         <translation>이동 가능한 파이프라인 캐시 열기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="501"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="505"/>
         <source>Link to Ryujinx</source>
         <translation>Ryujinx에 연결</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="503"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="507"/>
         <source>Remove</source>
         <translation>제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="504"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="508"/>
         <source>Remove Installed Update</source>
         <translation>설치된 업데이트 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="505"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="509"/>
         <source>Remove All Installed DLC</source>
         <translation>설치된 모든 DLC 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="506"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="510"/>
         <source>Remove Custom Configuration</source>
         <translation>사용자 지정 구성 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="507"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="511"/>
         <source>Remove Cache Storage</source>
         <translation>캐시 저장소 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="508"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="512"/>
         <source>Remove OpenGL Pipeline Cache</source>
         <translation>OpenGL 파이프라인 캐시 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="509"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="513"/>
         <source>Remove Vulkan Pipeline Cache</source>
         <translation>Vulkan 파이프라인 캐시 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="511"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="515"/>
         <source>Remove All Pipeline Caches</source>
         <translation>모든 파이프라인 캐시 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="512"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="516"/>
         <source>Remove All Installed Contents</source>
         <translation>설치된 모든 콘텐츠 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="513"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="517"/>
         <source>Manage Play Time</source>
         <translation>플레이 시간 관리</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="514"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="518"/>
         <source>Edit Play Time Data</source>
         <translation>플레이 시간 데이터 편집</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="515"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="519"/>
         <source>Remove Play Time Data</source>
         <translation>플레이 시간 데이터 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="516"/>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="517"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="520"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="521"/>
         <source>Dump RomFS</source>
         <translation>RomFS를 덤프</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="518"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="522"/>
         <source>Dump RomFS to SDMC</source>
         <translation>RomFS를 SDMC로 덤프</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="519"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="523"/>
         <source>Verify Integrity</source>
         <translation>무결성 인증</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="520"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="524"/>
         <source>Copy Title ID to Clipboard</source>
         <translation>클립보드에 타이틀 ID 복사</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="522"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="526"/>
         <source>Create Shortcut</source>
         <translation>바로가기 만들기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="523"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="527"/>
         <source>Add to Desktop</source>
         <translation>데스크톱에 추가</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="525"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="529"/>
         <source>Add to Applications Menu</source>
         <translation>애플리케이션 메뉴에 추가</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="528"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="532"/>
         <source>Configure Game</source>
         <translation>게임 구성</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="621"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="625"/>
         <source>Scan Subfolders</source>
         <translation>하위 폴더 스캔</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="622"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="626"/>
         <source>Remove Game Directory</source>
         <translation>게임 디렉터리 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="641"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="645"/>
         <source>▲ Move Up</source>
         <translation>▲ 위로 이동</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="642"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="646"/>
         <source>▼ Move Down</source>
         <translation>▼ 아래로 이동</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="643"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="647"/>
         <source>Open Directory Location</source>
         <translation>디렉터리 위치 열기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="683"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="687"/>
         <source>Clear</source>
         <translation>지우기</translation>
     </message>
@@ -7229,7 +7229,7 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
 <context>
     <name>GameListPlaceholder</name>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="825"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="829"/>
         <source>Double-click to add a new folder to the game list</source>
         <translation>더블 클릭하여 게임 목록에 새 폴더 추가</translation>
     </message>
@@ -7366,12 +7366,12 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
 <context>
     <name>HostRoomWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="173"/>
+        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="176"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="174"/>
+        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="177"/>
         <source>Failed to announce the room to the public lobby. In order to host a room publicly, you must have a valid Eden account configured in Emulation -&gt; Configure -&gt; Web. If you do not want to publish a room in the public lobby, then select Unlisted instead.
 Debug Message: </source>
         <translation>공개 로비에 방을 알리는 데 실패했습니다. 방을 공개적으로 호스팅하려면 에뮬레이션 -&gt; 구성 -&gt; 웹에서 유효한 Eden 계정이 구성되어 있어야 합니다. 공개 로비에 방을 게시하지 않으려면 대신 &apos;비공개&apos;를 선택하세요.
@@ -7710,42 +7710,42 @@ Debug Message: </source>
         <translation>로비 새로 고침</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="127"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="129"/>
         <source>Password Required to Join</source>
         <translation>입장시 비밀번호가 필요합니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="127"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="129"/>
         <source>Password:</source>
         <translation>비밀번호:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="218"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="220"/>
         <source>Players</source>
         <translation>플레이어</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="219"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="221"/>
         <source>Room Name</source>
         <translation>방 이름</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="220"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="222"/>
         <source>Preferred Game</source>
         <translation>선호하는 게임</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="221"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="223"/>
         <source>Host</source>
         <translation>호스트</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="228"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="230"/>
         <source>Refreshing</source>
         <translation>새로 고침 중</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="285"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="287"/>
         <source>Refresh List</source>
         <translation>새로 고침 목록</translation>
     </message>
@@ -7899,7 +7899,7 @@ Debug Message: </source>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="288"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="7658"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7663"/>
         <source>&amp;Pause</source>
         <translation>일시중지(&amp;P)</translation>
     </message>
@@ -8050,7 +8050,7 @@ Debug Message: </source>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="488"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10127"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10132"/>
         <source>&amp;Start</source>
         <translation>시작(&amp;S)</translation>
     </message>
@@ -8061,7 +8061,7 @@ Debug Message: </source>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="504"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10128"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10133"/>
         <source>R&amp;ecord</source>
         <translation>기록(&amp;e)</translation>
     </message>
@@ -8152,7 +8152,7 @@ Debug Message: </source>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="600"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="361"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="366"/>
         <location filename="../../src/qt_common/config/shared_translation.h" line="32"/>
         <source>None</source>
         <translation>없음</translation>
@@ -8208,840 +8208,840 @@ Debug Message: </source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="362"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="367"/>
         <source>Small (32x32)</source>
         <translation>작은 크기(32x32)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="363"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="368"/>
         <source>Standard (64x64)</source>
         <translation>기본 크기(64x64)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="364"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="369"/>
         <source>Large (128x128)</source>
         <translation>큰 크기(128x128)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="365"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="370"/>
         <source>Full Size (256x256)</source>
         <translation>전체 크기(256x256)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="769"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="774"/>
         <source>Message</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="892"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="897"/>
         <source>Broken Vulkan Installation Detected</source>
         <translation>손상된 Vulkan 설치가 발견됨</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="893"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="898"/>
         <source>Vulkan initialization failed during boot.</source>
         <translation>부팅 중 Vulkan 초기화에 실패했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="914"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="919"/>
         <source>Running a game</source>
         <extracomment>TRANSLATORS: This string is shown to the user to explain why yuzu needs to prevent the computer from sleeping</extracomment>
         <translation>게임 실행 중</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1200"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1205"/>
         <source>Loading Web Applet...</source>
         <translation>웹 애플릿을 불러오는 중...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1250"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="1253"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1255"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1258"/>
         <source>Disable Web Applet</source>
         <translation>웹 애플릿 비활성화</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1254"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1259"/>
         <source>Disabling the web applet can lead to undefined behavior and should only be used with Super Mario 3D All-Stars. Are you sure you want to disable the web applet?
 (This can be re-enabled in the Debug settings.)</source>
         <translation>웹 애플릿을 비활성화하면 예기치 않은 동작이 발생할 수 있으며 슈퍼 마리오 3D 컬렉션에서만 사용해야 합니다. 웹 애플릿을 비활성화하겠습니까?
 (디버그 설정에서 다시 활성화할 수 있습니다.)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1369"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1374"/>
         <source>The amount of shaders currently being built</source>
         <translation>현재 구축 중인 셰이더 수</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1371"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1376"/>
         <source>The current selected resolution scaling multiplier.</source>
         <translation>현재 선택된 해상도 조정 배율입니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1374"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1379"/>
         <source>Current emulation speed. Values higher or lower than 100% indicate emulation is running faster or slower than a Switch.</source>
         <translation>현재 에뮬레이션 속도입니다. 100%보다 높거나 낮은 값은 에뮬레이션이 스위치보다 빠르거나 느리게 실행되고 있음을 나타냅니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1377"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1382"/>
         <source>How many frames per second the game is currently displaying. This will vary from game to game and scene to scene.</source>
         <translation>현재 게임이 표시하는 초당 프레임 수입니다. 이 값은 게임 및 장면에 따라 다릅니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1381"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1386"/>
         <source>Time taken to emulate a Switch frame, not counting framelimiting or v-sync. For full-speed emulation this should be at most 16.67 ms.</source>
         <translation>프레임 제한이나 수직 동기화를 제외하고 스위치 프레임을 에뮬레이션하는 데 걸리는 시간입니다. 최고 속도 에뮬레이션의 경우 최대 16.67 밀리초입니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1442"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
         <source>Unmute</source>
         <translation>음소거 해제</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1442"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
         <source>Mute</source>
         <translation>음소거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1452"/>
         <source>Reset Volume</source>
         <translation>볼륨 초기화</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1485"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1490"/>
         <source>Configure Effects...</source>
         <translation>효과 구성...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1657"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1662"/>
         <source>&amp;Clear Recent Files</source>
         <translation>최근 파일 지우기(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1924"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1929"/>
         <source>Memory editor</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1924"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1929"/>
         <source>Value:</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3508"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3513"/>
         <source>%1 joined</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3510"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3515"/>
         <source>%1 turned off</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3511"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3516"/>
         <source>%1 left</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3762"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3767"/>
         <source>Name</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3854"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3859"/>
         <source>Turn Off</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3855"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3860"/>
         <source>Config</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="5611"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="5616"/>
         <source>Assign Handheld Controller</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="5612"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="5617"/>
         <source>Unknown handheld detected.
 
 Careful: a less popular controller could be labeled as a handheld.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6131"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6155"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6136"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6160"/>
         <source>P%1 plays as a sideways Joy-Con</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6132"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6156"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6137"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6161"/>
         <source>P%1 plays as an upright Joy-Con</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6143"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6148"/>
         <source>P%1 plays as a Pro Controller again</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6154"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6159"/>
         <source>P%1 plays as Dual Joy-Cons</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6420"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6425"/>
         <source>No controller: connect one, or use Manual for keyboard and mouse</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6596"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6647"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6601"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6652"/>
         <source>P%1 is on the built-in controls now: press a button on them, or reconnect a controller, to go on</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6621"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6626"/>
         <source>%1 disconnected: reconnect to go on</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6622"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6627"/>
         <source>%1 disconnected: reconnect, or press + on another controller to go on without %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6702"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6707"/>
         <source>Going on without %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7044"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7049"/>
         <source>%1: battery low (%2%)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7656"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7661"/>
         <source>&amp;Continue</source>
         <translation>재개(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7822"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7827"/>
         <source>Warning: Outdated Game Format</source>
         <translation>경고: 구식 게임 형식입니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7823"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7828"/>
         <source>You are using the deconstructed ROM directory format for this game, which is an outdated format that has been superseded by others such as NCA, NAX, XCI, or NSP. Deconstructed ROM directories lack icons, metadata, and update support.&lt;br&gt;For an explanation of the various Switch formats Eden supports, out our user handbook. This message will not be shown again.</source>
         <translation>현재 이 게임에 대해 구형 형식인 분해된 ROM 디렉터리 형식을 사용하고 있습니다. 이 형식은 NCA, NAX, XCI 또는 NSP와 같은 다른 형식으로 대체되었습니다. 분해된 ROM 디렉터리에는 아이콘, 메타데이터 및 업데이트 지원 기능이 없습니다.&lt;br&gt;Eden에서 지원하는 다양한 스위치 형식에 대한 자세한 내용은 사용자 설명서를 참조해 주세요. 이 메시지는 다시 표시되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7834"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="7867"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7839"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7872"/>
         <source>Error while loading ROM!</source>
         <translation>ROM 불러오는 중 오류 발생!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7835"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7840"/>
         <source>The ROM format is not supported.</source>
         <translation>해당 ROM 형식은 지원되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7839"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7844"/>
         <source>An error occurred initializing the video core.</source>
         <translation>비디오 코어 초기화 중 오류가 발생했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7840"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7845"/>
         <source>This is usually caused by outdated GPU drivers. Please see the log for more details. See: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;How to access log files&lt;/a&gt;.</source>
         <translation>이는 일반적으로 오래된 GPU 드라이버로 인해 발생합니다. 자세한 내용은 로그를 참조해 주세요. 참조: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;로그 파일에 액세스하는 방법&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7853"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7858"/>
         <source>Error while loading ROM! %1</source>
         <comment>%1 signifies a numeric error code.</comment>
         <translation>ROM 불러오는 중 오류 발생! %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7859"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7864"/>
         <source>%1&lt;br&gt;Please redump your files or ask on Discord/Stoat for help.</source>
         <comment>%1 signifies an error string.</comment>
         <translation>%1&lt;br&gt;파일을 다시 덤프하거나 디스코드/Stoat에서 도움을 요청해 주세요.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7868"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7873"/>
         <source>An unknown error occurred. Please see the log for more details.</source>
         <translation>알 수 없는 오류가 발생했습니다. 자세한 내용은 로그를 참조해 주세요.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8096"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8101"/>
         <source>Closing software...</source>
         <translation>소프트웨어 닫는 중...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8262"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8267"/>
         <source>Save Data</source>
         <translation>저장 데이터</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8293"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8298"/>
         <source>Mod Data</source>
         <translation>모드 데이터</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8306"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8311"/>
         <source>Error Opening %1 Folder</source>
         <translation>%1 폴더 여는 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8307"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8640"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8312"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8645"/>
         <source>Folder does not exist!</source>
         <translation>폴더가 존재하지 않습니다!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8385"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8390"/>
         <source>Remove Installed Game Contents?</source>
         <translation>설치된 게임 콘텐츠를 제거하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8387"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8392"/>
         <source>Remove Installed Game Update?</source>
         <translation>설치된 게임 업데이트를 제거하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8389"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8394"/>
         <source>Remove Installed Game DLC?</source>
         <translation>설치된 게임 DLC를 제거하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8395"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8400"/>
         <source>Remove Entry</source>
         <translation>항목 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8425"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8430"/>
         <source>Delete OpenGL Transferable Shader Cache?</source>
         <translation>OpenGL 이동 가능한 셰이더 캐시를 삭제하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8427"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8432"/>
         <source>Delete Vulkan Transferable Shader Cache?</source>
         <translation>Vulkan 이동 가능한 셰이더 캐시를 삭제하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8429"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8434"/>
         <source>Delete All Transferable Shader Caches?</source>
         <translation>이동 가능한 셰이더 캐시를 모두 삭제하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8431"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8436"/>
         <source>Remove Custom Game Configuration?</source>
         <translation>사용자 지정 게임 구성을 제거하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8433"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8438"/>
         <source>Remove Cache Storage?</source>
         <translation>캐시 저장소를 제거하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8439"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8444"/>
         <source>Remove File</source>
         <translation>파일 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8476"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8481"/>
         <source>Remove Play Time Data</source>
         <translation>플레이 시간 데이터 제거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8476"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8481"/>
         <source>Reset play time?</source>
         <translation>플레이 시간을 초기화하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8489"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8574"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8494"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8579"/>
         <source>RomFS Extraction Failed!</source>
         <translation>RomFS 추출 실패!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8490"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8495"/>
         <source>There was an error copying the RomFS files or the user cancelled the operation.</source>
         <translation>RomFS 파일을 복사하는 중에 오류가 발생했거나 사용자가 작업을 취소했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8549"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8554"/>
         <source>Full</source>
         <translation>전체</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8549"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8554"/>
         <source>Skeleton</source>
         <translation>뼈대</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8551"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8556"/>
         <source>Select RomFS Dump Mode</source>
         <translation>RomFS 덤프 모드 선택</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8552"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8557"/>
         <source>Please select the how you would like the RomFS dumped.&lt;br&gt;Full will copy all of the files into the new directory while &lt;br&gt;skeleton will only create the directory structure.</source>
         <translation>RomFS 덤프 방식을 선택해 주세요. 전체를 선택하면 모든 파일이 새 디렉터리로 복사되고, 뼈대를 선택하면 디렉터리 구조만 생성됩니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8575"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8580"/>
         <source>There is not enough free space at %1 to extract the RomFS. Please free up space or select a different dump directory at Emulation &gt; Configure &gt; System &gt; Filesystem &gt; Dump Root</source>
         <translation>%1 위치에 RomFS를 추출할 수 있는 여유 공간이 부족합니다. 공간을 확보하거나 에뮬레이션 &gt; 구성 &gt; 시스템 &gt; 파일 시스템 &gt; 덤프 경로에서 다른 덤프 디렉터리를 선택해 주세요.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8582"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8587"/>
         <source>Extracting RomFS...</source>
         <translation>RomFS 추출 중...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8582"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8824"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8587"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8829"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8592"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8597"/>
         <source>RomFS Extraction Succeeded!</source>
         <translation>RomFS 추출 성공!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8593"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8598"/>
         <source>The operation completed successfully.</source>
         <translation>작업이 성공적으로 완료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8639"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8644"/>
         <source>Error Opening %1</source>
         <translation>%1을(를) 여는 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8648"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8653"/>
         <source>Select Directory</source>
         <translation>디렉터리 선택</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8677"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8682"/>
         <source>Properties</source>
         <translation>속성</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8678"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8683"/>
         <source>The game properties could not be loaded.</source>
         <translation>게임 속성을 불러올 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8740"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8745"/>
         <source>Switch Executable (%1);;All Files (*.*)</source>
         <comment>%1 is an identifier for the Switch executable file extensions.</comment>
         <translation>스위치 실행 파일(%1);;모든 파일(*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8744"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8749"/>
         <source>Load File</source>
         <translation>파일 불러오기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8757"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8762"/>
         <source>Open Extracted ROM Directory</source>
         <translation>추출된 ROM 디렉터리 열기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8768"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8773"/>
         <source>Invalid Directory Selected</source>
         <translation>유효하지 않은 디렉터리 선택됨</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8769"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8774"/>
         <source>The directory you have selected does not contain a &apos;main&apos; file.</source>
         <translation>선택한 디렉터리에는 &apos;main&apos; 파일이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8779"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8784"/>
         <source>Installable Switch File (*.nca *.nsp *.nsz *.xci *.xcz);;Nintendo Content Archive (*.nca);;Nintendo Submission Package (*.nsp *.nsz);;NX Cartridge Image (*.xci *.xcz)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8784"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8789"/>
         <source>Install Files</source>
         <translation>파일 설치</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8831"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8836"/>
         <source>%n file(s) remaining</source>
         <translation><numerusform>%n개 파일 남음</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8833"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8838"/>
         <source>Installing file &quot;%1&quot;...</source>
         <translation>&quot;%1&quot; 파일 설치 중...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8890"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8904"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8895"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8909"/>
         <source>Install Results</source>
         <translation>설치 결과</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8891"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8896"/>
         <source>To avoid possible conflicts, we discourage users from installing base games to the NAND.
 Please, only use this feature to install updates and DLC.</source>
         <translation>잠재적인 충돌을 방지하기 위해 저희는 사용자가 기본 게임을 NAND에 설치하는 것은 권장하지 않습니다.
 이 기능은 업데이트 및 DLC 설치에만 사용해 주세요.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8897"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8902"/>
         <source>%n file(s) were newly installed
 </source>
         <translation><numerusform>%n개 파일이 새로 설치됨
 </numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8900"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8905"/>
         <source>%n file(s) were overwritten
 </source>
         <translation><numerusform>%n개 파일이 덮어쓰기됨
 </numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8902"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8907"/>
         <source>%n file(s) failed to install
 </source>
         <translation><numerusform>%n개 파일 설치 실패
 </numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8912"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8917"/>
         <source>System Application</source>
         <translation>시스템 애플리케이션</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8913"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8918"/>
         <source>System Archive</source>
         <translation>시스템 아카이브</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8914"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8919"/>
         <source>System Application Update</source>
         <translation>시스템 애플리케이션 업데이트</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8915"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8920"/>
         <source>Firmware Package (Type A)</source>
         <translation>펌웨어 패키지(A타입)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8916"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8921"/>
         <source>Firmware Package (Type B)</source>
         <translation>펌웨어 패키지(B타입)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8917"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8922"/>
         <source>Game</source>
         <translation>게임</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8918"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8923"/>
         <source>Game Update</source>
         <translation>게임 업데이트</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8919"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8924"/>
         <source>Game DLC</source>
         <translation>게임 DLC</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8920"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8925"/>
         <source>Delta Title</source>
         <translation>델타 타이틀</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8923"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8928"/>
         <source>Select NCA Install Type...</source>
         <translation>NCA 설치 유형 선택...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8924"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8929"/>
         <source>Please select the type of title you would like to install this NCA as:
 (In most instances, the default &apos;Game&apos; is fine.)</source>
         <translation>이 NCA를 설치할 타이틀 유형을 선택해 주세요:
 (대부분의 경우 기본값인 &apos;게임&apos;을 선택하면 됩니다.)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8930"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8935"/>
         <source>Failed to Install</source>
         <translation>설치 실패</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8931"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8936"/>
         <source>The title type you selected for the NCA is invalid.</source>
         <translation>NCA에 대해 선택한 타이틀 유형이 유효하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8966"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8971"/>
         <source>File not found</source>
         <translation>파일을 찾을 수 없음</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8967"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8972"/>
         <source>File &quot;%1&quot; not found</source>
         <translation>&quot;%1&quot; 파일을 찾을 수 없음</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9107"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9112"/>
         <source>OK</source>
         <translation>확인</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9125"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9130"/>
         <source>Function Disabled</source>
         <translation>기능 비활성화됨</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9126"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9131"/>
         <source>Compatibility list reporting is currently disabled. Check back later!</source>
         <translation>호환성 목록 보고 옵션이 현재 비활성화되어 있습니다. 나중에 다시 확인해 주세요!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9168"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9173"/>
         <source>Error opening URL</source>
         <translation>URL 여는 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9169"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9174"/>
         <source>Unable to open the URL &quot;%1&quot;.</source>
         <translation>&quot;%1&quot; URL을 열 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9569"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9574"/>
         <source>TAS Recording</source>
         <translation>TAS 녹화</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9569"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9574"/>
         <source>Overwrite file of player 1?</source>
         <translation>플레이어 1의 파일을 덮어쓰겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9593"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9598"/>
         <source>Invalid config detected</source>
         <translation>무효한 구성이 발견됨</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9594"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9599"/>
         <source>Handheld controller can&apos;t be used on docked mode. Pro controller will be selected.</source>
         <translation>휴대 모드 컨트롤러는 독 모드에서 사용할 수 없습니다. Pro 컨트롤러로 선택됩니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9767"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9823"/>
         <source>Amiibo</source>
         <translation>Amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9767"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9823"/>
         <source>The current amiibo has been removed</source>
         <translation>현재 amiibo가 제거됨</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9777"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9830"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9777"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9835"/>
         <source>The current game is not looking for amiibos</source>
         <translation>현재 게임은 amiibo를 찾고 있지 않습니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9778"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9783"/>
         <source>Amiibo File (%1);; All Files (*.*)</source>
         <translation>Amiibo 파일(%1);; 모든 파일(*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9779"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9784"/>
         <source>Load Amiibo</source>
         <translation>Amiibo 불러오기</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9814"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9819"/>
         <source>Error loading Amiibo data</source>
         <translation>Amiibo 데이터 불러오는 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9824"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9829"/>
         <source>The selected file is not a valid amiibo</source>
         <translation>선택한 파일은 유효한 amiibo가 아닙니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9827"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9832"/>
         <source>The selected file is already on use</source>
         <translation>선택한 파일은 이미 사용 중입니다</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9833"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9838"/>
         <source>An unknown error occurred</source>
         <translation>알 수 없는 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9953"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9958"/>
         <source>No firmware available</source>
         <translation>사용 가능한 펌웨어 없음</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9957"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9962"/>
         <source>Firmware Corrupted</source>
         <translation>펌웨어 손상됨</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10023"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10028"/>
         <source>Unknown applet</source>
         <translation>알 수 없는 애플릿</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10024"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10029"/>
         <source>Applet doesn&apos;t map to a known value.</source>
         <translation>애플릿이 알려진 값에 매핑되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10027"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10032"/>
         <source>Record not found</source>
         <translation>기록을 찾을 수 없음</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10028"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10033"/>
         <source>Applet not found. Please reinstall firmware.</source>
         <translation>애플릿을 찾을 수 없습니다. 펌웨어를 다시 설치해 주세요.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10060"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10065"/>
         <source>Capture Screenshot</source>
         <translation>스크린샷 캡처</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10061"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10066"/>
         <source>PNG Image (*.png)</source>
         <translation>PNG 이미지(*.png)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10103"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10108"/>
         <source>TAS state: Running %1/%2</source>
         <translation>TAS 상태: %1/%2 실행 중</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10107"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10112"/>
         <source>TAS state: Recording %1</source>
         <translation>TAS 상태: %1 녹화 중</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10109"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10114"/>
         <source>TAS state: Idle %1/%2</source>
         <translation>TAS 상태: %1/%2 유휴</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10113"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10118"/>
         <source>TAS State: Invalid</source>
         <translation>TAS 상태: 무효</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10127"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10132"/>
         <source>&amp;Stop Running</source>
         <translation>실행 중지(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10128"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10133"/>
         <source>Stop R&amp;ecording</source>
         <translation>녹화 중지(&amp;e)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10167"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10172"/>
         <source>NO AA</source>
         <translation>AA 없음</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10177"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10182"/>
         <source>NO FX</source>
         <translation>FX 없음</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10183"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10188"/>
         <source>FX</source>
         <translation>FX</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10196"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10201"/>
         <source>VOLUME: MUTE</source>
         <translation>볼륨: 음소거</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10199"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10204"/>
         <source>VOLUME: %1%</source>
         <comment>Volume percentage (e.g. 50%)</comment>
         <translation>볼륨: %1%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10262"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10267"/>
         <source>Derivation Components Missing</source>
         <translation>파생 구성 요소 누락</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10263"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10268"/>
         <source>Decryption keys are missing. Install them now?</source>
         <translation>복호화 키가 없습니다. 지금 설치하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10277"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10282"/>
         <source>Slow</source>
         <translation>저속</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10280"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10285"/>
         <source>Turbo</source>
         <translation>터보</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10284"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10289"/>
         <source>Unlocked</source>
         <translation>제한 해제</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10334"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10339"/>
         <source>Select RomFS Dump Target</source>
         <translation>RomFS 덤프 대상 선택</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10335"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10340"/>
         <source>Please select which RomFS you would like to dump.</source>
         <translation>덤프할 RomFS를 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10358"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10363"/>
         <source>Are you sure you want to close Eden?</source>
         <translation>정말 Eden을 닫겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10359"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10462"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10474"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10364"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10467"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10479"/>
         <source>Eden</source>
         <translation>Eden</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10463"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10468"/>
         <source>Are you sure you want to stop the emulation? Any unsaved progress will be lost.</source>
         <translation>정말 에뮬레이션을 중지하겠습니까? 저장되지 않은 진행 상황은 모두 손실됩니다.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10471"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10476"/>
         <source>The currently running application has requested Eden to not exit.
 
 Would you like to bypass this and exit anyway?</source>
@@ -9050,52 +9050,52 @@ Would you like to bypass this and exit anyway?</source>
 이 요청을 무시하고 종료하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="51"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="80"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="54"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="83"/>
         <source>(64-bit)</source>
         <translation>(64비트)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="51"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="80"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="54"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="83"/>
         <source>(32-bit)</source>
         <translation>(32비트)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="52"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="82"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="55"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="85"/>
         <source>%1 %2</source>
         <comment>%1 is the title name. %2 indicates if the title is 64-bit or 32-bit</comment>
         <translation>%1 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window_status.cpp" line="140"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="143"/>
         <source>Building: %n shader(s)</source>
         <translation><numerusform>구축 중: %n개 셰이더</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="149"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="152"/>
         <source>Scale: %1x</source>
         <comment>%1 is the resolution scaling factor</comment>
         <translation>크기: %1x</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="152"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="155"/>
         <source>Speed: %1% / %2%</source>
         <translation>속도: %1% / %2%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="156"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="159"/>
         <source>Speed: %1%</source>
         <translation>속도: %1%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="159"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="162"/>
         <source>Game: %1 FPS</source>
         <translation>게임: %1 FPS</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="165"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="168"/>
         <source>Frame: %1 ms</source>
         <translation>프레임: %1 밀리초</translation>
     </message>
@@ -9300,7 +9300,7 @@ If you wish to clean up the files which were left in the old data location, you 
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/moderation_dialog.ui" line="41"/>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="75"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="76"/>
         <source>Refreshing</source>
         <translation>새로 고침 중</translation>
     </message>
@@ -9310,27 +9310,27 @@ If you wish to clean up the files which were left in the old data location, you 
         <translation>차단 해재</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="42"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="43"/>
         <source>Subject</source>
         <translation>주제</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="43"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="44"/>
         <source>Type</source>
         <translation>유형</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="85"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="86"/>
         <source>Username</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="90"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="91"/>
         <source>IP Address</source>
         <translation>IP 주소</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="97"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="98"/>
         <source>Refresh</source>
         <translation>새로 고침</translation>
     </message>
@@ -9680,26 +9680,26 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="614"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="619"/>
         <source>
 Battery %1% (charging)</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="615"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="620"/>
         <source>
 Battery %1%</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="619"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="624"/>
         <source>P%1: %2
 Click: rumble and open its settings
 Arrows, or hold then drag: change the player order</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="623"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="628"/>
         <source>P%1: %2
 Click: rumble and open its settings</source>
         <translation type="unfinished"/>
@@ -10136,7 +10136,7 @@ Click: rumble and open its settings</source>
         <translation>%1%2%3버튼%4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="145"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="147"/>
         <source>Not playing a game</source>
         <translation>게임을 안 하고 있음</translation>
     </message>
@@ -10551,47 +10551,47 @@ Click: rumble and open its settings</source>
 <context>
     <name>QtCommon::Content</name>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="33"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="39"/>
         <source>Game Requires Firmware</source>
         <translation>게임을 실행하려면 펌웨어가 필요함</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="34"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="40"/>
         <source>This game may require firmware to function properly, and you don&apos;t have any installed. Please install firmware before launching, or press &quot;OK&quot; to launch anyways.</source>
         <translation>이 게임이 제대로 작동하려면 펌웨어가 필요할 수 있는데, 현재 설치된 펌웨어가 없습니다. 게임을 실행하기 전에 펌웨어를 설치하거나, ​​그냥 &quot;확인&quot;을 눌러 실행해 주세요.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="47"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="53"/>
         <source>Installing Firmware...</source>
         <translation>펌웨어 설치 중...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="47"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="215"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="271"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="53"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="221"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="277"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="400"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="463"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="59"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="65"/>
         <source>Firmware Install Failed</source>
         <translation>펌웨어 설치 실패</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="60"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="66"/>
         <source>Firmware Install Succeeded</source>
         <translation>펌웨어 설치 성공</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="173"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="179"/>
         <source>Firmware integrity verification failed!</source>
         <translation>펌웨어 무결성 인증에 실패했습니다!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="174"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="302"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="180"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="308"/>
         <source>Verification failed for the following files:
 
 %1</source>
@@ -10600,235 +10600,235 @@ Click: rumble and open its settings</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="215"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="271"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="221"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="277"/>
         <source>Verifying integrity...</source>
         <translation>무결성 인증 중...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="230"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="289"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="236"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="295"/>
         <source>Integrity verification succeeded!</source>
         <translation>무결성 인증에 성공했습니다!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="231"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="290"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="237"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="296"/>
         <source>The operation completed successfully.</source>
         <translation>작업이 성공적으로 완료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="234"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="301"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="240"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="307"/>
         <source>Integrity verification failed!</source>
         <translation>무결성 인증에 실패했습니다!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="235"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="241"/>
         <source>File contents may be corrupt or missing.</source>
         <translation>파일 내용이 손상되었거나 누락되었을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="239"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="245"/>
         <source>Integrity verification couldn&apos;t be performed</source>
         <translation>무결성 인증을 진행할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="240"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="246"/>
         <source>Firmware installation cancelled, firmware may be in a bad state or corrupted. File contents could not be checked for validity.</source>
         <translation>펌웨어 설치가 취소되었습니다. 펌웨어 상태가 좋지 않거나 손상되었을 수 있습니다. 파일 내용의 유효성을 확인할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="247"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="253"/>
         <source>Select Dumped Keys Location</source>
         <translation>덤프된 키 위치 ​​선택</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="260"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="266"/>
         <source>Decryption Keys install succeeded</source>
         <translation>복호화 키 설치 성공</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="263"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="269"/>
         <source>Decryption Keys install failed</source>
         <translation>복호화 키 설치 실패</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="341"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="347"/>
         <source>Orphaned Profiles Detected!</source>
         <translation>사용되지 않는 프로필이 발견됨!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="342"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="348"/>
         <source>UNEXPECTED BAD THINGS MAY HAPPEN IF YOU DON&apos;T READ THIS!&lt;br&gt;Eden has detected the following save directories with no attached profile:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;The following profiles are valid:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;Click &quot;OK&quot; to open your save folder and fix up your profiles.&lt;br&gt;Hint: copy the contents of the largest or last-modified folder elsewhere, delete all orphaned profiles, and move your copied contents to the good profile.&lt;br&gt;&lt;br&gt;Still confused? See the &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt;help page&lt;/a&gt;.&lt;br&gt;</source>
         <translation>이 내용을 읽지 않으면 예상치 못한 문제가 발생할 수 있습니다!&lt;br&gt;Eden이 프로필에 연결되지 않은 다음 저장 디렉터리를 발견했습니다:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;다음 프로필이 유효합니다:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;&quot;확인&quot;을 클릭하여 저장 폴더를 열고 프로필을 수정하세요.&lt;br&gt;힌트: 가장 크거나 마지막으로 수정된 폴더의 내용을 다른 곳에 복사하고, 연결되지 않은 프로필을 모두 삭제한 다음, 복사한 내용을 유효한 프로필로 이동하세요.&lt;br&gt;&lt;br&gt;여전히 이해가 안 되나요? &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt;도움말 페이지&lt;/a&gt;를 참조하세요.&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="361"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="367"/>
         <source>Really clear data?</source>
         <translation>정말로 데이터를 지우겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="361"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="367"/>
         <source>Important data may be lost!</source>
         <translation>중요 데이터가 손실될 수 있습니다!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="366"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="372"/>
         <source>Are you REALLY sure?</source>
         <translation>정말 확실해요?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="367"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="373"/>
         <source>Once deleted, your data will NOT come back!
 Only do this if you&apos;re 100% sure you want to delete this data.</source>
         <translation>한 번 삭제된 데이터는 절대 복구할 수 없습니다!
 이 데이터를 100% 삭제하고 싶을 때만 이 작업을 수행하세요.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="374"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="380"/>
         <source>Clearing...</source>
         <translation>지우는 중...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
         <source>Select Export Location</source>
         <translation>내보내기 위치 선택</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
         <source>%1.zip</source>
         <translation>%1.zip</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="442"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="538"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="448"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="544"/>
         <source>Zipped Archives (*.zip)</source>
         <translation>압축된 아카이브(*.zip)</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="400"/>
         <source>Exporting data. This may take a while...</source>
         <translation>데이터를 내보내는 중입니다. 시간이 다소 걸릴 수 있습니다...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="396"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="402"/>
         <source>Exporting</source>
         <translation>내보내는 중</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="423"/>
         <source>Exported Successfully</source>
         <translation>성공적으로 내보냄</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="423"/>
         <source>Data was exported successfully.</source>
         <translation>데이터를 성공적으로 내보냈습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="419"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="425"/>
         <source>Export Cancelled</source>
         <translation>내보내기 취소됨</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="419"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="425"/>
         <source>Export was cancelled by the user.</source>
         <translation>사용자가 내보내기를 취소했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="422"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="428"/>
         <source>Export Failed</source>
         <translation>내보내기 실패</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="423"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="429"/>
         <source>Ensure you have write permissions on the targeted directory and try again.</source>
         <translation>대상 디렉터리에 쓰기 권한이 있는지 확인하고 다시 시도하세요.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="442"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="448"/>
         <source>Select Import Location</source>
         <translation>가져오기 위치 선택</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="448"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="454"/>
         <source>Import Warning</source>
         <translation>가져오기 경고</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="449"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="455"/>
         <source>All previous data in this directory will be deleted. Are you sure you wish to proceed?</source>
         <translation>이 디렉터리의 이전 데이터가 모두 삭제됩니다. 계속하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="463"/>
         <source>Importing data. This may take a while...</source>
         <translation>데이터를 가져오는 중입니다. 시간이 다소 걸릴 수 있습니다...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="459"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="465"/>
         <source>Importing</source>
         <translation>가져오는 중</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="498"/>
         <source>Imported Successfully</source>
         <translation>성공적으로 가져옴</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="498"/>
         <source>Data was imported successfully.</source>
         <translation>데이터를 성공적으로 가져왔습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="500"/>
         <source>Import Cancelled</source>
         <translation>가져오기 취소됨</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="500"/>
         <source>Import was cancelled by the user.</source>
         <translation>사용자가 가져오기를 취소했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="496"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="502"/>
         <source>Import Failed</source>
         <translation>가져오기 실패</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="497"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="503"/>
         <source>Ensure you have read permissions on the targeted directory and try again.</source>
         <translation>대상 디렉터리에 읽기 권한이 있는지 확인하고 다시 시도하세요.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="514"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="520"/>
         <source>Keys not installed</source>
         <translation>키가 설치되지 않음</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="515"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="521"/>
         <source>Install decryption keys and restart Eden before attempting to install firmware.</source>
         <translation>펌웨어를 설치하기 전에 복호화 키를 설치하고 Eden을 재시작하세요.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="527"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="533"/>
         <source>Select Dumped Firmware Source Location</source>
         <translation>덤프된 펌웨어 소스 위치 선택</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="538"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="544"/>
         <source>Select Dumped Firmware ZIP</source>
         <translation>덤프된 펌웨어 ZIP 선택</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="555"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="561"/>
         <source>Firmware cleanup failed</source>
         <translation>펌웨어 정리 실패</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="556"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="562"/>
         <source>Failed to clean up extracted firmware cache.
 Check write permissions in the system temp directory and try again.
 OS reported error: %1</source>
@@ -10940,216 +10940,216 @@ Would you like to manually select a portable folder to use?</source>
 <context>
     <name>QtCommon::Game</name>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="193"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="199"/>
         <source>Error Removing Contents</source>
         <translation>콘텐츠 제거 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="195"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="201"/>
         <source>Error Removing Update</source>
         <translation>업데이트 제거 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="197"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="203"/>
         <source>Error Removing DLC</source>
         <translation>DLC 제거 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="208"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="221"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="237"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="264"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="298"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="323"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="214"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="227"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="243"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="270"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="304"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="329"/>
         <source>Successfully Removed</source>
         <translation>성공적으로 제거됨</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="209"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="215"/>
         <source>Successfully removed the installed base game.</source>
         <translation>설치된 기본 게임이 성공적으로 제거됐습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="214"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="220"/>
         <source>The base game is not installed in the NAND and cannot be removed.</source>
         <translation>기본 게임은 NAND에 설치되어 있지 않으며 제거할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="222"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="228"/>
         <source>Successfully removed the installed update.</source>
         <translation>설치된 업데이트가 성공적으로 제거됐습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="225"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="231"/>
         <source>There is no update installed for this title.</source>
         <translation>이 타이틀에 설치된 업데이트가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="233"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="239"/>
         <source>There are no DLCs installed for this title.</source>
         <translation>이 타이틀에 설치된 DLC가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="238"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="244"/>
         <source>Successfully removed %1 installed DLC.</source>
         <translation>설치된 DLC %1이(가) 성공적으로 제거됐습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="259"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="267"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="265"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="273"/>
         <source>Error Removing Transferable Shader Cache</source>
         <translation>이동 가능한 셰이더 캐시 제거 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="260"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="294"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="266"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="300"/>
         <source>A shader cache for this title does not exist.</source>
         <translation>이 타이틀에 대한 셰이더 캐시가 존재하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="265"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="271"/>
         <source>Successfully removed the transferable shader cache.</source>
         <translation>이동 가능한 셰이더 캐시를 성공적으로 제거했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="268"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="274"/>
         <source>Failed to remove the transferable shader cache.</source>
         <translation>이동 가능한 셰이더 캐시를 제거하는 데 실패했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="283"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="289"/>
         <source>Error Removing Vulkan Driver Pipeline Cache</source>
         <translation>Vulkan 드라이버 파이프라인 캐시 제거 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="284"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="290"/>
         <source>Failed to remove the driver pipeline cache.</source>
         <translation>드라이버 파이프라인 캐시를 제거하는 데 실패했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="293"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="303"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="299"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="309"/>
         <source>Error Removing Transferable Shader Caches</source>
         <translation>이동 가능한 셰이더 캐시 제거 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="299"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="305"/>
         <source>Successfully removed the transferable shader caches.</source>
         <translation>이동 가능한 셰이더 캐시를 성공적으로 제거했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="304"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="310"/>
         <source>Failed to remove the transferable shader cache directory.</source>
         <translation>이동 가능한 셰이더 캐시 디렉터리를 제거하는 데 실패했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="317"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="326"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="323"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="332"/>
         <source>Error Removing Custom Configuration</source>
         <translation>사용자 지정 구성 제거 중 오류 발생</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="318"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="324"/>
         <source>A custom configuration for this title does not exist.</source>
         <translation>이 타이틀에 대한 사용자 지정 구성이 존재하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="324"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="330"/>
         <source>Successfully removed the custom game configuration.</source>
         <translation>사용자 지정 게임 구성을 성공적으로 제거했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="327"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="333"/>
         <source>Failed to remove the custom game configuration.</source>
         <translation>사용자 지정 게임 구성을 제거하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="348"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="354"/>
         <source>Reset Metadata Cache</source>
         <translation>메타 데이터 캐시 초기화</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="354"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="360"/>
         <source>The metadata cache is already empty.</source>
         <translation>메타데이터 캐시가 이미 비어있습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="359"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="365"/>
         <source>The operation completed successfully.</source>
         <translation>작업이 성공적으로 완료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="365"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="371"/>
         <source>The metadata cache couldn&apos;t be deleted. It might be in use or non-existent.</source>
         <translation>메타데이터 캐시를 삭제할 수 없습니다. 사용 중이거나 존재하지 않을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="382"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="388"/>
         <source>Create Shortcut</source>
         <translation>바로가기 만들기</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="382"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="388"/>
         <source>Do you want to launch the game in fullscreen?</source>
         <translation>게임을 전체 화면으로 실행하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="386"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="392"/>
         <source>Shortcut Created</source>
         <translation>바로가기 생성됨</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="386"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="392"/>
         <source>Successfully created a shortcut to %1</source>
         <translation>%1 바로가기를 성공적으로 만듬</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="391"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="397"/>
         <source>Shortcut may be Volatile!</source>
         <translation>바로 가기는 변동성이 있을 수 있습니다!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="392"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="398"/>
         <source>This will create a shortcut to the current AppImage. This may not work well if you update. Continue?</source>
         <translation>이렇게 하면 현재 앱 이미지에 대한 바로가기가 생성됩니다. 업데이트 후에는 제대로 작동하지 않을 수 있습니다. 계속하겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="398"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="404"/>
         <source>Failed to Create Shortcut</source>
         <translation>바로가기 만들기 실패</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="399"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="405"/>
         <source>Failed to create a shortcut to %1</source>
         <translation>%1 바로가기를 만드는 데 실패함</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="465"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="471"/>
         <source>Create Icon</source>
         <translation>아이콘 만들기</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="466"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="472"/>
         <source>Cannot create icon file. Path &quot;%1&quot; does not exist and cannot be created.</source>
         <translation>아이콘 파일을 만들 수 없습니다. 경로 &quot;%1&quot;이(가) 존재하지 않으며 만들 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="519"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="525"/>
         <source>No firmware available</source>
         <translation>사용 가능한 펌웨어 없음</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="520"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="526"/>
         <source>Please install firmware to use the home menu.</source>
         <translation>HOME 메뉴를 사용하려면 펌웨어를 설치하세요.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="526"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="532"/>
         <source>Home Menu Applet</source>
         <translation>HOME 메뉴 애플릿</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="527"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="533"/>
         <source>Home Menu is not available. Please reinstall firmware.</source>
         <translation>HOME 메뉴를 사용할 수 없습니다. 펌웨어를 다시 설치해 주세요.</translation>
     </message>
@@ -11157,42 +11157,42 @@ Would you like to manually select a portable folder to use?</source>
 <context>
     <name>QtCommon::Mod</name>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="54"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="56"/>
         <source>Mod Name</source>
         <translation>모드 이름</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="54"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="56"/>
         <source>What should this mod be called?</source>
         <translation>이 모드의 이름은 뭐라고 해야 할까요?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="65"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="67"/>
         <source>RomFS</source>
         <translation>RomFS</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="66"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="68"/>
         <source>ExeFS/Patch</source>
         <translation>ExeFS/패치</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="67"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="69"/>
         <source>Cheat</source>
         <translation>치트</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="72"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="74"/>
         <source>Mod Type</source>
         <translation>모드 유형</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="72"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="74"/>
         <source>Mod Type: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="73"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="75"/>
         <source>Could not detect mod type automatically. Please manually specify the type of mod you downloaded.
 
 Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</source>
@@ -11201,18 +11201,18 @@ Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</sourc
 대부분의 모드는 RomFS 모드이지만, 패치 파일(.pchtxt)은 일반적으로 ExeFS 모드입니다.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="140"/>
-        <location filename="../../src/qt_common/util/mod.cpp" line="154"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="142"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="156"/>
         <source>Mod Extract Failed</source>
         <translation>모드 추출 실패</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="141"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="143"/>
         <source>Failed to create temporary directory %1</source>
         <translation>임시 디렉터리 %1을(를) 생성하는 데 실패함</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="155"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="157"/>
         <source>Zip file %1 is empty</source>
         <translation>압축 파일 %1이(가) 비어 있음</translation>
     </message>

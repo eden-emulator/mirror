@@ -26,17 +26,24 @@ li.unchecked::marker { content: &quot;\2610&quot;; }
 li.checked::marker { content: &quot;\2612&quot;; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Noto Sans'; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;MS Shell Dlg 2&apos;; font-size:12pt;&quot;&gt;Eden is an experimental open-source emulator for the Nintendo Switch licensed under GPLv3.0+ which is based on the yuzu emulator which ended development back in March 2024. &lt;br /&gt;&lt;br /&gt;This software should not be used to play games you have not legally obtained.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: &quot;\2610&quot;; }
+li.checked::marker { content: &quot;\2612&quot;; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Noto Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;MS Shell Dlg 2&apos;; font-size:12pt;&quot;&gt;Edenは、2024年3月に開発を終了したyuzuをベースとする、GPLv3.0+ライセンスの実験的なオープンソースNintendo Switchエミュレーターです。&lt;br /&gt;&lt;br /&gt;本ソフトウェアは、合法的に入手していないゲームのプレイには使用しないでください。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/aboutdialog.ui" line="131"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://eden-emu.dev/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Website&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Source Code&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev/eden-emu/eden/activity/contributors&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Contributors&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://discord.gg/HstXbPch7X&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Discord&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://stt.gg/qKgFEAbH&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Stoat&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://x.com/edenemuofficial&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Twitter&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/LICENSE.txt&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;License&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://eden-emu.dev/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;ウェブサイト&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;ソースコード&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev/eden-emu/eden/activity/contributors&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;貢献者&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://discord.gg/HstXbPch7X&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Discord&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://stt.gg/qKgFEAbH&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Stoat&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://x.com/edenemuofficial&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;Twitter&lt;/span&gt;&lt;/a&gt; | &lt;a href=&quot;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/LICENSE.txt&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#039be5;&quot;&gt;ライセンス&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/aboutdialog.ui" line="147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:7pt;&quot;&gt;&amp;quot;Nintendo Switch&amp;quot; is a trademark of Nintendo. Eden is not affiliated with Nintendo in any way.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:7pt;&quot;&gt;「Nintendo Switch」は任天堂の商標です。Edenは任天堂とは一切関係ありません。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -54,17 +61,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="46"/>
         <source>Touch the top left corner &lt;br&gt;of your touchpad.</source>
-        <translation>タッチパッドの左上を&lt;br&gt;タッチして下さい。</translation>
+        <translation>タッチパッドの左上隅を&lt;br&gt;タッチしてください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="49"/>
         <source>Now touch the bottom right corner &lt;br&gt;of your touchpad.</source>
-        <translation>次にタッチパッドの右下を&lt;br&gt;タッチして下さい。</translation>
+        <translation>次にタッチパッドの右下隅を&lt;br&gt;タッチしてください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="52"/>
         <source>Configuration completed!</source>
-        <translation>設定完了！</translation>
+        <translation>設定が完了しました！</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="60"/>
@@ -77,90 +84,92 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <location filename="../../src/yuzu/multiplayer/chat_room.ui" line="14"/>
         <source>Room Window</source>
-        <translation>ルームウインドウ</translation>
+        <translation>ルームウィンドウ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/chat_room.ui" line="40"/>
         <source>Send Chat Message</source>
-        <translation>チャットを送る</translation>
+        <translation>チャットを送信</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/chat_room.ui" line="47"/>
         <source>Send Message</source>
-        <translation>メッセージを送る</translation>
+        <translation>メッセージを送信</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="184"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="186"/>
         <source>Members</source>
         <translation>メンバー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="319"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="321"/>
         <source>%1 has joined</source>
         <translation>%1 が参加しました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="322"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="324"/>
         <source>%1 has left</source>
         <translation>%1 が退出しました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="325"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="327"/>
         <source>%1 has been kicked</source>
-        <translation>%1 はキックされました</translation>
+        <translation>%1 がキックされました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="328"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="330"/>
         <source>%1 has been banned</source>
-        <translation>%1 はBanされました</translation>
+        <translation>%1 がBANされました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="331"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="333"/>
         <source>%1 has been unbanned</source>
-        <translation>%1 はBan解除されました</translation>
+        <translation>%1 のBANが解除されました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="419"/>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="429"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="421"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="431"/>
         <source>Block Player</source>
         <translation>プレイヤーをブロック</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="430"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="432"/>
         <source>When you block a player, you will no longer receive chat messages from them.&lt;br&gt;&lt;br&gt;Are you sure you would like to block %1?</source>
-        <translation>ブロックすると、そのプレイヤーからのチャットメッセージが届かなくなります。&lt;br&gt;&lt;br&gt;%1を本当にブロックしますか？</translation>
+        <translation>ブロックすると、そのプレイヤーからのチャットメッセージが届かなくなります。&lt;br&gt;&lt;br&gt;%1 をブロックしますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="443"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="445"/>
         <source>Kick</source>
         <translation>キック</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="444"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="446"/>
         <source>Ban</source>
-        <translation>Ban</translation>
+        <translation>BAN</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="448"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="450"/>
         <source>Kick Player</source>
         <translation>プレイヤーをキック</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="449"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="451"/>
         <source>Are you sure you would like to &lt;b&gt;kick&lt;/b&gt; %1?</source>
-        <translation>%1 を&lt;b&gt;キック&lt;/b&gt;しますがよろしいですか？</translation>
+        <translation>%1 を&lt;b&gt;キック&lt;/b&gt;しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="457"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="459"/>
         <source>Ban Player</source>
-        <translation>プレイヤーをBan</translation>
+        <translation>プレイヤーをBAN</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="458"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="460"/>
         <source>Are you sure you would like to &lt;b&gt;kick and ban&lt;/b&gt; %1?
 
 This would ban both their username and their IP address.</source>
-        <translation type="unfinished"/>
+        <translation>%1 を&lt;b&gt;キックしてBAN&lt;/b&gt;しますか？
+
+この操作により、ユーザー名とIPアドレスの両方がBANされます。</translation>
     </message>
 </context>
 <context>
@@ -168,40 +177,40 @@ This would ban both their username and their IP address.</source>
     <message>
         <location filename="../../src/yuzu/multiplayer/client_room.ui" line="14"/>
         <source>Room Window</source>
-        <translation>ルームウインドウ</translation>
+        <translation>ルームウィンドウ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/client_room.ui" line="27"/>
         <source>Room Description</source>
-        <translation>ルーム説明</translation>
+        <translation>ルームの説明</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/client_room.ui" line="47"/>
         <source>Moderation...</source>
-        <translation type="unfinished"/>
+        <translation>モデレーション...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/client_room.ui" line="57"/>
         <source>Leave Room</source>
-        <translation>ルームを離れる</translation>
+        <translation>ルームを退出</translation>
     </message>
 </context>
 <context>
     <name>ClientRoomWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="80"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="83"/>
         <source>Connected</source>
-        <translation>接続の状態</translation>
+        <translation>接続済み</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="89"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="92"/>
         <source>Disconnected</source>
         <translation>未接続</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="102"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="105"/>
         <source>%1 - %2 (%3/%4 members) - connected</source>
-        <translation>%1 - %2 (%3/%4 メンバー) - 接続済み</translation>
+        <translation>%1 - %2 (%3/%4人) - 接続済み</translation>
     </message>
 </context>
 <context>
@@ -214,82 +223,82 @@ This would ban both their username and their IP address.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="34"/>
         <source>Controller overlay</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーオーバーレイ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="35"/>
         <source>The players, their controllers and their last buttons in the top-left corner.</source>
-        <translation type="unfinished"/>
+        <translation>画面左上にプレイヤー、使用中のコントローラー、直前に押されたボタンを表示します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="36"/>
         <source>Controller hints</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーヒント</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="37"/>
         <source>Names a controller in the bottom-left corner when it joins or leaves.</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーが参加または切断された際、画面左下にコントローラー名を表示します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="44"/>
         <source>Use any controller as Joy-Cons</source>
-        <translation type="unfinished"/>
+        <translation>任意のコントローラーをJoy-Conとして使用</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="45"/>
         <source>When the game only takes Joy-Cons, controllers act as Joy-Cons.</source>
-        <translation type="unfinished"/>
+        <translation>ゲームがJoy-Conのみに対応している場合、接続中のコントローラーをJoy-Conとして扱います。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="46"/>
         <source>Pause when a controller disconnects</source>
-        <translation type="unfinished"/>
+        <translation>コントローラー切断時に一時停止</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="47"/>
         <source>Pauses when a player&apos;s controller is turned off, or has been gone for 3 seconds. + on another controller goes on without that player.</source>
-        <translation type="unfinished"/>
+        <translation>プレイヤーのコントローラーの電源が切れるか、接続が3秒間途切れたときにゲームを一時停止します。他のコントローラーで+ボタンを押すと、そのプレイヤーなしで続行できます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="49"/>
         <source>Player lights</source>
-        <translation type="unfinished"/>
+        <translation>プレイヤーランプ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="50"/>
         <source>Controllers&apos; player lights show their player.</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーのプレイヤーランプで割り当てられたプレイヤー番号を示します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="51"/>
         <source>Button layout by label</source>
-        <translation type="unfinished"/>
+        <translation>ラベル基準のボタン配置</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="52"/>
         <source>Xbox and PlayStation style controllers&apos; buttons by their labels instead of their positions.</source>
-        <translation type="unfinished"/>
+        <translation>XboxやPlayStation系コントローラーのボタンを、物理位置ではなく印字ラベル基準で割り当てます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="62"/>
         <source>Amiibo editor</source>
-        <translation type="unfinished"/>
+        <translation>amiiboエディター</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="64"/>
         <source>Controller configuration</source>
-        <translation type="unfinished"/>
+        <translation>コントローラー設定</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="65"/>
         <source>How games get their players: Modern Console and Handheld Console assign them automatically; Custom Frontend and Real Hardware show a controller applet; Disabled uses the players set in each player&apos;s tab.</source>
-        <translation type="unfinished"/>
+        <translation>ゲームへのプレイヤー割り当て方法を設定します。「モダンコンソール」と「携帯ゲーム機」は自動割り当て、「カスタムフロントエンド」と「実機」はコントローラーアプレットを表示、「無効」は各プレイヤータブでの設定を使用します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="68"/>
         <source>Data erase</source>
-        <translation type="unfinished"/>
+        <translation>データ消去</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="69"/>
@@ -299,12 +308,12 @@ This would ban both their username and their IP address.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="70"/>
         <source>Net connect</source>
-        <translation type="unfinished"/>
+        <translation>ネットワーク接続</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="71"/>
         <source>Player select</source>
-        <translation type="unfinished"/>
+        <translation>プレイヤー選択</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="72"/>
@@ -314,57 +323,57 @@ This would ban both their username and their IP address.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="73"/>
         <source>Mii Edit</source>
-        <translation type="unfinished"/>
+        <translation>Mii編集</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="74"/>
         <source>Online web</source>
-        <translation type="unfinished"/>
+        <translation>オンラインWeb</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="75"/>
         <source>Shop</source>
-        <translation type="unfinished"/>
+        <translation>ショップ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="76"/>
         <source>Photo viewer</source>
-        <translation type="unfinished"/>
+        <translation>フォトビューアー</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="77"/>
         <source>Offline web</source>
-        <translation type="unfinished"/>
+        <translation>オフラインWeb</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="78"/>
         <source>Login share</source>
-        <translation type="unfinished"/>
+        <translation>ログイン共有</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="79"/>
         <source>Wifi web auth</source>
-        <translation type="unfinished"/>
+        <translation>Wi-Fi Web認証</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="80"/>
         <source>My page</source>
-        <translation type="unfinished"/>
+        <translation>マイページ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="81"/>
         <source>Enable Overlay Applet</source>
-        <translation type="unfinished"/>
+        <translation>オーバーレイアプレットを有効化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="82"/>
         <source>Enables Horizon&apos;s built-in overlay applet. Press and hold the home button for 1 second to show it.</source>
-        <translation type="unfinished"/>
+        <translation>Horizon OS内蔵のオーバーレイアプレットを有効にします。HOMEボタンを1秒間長押しすると表示されます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="86"/>
         <source>Output Engine:</source>
-        <translation>出力エンジン：</translation>
+        <translation>出力エンジン:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="87"/>
@@ -379,17 +388,17 @@ This would ban both their username and their IP address.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="89"/>
         <source>Mute audio</source>
-        <translation type="unfinished"/>
+        <translation>音声をミュート</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="90"/>
         <source>Volume:</source>
-        <translation>音量：</translation>
+        <translation>音量:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="92"/>
         <source>Mute audio when in background</source>
-        <translation>非アクティブ時にサウンドをミュート</translation>
+        <translation>バックグラウンド時は音声をミュート</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="95"/>
@@ -400,7 +409,8 @@ This would ban both their username and their IP address.</source>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="96"/>
         <source>This option increases CPU emulation thread use from 1 to the maximum of 4.
 This is mainly a debug option and shouldn&apos;t be disabled.</source>
-        <translation type="unfinished"/>
+        <translation>CPUエミュレーションに使用するスレッド数を1から最大4まで増やします。
+主にデバッグ用のオプションであり、通常は無効にしないでください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="98"/>
@@ -411,7 +421,8 @@ This is mainly a debug option and shouldn&apos;t be disabled.</source>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="99"/>
         <source>Increases the amount of emulated RAM.
 Doesn&apos;t affect performance/stability but may allow HD texture mods to load.</source>
-        <translation type="unfinished"/>
+        <translation>エミュレートするRAM容量を増やします。
+パフォーマンスや安定性には影響しませんが、HDテクスチャMODなどを読み込めるようになる場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="104"/>
@@ -423,191 +434,201 @@ Doesn&apos;t affect performance/stability but may allow HD texture mods to load.
         <source>Controls the game's maximum rendering speed, but it's up to each game if it runs faster or not.
 200% for a 30 FPS game is 60 FPS, and for a 60 FPS game it will be 120 FPS.
 Disabling it means unlocking the framerate to the maximum your PC can reach.</source>
-        <translation type="unfinished"/>
+        <translation>ゲームの最大描画速度を制御します（実際に高速化されるかはゲームごとに異なります）。
+30 FPSのゲームでは200%で60 FPS、60 FPSのゲームでは120 FPSになります。
+無効にすると、PCの性能上限までフレームレート制限が解除されます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="110"/>
         <source>Turbo Speed</source>
-        <translation type="unfinished"/>
+        <translation>ターボ速度</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="111"/>
         <source>When the Turbo Speed hotkey is pressed, the speed will be limited to this percentage.</source>
-        <translation type="unfinished"/>
+        <translation>ターボ速度のホットキーを押した際、エミュレーション速度をこの割合に制限します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="113"/>
         <source>Slow Speed</source>
-        <translation type="unfinished"/>
+        <translation>スロー速度</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="114"/>
         <source>When the Slow Speed hotkey is pressed, the speed will be limited to this percentage.</source>
-        <translation type="unfinished"/>
+        <translation>スロー速度のホットキーを押した際、エミュレーション速度をこの割合に制限します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="117"/>
         <source>Synchronize Core Speed</source>
-        <translation type="unfinished"/>
+        <translation>コア速度を同期</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="118"/>
         <source>Synchronizes CPU core speed with the game's maximum rendering speed to boost FPS without affecting game speed (animations, physics, etc.).
 Can help reduce stuttering at lower framerates.</source>
-        <translation type="unfinished"/>
+        <translation>CPUコア速度をゲームの最大描画速度と同期させ、ゲーム速度（アニメーションや物理演算など）に影響を与えずにFPSを向上させます。
+低フレームレート時のカクつき軽減に役立ちます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="121"/>
         <source>Enable cheats by default</source>
-        <translation type="unfinished"/>
+        <translation>チートをデフォルトで有効化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="122"/>
         <source>Enables regular cheats when a game starts. Master Code entries are always enabled. Individual cheats can still be toggled from Cheats in the menu bar while the game is running.</source>
-        <translation type="unfinished"/>
+        <translation>ゲーム起動時に通常のチートを有効にします。マスターコードは常に有効です。ゲーム実行中も、メニューバーの「チート」から個別にオン／オフを切り替えられます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="125"/>
         <source>Show In-Game Cheat Overlay</source>
-        <translation type="unfinished"/>
+        <translation>ゲーム内チートオーバーレイを表示</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="126"/>
         <source>Shows the game&apos;s cheats over the game, top right, to turn them on and off while playing (also in Steam&apos;s Game Mode). Its menu button tucks it away to the right.</source>
-        <translation type="unfinished"/>
+        <translation>プレイ中にチートをオン／オフできるよう、画面右上にゲームのチート一覧を重ねて表示します（Steamのゲームモードでも利用可能）。メニューボタンを押すと右端に格納できます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="130"/>
         <source>Accuracy:</source>
-        <translation>エミュレーション精度：</translation>
+        <translation>エミュレーション精度:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="131"/>
         <source>Change the accuracy of the emulated CPU (for debugging only).</source>
-        <translation type="unfinished"/>
+        <translation>エミュレートするCPUの精度を変更します（デバッグ専用）。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="132"/>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="142"/>
         <source>Backend:</source>
-        <translation>バックエンド：</translation>
+        <translation>バックエンド:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="134"/>
         <source>CPU Clocks</source>
-        <translation type="unfinished"/>
+        <translation>CPUクロック</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="135"/>
         <source>Raises the clock the emulated CPU reports, which removes some FPS limiters.
 Weaker CPUs may see reduced performance, and certain games may behave improperly.</source>
-        <translation type="unfinished"/>
+        <translation>エミュレートするCPUが報告するクロックを引き上げ、一部のFPS制限を解除します。
+性能の低いCPUではパフォーマンスが低下する場合があり、ゲームによっては正常に動作しなくなることがあります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="139"/>
         <source>Custom CPU Ticks</source>
-        <translation type="unfinished"/>
+        <translation>カスタムCPUティック</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="140"/>
         <source>Set a custom value of CPU ticks. Higher values can increase performance, but may cause deadlocks. A range of 77-21000 is recommended.</source>
-        <translation type="unfinished"/>
+        <translation>CPUティックの値を任意に設定します。高い値にするとパフォーマンスが向上する場合がありますが、デッドロックが発生する可能性があります。77〜21000の範囲を推奨します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="148"/>
         <source>Enable Host MMU Emulation (fastmem)</source>
-        <translation type="unfinished"/>
+        <translation>ホストMMUエミュレーションを有効化 (fastmem)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="149"/>
         <source>This optimization speeds up memory accesses by the guest program.
 Enabling it causes guest memory reads/writes to be done directly into memory and make use of Host's MMU.
 Disabling this forces all memory accesses to use Software MMU Emulation.</source>
-        <translation type="unfinished"/>
+        <translation>ゲストプログラムによるメモリアクセスを高速化する最適化です。
+有効にすると、ホストのMMUを利用してゲストメモリの読み書きを直接行います。
+無効にすると、すべてのメモリアクセスでソフトウェアMMUエミュレーションが使用されます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="154"/>
         <source>Unfuse FMA (improve performance on CPUs without FMA)</source>
-        <translation>FMAの融合を解除 (FMAに対応していないCPUのパフォーマンスを向上させる)</translation>
+        <translation>FMAの融合を解除 (FMA非対応CPUで高速化)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="155"/>
         <source>This option improves speed by reducing accuracy of fused-multiply-add instructions on CPUs without native FMA support.</source>
-        <translation>このオプションは, ネイティブのFMAサポートがないCPU上で, 融合積和（fused-multiply-add）命令の精度を下げて高速化します.</translation>
+        <translation>ネイティブFMA非対応のCPUで、融合積和（fused-multiply-add）命令の精度を下げて高速化します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="158"/>
         <source>Faster FRSQRTE and FRECPE</source>
-        <translation>Faster FRSQRTE and FRECPE</translation>
+        <translation>FRSQRTEとFRECPEを高速化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="159"/>
         <source>This option improves the speed of some approximate floating-point functions by using less accurate native approximations.</source>
-        <translation>このオプションは、より精度の低い近似値を使用することで、近似浮動小数点関数の速度を向上させます。</translation>
+        <translation>精度の低いネイティブ近似を使用することで、一部の浮動小数点近似関数の速度を向上させます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="162"/>
         <source>Faster ASIMD instructions (32 bits only)</source>
-        <translation>高速なASIMD命令 (32bitのみ)</translation>
+        <translation>ASIMD命令を高速化 (32ビットのみ)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="163"/>
         <source>This option improves the speed of 32 bits ASIMD floating-point functions by running with incorrect rounding modes.</source>
-        <translation>このオプションは、不正確な丸めモードで実行することにより、32ビットASIMD浮動小数点関数の速度を向上させます。</translation>
+        <translation>不正確な丸めモードで実行することで、32ビットASIMD浮動小数点関数の速度を向上させます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="165"/>
         <source>Inaccurate NaN handling</source>
-        <translation>不正確な非数値の取り扱い</translation>
+        <translation>不正確なNaN処理</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="166"/>
         <source>This option improves speed by removing NaN checking.
 Please note this also reduces accuracy of certain floating-point instructions.</source>
-        <translation type="unfinished"/>
+        <translation>NaNチェックを省くことで速度を向上させます。
+一部の浮動小数点命令の精度が低下する点に注意してください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="168"/>
         <source>Disable address space checks</source>
-        <translation>アドレス空間チェックの無効化</translation>
+        <translation>アドレス空間チェックを無効化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="169"/>
         <source>This option improves speed by eliminating a safety check before every memory operation.
 Disabling it may allow arbitrary code execution.</source>
-        <translation type="unfinished"/>
+        <translation>各メモリ操作の前に行われる安全性チェックを省くことで速度を向上させます。
+チェックを無効にすると、任意コード実行が可能になる恐れがあります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="172"/>
         <source>Ignore global monitor</source>
-        <translation type="unfinished"/>
+        <translation>グローバルモニターを無視</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="173"/>
         <source>This option improves speed by relying only on the semantics of cmpxchg to ensure safety of exclusive access instructions.
 Please note this may result in deadlocks and other race conditions.</source>
-        <translation type="unfinished"/>
+        <translation>排他アクセス命令の安全性の確保をcmpxchgの動作仕様のみに委ねることで、速度を向上させます。
+デッドロックやその他の競合状態が発生する可能性がある点に注意してください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="178"/>
         <source>API:</source>
-        <translation>API：</translation>
+        <translation>API:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="179"/>
         <source>Changes the output graphics API.
 Vulkan is recommended.</source>
-        <translation type="unfinished"/>
+        <translation>出力するグラフィックスAPIを変更します。
+Vulkanを推奨します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="180"/>
         <source>Device:</source>
-        <translation>使用デバイス：</translation>
+        <translation>使用デバイス:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="181"/>
         <source>This setting selects the GPU to use (Vulkan only).</source>
-        <translation type="unfinished"/>
+        <translation>使用するGPUを選択します（Vulkanのみ）。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="182"/>
@@ -619,7 +640,9 @@ Vulkan is recommended.</source>
         <source>Forces to render at a different resolution.
 Higher resolutions require more VRAM and bandwidth.
 Options lower than 1X can cause artifacts.</source>
-        <translation type="unfinished"/>
+        <translation>指定した解像度で強制的にレンダリングします。
+高い解像度ほど多くのVRAMと帯域幅が必要です。
+1X未満の設定では描画崩れが発生する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="186"/>
@@ -629,12 +652,12 @@ Options lower than 1X can cause artifacts.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="187"/>
         <source>FSR Sharpness:</source>
-        <translation>FSR シャープネス:</translation>
+        <translation>FSRシャープネス:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="188"/>
         <source>Determines how sharpened the image will look using FSR&apos;s or SGSR&apos;s dynamic contrast.</source>
-        <translation type="unfinished"/>
+        <translation>FSRまたはSGSRの動的コントラストによるシャープネスの強さを調整します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="189"/>
@@ -646,17 +669,19 @@ Options lower than 1X can cause artifacts.</source>
         <source>The anti-aliasing method to use.
 SMAA offers the best quality.
 FXAA can produce a more stable picture in lower resolutions.</source>
-        <translation type="unfinished"/>
+        <translation>使用するアンチエイリアス方式を選択します。
+SMAAは最高品質です。
+FXAAは低解像度でより安定した映像を得られる場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="194"/>
         <source>Enable post-processing effects</source>
-        <translation type="unfinished"/>
+        <translation>ポストプロセス効果を有効化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="195"/>
         <source>Applies post-processing effects to the final image.</source>
-        <translation type="unfinished"/>
+        <translation>最終映像にポストプロセス効果を適用します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="196"/>
@@ -668,58 +693,66 @@ FXAA can produce a more stable picture in lower resolutions.</source>
         <source>The method used to render the window in fullscreen.
 Borderless offers the best compatibility with the on-screen keyboard that some games request for input.
 Exclusive fullscreen may offer better performance and better Freesync/Gsync support.</source>
-        <translation type="unfinished"/>
+        <translation>フルスクリーン時のウィンドウ描画方式を設定します。
+ボーダーレスは、一部のゲームが要求するオンスクリーンキーボードとの互換性が最も優れています。
+排他的フルスクリーンでは、パフォーマンスやFreeSync/G-SYNC対応が向上する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="201"/>
         <source>Aspect Ratio:</source>
-        <translation>アスペクト比：</translation>
+        <translation>アスペクト比:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="202"/>
         <source>Stretches the renderer to fit the specified aspect ratio.
 Most games only support 16:9, so modifications are required to get other ratios.
 Also controls the aspect ratio of captured screenshots.</source>
-        <translation type="unfinished"/>
+        <translation>指定したアスペクト比に合わせて映像を伸縮します。
+ほとんどのゲームは16:9のみに対応しているため、他の比率で正しく表示するにはMODなどが必要です。
+スクリーンショットのアスペクト比にも反映されます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="205"/>
         <source>Use persistent pipeline cache</source>
-        <translation type="unfinished"/>
+        <translation>永続パイプラインキャッシュを使用</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="206"/>
         <source>Allows saving shaders to storage for faster loading on following game boots.
 Disabling it is only intended for debugging.</source>
-        <translation type="unfinished"/>
+        <translation>シェーダーをストレージに保存し、次回起動時の読み込みを高速化します。
+無効化はデバッグ目的でのみ使用してください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="209"/>
         <source>Use asynchronous GPU emulation</source>
-        <translation type="unfinished"/>
+        <translation>非同期GPUエミュレーションを使用</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="210"/>
         <source>Uses an extra CPU thread for rendering.
 This option should always remain enabled.</source>
-        <translation type="unfinished"/>
+        <translation>レンダリング用に追加のCPUスレッドを使用します。
+通常は常に有効のままにしてください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="211"/>
         <source>NVDEC emulation:</source>
-        <translation>NVDEC エミュレーション:</translation>
+        <translation>NVDECエミュレーション:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="212"/>
         <source>Specifies how videos should be decoded.
 It can either use the CPU or the GPU for decoding, or perform no decoding at all (black screen on videos).
 In most cases, GPU decoding provides the best performance.</source>
-        <translation type="unfinished"/>
+        <translation>動画のデコード方法を指定します。
+CPUまたはGPUでデコードするか、デコードしない（動画部分が黒画面になる）かを選択できます。
+ほとんどの場合、GPUデコードが最も高速です。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="215"/>
         <source>ASTC Decoding Method:</source>
-        <translation>ASTC デコード方式:</translation>
+        <translation>ASTCデコード方式:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="216"/>
@@ -728,50 +761,56 @@ CPU: Use the CPU for decoding.
 GPU: Use the GPU's compute shaders to decode ASTC textures (recommended).
 CPU Asynchronously: Use the CPU to decode ASTC textures on demand. EliminatesASTC decoding
 stuttering but may present artifacts.</source>
-        <translation type="unfinished"/>
+        <translation>ASTCテクスチャのデコード方法を設定します。
+CPU: CPUでデコードします。
+GPU: GPUのコンピュートシェーダーでデコードします（推奨）。
+CPU非同期: 必要に応じてCPUでデコードします。ASTCデコードによるカクつきを解消しますが、描画崩れが発生する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="221"/>
         <source>ASTC Recompression Method:</source>
-        <translation>ASTC 再圧縮方式:</translation>
+        <translation>ASTC再圧縮方式:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="222"/>
         <source>Most GPUs lack support for ASTC textures and must decompress to anintermediate format: RGBA8.
 BC1/BC3: The intermediate format will be recompressed to BC1 or BC3 format,
  saving VRAM but degrading image quality.</source>
-        <translation type="unfinished"/>
+        <translation>ほとんどのGPUはASTCテクスチャに非対応のため、中間形式（RGBA8）への展開が必要です。
+BC1/BC3: 中間形式をBC1またはBC3形式に再圧縮します。
+VRAM使用量を抑えられますが、画質は低下します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="226"/>
         <source>Frame Pacing Mode (Vulkan only)</source>
-        <translation type="unfinished"/>
+        <translation>フレームペーシングモード (Vulkanのみ)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="227"/>
         <source>Controls how the emulator manages frame pacing to reduce stuttering and make the frame rate smoother and more consistent.</source>
-        <translation type="unfinished"/>
+        <translation>カクつきを抑え、フレームレートをより滑らかかつ安定させるためのフレームペーシング制御方法を設定します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="229"/>
         <source>VRAM Usage Mode:</source>
-        <translation type="unfinished"/>
+        <translation>VRAM使用モード:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="230"/>
         <source>Selects whether the emulator should prefer to conserve memory or make maximum usage of available video memory for performance.
 Aggressive mode may impact performance of other applications such as recording software.</source>
-        <translation type="unfinished"/>
+        <translation>VRAMの節約を優先するか、パフォーマンス向上のために利用可能なVRAMを最大限活用するかを選択します。
+「積極的」モードでは、録画ソフトなど他のアプリのパフォーマンスに影響を与える場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="233"/>
         <source>Skip CPU Inner Invalidation</source>
-        <translation type="unfinished"/>
+        <translation>CPU内部無効化をスキップ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="234"/>
         <source>Skips certain cache invalidations during memory updates, reducing CPU usage and improving latency. This may cause soft-crashes.</source>
-        <translation type="unfinished"/>
+        <translation>メモリ更新時の一部のキャッシュ無効化を省略し、CPU負荷と遅延を低減します。ただし、ソフトクラッシュが発生する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="236"/>
@@ -784,10 +823,10 @@ Aggressive mode may impact performance of other applications such as recording s
 FIFO Relaxed allows tearing as it recovers from a slow down.
 Mailbox can have lower latency than FIFO and does not tear but may drop frames.
 Immediate (no synchronization) presents whatever is available and can exhibit tearing.</source>
-        <translation>FIFO (VSync) はフレーム落ちやティアリングがありませんがスクリーンのリフレッシュレートに制限されます.
-FIFO Relaxed は FIFO に似ていますが, 速度低下からの回復時にティアリングを許容します.
-Mailbox は FIFO よりも遅延が小さくティアリングがありませんがフレーム落ちの可能性があります.
-Immediate (no synchronization) は表示可能なものをすべて表示し, ティアリング発生の可能性があります.</translation>
+        <translation>FIFO (VSync): フレーム落ちやティアリングはありませんが、画面のリフレッシュレートに制限されます。
+FIFO Relaxed: 速度低下からの回復時にティアリングを許容します。
+Mailbox: FIFOより低遅延でティアリングもありませんが、フレーム落ちが発生する場合があります。
+Immediate (同期なし): 描画可能なフレームを即座に表示します。ティアリングが発生する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="249"/>
@@ -799,38 +838,41 @@ Immediate (no synchronization) は表示可能なものをすべて表示し, �
         <source>Ensures data consistency between compute and memory operations.
 This option fixes issues in games, but may degrade performance.
 Unreal Engine 4 games often see the most significant changes thereof.</source>
-        <translation type="unfinished"/>
+        <translation>コンピュート処理とメモリ操作の間のデータ整合性を確保します。
+ゲームの不具合を修正できますが、パフォーマンスが低下する場合があります。
+特にUnreal Engine 4製のゲームで顕著な効果が見られる傾向があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="253"/>
         <source>Enable asynchronous presentation (Vulkan only)</source>
-        <translation>非同期プレゼンテーション (Vulkan のみ)</translation>
+        <translation>非同期プレゼンテーションを有効化 (Vulkanのみ)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="254"/>
         <source>Slightly improves performance by moving presentation to a separate CPU thread.</source>
-        <translation type="unfinished"/>
+        <translation>画面出力（プレゼンテーション）を別のCPUスレッドに移すことで、パフォーマンスをわずかに向上させます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="256"/>
         <source>Force maximum clocks (Vulkan only)</source>
-        <translation>最大クロック強制 (Vulkan のみ)</translation>
+        <translation>最大クロックを強制 (Vulkanのみ)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="257"/>
         <source>Runs work in the background while waiting for graphics commands to keep the GPU from lowering its clock speed.</source>
-        <translation>GPUのクロックスピードを下げないように、グラフィックコマンドを待っている間、バックグラウンドで作業を実行させます。</translation>
+        <translation>グラフィックスコマンドの待機中にバックグラウンド処理を実行し、GPUのクロックスピード低下を防ぎます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="259"/>
         <source>Anisotropic Filtering:</source>
-        <translation>異方性フィルタリング：</translation>
+        <translation>異方性フィルタリング:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="260"/>
         <source>Controls the quality of texture rendering at oblique angles.
 Safe to set at 16x on most GPUs.</source>
-        <translation type="unfinished"/>
+        <translation>斜め角度から見たテクスチャの描画品質を制御します。
+ほとんどのGPUでは16xに設定しても問題ありません。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="262"/>
@@ -842,7 +884,9 @@ Safe to set at 16x on most GPUs.</source>
         <source>Controls the GPU emulation mode.
 Most games render fine with Fast, but Accurate is still required for some.
 Particles tend to only render correctly with Accurate mode.</source>
-        <translation type="unfinished"/>
+        <translation>GPUエミュレーションモードを制御します。
+ほとんどのゲームは「高速」で問題なく描画されますが、一部では「正確」が必要です。
+パーティクル表現は「正確」でのみ正しく描画される傾向があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="265"/>
@@ -854,12 +898,14 @@ Particles tend to only render correctly with Accurate mode.</source>
         <source>Controls the DMA read mode.
 Unsafe is faster, while Safe is more stable and can fix issues in some games.
 Default follows the GPU Accuracy setting.</source>
-        <translation type="unfinished"/>
+        <translation>DMA読み取りモードを制御します。
+「不安定 (高速)」は高速ですが、「安全 (安定)」の方が安定しており一部ゲームの不具合を修正できます。
+「デフォルト」はGPUモードの設定に従います。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="267"/>
         <source>GPU Fence Behavior:</source>
-        <translation type="unfinished"/>
+        <translation>GPUフェンスの動作:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="268"/>
@@ -868,120 +914,132 @@ Immediate is the fastest option, but can introduce some issues.
 Balanced offers better compatibility and may fix issues in some games.
 Accurate further improves compatibility at the cost of some performance.
 Default follows the GPU Mode setting.</source>
-        <translation type="unfinished"/>
+        <translation>GPUフェンス同期の動作を制御します。
+「即時」は最速ですが、不具合が生じることがあります。
+「バランス」は互換性を高め、一部ゲームの問題を改善する場合があります。
+「正確」はパフォーマンスを多少犠牲にして互換性をさらに高めます。
+「デフォルト」はGPUモードの設定に従います。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="269"/>
         <source>Enable asynchronous shader compilation</source>
-        <translation type="unfinished"/>
+        <translation>非同期シェーダーコンパイルを有効化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="270"/>
         <source>May reduce shader stutter.</source>
-        <translation type="unfinished"/>
+        <translation>シェーダーコンパイル時のカクつきを軽減できる場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="271"/>
         <source>GPU Clocks</source>
-        <translation type="unfinished"/>
+        <translation>GPUクロック</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="272"/>
         <source>Makes the game believe GPU work finishes faster than it does, so it stops lowering resolution and render distance to fit the Switch&apos;s clocks.</source>
-        <translation type="unfinished"/>
+        <translation>GPU処理が実際より早く完了したとゲームに認識させ、Switch本体のクロックに合わせた解像度や描画距離の低下を抑えます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="274"/>
         <source>GPU Unswizzle</source>
-        <translation type="unfinished"/>
+        <translation>GPUアンスウィズル</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="275"/>
         <source>Accelerates BCn 3D texture decoding using GPU compute.
 Disable if experiencing crashes or graphical glitches.</source>
-        <translation type="unfinished"/>
+        <translation>GPUコンピュートを使用してBCn 3Dテクスチャのデコードを高速化します。
+クラッシュや描画崩れが発生する場合は無効にしてください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="277"/>
         <source>GPU Unswizzle Max Texture Size</source>
-        <translation type="unfinished"/>
+        <translation>GPUアンスウィズル 最大テクスチャサイズ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="278"/>
         <source>Sets the maximum size (MiB) for GPU-based texture unswizzling.
 While the GPU is faster for medium and large textures, the CPU may be more efficient for very small ones.
 Adjust this to find the balance between GPU acceleration and CPU overhead.</source>
-        <translation type="unfinished"/>
+        <translation>GPUでテクスチャのアンスウィズルを行う最大サイズ（MiB）を設定します。
+中〜大容量のテクスチャはGPUの方が高速ですが、極小のものはCPUの方が効率的な場合があります。
+GPU高速化とCPUオーバーヘッドのバランスに応じて調整してください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="282"/>
         <source>GPU Unswizzle Stream Size</source>
-        <translation type="unfinished"/>
+        <translation>GPUアンスウィズル ストリームサイズ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="283"/>
         <source>Sets the maximum amount of texture data (in MiB) processed per frame.
 Higher values can reduce stutter during texture loading but may impact frame consistency.</source>
-        <translation type="unfinished"/>
+        <translation>1フレームあたりに処理するテクスチャデータの最大量（MiB）を設定します。
+値を上げると読み込み時のカクつきを軽減できますが、フレーム間隔の安定性に影響する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="286"/>
         <source>GPU Unswizzle Chunk Size</source>
-        <translation type="unfinished"/>
+        <translation>GPUアンスウィズル チャンクサイズ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="287"/>
         <source>Determines the number of depth slices processed in a single dispatch.
 Increasing this can improve throughput on high-end GPUs but may cause TDR or driver timeouts on weaker hardware.</source>
-        <translation type="unfinished"/>
+        <translation>1回のディスパッチで処理する深度スライス数を決定します。
+値を上げると高性能GPUでスループットが向上しますが、低性能環境ではTDRやドライバーのタイムアウトが発生する恐れがあります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="291"/>
         <source>Use Vulkan pipeline cache</source>
-        <translation>Vulkan パイプラインキャッシュを使用</translation>
+        <translation>Vulkanパイプラインキャッシュを使用</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="292"/>
         <source>Enables GPU vendor-specific pipeline cache.
 This option can improve shader loading time significantly in cases where the Vulkan driver does not store pipeline cache files internally.</source>
-        <translation type="unfinished"/>
+        <translation>GPUベンダー固有のパイプラインキャッシュを有効にします。
+Vulkanドライバーが内部にパイプラインキャッシュを保存しない環境で、シェーダーの読み込み時間を大幅に短縮できます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="295"/>
         <source>Enable Compute Pipelines (Intel Vulkan Only)</source>
-        <translation>コンピュート・パイプラインの有効化（インテル Vulkan のみ）</translation>
+        <translation>コンピュートパイプラインを有効化 (Intel Vulkanのみ)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="296"/>
         <source>Required by some games.
 This setting only exists for Intel proprietary drivers and may crash if enabled.
 Compute pipelines are always enabled on all other drivers.</source>
-        <translation type="unfinished"/>
+        <translation>一部のゲームで必要になります。
+Intelプロプライエタリドライバー専用の設定であり、有効にするとクラッシュする場合があります。
+その他のドライバーでは常に有効になっています。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="300"/>
         <source>Enable Reactive Flushing</source>
-        <translation type="unfinished"/>
+        <translation>リアクティブフラッシュを有効化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="301"/>
         <source>Uses reactive flushing instead of predictive flushing, allowing more accurate memory syncing.</source>
-        <translation type="unfinished"/>
+        <translation>予測フラッシュの代わりにリアクティブフラッシュを使用し、より正確なメモリ同期を行います。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="303"/>
         <source>Sync to framerate of video playback</source>
-        <translation>ビデオ再生のフレームレートに同期する</translation>
+        <translation>動画再生のフレームレートに同期</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="304"/>
         <source>Run the game at normal speed during video playback, even when the framerate is unlocked.</source>
-        <translation type="unfinished"/>
+        <translation>フレームレート制限を解除していても、動画再生中はゲームを通常速度で動作させます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="306"/>
         <source>Barrier feedback loops</source>
-        <translation type="unfinished"/>
+        <translation>バリアフィードバックループ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="307"/>
@@ -991,66 +1049,70 @@ Compute pipelines are always enabled on all other drivers.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="308"/>
         <source>Enable buffer history</source>
-        <translation type="unfinished"/>
+        <translation>バッファ履歴を有効化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="309"/>
         <source>Enables access to previous buffer states.
 This option may improve rendering quality and performance consistency in some games.</source>
-        <translation type="unfinished"/>
+        <translation>過去のバッファ状態へのアクセスを有効にします。
+一部のゲームで描画品質やパフォーマンスの安定性が向上する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="311"/>
         <source>Fix bloom effects</source>
-        <translation type="unfinished"/>
+        <translation>ブルーム効果を修正</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="311"/>
         <source>Removes bloom in Burnout.</source>
-        <translation type="unfinished"/>
+        <translation>Burnoutのブルーム効果を除去します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="314"/>
         <source>Extended Dynamic State</source>
-        <translation type="unfinished"/>
+        <translation>Extended Dynamic State</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="315"/>
         <source>Controls the number of features that can be used in Extended Dynamic State.
 Higher states allow for more features and can increase performance, but may cause additional graphical issues.</source>
-        <translation type="unfinished"/>
+        <translation>Extended Dynamic Stateで使用できる機能の範囲を制御します。
+上位レベルほど多くの機能が利用でき性能が向上する場合がありますが、描画の不具合が増える可能性があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="319"/>
         <source>Vertex Input Dynamic State</source>
-        <translation type="unfinished"/>
+        <translation>Vertex Input Dynamic State</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="320"/>
         <source>Enables vertex input dynamic state feature for better quality and performance.</source>
-        <translation type="unfinished"/>
+        <translation>品質とパフォーマンスを向上させるため、Vertex Input Dynamic State機能を有効にします。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="323"/>
         <source>Sample Shading</source>
-        <translation type="unfinished"/>
+        <translation>サンプルシェーディング</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="324"/>
         <source>Allows the fragment shader to execute per sample in a multi-sampled fragment instead of once per fragment. Improves graphics quality at the cost of performance.
 Higher values improve quality but degrade performance.</source>
-        <translation type="unfinished"/>
+        <translation>マルチサンプルされたフラグメントに対し、1フラグメントごとではなくサンプルごとにフラグメントシェーダーを実行します。パフォーマンスを犠牲にして画質を向上させます。
+値を上げるほど画質は向上しますが、パフォーマンスは低下します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="331"/>
         <source>RNG Seed</source>
-        <translation>乱数シード値の変更</translation>
+        <translation>乱数シード</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="332"/>
         <source>Controls the seed of the random number generator.
 Mainly used for speedrunning.</source>
-        <translation type="unfinished"/>
+        <translation>乱数生成器のシード値を制御します。
+主にRTA（スピードラン）で使用されます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="334"/>
@@ -1060,33 +1122,34 @@ Mainly used for speedrunning.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="334"/>
         <source>The name of the console.</source>
-        <translation type="unfinished"/>
+        <translation>本体名を設定します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="335"/>
         <source>Homebrew Args</source>
-        <translation type="unfinished"/>
+        <translation>Homebrew引数</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="336"/>
         <source>Command-line arguments passed to homebrew at launch (e.g. -noglsl).</source>
-        <translation type="unfinished"/>
+        <translation>Homebrew起動時に渡すコマンドライン引数（例: -noglsl）。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="337"/>
         <source>Custom RTC Date:</source>
-        <translation type="unfinished"/>
+        <translation>カスタムRTC日時:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="338"/>
         <source>This option allows to change the clock of the console.
 Can be used to manipulate time in games.</source>
-        <translation type="unfinished"/>
+        <translation>本体の時計を変更できます。
+ゲーム内の時間操作などに利用できます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="342"/>
         <source>The number of seconds from the current unix time</source>
-        <translation type="unfinished"/>
+        <translation>現在のUNIX時間からのオフセット（秒）</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="343"/>
@@ -1096,7 +1159,7 @@ Can be used to manipulate time in games.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="344"/>
         <source>This option can be overridden when region setting is auto-select</source>
-        <translation type="unfinished"/>
+        <translation>地域設定が自動選択の場合、この設定は上書きされることがあります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="345"/>
@@ -1106,17 +1169,17 @@ Can be used to manipulate time in games.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="345"/>
         <source>The region of the console.</source>
-        <translation type="unfinished"/>
+        <translation>本体の地域を設定します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="346"/>
         <source>Time Zone:</source>
-        <translation>タイムゾーン：</translation>
+        <translation>タイムゾーン:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="346"/>
         <source>The time zone of the console.</source>
-        <translation type="unfinished"/>
+        <translation>本体のタイムゾーンを設定します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="347"/>
@@ -1133,73 +1196,76 @@ Can be used to manipulate time in games.</source>
         <source>Selects if the console is in Docked or Handheld mode.
 Games will change their resolution, details and supported controllers and depending on this setting.
 Setting to Handheld can help improve performance for low end systems.</source>
-        <translation type="unfinished"/>
+        <translation>本体をドックモードにするか携帯モードにするかを選択します。
+この設定に応じて、ゲームの解像度や描画ディテール、対応コントローラーが変化します。
+低性能な環境では、携帯モードにするとパフォーマンスが改善する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="369"/>
         <source>Prompt for user profile on boot</source>
-        <translation type="unfinished"/>
+        <translation>起動時にユーザープロファイルを選択</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="370"/>
         <source>Useful if multiple people use the same PC.</source>
-        <translation type="unfinished"/>
+        <translation>同じPCを複数人で共有する場合に便利です。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="371"/>
         <source>Pause when not in focus</source>
-        <translation type="unfinished"/>
+        <translation>非アクティブ時に一時停止</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="372"/>
         <source>Pauses emulation when focusing on other windows.</source>
-        <translation type="unfinished"/>
+        <translation>他のウィンドウにフォーカスが移った際にエミュレーションを一時停止します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="373"/>
         <source>Confirm before stopping emulation</source>
-        <translation>エミュレーションを停止する前に確認する</translation>
+        <translation>エミュレーション停止前の確認</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="374"/>
         <source>Overrides prompts asking to confirm stopping the emulation.
 Enabling it bypasses such prompts and directly exits the emulation.</source>
-        <translation type="unfinished"/>
+        <translation>エミュレーション停止時の確認ダイアログを上書きします。
+有効にすると確認をスキップし、エミュレーションを直接終了します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="376"/>
         <source>Hide mouse on inactivity</source>
-        <translation>非アクティブ時にマウスカーソルを隠す</translation>
+        <translation>無操作時にマウスカーソルを隠す</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="377"/>
         <source>Hides the mouse after 2.5s of inactivity.</source>
-        <translation type="unfinished"/>
+        <translation>2.5秒間操作がない場合にマウスカーソルを非表示にします。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="378"/>
         <source>Check for updates</source>
-        <translation type="unfinished"/>
+        <translation>アップデートを確認</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="379"/>
         <source>Whether or not to check for updates upon startup.</source>
-        <translation type="unfinished"/>
+        <translation>起動時にアップデートの有無を確認するかどうかを設定します。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="382"/>
         <source>Enable Gamemode</source>
-        <translation type="unfinished"/>
+        <translation>GameModeを有効化</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="407"/>
         <source>Custom Frontend</source>
-        <translation type="unfinished"/>
+        <translation>カスタムフロントエンド</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="408"/>
         <source>Real Hardware</source>
-        <translation type="unfinished"/>
+        <translation>実機</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="409"/>
@@ -1210,27 +1276,27 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="410"/>
         <source>Modern Console</source>
-        <translation type="unfinished"/>
+        <translation>モダンコンソール</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="411"/>
         <source>Handheld Console</source>
-        <translation type="unfinished"/>
+        <translation>携帯ゲーム機</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="416"/>
         <source>Never</source>
-        <translation type="unfinished"/>
+        <translation>なし</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="417"/>
         <source>On Load</source>
-        <translation type="unfinished"/>
+        <translation>読み込み時</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="418"/>
         <source>Always</source>
-        <translation type="unfinished"/>
+        <translation>常時</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="422"/>
@@ -1245,12 +1311,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="424"/>
         <source>CPU Asynchronous</source>
-        <translation>CPU 非同期</translation>
+        <translation>CPU非同期</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="429"/>
         <source>Uncompressed (Best quality)</source>
-        <translation>圧縮しない (最高品質)</translation>
+        <translation>非圧縮 (最高品質)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="430"/>
@@ -1271,32 +1337,32 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="436"/>
         <source>30 FPS</source>
-        <translation type="unfinished"/>
+        <translation>30 FPS</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="437"/>
         <source>60 FPS</source>
-        <translation type="unfinished"/>
+        <translation>60 FPS</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="438"/>
         <source>90 FPS</source>
-        <translation type="unfinished"/>
+        <translation>90 FPS</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="439"/>
         <source>120 FPS</source>
-        <translation type="unfinished"/>
+        <translation>120 FPS</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="443"/>
         <source>Conservative</source>
-        <translation type="unfinished"/>
+        <translation>節約</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="444"/>
         <source>Aggressive</source>
-        <translation type="unfinished"/>
+        <translation>積極的</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="448"/>
@@ -1311,22 +1377,22 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="451"/>
         <source>OpenGL GLASM (Assembly Shaders, NVIDIA Only)</source>
-        <translation>OpenGL GLASM (アセンブリシェーダー、NVIDIA のみ)</translation>
+        <translation>OpenGL GLASM (アセンブリシェーダー、NVIDIAのみ)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="452"/>
         <source>OpenGL SPIR-V (Experimental, AMD/Mesa Only)</source>
-        <translation>OpenGL SPIR-V（実験的、AMD/Mesaのみ）</translation>
+        <translation>OpenGL SPIR-V (実験的、AMD/Mesaのみ)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="454"/>
         <source>Null</source>
-        <translation type="unfinished"/>
+        <translation>Null</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="457"/>
         <source>Fast</source>
-        <translation type="unfinished"/>
+        <translation>高速</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="458"/>
@@ -1345,22 +1411,22 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="463"/>
         <source>Unsafe (fast)</source>
-        <translation type="unfinished"/>
+        <translation>不安定 (高速)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="464"/>
         <source>Safe (stable)</source>
-        <translation type="unfinished"/>
+        <translation>安全 (安定)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="469"/>
         <source>Immediate</source>
-        <translation type="unfinished"/>
+        <translation>即時</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="470"/>
         <source>Balanced</source>
-        <translation type="unfinished"/>
+        <translation>バランス</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="478"/>
@@ -1375,7 +1441,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="480"/>
         <source>Debugging</source>
-        <translation type="unfinished"/>
+        <translation>デバッグ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="484"/>
@@ -1400,22 +1466,22 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="494"/>
         <source>No Video Output</source>
-        <translation>ビデオ出力しない</translation>
+        <translation>動画出力なし</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="495"/>
         <source>CPU Video Decoding</source>
-        <translation>ビデオをCPUでデコード</translation>
+        <translation>CPU動画デコード</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="496"/>
         <source>GPU Video Decoding (Default)</source>
-        <translation>ビデオをGPUでデコード (デフォルト)</translation>
+        <translation>GPU動画デコード (デフォルト)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="501"/>
         <source>0.25X (180p/270p) [EXPERIMENTAL]</source>
-        <translation>0.25X (180p/270p) [EXPERIMENTAL]</translation>
+        <translation>0.25X (180p/270p) [実験的]</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="502"/>
@@ -1435,7 +1501,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="505"/>
         <source>1.25X (900p/1350p) [EXPERIMENTAL]</source>
-        <translation>1.25X (900p/1350p) [EXPERIMENTAL]</translation>
+        <translation>1.25X (900p/1350p) [実験的]</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="506"/>
@@ -1515,7 +1581,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="524"/>
         <source>Area</source>
-        <translation type="unfinished"/>
+        <translation>Area</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="525"/>
@@ -1525,32 +1591,32 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="526"/>
         <source>Zero-Tangent</source>
-        <translation type="unfinished"/>
+        <translation>Zero-Tangent</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="527"/>
         <source>B-Spline</source>
-        <translation type="unfinished"/>
+        <translation>B-Spline</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="528"/>
         <source>Mitchell</source>
-        <translation type="unfinished"/>
+        <translation>Mitchell</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="529"/>
         <source>Spline-1</source>
-        <translation type="unfinished"/>
+        <translation>Spline-1</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="530"/>
         <source>Snapdragon Game Super Resolution</source>
-        <translation type="unfinished"/>
+        <translation>Snapdragon Game Super Resolution</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="531"/>
         <source>Snapdragon Game Super Resolution EdgeDir</source>
-        <translation type="unfinished"/>
+        <translation>Snapdragon Game Super Resolution EdgeDir</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="535"/>
@@ -1575,22 +1641,22 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="542"/>
         <source>Force 4:3</source>
-        <translation>強制 4:3</translation>
+        <translation>4:3 (強制)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="543"/>
         <source>Force 21:9</source>
-        <translation>強制 21:9</translation>
+        <translation>21:9 (強制)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="544"/>
         <source>Force 16:10</source>
-        <translation>強制 16:10</translation>
+        <translation>16:10 (強制)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="545"/>
         <source>Stretch to Window</source>
-        <translation>ウィンドウに合わせる</translation>
+        <translation>ウィンドウに引き伸ばす</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="549"/>
@@ -1710,12 +1776,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="577"/>
         <source>Polish (polska)</source>
-        <translation type="unfinished"/>
+        <translation>ポーランド語 (polska)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="578"/>
         <source>Thai (แบบไทย)</source>
-        <translation type="unfinished"/>
+        <translation>タイ語 (แบบไทย)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="582"/>
@@ -1763,7 +1829,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="598"/>
         <source>Default (%1)</source>
         <comment>Default time zone</comment>
-        <translation>既定 (%1)</translation>
+        <translation>デフォルト (%1)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="600"/>
@@ -1783,7 +1849,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="603"/>
         <source>EET</source>
-        <translation>東ヨーロッパ標準時</translation>
+        <translation>東ヨーロッパ時間</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="604"/>
@@ -1813,7 +1879,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="609"/>
         <source>GB-Eire</source>
-        <translation>イギリス-アイルランド</translation>
+        <translation>イギリス・アイルランド</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="610"/>
@@ -1883,12 +1949,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="624"/>
         <source>MET</source>
-        <translation>中東時間</translation>
+        <translation>中部ヨーロッパ時間</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="625"/>
         <source>MST</source>
-        <translation>MST</translation>
+        <translation>アメリカ山岳部標準時</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="626"/>
@@ -1958,7 +2024,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="639"/>
         <source>Universal</source>
-        <translation>ユニバーサル</translation>
+        <translation>Universal</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="640"/>
@@ -1973,12 +2039,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="642"/>
         <source>WET</source>
-        <translation>WET</translation>
+        <translation>西ヨーロッパ時間</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="643"/>
         <source>Zulu</source>
-        <translation>ズールー</translation>
+        <translation>Zulu</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="647"/>
@@ -2013,17 +2079,17 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="656"/>
         <source>10GB DRAM (Unsafe)</source>
-        <translation type="unfinished"/>
+        <translation>10GB DRAM (不安定)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="657"/>
         <source>12GB DRAM (Unsafe)</source>
-        <translation type="unfinished"/>
+        <translation>12GB DRAM (不安定)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="661"/>
         <source>Docked</source>
-        <translation>Docked</translation>
+        <translation>ドックモード</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="662"/>
@@ -2034,19 +2100,19 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="666"/>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="679"/>
         <source>Normal</source>
-        <translation type="unfinished"/>
+        <translation>標準</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="667"/>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="680"/>
         <source>Boost</source>
-        <translation type="unfinished"/>
+        <translation>ブースト</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="668"/>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="681"/>
         <source>Overclock</source>
-        <translation type="unfinished"/>
+        <translation>オーバークロック</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="673"/>
@@ -2056,7 +2122,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="674"/>
         <source>Only if game specifies not to stop</source>
-        <translation>ゲームが停止しないように指定しているときのみ</translation>
+        <translation>ゲームが終了しないよう指定している場合のみ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="675"/>
@@ -2066,102 +2132,102 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="685"/>
         <source>Very Small (16 MB)</source>
-        <translation type="unfinished"/>
+        <translation>極小 (16 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="686"/>
         <source>Small (32 MB)</source>
-        <translation type="unfinished"/>
+        <translation>小 (32 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="687"/>
         <source>Normal (128 MB)</source>
-        <translation type="unfinished"/>
+        <translation>標準 (128 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="688"/>
         <source>Large (256 MB)</source>
-        <translation type="unfinished"/>
+        <translation>大 (256 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="689"/>
         <source>Very Large (512 MB)</source>
-        <translation type="unfinished"/>
+        <translation>極大 (512 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="693"/>
         <source>Very Low (4 MB)</source>
-        <translation type="unfinished"/>
+        <translation>極低 (4 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="694"/>
         <source>Low (8 MB)</source>
-        <translation type="unfinished"/>
+        <translation>低 (8 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="695"/>
         <source>Normal (16 MB)</source>
-        <translation type="unfinished"/>
+        <translation>標準 (16 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="696"/>
         <source>Medium (32 MB)</source>
-        <translation type="unfinished"/>
+        <translation>中 (32 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="697"/>
         <source>High (64 MB)</source>
-        <translation type="unfinished"/>
+        <translation>高 (64 MB)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="701"/>
         <source>Very Low (32)</source>
-        <translation type="unfinished"/>
+        <translation>極低 (32)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="702"/>
         <source>Low (64)</source>
-        <translation type="unfinished"/>
+        <translation>低 (64)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="703"/>
         <source>Normal (128)</source>
-        <translation type="unfinished"/>
+        <translation>標準 (128)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="704"/>
         <source>Medium (256)</source>
-        <translation type="unfinished"/>
+        <translation>中 (256)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="705"/>
         <source>High (512)</source>
-        <translation type="unfinished"/>
+        <translation>高 (512)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="711"/>
         <source>ExtendedDynamicState 1</source>
-        <translation type="unfinished"/>
+        <translation>ExtendedDynamicState 1</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="712"/>
         <source>ExtendedDynamicState 2</source>
-        <translation type="unfinished"/>
+        <translation>ExtendedDynamicState 2</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="713"/>
         <source>ExtendedDynamicState 3</source>
-        <translation type="unfinished"/>
+        <translation>ExtendedDynamicState 3</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="718"/>
         <source>Tree View</source>
-        <translation type="unfinished"/>
+        <translation>ツリー表示</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="719"/>
         <source>Grid View</source>
-        <translation type="unfinished"/>
+        <translation>グリッド表示</translation>
     </message>
 </context>
 <context>
@@ -2174,12 +2240,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_applets.ui" line="17"/>
         <source>Applets</source>
-        <translation type="unfinished"/>
+        <translation>アプレット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_applets.ui" line="25"/>
         <source>Applet mode preference</source>
-        <translation type="unfinished"/>
+        <translation>アプレットモードの設定</translation>
     </message>
 </context>
 <context>
@@ -2201,7 +2267,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_camera.ui" line="26"/>
         <source>Select where the image of the emulated camera comes from. It may be a virtual camera or a real camera.</source>
-        <translation>エミュレートされたカメラの画像のソースを選択します。仮想カメラでも実際のカメラでもかまいません。</translation>
+        <translation>エミュレートするカメラの映像入力元を選択します。仮想カメラでも実際のカメラでも構いません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_camera.ui" line="52"/>
@@ -2211,7 +2277,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_camera.ui" line="71"/>
         <source>Input device:</source>
-        <translation>入力デバイス</translation>
+        <translation>入力デバイス:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_camera.ui" line="96"/>
@@ -2259,7 +2325,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu.ui" line="52"/>
         <source>We recommend setting accuracy to &quot;Auto&quot;.</source>
-        <translation>エミュレーション精度の設定は「自動」推奨です.</translation>
+        <translation>エミュレーション精度は「自動」を推奨します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu.ui" line="68"/>
@@ -2274,7 +2340,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu.ui" line="101"/>
         <source>These settings reduce accuracy for speed.</source>
-        <translation>これらの設定は高速化のために精度を犠牲にします.</translation>
+        <translation>これらの設定は、高速化のために精度を犠牲にします。</translation>
     </message>
 </context>
 <context>
@@ -2292,12 +2358,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="25"/>
         <source>Toggle CPU Optimizations</source>
-        <translation>CPU最適化設定の切替</translation>
+        <translation>CPU最適化の切り替え</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="31"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;For debugging only.&lt;/span&gt;&lt;br/&gt;If you&apos;re not sure what these do, keep all of these enabled. &lt;br/&gt;These settings, when disabled, only take effect when CPU Debugging is enabled. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;デバッグ用の設定です。&lt;/span&gt;設定の意味が理解できない場合は、全て有効のままにしてください。 &lt;br/&gt;これらの設定を無効にしても、設定内容が反映されるのはCPUデバッグが有効時のみです。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;デバッグ専用です。&lt;/span&gt;&lt;br/&gt;各設定の意味が分からない場合は、すべて有効のままにしてください。&lt;br/&gt;これらの設定を無効にした場合、CPUデバッグ有効時にのみ反映されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="41"/>
@@ -2307,15 +2373,15 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div style=&quot;white-space: nowrap&quot;&gt;Disabling this forces all memory accesses to go through the Memory::Read/Memory::Write functions.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、ゲストプログラムによるメモリアクセスが高速化されます。&lt;/div&gt;
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;これを有効にすると、PageTable :: pointersへのアクセスが発行されたコードにインライン化されます。&lt;/div&gt;
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;これを無効にすると、すべてのメモリアクセスが強制的にMemory :: Read / Memory :: Write関数を経由します。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、ゲストプログラムのメモリアクセスが高速化されます。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、PageTable::pointersへのアクセスが生成されたコードにインライン化されます。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;無効にすると、すべてのメモリアクセスがMemory::Read / Memory::Write関数を経由します。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="48"/>
         <source>Enable inline page tables</source>
-        <translation>Enable inline page tables</translation>
+        <translation>インラインページテーブルを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="55"/>
@@ -2323,13 +2389,13 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div&gt;This optimization avoids dispatcher lookups by allowing emitted basic blocks to jump directly to other basic blocks if the destination PC is static.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div&gt;この最適化では、宛先PCが静的な場合、発行された基本ブロックが他の基本ブロックに直接ジャンプできるようにすることで、ディスパッチャーのルックアップを回避します。&lt;/div&gt;
+            &lt;div&gt;宛先PCが静的な場合、生成された基本ブロックから他の基本ブロックへ直接ジャンプできるようにすることで、ディスパッチャーのルックアップを回避します。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="60"/>
         <source>Enable block linking</source>
-        <translation>Enable block linking</translation>
+        <translation>ブロックリンクを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="67"/>
@@ -2337,13 +2403,13 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div&gt;This optimization avoids dispatcher lookups by keeping track potential return addresses of BL instructions. This approximates what happens with a return stack buffer on a real CPU.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div&gt;この最適化は、BL命令の潜在的な戻りアドレスを追跡することにより、ディスパッチャーの検索を回避します。これは、実際のCPUのリターンスタックバッファで何が起こるかを概算します。&lt;/div&gt;
+            &lt;div&gt;BL命令の戻り先アドレス候補を追跡することで、ディスパッチャーのルックアップを回避します。これは実CPUのリターンスタックバッファの動作を近似するものです。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="72"/>
         <source>Enable return stack buffer</source>
-        <translation>Enable return stack buffer</translation>
+        <translation>リターンスタックバッファを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="79"/>
@@ -2351,13 +2417,13 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div&gt;Enable a two-tiered dispatch system. A faster dispatcher written in assembly has a small MRU cache of jump destinations is used first. If that fails, dispatch falls back to the slower C++ dispatcher.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div&gt;2層のディスパッチシステムを有効にします。アセンブリで記述されたより高速なディスパッチャには、ジャンプ先の小さなMRUキャッシュが最初に使用されます。それが失敗した場合、ディスパッチはより遅いC ++ディスパッチャーにフォールバックします。&lt;/div&gt;
+            &lt;div&gt;2段階のディスパッチシステムを有効にします。まずアセンブリで記述された高速なディスパッチャー（ジャンプ先の小規模なMRUキャッシュを保持）を使用し、失敗した場合は低速なC++ディスパッチャーにフォールバックします。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="84"/>
         <source>Enable fast dispatcher</source>
-        <translation>Enable fast dispatcher</translation>
+        <translation>高速ディスパッチャーを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="91"/>
@@ -2365,13 +2431,13 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div&gt;Enables an IR optimization that reduces unnecessary accesses to the CPU context structure.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div&gt;CPUコンテキスト構造への不要なアクセスを削減するIR最適化を有効にします。&lt;/div&gt;
+            &lt;div&gt;CPUコンテキスト構造体への不要なアクセスを削減するIR最適化を有効にします。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="96"/>
         <source>Enable context elimination</source>
-        <translation>Enable context elimination</translation>
+        <translation>コンテキスト除去を有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="103"/>
@@ -2379,13 +2445,13 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div&gt;Enables IR optimizations that involve constant propagation.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div&gt;一定の伝播を伴うIR最適化を有効にします。&lt;/div&gt;
+            &lt;div&gt;定数伝播を伴うIR最適化を有効にします。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="108"/>
         <source>Enable constant propagation</source>
-        <translation>定伝播を有効にする</translation>
+        <translation>定数伝播を有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="115"/>
@@ -2399,7 +2465,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="120"/>
         <source>Enable miscellaneous optimizations</source>
-        <translation>その他の最適化を有効にする</translation>
+        <translation>その他の最適化を有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="127"/>
@@ -2408,14 +2474,14 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div style=&quot;white-space: nowrap&quot;&gt;When disabled, a misalignment is triggered on all misaligned accesses.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、アクセスがページの境界を越えたときにのみ、ミスアライメントがトリガーされます。&lt;/div&gt;
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;無効にすると、ミスアライメントされたすべてのアクセスでミスアライメントがトリガーされます。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、アクセスがページ境界をまたいだときにのみミスアライメントが発生します。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;無効にすると、すべてのアライメント不正アクセスでミスアライメントが発生します。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="133"/>
         <source>Enable misalignment check reduction</source>
-        <translation>ミスアライメントチェックの低減を有効にする</translation>
+        <translation>ミスアライメントチェック削減を有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="140"/>
@@ -2425,15 +2491,15 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div style=&quot;white-space: nowrap&quot;&gt;Disabling this forces all memory accesses to use Software MMU Emulation.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、ゲストプログラムによるメモリアクセスが高速化されます。&lt;/div&gt;
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、ゲストメモリの読み書きがメモリに直接行われ、ホストのMMUを使用するようになります。&lt;/div&gt;
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;無効にすると、すべてのメモリアクセスはソフトウェアMMUエミュレーションを使用するようになります。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、ゲストプログラムのメモリアクセスが高速化されます。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、ホストのMMUを利用してゲストメモリの読み書きを直接行います。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;無効にすると、すべてのメモリアクセスでソフトウェアMMUエミュレーションが使用されます。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="147"/>
         <source>Enable Host MMU Emulation (general memory instructions)</source>
-        <translation>ホストMMUエミュレーションの有効化（汎用メモリ命令）</translation>
+        <translation>ホストMMUエミュレーションを有効化 (汎用メモリ命令)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="154"/>
@@ -2443,15 +2509,15 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div style=&quot;white-space: nowrap&quot;&gt;Disabling this forces all exclusive memory accesses to use Software MMU Emulation.&lt;/div&gt;
            </source>
         <translation>
-&lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、ゲストプログラムによる排他的メモリアクセスが高速化されます。&lt;/div&gt;
-&lt;div style=&quot;white-space: nowrap&quot;&gt;これを有効にすると、ゲストの排他的メモリの読み書きがメモリに直接行われ、ホストのMMUを使用するようになります。&lt;/div&gt;
-&lt;div style=&quot;white-space: nowrap&quot;&gt;無効にすると、すべての排他的メモリアクセスはソフトウェアMMUエミュレーションを使用するようになります。&lt;/div&gt;
-</translation>
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、ゲストプログラムによる排他的メモリアクセスが高速化されます。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、ホストのMMUを利用してゲストの排他的メモリの読み書きを直接行います。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;無効にすると、すべての排他的メモリアクセスでソフトウェアMMUエミュレーションが使用されます。&lt;/div&gt;
+           </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="161"/>
         <source>Enable Host MMU Emulation (exclusive memory instructions)</source>
-        <translation>ホストMMUエミュレーションの有効化（排他的メモリ命令）</translation>
+        <translation>ホストMMUエミュレーションを有効化 (排他的メモリ命令)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="168"/>
@@ -2460,14 +2526,14 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div style=&quot;white-space: nowrap&quot;&gt;Enabling it reduces the overhead of fastmem failure of exclusive memory accesses.&lt;/div&gt;
            </source>
         <translation>
-&lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、ゲストプログラムによる排他的メモリアクセスが高速化されます。&lt;/div&gt;
-&lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、排他的メモリアクセスのfastmemの失敗によるオーバーヘッドが軽減されます。&lt;/div&gt;
-</translation>
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、ゲストプログラムによる排他的メモリアクセスが高速化されます。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、排他的メモリアクセスでのfastmem失敗によるオーバーヘッドを軽減します。&lt;/div&gt;
+           </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="174"/>
         <source>Enable recompilation of exclusive memory instructions</source>
-        <translation>排他的メモリ命令のリコンパイルを有効にする</translation>
+        <translation>排他的メモリ命令のリコンパイルを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="181"/>
@@ -2476,19 +2542,19 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
             &lt;div style=&quot;white-space: nowrap&quot;&gt;Enabling it reduces the overhead of all memory accesses and has no impact on programs that don't access invalid memory.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;この最適化により、無効なメモリアクセスを成功させることで、メモリアクセスを高速化することができます。&lt;/div&gt;
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にすると、すべてのメモリアクセスのオーバーヘッドが減少するうえ、無効なメモリにアクセスしないプログラムには影響はありません。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;無効なメモリアクセスを成功させることで、メモリアクセスを高速化する最適化です。&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;有効にするとすべてのメモリアクセスのオーバーヘッドが削減され、無効なメモリにアクセスしないプログラムには影響しません。&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="187"/>
         <source>Enable fallbacks for invalid memory accesses</source>
-        <translation>無効なメモリアクセスに対するフォールバックを有効にする</translation>
+        <translation>無効なメモリアクセスへのフォールバックを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="212"/>
         <source>CPU settings are available only when game is not running.</source>
-        <translation>CPUの設定はゲームを実行していない時にのみ変更できます。</translation>
+        <translation>CPUの設定はゲーム未実行時にのみ変更できます。</translation>
     </message>
 </context>
 <context>
@@ -2496,17 +2562,17 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="40"/>
         <source>Debugger</source>
-        <translation>デバッガ―</translation>
+        <translation>デバッガー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="85"/>
         <source>Enable GDB Stub</source>
-        <translation>GDBスタブの有効化</translation>
+        <translation>GDBスタブを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="119"/>
         <source>Port:</source>
-        <translation>ポート：</translation>
+        <translation>ポート:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="157"/>
@@ -2521,37 +2587,37 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="224"/>
         <source>GPU Logging/Level</source>
-        <translation type="unfinished"/>
+        <translation>GPUログレベル</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="231"/>
         <source>Detail level for GPU logs. Off disables logging entirely.</source>
-        <translation type="unfinished"/>
+        <translation>GPUログの詳細レベルを設定します。「オフ」にするとログ出力を完全に無効化します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="235"/>
         <source>Off</source>
-        <translation type="unfinished"/>
+        <translation>オフ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="240"/>
         <source>Errors</source>
-        <translation type="unfinished"/>
+        <translation>エラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="245"/>
         <source>Standard</source>
-        <translation type="unfinished"/>
+        <translation>標準</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="250"/>
         <source>Verbose</source>
-        <translation type="unfinished"/>
+        <translation>詳細</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="255"/>
         <source>All</source>
-        <translation type="unfinished"/>
+        <translation>すべて</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="266"/>
@@ -2566,7 +2632,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="279"/>
         <source>Enable Extended Logging**</source>
-        <translation>拡張ログの有効化**</translation>
+        <translation>拡張ログを有効化**</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="298"/>
@@ -2596,12 +2662,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="344"/>
         <source>Disable Loop safety checks</source>
-        <translation>ループ安全性チェックの無効化</translation>
+        <translation>ループ安全性チェックを無効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="354"/>
         <source>When checked, it will dump all the macro programs of the GPU</source>
-        <translation>チェックすると、GPUのすべてのマクロプログラムをダンプします</translation>
+        <translation>チェックすると、GPUのすべてのマクロプログラムをダンプします。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="357"/>
@@ -2611,32 +2677,32 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="364"/>
         <source>When checked, it enables Nsight Aftermath crash dumps</source>
-        <translation>チェックすると、Nsight Aftermathのクラッシュダンプが有効になります</translation>
+        <translation>チェックすると、Nsight Aftermathのクラッシュダンプを有効にします。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="367"/>
         <source>Enable Nsight Aftermath</source>
-        <translation>Nsight Aftermathの有効化</translation>
+        <translation>Nsight Aftermathを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="377"/>
         <source>When checked, it will dump original Maxwell guest shader bytecode (the input to the recompiler) as .ash files under DumpDir/shaders/. Useful for inspection with nvdisasm.</source>
-        <translation type="unfinished"/>
+        <translation>チェックすると、リコンパイラーの入力となる元のMaxwellゲストシェーダーバイトコードをDumpDir/shaders/に.ashファイルとしてダンプします。nvdisasmでの解析に便利です。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="380"/>
         <source>Dump Guest (Maxwell) Shaders</source>
-        <translation type="unfinished"/>
+        <translation>ゲスト (Maxwell) シェーダーをダンプ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="387"/>
         <source>Enable Renderdoc Hotkey</source>
-        <translation>Renderdocのホットキーを有効化</translation>
+        <translation>RenderDocホットキーを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="397"/>
         <source>When checked, it disables the macro Just In Time compiler. Enabling this makes games run slower</source>
-        <translation>チェックすると、マクロのJust In Timeコンパイラが無効になります。有効にすると、ゲームの動作が遅くなります。</translation>
+        <translation>チェックすると、マクロのJIT (Just-In-Time) コンパイラーを無効にします。この設定を有効にするとゲームの動作が遅くなります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="400"/>
@@ -2646,97 +2712,97 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="410"/>
         <source>When checked, it disables the macro HLE functions. Enabling this makes games run slower</source>
-        <translation>有効化すると、マクロHLE機能を無効にします。これを有効にすると、ゲームの動作が遅くなります</translation>
+        <translation>チェックすると、マクロHLE機能を無効にします。この設定を有効にするとゲームの動作が遅くなります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="413"/>
         <source>Disable Macro HLE</source>
-        <translation>Macro HLE を無効化</translation>
+        <translation>Macro HLEを無効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="423"/>
         <source>When checked, the graphics API enters a slower debugging mode</source>
-        <translation>チェックすると、 グラフィックAPIはより遅いデバッグモードになります。</translation>
+        <translation>チェックすると、グラフィックスAPIが低速なデバッグモードになります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="426"/>
         <source>Enable Graphics Debugging</source>
-        <translation>グラフィックデバッグの有効化</translation>
+        <translation>グラフィックデバッグを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="449"/>
         <source>When checked, yuzu will log statistics about the compiled pipeline cache</source>
-        <translation>チェックすると、コンパイルしたパイプラインキャッシュの統計情報をロギングします</translation>
+        <translation>チェックすると、コンパイル済みパイプラインキャッシュの統計情報をログに記録します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="452"/>
         <source>Enable Shader Feedback</source>
-        <translation>シェーダーフィードバックの有効j化</translation>
+        <translation>シェーダーフィードバックを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="459"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, disables reordering of mapped memory uploads which allows to associate uploads with specific draws. May reduce performance in some cases.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、マップ済みメモリのアップロードの並べ替えを無効にし、アップロードと特定の描画を関連付けられるようにします。場合によってはパフォーマンスが低下します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="462"/>
         <source>Disable Buffer Reorder</source>
-        <translation type="unfinished"/>
+        <translation>バッファ並べ替えを無効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="469"/>
         <source>When checked, it will dump the recompiler&apos;s output SPIR-V binaries (.spv) under LogDir/shaders/. Inspect via SPIRV-Tools (spirv-dis / spirv-cross / spirv-val) or RenderDoc.</source>
-        <translation type="unfinished"/>
+        <translation>チェックすると、リコンパイラーが出力したSPIR-Vバイナリ（.spv）をLogDir/shaders/にダンプします。SPIRV-Tools（spirv-dis / spirv-cross / spirv-val）やRenderDocで解析できます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="472"/>
         <source>Dump SPIR-V Shaders</source>
-        <translation type="unfinished"/>
+        <translation>SPIR-Vシェーダーをダンプ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="482"/>
         <source>Advanced</source>
-        <translation>高度</translation>
+        <translation>高度な設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="488"/>
         <source>Enables yuzu to check for a working Vulkan environment when the program starts up. Disable this if this is causing issues with external programs seeing yuzu.</source>
-        <translation>プログラム起動時にyuzuがVulkan環境が動作しているかどうかを確認するようにします。外部プログラムがyuzuを参照する際に問題がある場合は、これを無効にしてください。</translation>
+        <translation>起動時にVulkan環境が正常に動作するかチェックします。外部プログラムからyuzuを認識する際に問題が起きる場合は無効にしてください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="491"/>
         <source>Perform Startup Vulkan Check</source>
-        <translation>スタートアップ時にVulkanのチェックを実行する</translation>
+        <translation>起動時にVulkanチェックを実行</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="498"/>
         <source>Disable Web Applet</source>
-        <translation>Webアプレットの無効化</translation>
+        <translation>Webアプレットを無効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="505"/>
         <source>Enable All Controller Types</source>
-        <translation>すべてのコントローラータイプを有効にする</translation>
+        <translation>すべてのコントローラータイプを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="512"/>
         <source>Enable Auto-Stub</source>
-        <translation type="unfinished"/>
+        <translation>自動スタブを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="519"/>
         <source>Kiosk (Quest) Mode</source>
-        <translation>Kiosk (Quest) Mode</translation>
+        <translation>キオスク (Quest) モード</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="526"/>
         <source>Use dev.keys</source>
-        <translation type="unfinished"/>
+        <translation>dev.keysを使用</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="533"/>
         <source>Enable Debug Asserts</source>
-        <translation>デバッグアサートの有効化</translation>
+        <translation>デバッグアサートを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="559"/>
@@ -2746,37 +2812,37 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="592"/>
         <source>Battery Serial:</source>
-        <translation type="unfinished"/>
+        <translation>バッテリーシリアル:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="632"/>
         <source>Debug Knobs:</source>
-        <translation type="unfinished"/>
+        <translation>デバッグノブ:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="645"/>
         <source>Bitmask for quick development toggles</source>
-        <translation type="unfinished"/>
+        <translation>開発時の簡易切り替え用ビットマスク</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="648"/>
         <source>Set debug knobs (bitmask)</source>
-        <translation type="unfinished"/>
+        <translation>デバッグノブを設定 (ビットマスク)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="651"/>
         <source>16-bit debug knob set for quick development toggles</source>
-        <translation type="unfinished"/>
+        <translation>開発時の簡易切り替え用16ビットデバッグノブ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="654"/>
         <source> (bitmask)</source>
-        <translation type="unfinished"/>
+        <translation> (ビットマスク)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="691"/>
         <source>Unit Serial:</source>
-        <translation type="unfinished"/>
+        <translation>本体シリアル:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="720"/>
@@ -2791,27 +2857,27 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="730"/>
         <source>Flush log output on each line</source>
-        <translation type="unfinished"/>
+        <translation>ログ出力を行ごとにフラッシュ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="737"/>
         <source>Enable FS Access Log</source>
-        <translation>FSアクセスログの有効化</translation>
+        <translation>FSアクセスログを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="744"/>
         <source>Enable Verbose Reporting Services**</source>
-        <translation>詳細なレポートサービスの有効化**</translation>
+        <translation>詳細なレポートサービスを有効化**</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="751"/>
         <source>Censor username in logs</source>
-        <translation type="unfinished"/>
+        <translation>ログ内のユーザー名を伏せる</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="787"/>
         <source>**This will be reset automatically when Eden closes.</source>
-        <translation type="unfinished"/>
+        <translation>**この設定はEdenの終了時に自動的にリセットされます。</translation>
     </message>
 </context>
 <context>
@@ -2824,7 +2890,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug_controller.ui" line="40"/>
         <source>Clear</source>
-        <translation>全て消去</translation>
+        <translation>すべて消去</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug_controller.ui" line="47"/>
@@ -2856,17 +2922,17 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure.ui" line="20"/>
         <source>Eden Configuration</source>
-        <translation type="unfinished"/>
+        <translation>Edenの設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure.ui" line="67"/>
         <source>Some settings are only available when a game is not running.</source>
-        <translation>いくつかの設定はゲームが実行中でないときのみ設定できます</translation>
+        <translation>一部の設定はゲーム未実行時にのみ変更できます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_dialog.cpp" line="69"/>
         <source>Applets</source>
-        <translation type="unfinished"/>
+        <translation>アプレット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_dialog.cpp" line="70"/>
@@ -2905,12 +2971,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_dialog.cpp" line="76"/>
         <source>GraphicsAdvanced</source>
-        <translation>拡張グラフィック</translation>
+        <translation>高度なグラフィック</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_dialog.cpp" line="77"/>
         <source>GraphicsExtra</source>
-        <translation type="unfinished"/>
+        <translation>追加グラフィック</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_dialog.cpp" line="78"/>
@@ -2970,7 +3036,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="31"/>
         <source>NAND</source>
-        <translation>NANDの場所</translation>
+        <translation>NAND</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="38"/>
@@ -2985,12 +3051,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="51"/>
         <source>SD Card</source>
-        <translation>SDカードの場所</translation>
+        <translation>SDカード</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="65"/>
         <source>Save Data</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="101"/>
@@ -3000,7 +3066,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="107"/>
         <source>Path</source>
-        <translation>ゲームカードのパス</translation>
+        <translation>パス</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="117"/>
@@ -3020,7 +3086,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="169"/>
         <source>Dump Decompressed NSOs</source>
-        <translation>解凍されたNSOをダンプ</translation>
+        <translation>展開済みNSOをダンプ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="176"/>
@@ -3030,12 +3096,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="185"/>
         <source>Mod Load Root</source>
-        <translation>Mod読込元ディレクトリのルート</translation>
+        <translation>MOD読み込み元ルート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="192"/>
         <source>Dump Root</source>
-        <translation>ダンプディレクトリのルート</translation>
+        <translation>ダンプ出力ルート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="218"/>
@@ -3045,12 +3111,12 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="226"/>
         <source>Cache Game List Metadata</source>
-        <translation>ゲームリストのメタデータをキャッシュする</translation>
+        <translation>ゲームリストのメタデータをキャッシュ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="233"/>
         <source>Reset Metadata Cache</source>
-        <translation>メタデータのキャッシュをクリア</translation>
+        <translation>メタデータキャッシュをリセット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="105"/>
@@ -3066,7 +3132,7 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="111"/>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="159"/>
         <source>Select Save Data Directory...</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータディレクトリを選択...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="114"/>
@@ -3081,27 +3147,27 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="120"/>
         <source>Select Mod Load Directory...</source>
-        <translation>Mod読込元ディレクトリを選択...</translation>
+        <translation>MOD読み込み元ディレクトリを選択...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="148"/>
         <source>Save Data Directory</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータディレクトリ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="149"/>
         <source>Choose an action for the save data directory:</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータディレクトリに対する操作を選択してください:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="151"/>
         <source>Set Custom Path</source>
-        <translation type="unfinished"/>
+        <translation>カスタムパスを設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="152"/>
         <source>Reset to NAND</source>
-        <translation type="unfinished"/>
+        <translation>NANDに戻す</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="208"/>
@@ -3112,7 +3178,13 @@ New: %2
 
 Would you like to migrate saves from the old location?
 WARNING: This will overwrite any conflicting saves in the new location!</source>
-        <translation type="unfinished"/>
+        <translation>変更前と変更後の両方の場所にセーブデータが存在します。
+
+変更前: %1
+変更後: %2
+
+変更前の場所からセーブデータを移行しますか？
+警告: 変更後の場所にある競合するセーブデータは上書きされます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="216"/>
@@ -3120,17 +3192,20 @@ WARNING: This will overwrite any conflicting saves in the new location!</source>
 
 From: %1
 To: %2</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータを新しい場所へ移行しますか？
+
+移行元: %1
+移行先: %2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="224"/>
         <source>Migrate Save Data</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータの移行</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="231"/>
         <source>Migrating save data...</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータを移行中...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="231"/>
@@ -3141,30 +3216,33 @@ To: %2</source>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="239"/>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="252"/>
         <source>Migration Failed</source>
-        <translation type="unfinished"/>
+        <translation>移行失敗</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="240"/>
         <source>Failed to create destination directory.</source>
-        <translation type="unfinished"/>
+        <translation>移行先ディレクトリの作成に失敗しました。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="253"/>
         <source>Failed to migrate save data:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータの移行に失敗しました:
+%1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="258"/>
         <source>Migration Complete</source>
-        <translation type="unfinished"/>
+        <translation>移行完了</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="259"/>
         <source>Save data has been migrated successfully.
 
 Would you like to delete the old save data?</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータの移行が完了しました。
+
+以前のセーブデータを削除しますか？</translation>
     </message>
 </context>
 <context>
@@ -3183,22 +3261,22 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.ui" line="52"/>
         <source>External Content</source>
-        <translation type="unfinished"/>
+        <translation>外部コンテンツ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.ui" line="58"/>
         <source>Add directories to scan for DLCs and Updates without installing to NAND</source>
-        <translation type="unfinished"/>
+        <translation>NANDにインストールせず、DLCやアップデートを読み込むディレクトリを追加します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.ui" line="77"/>
         <source>Add Directory</source>
-        <translation type="unfinished"/>
+        <translation>ディレクトリを追加</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.ui" line="84"/>
         <source>Remove Selected</source>
-        <translation type="unfinished"/>
+        <translation>選択項目を削除</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.ui" line="142"/>
@@ -3213,22 +3291,22 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.cpp" line="103"/>
         <source>This reset all settings and remove all per-game configurations. This will not delete game directories, profiles, or input profiles. Proceed?</source>
-        <translation>すべての設定がリセットされ、ゲームごとの設定もすべて削除されます。ゲームディレクトリ、プロファイル、入力プロファイルは削除されません。続行しますか?</translation>
+        <translation>すべての設定がリセットされ、ゲームごとの設定もすべて削除されます。ゲームディレクトリ、プロファイル、入力プロファイルは削除されません。続行しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.cpp" line="141"/>
         <source>Select External Content Directory...</source>
-        <translation type="unfinished"/>
+        <translation>外部コンテンツディレクトリを選択...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.cpp" line="154"/>
         <source>Directory Already Added</source>
-        <translation type="unfinished"/>
+        <translation>追加済みのディレクトリ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_general.cpp" line="155"/>
         <source>This directory is already in the list.</source>
-        <translation type="unfinished"/>
+        <translation>このディレクトリはすでにリストに追加されています。</translation>
     </message>
 </context>
 <context>
@@ -3256,28 +3334,28 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.ui" line="103"/>
         <source>Background Color:</source>
-        <translation>背景色：</translation>
+        <translation>背景色:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="194"/>
         <source>%1 - unavailable in Game Mode</source>
-        <translation type="unfinished"/>
+        <translation>%1 - ゲームモードでは利用不可</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="197"/>
         <source>Steam&apos;s Game Mode does not offer this mode by default. In Steam&apos;s Performance settings, turn off Disable Frame Limit and turn on Allow Tearing, then open these settings again.</source>
-        <translation type="unfinished"/>
+        <translation>Steamのゲームモードでは、デフォルトでこのモードは利用できません。Steamのパフォーマンス設定で「フレーム制限を無効にする」をオフにし、「ティアリングを許可」をオンにしてから、再度この設定を開いてください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="269"/>
         <source>%</source>
         <comment>FSR/SGSR sharpening percentage (e.g. 50%)</comment>
-        <translation type="unfinished"/>
+        <translation>%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="345"/>
         <source>Configure Effects...</source>
-        <translation type="unfinished"/>
+        <translation>エフェクトを設定...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="423"/>
@@ -3287,7 +3365,7 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="424"/>
         <source>VSync Off</source>
-        <translation>VSync オフ</translation>
+        <translation>VSyncオフ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="426"/>
@@ -3302,7 +3380,7 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="432"/>
         <source>VSync On</source>
-        <translation>VSync オン</translation>
+        <translation>VSyncオン</translation>
     </message>
 </context>
 <context>
@@ -3328,27 +3406,27 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.ui" line="14"/>
         <source>Form</source>
-        <translation type="unfinished"/>
+        <translation>フォーム</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.ui" line="17"/>
         <source>Extras</source>
-        <translation type="unfinished"/>
+        <translation>拡張</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.ui" line="23"/>
         <source>Hacks</source>
-        <translation type="unfinished"/>
+        <translation>ハック</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.ui" line="29"/>
         <source>Changing these options from their default may cause issues. Novitii cavete!</source>
-        <translation type="unfinished"/>
+        <translation>これらの設定をデフォルトから変更すると問題が発生する場合があります。初心者の方はご注意ください！</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.ui" line="62"/>
         <source>Vulkan Extensions</source>
-        <translation>GPU拡張機能</translation>
+        <translation>Vulkan拡張機能</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.cpp" line="50"/>
@@ -3359,7 +3437,7 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.cpp" line="69"/>
         <source>Extended Dynamic State is disabled on macOS due to MoltenVK compatibility issues that cause black screens.</source>
-        <translation type="unfinished"/>
+        <translation>macOSではMoltenVKとの互換性問題により画面が真っ黒になるため、Extended Dynamic Stateは無効になっています。</translation>
     </message>
 </context>
 <context>
@@ -3377,12 +3455,12 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_hotkeys.ui" line="25"/>
         <source>Double-click on a binding to change it.</source>
-        <translation>項目をダブルクリックで変更します。</translation>
+        <translation>項目をダブルクリックすると変更できます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_hotkeys.ui" line="45"/>
         <source>Clear All</source>
-        <translation>全て消去</translation>
+        <translation>すべて消去</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_hotkeys.ui" line="52"/>
@@ -3390,77 +3468,77 @@ Would you like to delete the old save data?</source>
         <translation>デフォルトに戻す</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Action</source>
         <translation>操作</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Hotkey</source>
         <translation>ホットキー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Controller Hotkey</source>
-        <translation>コントローラー ホットキー</translation>
+        <translation>コントローラーホットキー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="155"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="181"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="421"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="157"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="183"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="423"/>
         <source>Conflicting Key Sequence</source>
-        <translation>入力された組合せの衝突</translation>
+        <translation>キー割り当ての競合</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="156"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="182"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="158"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="184"/>
         <source>The entered key sequence is already assigned to: %1</source>
-        <translation>入力された組合せは既に次の操作に割り当てられています：%1</translation>
+        <translation>入力されたキー割り当てはすでに次の操作に設定されています: %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="194"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="196"/>
         <source>[waiting]</source>
         <translation>[入力待ち]</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="271"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="273"/>
         <source>Invalid</source>
         <translation>無効</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="343"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="345"/>
         <source>Invalid hotkey settings</source>
         <translation>無効なホットキー設定</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="344"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="346"/>
         <source>An error occurred. Please report this issue on github.</source>
-        <translation>エラーが発生しました。この問題をgithubで報告してください。</translation>
+        <translation>エラーが発生しました。この問題をGitHubで報告してください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="384"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="386"/>
         <source>Restore Default</source>
         <translation>デフォルトに戻す</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="385"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="387"/>
         <source>Clear</source>
         <translation>消去</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="406"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="408"/>
         <source>Conflicting Button Sequence</source>
-        <translation>ボタンが競合しています</translation>
+        <translation>ボタン割り当ての競合</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="407"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="409"/>
         <source>The default button sequence is already assigned to: %1</source>
-        <translation>デフォルトのボタン配列はすでに %1 に割り当てられています。</translation>
+        <translation>デフォルトのボタン割り当てはすでに %1 に設定されています。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="422"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="424"/>
         <source>The default key sequence is already assigned to: %1</source>
-        <translation>デフォルトの組合せはすでに %1 に割り当てられています。</translation>
+        <translation>デフォルトのキー割り当てはすでに %1 に設定されています。</translation>
     </message>
 </context>
 <context>
@@ -3534,7 +3612,7 @@ Would you like to delete the old save data?</source>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="159"/>
         <location filename="../../src/yuzu/configuration/configure_input.cpp" line="193"/>
         <source>Docked</source>
-        <translation>接続</translation>
+        <translation>ドックモード</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="169"/>
@@ -3608,7 +3686,7 @@ Would you like to delete the old save data?</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="435"/>
         <source>Connected</source>
-        <translation>接続の状態</translation>
+        <translation>接続状態</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="494"/>
@@ -3624,25 +3702,28 @@ Would you like to delete the old save data?</source>
         <location filename="../../src/yuzu/configuration/configure_input.cpp" line="345"/>
         <source>
 Battery %1% (charging)</source>
-        <translation type="unfinished"/>
+        <translation>
+バッテリー %1% (充電中)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.cpp" line="346"/>
         <source>
 Battery %1%</source>
-        <translation type="unfinished"/>
+        <translation>
+バッテリー %1%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.cpp" line="347"/>
         <source>P%1: %2
 Drag left or right to change the player order</source>
-        <translation type="unfinished"/>
+        <translation>P%1: %2
+左右にドラッグしてプレイヤー順を変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.cpp" line="1027"/>
         <location filename="../../src/yuzu/configuration/configure_input.cpp" line="1029"/>
         <source>Swap with P%1</source>
-        <translation type="unfinished"/>
+        <translation>P%1と入れ替え</translation>
     </message>
 </context>
 <context>
@@ -3748,7 +3829,7 @@ Drag left or right to change the player order</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2533"/>
         <source>Emulated Devices</source>
-        <translation>エミュレートされたデバイス</translation>
+        <translation>エミュレートするデバイス</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2545"/>
@@ -3808,42 +3889,42 @@ Drag left or right to change the player order</source>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2701"/>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2717"/>
         <source>Requires restarting Eden</source>
-        <translation type="unfinished"/>
+        <translation>Edenの再起動が必要です</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2668"/>
         <source>Enable XInput 8 player support (disables web applet)</source>
-        <translation>XInput 8プレイヤーサポートの有効化 (webアプレットの無効化)</translation>
+        <translation>XInput 8人プレイを有効化 (Webアプレット無効)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2681"/>
         <source>Enable UDP controllers (not needed for motion)</source>
-        <translation type="unfinished"/>
+        <translation>UDPコントローラーを有効化 (モーション用には不要)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2694"/>
         <source>Controller navigation</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーナビゲーション</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2710"/>
         <source>Enable direct JoyCon driver</source>
-        <translation type="unfinished"/>
+        <translation>Joy-Conダイレクトドライバーを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2726"/>
         <source>Enable direct Pro Controller driver [EXPERIMENTAL]</source>
-        <translation type="unfinished"/>
+        <translation>Proコントローラーダイレクトドライバーを有効化 [実験的]</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2733"/>
         <source>Allows unlimited uses of the same Amiibo in games that would otherwise limit you to one use.</source>
-        <translation>同じAmiiboをゲーム内で無制限に使用できるようにします。</translation>
+        <translation>通常は使用回数制限があるゲームでも、同じamiiboを何度でも使用できるようにします。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2742"/>
         <source>Use random Amiibo ID</source>
-        <translation>ランダムな Amiibo ID を使用</translation>
+        <translation>ランダムなamiibo IDを使用</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2749"/>
@@ -3853,12 +3934,12 @@ Drag left or right to change the player order</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2763"/>
         <source>Aimed to disable SDL GUIDE button hack: synthetic GUIDE(HOME) event when SELECT(MINUS) + START(PLUS) pressed. May impact Win related trigger/rumble/etc stuff</source>
-        <translation type="unfinished"/>
+        <translation>SELECT(-)＋START(+)同時押し時に擬似的なGUIDE(HOME)イベントを発行するSDLの仕様を無効化します。Windows環境ではトリガーや振動などに影響する場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2772"/>
         <source>Disable SDL WGI/XInput (Requires restart)</source>
-        <translation type="unfinished"/>
+        <translation>SDL WGI/XInputを無効化 (要再起動)</translation>
     </message>
 </context>
 <context>
@@ -3919,12 +4000,12 @@ Drag left or right to change the player order</source>
         <translation>プレイヤー8 プロファイル</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="39"/>
+        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="41"/>
         <source>Use global input configuration</source>
         <translation>グローバル入力設定を使用</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="51"/>
+        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="53"/>
         <source>Player %1 profile</source>
         <translation>プレイヤー%1 プロファイル</translation>
     </message>
@@ -3939,7 +4020,7 @@ Drag left or right to change the player order</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="63"/>
         <source>Connect Controller</source>
-        <translation>有効</translation>
+        <translation>コントローラー接続</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="100"/>
@@ -4022,7 +4103,7 @@ Drag left or right to change the player order</source>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2601"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2640"/>
         <source>Pressed</source>
-        <translation>押下</translation>
+        <translation>押し込み</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="573"/>
@@ -4030,7 +4111,7 @@ Drag left or right to change the player order</source>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2650"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2689"/>
         <source>Modifier</source>
-        <translation>変更</translation>
+        <translation>モディファイア</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="622"/>
@@ -4048,13 +4129,13 @@ Drag left or right to change the player order</source>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="698"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2772"/>
         <source>Deadzone: 0%</source>
-        <translation>遊び：0%</translation>
+        <translation>遊び: 0%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="722"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2796"/>
         <source>Modifier Range: 0%</source>
-        <translation>変更範囲：0%</translation>
+        <translation>モディファイア範囲: 0%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="755"/>
@@ -4179,7 +4260,7 @@ Drag left or right to change the player order</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2851"/>
         <source>Mouse panning</source>
-        <translation>マウス パンニング</translation>
+        <translation>マウスパンニング</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2875"/>
@@ -4214,7 +4295,7 @@ Drag left or right to change the player order</source>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="447"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="719"/>
         <source>Toggle button</source>
-        <translation type="unfinished"/>
+        <translation>ボタンをトグル化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="453"/>
@@ -4238,12 +4319,12 @@ Drag left or right to change the player order</source>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="477"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="530"/>
         <source>Choose a value between 0% and 100%</source>
-        <translation>0%から100%の間の値を選択してください</translation>
+        <translation>0%〜100%の値を指定してください</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="489"/>
         <source>Toggle axis</source>
-        <translation type="unfinished"/>
+        <translation>軸をトグル化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="526"/>
@@ -4258,31 +4339,31 @@ Drag left or right to change the player order</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="575"/>
         <source>Map Analog Stick</source>
-        <translation>アナログスティックをマップ</translation>
+        <translation>アナログスティックを割り当て</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="576"/>
         <source>After pressing OK, first move your joystick horizontally, and then vertically.
 To invert the axes, first move your joystick vertically, and then horizontally.</source>
-        <translation>OKを押した後、スティックを水平方向に動かし、次に垂直方向に動かしてください。
-軸を反転させる場合、 最初に垂直方向に動かし、次に水平方向に動かしてください。</translation>
+        <translation>OKを押した後、スティックを最初に水平方向、次に垂直方向に動かしてください。
+軸を反転させる場合は、最初に垂直方向、次に水平方向に動かしてください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="644"/>
         <source>Center axis</source>
-        <translation type="unfinished"/>
+        <translation>軸のセンターを補正</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="752"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1729"/>
         <source>Deadzone: %1%</source>
-        <translation>遊び：%1%</translation>
+        <translation>遊び: %1%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="761"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1734"/>
         <source>Modifier Range: %1%</source>
-        <translation>変更範囲：%1%</translation>
+        <translation>モディファイア範囲: %1%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="802"/>
@@ -4293,142 +4374,142 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="999"/>
         <source>P%1 plays as a sideways Joy-Con for this game</source>
-        <translation type="unfinished"/>
+        <translation>このゲームではP%1をJoy-Con横持ちとして使用します</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1000"/>
         <source>P%1 plays as an upright Joy-Con for this game</source>
-        <translation type="unfinished"/>
+        <translation>このゲームではP%1をJoy-Con縦持ちとして使用します</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1002"/>
         <source>: its controls are set automatically. Pick a controller type to set them yourself.</source>
-        <translation type="unfinished"/>
+        <translation>。操作は自動設定されます。手動で設定するにはコントローラーの種類を選択してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1235"/>
         <source>Mapping Profile</source>
-        <translation type="unfinished"/>
+        <translation>マッピングプロファイル</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1243"/>
         <source>No profile</source>
-        <translation type="unfinished"/>
+        <translation>プロファイルなし</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1247"/>
         <source>Picking a profile applies it to this player at once.</source>
-        <translation type="unfinished"/>
+        <translation>プロファイルを選択すると、このプレイヤーに即時適用されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1258"/>
         <source>Save as New</source>
-        <translation type="unfinished"/>
+        <translation>新規保存</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1258"/>
         <source>Keep this mapping as a new profile</source>
-        <translation type="unfinished"/>
+        <translation>現在の割り当てを新しいプロファイルとして保存</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1259"/>
         <source>Rename</source>
-        <translation type="unfinished"/>
+        <translation>名前を変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1259"/>
         <source>Rename the selected profile</source>
-        <translation type="unfinished"/>
+        <translation>選択中のプロファイル名を変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1260"/>
         <source>Duplicate</source>
-        <translation type="unfinished"/>
+        <translation>複製</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1260"/>
         <source>Copy the selected profile under a new name</source>
-        <translation type="unfinished"/>
+        <translation>選択中のプロファイルを別名でコピー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1261"/>
         <source>Delete the selected profile; this player keeps its current mapping</source>
-        <translation type="unfinished"/>
+        <translation>選択中のプロファイルを削除します（このプレイヤーの現在の割り当ては維持されます）</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1265"/>
         <source>Remove the profile from this player</source>
-        <translation type="unfinished"/>
+        <translation>このプレイヤーからプロファイルを解除</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1376"/>
         <source>Applies to this player&apos;s controller, whichever one it is.</source>
-        <translation type="unfinished"/>
+        <translation>このプレイヤーに割り当てられているコントローラーに適用されます（種類は問いません）。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1383"/>
         <source>Keep this mapping as a new profile (asks for its name)</source>
-        <translation type="unfinished"/>
+        <translation>現在の割り当てを新しいプロファイルとして保存します（名前の入力を求めます）</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1385"/>
         <source>No profile: this player uses its usual controls. Changes made here last for this session; Save as New keeps them.</source>
-        <translation type="unfinished"/>
+        <translation>プロファイルなし: このプレイヤーは通常の操作設定を使用します。ここでの変更はこのセッション中のみ有効です。保存するには「新規保存」を押してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1390"/>
         <source>Save this mapping to “%1”</source>
-        <translation type="unfinished"/>
+        <translation>現在の割り当てを「%1」に保存</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1393"/>
         <source>● Unsaved changes · %1</source>
-        <translation type="unfinished"/>
+        <translation>● 未保存の変更 · %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1396"/>
         <source>✓ Saved · %1</source>
-        <translation type="unfinished"/>
+        <translation>✓ 保存済み · %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1450"/>
         <source>Rename Profile</source>
-        <translation type="unfinished"/>
+        <translation>プロファイル名の変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1450"/>
         <source>Enter a new name:</source>
-        <translation type="unfinished"/>
+        <translation>新しい名前を入力:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1458"/>
         <source>Rename Input Profile</source>
-        <translation type="unfinished"/>
+        <translation>入力プロファイル名の変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1459"/>
         <source>Could not rename “%1” to “%2”.</source>
-        <translation type="unfinished"/>
+        <translation>「%1」の名前を「%2」に変更できませんでした。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1470"/>
         <source>%1 copy</source>
-        <translation type="unfinished"/>
+        <translation>%1 のコピー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1472"/>
         <source>%1 copy %2</source>
-        <translation type="unfinished"/>
+        <translation>%1 のコピー %2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1475"/>
         <source>Duplicate Input Profile</source>
-        <translation type="unfinished"/>
+        <translation>入力プロファイルを複製</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1476"/>
         <source>Could not duplicate “%1”.</source>
-        <translation type="unfinished"/>
+        <translation>「%1」を複製できませんでした。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1487"/>
@@ -4439,7 +4520,7 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1488"/>
         <source>Delete the profile “%1”? This player keeps its current mapping.</source>
-        <translation type="unfinished"/>
+        <translation>プロファイル「%1」を削除しますか？このプレイヤーの現在の割り当ては維持されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1763"/>
@@ -4469,22 +4550,22 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1788"/>
         <source>Poke Ball Plus</source>
-        <translation>モンスターボールプラス</translation>
+        <translation>モンスターボール Plus</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1792"/>
         <source>NES Controller</source>
-        <translation>ファミコン・コントローラー</translation>
+        <translation>ファミコンコントローラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1796"/>
         <source>SNES Controller</source>
-        <translation>スーパーファミコン・コントローラー</translation>
+        <translation>スーパーファミコンコントローラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1800"/>
         <source>N64 Controller</source>
-        <translation>ニンテンドウ64・コントローラー</translation>
+        <translation>NINTENDO 64コントローラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1804"/>
@@ -4494,7 +4575,7 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2034"/>
         <source>Start / Pause</source>
-        <translation>スタート/ ポーズ</translation>
+        <translation>スタート / ポーズ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2037"/>
@@ -4504,7 +4585,7 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2038"/>
         <source>Control Stick</source>
-        <translation type="unfinished"/>
+        <translation>コントロールスティック</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2039"/>
@@ -4514,12 +4595,12 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2140"/>
         <source>Shake!</source>
-        <translation>振ってください</translation>
+        <translation>振ってください！</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2142"/>
         <source>[waiting]</source>
-        <translation>[待機中]</translation>
+        <translation>[入力待ち]</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2239"/>
@@ -4540,37 +4621,37 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2248"/>
         <source>The given profile name is not valid!</source>
-        <translation>プロファイル名が無効です!</translation>
+        <translation>プロファイル名が無効です！</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2256"/>
         <source>Failed to create the input profile &quot;%1&quot;</source>
-        <translation>入力プロファイル &quot;%1&quot; の作成に失敗しました</translation>
+        <translation>入力プロファイル「%1」の作成に失敗しました</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2277"/>
         <source>Failed to delete the input profile &quot;%1&quot;</source>
-        <translation>入力プロファイル &quot;%1&quot; の削除に失敗しました</translation>
+        <translation>入力プロファイル「%1」の削除に失敗しました</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2304"/>
         <source>Load Input Profile</source>
-        <translation>入力プロファイルをロード</translation>
+        <translation>入力プロファイルを読み込み</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2305"/>
         <source>Failed to load the input profile &quot;%1&quot;</source>
-        <translation>入力プロファイル &quot;%1&quot; のロードに失敗しました</translation>
+        <translation>入力プロファイル「%1」の読み込みに失敗しました</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2333"/>
         <source>Save Input Profile</source>
-        <translation>入力プロファイルをセーブ</translation>
+        <translation>入力プロファイルを保存</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2334"/>
         <source>Failed to save the input profile &quot;%1&quot;</source>
-        <translation>入力プロファイル &quot;%1&quot; のセーブに失敗しました</translation>
+        <translation>入力プロファイル「%1」の保存に失敗しました</translation>
     </message>
 </context>
 <context>
@@ -4596,12 +4677,12 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_modern_per_game.cpp" line="19"/>
         <source>Modern Console</source>
-        <translation type="unfinished"/>
+        <translation>モダンコンソール</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_modern_per_game.cpp" line="21"/>
         <source>For this game only. Each option follows the one in Emulation &gt; Configure &gt; Controls &gt; Controllers until it is set here.</source>
-        <translation type="unfinished"/>
+        <translation>このゲームにのみ適用されます。ここで個別に変更するまでは、「エミュレーション &gt; 設定 &gt; 操作 &gt; コントローラー」の設定に従います。</translation>
     </message>
 </context>
 <context>
@@ -4609,7 +4690,7 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="6"/>
         <source>Configure Motion / Touch</source>
-        <translation>モーション ／ タッチ設定</translation>
+        <translation>モーション / タッチ設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="15"/>
@@ -4636,7 +4717,7 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="57"/>
         <source>Touch from button profile:</source>
-        <translation type="unfinished"/>
+        <translation>ボタンによるタッチ操作プロファイル:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="85"/>
@@ -4646,7 +4727,7 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="91"/>
         <source>You may use any Cemuhook compatible UDP input source to provide motion and touch input.</source>
-        <translation>モーションとタッチの入力元として、Cemuhook互換のUDP入力ソースを使用します。</translation>
+        <translation>モーションやタッチの入力元として、Cemuhook互換のUDP入力ソースを使用できます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="134"/>
@@ -4707,12 +4788,12 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="181"/>
         <source>This UDP server already exists</source>
-        <translation>このUDPサーバーはすでに存在してます</translation>
+        <translation>このUDPサーバーはすでに存在します</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="187"/>
         <source>Unable to add more than 8 servers</source>
-        <translation>8個以上のサーバーを追加することはできません</translation>
+        <translation>サーバーは8台までしか追加できません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="203"/>
@@ -4742,12 +4823,12 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="254"/>
         <source>Could not receive valid data from the server.&lt;br&gt;Please verify that the server is set up correctly and the address and port are correct.</source>
-        <translation>有効なデータを受信できませんでした。&lt;br&gt;サーバーが正しくセットアップされ、アドレスとポートが正しいことを確認してください。</translation>
+        <translation>サーバーから有効なデータを受信できませんでした。&lt;br&gt;サーバーが正しく設定されており、アドレスとポートが正しいか確認してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="282"/>
         <source>UDP Test or calibration configuration is in progress.&lt;br&gt;Please wait for them to finish.</source>
-        <translation>UDPテストまたはキャリブレーション実行中です。&lt;br&gt;完了までお待ちください。</translation>
+        <translation>UDPテストまたはキャリブレーションを実行中です。&lt;br&gt;完了までお待ちください。</translation>
     </message>
 </context>
 <context>
@@ -4755,17 +4836,17 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="6"/>
         <source>Configure mouse panning</source>
-        <translation>マウス パンニングを設定</translation>
+        <translation>マウスパンニングを設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="12"/>
         <source>Enable mouse panning</source>
-        <translation>マウス パンニングを有効化</translation>
+        <translation>マウスパンニングを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="15"/>
         <source>Can be toggled via a hotkey. Default hotkey is Ctrl + F9</source>
-        <translation>ホットキーで切り替えできます。 デフォルトのホットキーは Ctrl + F9 です</translation>
+        <translation>ホットキーで切り替えできます。デフォルトは Ctrl + F9 です。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="24"/>
@@ -4794,12 +4875,12 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="85"/>
         <source>Deadzone counterweight</source>
-        <translation type="unfinished"/>
+        <translation>遊びの補正</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="88"/>
         <source>Counteracts a game&apos;s built-in deadzone</source>
-        <translation type="unfinished"/>
+        <translation>ゲーム側のスティックの遊びを相殺します</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="94"/>
@@ -4830,22 +4911,23 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="47"/>
         <source>Mouse panning works better with a deadzone of 0% and a range of 100%.
 Current values are %1% and %2% respectively.</source>
-        <translation>マウス パンニングは遊びが 0% から 100% の設定で良好に動作します. 現在の設定値は %1% から %2% です.</translation>
+        <translation>マウスパンニングは、遊び 0%、範囲 100% の設定でより良好に動作します。
+現在の設定値はそれぞれ %1% と %2% です。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="54"/>
         <source>Emulated mouse is enabled. This is incompatible with mouse panning.</source>
-        <translation type="unfinished"/>
+        <translation>マウスのエミュレーションが有効です。マウスパンニングとは併用できません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="87"/>
         <source>Emulated mouse is enabled</source>
-        <translation type="unfinished"/>
+        <translation>マウスのエミュレーションが有効です</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.cpp" line="88"/>
         <source>Real mouse input and mouse panning are incompatible. Please disable the emulated mouse in input advanced settings to allow mouse panning.</source>
-        <translation type="unfinished"/>
+        <translation>実マウス入力とマウスパンニングは併用できません。マウスパンニングを使うには、「操作 &gt; 高度な設定」でマウスのエミュレーションを無効にしてください。</translation>
     </message>
 </context>
 <context>
@@ -4868,12 +4950,12 @@ Current values are %1% and %2% respectively.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_network.ui" line="34"/>
         <source>Network Interface</source>
-        <translation>ネットワークインタフェース</translation>
+        <translation>ネットワークインターフェース</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_network.ui" line="41"/>
         <source>Enable Airplane Mode</source>
-        <translation type="unfinished"/>
+        <translation>機内モードを有効化</translation>
     </message>
 </context>
 <context>
@@ -4891,12 +4973,12 @@ Current values are %1% and %2% respectively.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.ui" line="83"/>
         <source>Build ID</source>
-        <translation type="unfinished"/>
+        <translation>ビルドID</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.ui" line="96"/>
         <source>The build of the game that runs (with its update). Cheat files are named after its first 16 characters.</source>
-        <translation type="unfinished"/>
+        <translation>実行されるゲームのビルドIDです（アップデート適用後）。チートファイル名は先頭16文字と一致させます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.ui" line="113"/>
@@ -4936,73 +5018,74 @@ Current values are %1% and %2% respectively.</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.ui" line="260"/>
         <source>Some settings are only available when a game is not running.</source>
-        <translation>いくつかの設定はゲームが実行中でないときのみ設定できます</translation>
+        <translation>一部の設定はゲーム未実行時にのみ変更できます。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="109"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="112"/>
         <source>Add-Ons</source>
         <translation>アドオン</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="110"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="113"/>
         <source>System</source>
         <translation>システム</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="111"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="114"/>
         <source>CPU</source>
         <translation>CPU</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="112"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="115"/>
         <source>Graphics</source>
         <translation>グラフィック</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="113"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="116"/>
         <source>Adv. Graphics</source>
         <translation>高度なグラフィック</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="114"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="117"/>
         <source>Ext. Graphics</source>
-        <translation type="unfinished"/>
+        <translation>追加グラフィック</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="118"/>
         <source>Audio</source>
         <translation>サウンド</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="116"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="119"/>
         <source>Input Profiles</source>
         <translation>入力プロファイル</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="117"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="120"/>
         <source>Network</source>
         <translation>ネットワーク</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="118"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="121"/>
         <source>Applets</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="119"/>
-        <source>Modern Console</source>
-        <translation type="unfinished"/>
+        <translation>アプレット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="122"/>
+        <source>Modern Console</source>
+        <translation>モダンコンソール</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="125"/>
         <source>Properties</source>
         <translation>プロパティ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="201"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="204"/>
         <source>Build ID: %1
 Cheat files for it: %2.txt</source>
-        <translation type="unfinished"/>
+        <translation>ビルドID: %1
+対応するチートファイル名: %2.txt</translation>
     </message>
 </context>
 <context>
@@ -5020,107 +5103,112 @@ Cheat files for it: %2.txt</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game_addons.ui" line="23"/>
         <source>Import Mod from ZIP</source>
-        <translation type="unfinished"/>
+        <translation>ZIPからMODをインポート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game_addons.ui" line="30"/>
         <source>Import Mod from Folder</source>
-        <translation type="unfinished"/>
+        <translation>フォルダからMODをインポート</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="56"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="59"/>
         <source>Patch Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="57"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="60"/>
         <source>Version</source>
         <translation>バージョン</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="168"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="171"/>
         <source>Mod Install Succeeded</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="169"/>
-        <source>Successfully installed all mods.</source>
-        <translation type="unfinished"/>
+        <translation>MODのインストール完了</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="172"/>
-        <source>Mod Install Failed</source>
-        <translation type="unfinished"/>
+        <source>Successfully installed all mods.</source>
+        <translation>すべてのMODをインストールしました。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="173"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="175"/>
+        <source>Mod Install Failed</source>
+        <translation>MODのインストール失敗</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="176"/>
         <source>Failed to install the following mods:
 	%1
 Check the log for details.</source>
-        <translation type="unfinished"/>
+        <translation>以下のMODのインストールに失敗しました:
+	%1
+詳細はログを確認してください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="192"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="195"/>
         <source>Mod Folder</source>
-        <translation type="unfinished"/>
+        <translation>MODフォルダ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="202"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="205"/>
         <source>Zipped Mod Location</source>
-        <translation type="unfinished"/>
+        <translation>ZIP形式MODの場所</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="204"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="207"/>
         <source>Zipped Archives (*.zip)</source>
-        <translation type="unfinished"/>
+        <translation>ZIPアーカイブ (*.zip)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="252"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="255"/>
         <source>Invalid Selection</source>
-        <translation type="unfinished"/>
+        <translation>無効な選択</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="253"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="256"/>
         <source>Only mods, cheats, and patches can be deleted.
 To delete NAND-installed updates, right-click the game in the game list and click Remove -&gt; Remove Installed Update.</source>
-        <translation type="unfinished"/>
+        <translation>削除できるのはMOD、チート、パッチのみです。
+NANDにインストールされたアップデートを削除するには、ゲームリストでゲームを右クリックし、「削除 &gt; インストール済みアップデートを削除」を選択してください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="259"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="262"/>
         <source>You are about to delete the following installed mods:
 </source>
-        <translation type="unfinished"/>
+        <translation>以下のインストール済みMODを削除しようとしています:
+</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="265"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="268"/>
         <source>
 Once deleted, these can NOT be recovered. Are you 100% sure you want to delete them?</source>
-        <translation type="unfinished"/>
+        <translation>
+削除したデータは復元できません。本当に削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="270"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="273"/>
         <source>Delete add-on(s)?</source>
-        <translation type="unfinished"/>
+        <translation>アドオンを削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="281"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="284"/>
         <source>Successfully deleted</source>
-        <translation type="unfinished"/>
+        <translation>削除完了</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="282"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="285"/>
         <source>Successfully deleted all selected mods.</source>
-        <translation type="unfinished"/>
+        <translation>選択したMODをすべて削除しました。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="305"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="308"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"/>
+        <translation>削除(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="312"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="315"/>
         <source>&amp;Open in File Manager</source>
-        <translation type="unfinished"/>
+        <translation>ファイルマネージャーで開く(&amp;O)</translation>
     </message>
 </context>
 <context>
@@ -5128,513 +5216,513 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="524"/>
         <source>Controller Assignment Handler</source>
-        <translation type="unfinished"/>
+        <translation>コントローラー割り当て方式</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="528"/>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="887"/>
         <source>Modern Console</source>
-        <translation type="unfinished"/>
+        <translation>モダンコンソール</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="528"/>
         <source>Manual</source>
-        <translation type="unfinished"/>
+        <translation>手動</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="541"/>
         <source>Controller Applet</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーアプレット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="545"/>
         <source>What a game sees when it asks for its players. These are the legacy ways of handling controllers: they do not have Modern Console&apos;s features, such as players assigned automatically, the overlay and the hints.</source>
-        <translation type="unfinished"/>
+        <translation>ゲームがプレイヤーを要求した際の挙動です。従来の割り当て方式のため、モダンコンソールの機能（自動割り当て、オーバーレイ、ヒントなど）は利用できません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="555"/>
         <source>Disabled</source>
-        <translation type="unfinished"/>
+        <translation>無効</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="555"/>
         <source>Custom Frontend</source>
-        <translation type="unfinished"/>
+        <translation>カスタムフロントエンド</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="555"/>
         <source>Real Hardware</source>
-        <translation type="unfinished"/>
+        <translation>実機</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="561"/>
         <source>In Manual, each player&apos;s controller is set by hand in its player tab (P1 to P8) and stays until you change it. The same choices are in System &gt; Applets, also per game.</source>
-        <translation type="unfinished"/>
+        <translation>「手動」では、各プレイヤータブ（P1〜P8）で手動設定したコントローラーが、変更するまで維持されます。同じ設定は「システム &gt; アプレット」にもあり、ゲームごとに設定することもできます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="587"/>
         <source>Portable Handheld Gaming Device with Built-in Controller</source>
-        <translation type="unfinished"/>
+        <translation>内蔵コントローラー付きの携帯ゲーミングPC</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="592"/>
         <source>For a handheld with its own controls, like a Steam Deck, Legion Go or ROG Ally: connected controllers take the players first, and the built-in controls play only when no other controller is connected.</source>
-        <translation type="unfinished"/>
+        <translation>Steam Deck、Legion Go、ROG Allyなどのコントローラー内蔵携帯機向けの設定です。外部コントローラーが優先してプレイヤーに割り当てられ、内蔵コントローラーは他にコントローラーが接続されていない場合のみ使用されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="603"/>
         <source>On: this is a handheld with its own controls</source>
-        <translation type="unfinished"/>
+        <translation>オン: コントローラー内蔵の携帯機として使用</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="616"/>
         <source>Steam Input</source>
-        <translation type="unfinished"/>
+        <translation>Steam Input</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="623"/>
         <source>Bypass Steam Input</source>
-        <translation type="unfinished"/>
+        <translation>Steam Inputをバイパス</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="626"/>
         <source>Eden reads your controllers directly instead of through Steam&apos;s virtual controllers, so Steam Input layouts don&apos;t apply in Eden. Try this if a controller doesn&apos;t work under Steam, such as the Steam Controller or a newer controller. Takes effect after restarting Eden; connected controllers may be assigned to different players.</source>
-        <translation type="unfinished"/>
+        <translation>Steamの仮想コントローラーを介さず、Edenがコントローラーを直接読み取ります（Steam InputのレイアウトはEden内では適用されなくなります）。Steam Controllerや新しいコントローラーがSteam経由で動作しない場合にお試しください。変更はEdenの再起動後に反映され、プレイヤーの割り当て順が変わる場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="634"/>
         <source>Restart Eden to apply this change.</source>
-        <translation type="unfinished"/>
+        <translation>この変更を適用するにはEdenを再起動してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="639"/>
         <source>On: Eden reads the controllers directly</source>
-        <translation type="unfinished"/>
+        <translation>オン: Edenがコントローラーを直接読み取る</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="652"/>
         <source>Assign Handheld Controller</source>
-        <translation type="unfinished"/>
+        <translation>携帯機の内蔵コントローラーを割り当て</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="655"/>
         <source>Handheld&apos;s controller:</source>
-        <translation type="unfinished"/>
+        <translation>携帯機のコントローラー:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="657"/>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1054"/>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1135"/>
         <source>Auto-detect</source>
-        <translation type="unfinished"/>
+        <translation>自動検出</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="659"/>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1083"/>
         <source>Identify</source>
-        <translation type="unfinished"/>
+        <translation>識別</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="666"/>
         <source>Not the handheld&apos;s controller: remove it. Auto-detect will not pick it again until you allow it.</source>
-        <translation type="unfinished"/>
+        <translation>携帯機の内蔵コントローラーではない場合は解除します。再度許可するまで、自動検出の対象から除外されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="677"/>
         <source>Allow Again</source>
-        <translation type="unfinished"/>
+        <translation>再度許可</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="695"/>
         <source>Connected Players</source>
-        <translation type="unfinished"/>
+        <translation>接続中のプレイヤー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="708"/>
         <source>Gameplay</source>
-        <translation type="unfinished"/>
+        <translation>ゲームプレイ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="716"/>
         <source>Use Any Controller as Joy-Cons</source>
-        <translation type="unfinished"/>
+        <translation>任意のコントローラーをJoy-Conとして使用</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="717"/>
         <source>When a game only takes Joy-Cons, such as one Joy-Con per player, your controllers act as Joy-Cons automatically, with the buttons arranged to fit. A controller type picked in a player&apos;s tab is left as it is.</source>
-        <translation type="unfinished"/>
+        <translation>Joy-Conのみ（おすそわけプレイなど）に対応するゲームで、接続中のコントローラーを適切なボタン配置のまま自動的にJoy-Conとして扱います。プレイヤータブで種類を個別指定している場合はそのまま維持されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="728"/>
         <source>By Position</source>
-        <translation type="unfinished"/>
+        <translation>物理位置基準</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="728"/>
         <source>By Label</source>
-        <translation type="unfinished"/>
+        <translation>印字ラベル基準</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="729"/>
         <source>Button Layout</source>
-        <translation type="unfinished"/>
+        <translation>ボタン配置</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="730"/>
         <source>For Xbox and PlayStation style controllers. By Position: the button where the Switch has A acts as A. By Label: the button marked A acts as A. Nintendo controllers already match both ways.</source>
-        <translation type="unfinished"/>
+        <translation>XboxやPlayStation系コントローラー向けの設定です。「物理位置基準」ではSwitchのAボタンと同じ位置のボタンがAとして動作し、「印字ラベル基準」ではAと印字されたボタンがAとして動作します。任天堂製コントローラーはどちらの設定でも一致します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="740"/>
         <source>Pause When a Controller Disconnects</source>
-        <translation type="unfinished"/>
+        <translation>コントローラー切断時に一時停止</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="741"/>
         <source>Pauses the game when a player&apos;s controller is turned off, or has been gone for 3 seconds, and resumes when a controller takes that player again. Press + on another controller to go on without that player.</source>
-        <translation type="unfinished"/>
+        <translation>プレイヤーのコントローラーの電源が切れるか、接続が3秒間途切れたときにゲームを一時停止し、そのプレイヤーにコントローラーが再割り当てされると再開します。他のコントローラーで+ボタンを押すと、そのプレイヤーなしで続行できます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="751"/>
         <source>Player Lights</source>
-        <translation type="unfinished"/>
+        <translation>プレイヤーランプ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="752"/>
         <source>Controllers&apos; player lights and light bars show their player, in its colour. Under Steam, Steam sets the lights of the controllers it handles.</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーのプレイヤーランプやライトバーを、割り当てられたプレイヤー番号と色で点灯させます。Steam経由の場合、Steamが管理するコントローラーのライトはSteam側で制御されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="762"/>
         <source>On-Screen Display</source>
-        <translation type="unfinished"/>
+        <translation>オンスクリーン表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="775"/>
         <source>Controller Overlay</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーオーバーレイ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="776"/>
         <source>The players, their controllers and their last buttons in the top-left corner.</source>
-        <translation type="unfinished"/>
+        <translation>画面左上にプレイヤー、使用中のコントローラー、直前に押されたボタンを表示します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="787"/>
         <source>Button History</source>
-        <translation type="unfinished"/>
+        <translation>ボタン入力履歴</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="788"/>
         <source>The last buttons each player pressed, beside their row. Buttons pressed together show as one input.</source>
-        <translation type="unfinished"/>
+        <translation>各プレイヤーが直前に押したボタンを行の横に表示します。同時押しは1つの入力としてまとめて表示されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="821"/>
         <source>Inputs kept</source>
-        <translation type="unfinished"/>
+        <translation>表示する入力数</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="821"/>
         <source>%1</source>
-        <translation type="unfinished"/>
+        <translation>%1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="823"/>
         <source>Expire after</source>
-        <translation type="unfinished"/>
+        <translation>非表示までの時間</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="823"/>
         <source>%1 s</source>
-        <translation type="unfinished"/>
+        <translation>%1 秒</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="824"/>
         <source>Time Between Presses</source>
-        <translation type="unfinished"/>
+        <translation>同時押し判定時間</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="825"/>
         <source>The milliseconds between inputs, never more than the expire time.</source>
-        <translation type="unfinished"/>
+        <translation>入力間のミリ秒数です。非表示までの時間を超える値は設定できません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="849"/>
         <source>Controller Hints</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーヒント</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="850"/>
         <source>Names a controller in the bottom-left corner for a moment when it joins as a player or leaves.</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーがプレイヤーとして参加または切断された際、画面左下にコントローラー名を一時表示します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="859"/>
         <source>Troubleshooting</source>
-        <translation type="unfinished"/>
+        <translation>トラブルシューティング</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="862"/>
         <source>Debug Probes</source>
-        <translation type="unfinished"/>
+        <translation>デバッグプローブ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="863"/>
         <source>Writes detailed controller traces to the log several times a second, for bug reports. Connected controllers are always described in the log.</source>
-        <translation type="unfinished"/>
+        <translation>バグ報告用に、コントローラーの詳細なトレース情報を1秒に数回ログへ出力します。接続中のコントローラー情報自体は常にログに記録されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="873"/>
         <source>How It Works</source>
-        <translation type="unfinished"/>
+        <translation>仕組み</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="888"/>
         <source>Controllers are assigned like on the console: each one that connects becomes the next player, with nothing to set up. Players keep their own controls when they swap, and a profile picked for a player is used again next time. Its mappings are its own: each controller starts with its standard mapping, and the Manual modes&apos; players are never changed. Keyboard and mouse: use Manual.</source>
-        <translation type="unfinished"/>
+        <translation>ゲーム機本体と同じように、接続した順に自動で次のプレイヤーへ割り当てられるため、事前の設定は不要です。プレイヤーを入れ替えても各自の操作設定は維持され、選択したプロファイルは次回も適用されます。割り当て設定は独立しており、各コントローラーは標準マッピングから開始し、「手動」モード側のプレイヤー設定には影響しません。キーボードやマウスを使う場合は「手動」を選択してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="893"/>
         <source>Handheld Console</source>
-        <translation type="unfinished"/>
+        <translation>携帯ゲーム機</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="894"/>
         <source>For a handheld PC with built-in controls. The same as Modern Console, but the built-in controls always come last: connect a controller and it becomes Player 1, so a docked handheld plays like a console.</source>
-        <translation type="unfinished"/>
+        <translation>コントローラー内蔵の携帯ゲーミングPC向けです。「モダンコンソール」と同じ挙動ですが、内蔵コントローラーは常に最後尾に割り当てられます。外部コントローラーを接続するとそれがプレイヤー1になるため、ドック接続時に据え置き機のように遊べます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="897"/>
         <source>Steam Controller</source>
-        <translation type="unfinished"/>
+        <translation>Steam Controller</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="898"/>
         <source>Under Steam, turn on Bypass Steam Input (Steam Input card) so Eden reads the Steam Controller itself. Steam Input layouts then don&apos;t apply in Eden.</source>
-        <translation type="unfinished"/>
+        <translation>Steam経由で使う場合は、「Steam Input」欄の「Steam Inputをバイパス」をオンにするとEdenがSteam Controllerを直接読み取ります（この場合、Steam InputのレイアウトはEden内では適用されません）。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="992"/>
         <source>Controller assignment is automatic. Each controller is assigned to the next available player when it connects.</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーは自動割り当てされます。接続時に空いている次のプレイヤー番号へ割り当てられます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="996"/>
         <source>Controller assignment is automatic, with the handheld&apos;s own controls last.</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーは自動割り当てされます（内蔵コントローラーは最後尾）。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1000"/>
         <source>Controllers are assigned in each player&apos;s tab. Games use the configured players without showing a controller applet.</source>
-        <translation type="unfinished"/>
+        <translation>各プレイヤータブでコントローラーを割り当てます。コントローラーアプレットを表示せず、設定済みのプレイヤー構成をそのまま使用します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1004"/>
         <source>Controllers are assigned in each player&apos;s tab. When a game requests controller setup, the console&apos;s own controller applet is shown. This requires the system firmware.</source>
-        <translation type="unfinished"/>
+        <translation>各プレイヤータブでコントローラーを割り当てます。ゲームがコントローラー設定を要求すると、本体純正のコントローラーアプレットが表示されます（システムファームウェアが必要）。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1009"/>
         <source>Controllers are assigned in each player&apos;s tab. When a game requests controller setup, Eden&apos;s controller applet is shown.</source>
-        <translation type="unfinished"/>
+        <translation>各プレイヤータブでコントローラーを割り当てます。ゲームがコントローラー設定を要求すると、Edenのコントローラーアプレットが表示されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1059"/>
         <source>Other controllers</source>
-        <translation type="unfinished"/>
+        <translation>その他のコントローラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1078"/>
         <source>Waiting for a button press (%1 seconds)...</source>
-        <translation type="unfinished"/>
+        <translation>ボタン入力を待機中 (残り%1秒)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1080"/>
         <source>Press a button...</source>
-        <translation type="unfinished"/>
+        <translation>ボタンを押してください...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1113"/>
         <source>Handheld controller not detected — working like Modern until it is. Pick it above, or use Identify.</source>
-        <translation type="unfinished"/>
+        <translation>内蔵コントローラーが未検出のため、検出されるまでモダンコンソールとして動作します。上から選択するか「識別」を使用してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1117"/>
         <source>Not set. Pick the handheld&apos;s controller above, or use Identify.</source>
-        <translation type="unfinished"/>
+        <translation>未設定です。上から携帯機のコントローラーを選択するか、「識別」を使用してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1121"/>
         <source>not set</source>
-        <translation type="unfinished"/>
+        <translation>未設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1123"/>
         <source>Handheld: %1 (%2). %3</source>
-        <translation type="unfinished"/>
+        <translation>携帯機: %1（%2）。%3</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1125"/>
         <source>declared</source>
-        <translation type="unfinished"/>
+        <translation>手動指定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1125"/>
         <source>auto-detected</source>
-        <translation type="unfinished"/>
+        <translation>自動検出</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1127"/>
         <source>Takes no player while external controllers are connected.</source>
-        <translation type="unfinished"/>
+        <translation>外部コントローラーが接続されている間はプレイヤーに割り当てられません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1128"/>
         <source>Not currently connected.</source>
-        <translation type="unfinished"/>
+        <translation>現在は接続されていません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1134"/>
         <source>%1 (auto-detected)</source>
-        <translation type="unfinished"/>
+        <translation>%1 (自動検出)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1151"/>
         <source>Auto-detect is off for %1: it will not be picked as the handheld&apos;s controller.</source>
-        <translation type="unfinished"/>
+        <translation>%1 の自動検出は無効です。携帯機のコントローラーとして選択されなくなります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1152"/>
         <source>the removed controller</source>
-        <translation type="unfinished"/>
+        <translation>解除されたコントローラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1228"/>
         <source>Click to rumble this controller. Hold, then drop on another player to swap them.</source>
-        <translation type="unfinished"/>
+        <translation>クリックでこのコントローラーを振動させます。長押しして他のプレイヤーへドロップすると入れ替えられます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1236"/>
         <source>Drag onto another player to swap</source>
-        <translation type="unfinished"/>
+        <translation>他のプレイヤーへドラッグして入れ替え</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1262"/>
         <source>This controller came back without a way to tell which one it is. Swap it if it&apos;s in the wrong place.</source>
-        <translation type="unfinished"/>
+        <translation>このコントローラーは個体識別できない状態で再接続されました。順序が異なる場合は入れ替えてください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1271"/>
         <source>Started as P%1</source>
-        <translation type="unfinished"/>
+        <translation>接続時はP%1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1281"/>
         <source>Name this controller</source>
-        <translation type="unfinished"/>
+        <translation>このコントローラーに名前を付ける</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1297"/>
         <source>Name P%1&apos;s controller</source>
-        <translation type="unfinished"/>
+        <translation>P%1のコントローラーに名前を付ける</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1298"/>
         <source>Apply the name</source>
-        <translation type="unfinished"/>
+        <translation>名前を適用</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1299"/>
         <source>Remove the name</source>
-        <translation type="unfinished"/>
+        <translation>名前を削除</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1343"/>
         <source>Battery %1% (charging)</source>
-        <translation type="unfinished"/>
+        <translation>バッテリー %1% (充電中)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1344"/>
         <source>Battery %1%</source>
-        <translation type="unfinished"/>
+        <translation>バッテリー %1%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1371"/>
         <source>No profile</source>
-        <translation type="unfinished"/>
+        <translation>プロファイルなし</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1376"/>
         <source>Mapping profile for P%1&apos;s controller</source>
-        <translation type="unfinished"/>
+        <translation>P%1のコントローラー用マッピングプロファイル</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1397"/>
         <source>Take the profile off P%1</source>
-        <translation type="unfinished"/>
+        <translation>P%1からプロファイルを解除</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1410"/>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1419"/>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1439"/>
         <source>Swap with P%1</source>
-        <translation type="unfinished"/>
+        <translation>P%1と入れ替え</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1435"/>
         <source>Swap</source>
-        <translation type="unfinished"/>
+        <translation>入れ替え</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1437"/>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1446"/>
         <source>Config</source>
-        <translation type="unfinished"/>
+        <translation>設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1449"/>
         <source>Open P%1&apos;s tab</source>
-        <translation type="unfinished"/>
+        <translation>P%1のタブを開く</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1463"/>
         <source>Turn Off</source>
-        <translation type="unfinished"/>
+        <translation>電源を切る</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1476"/>
         <source>Turns off P%1&apos;s controller and frees the player. Turn the controller on to join again.</source>
-        <translation type="unfinished"/>
+        <translation>P%1のコントローラーの電源を切り、プレイヤー枠を空けます。再び電源を入れると再参加します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1479"/>
         <source>Press a button on this controller first, so Eden can tell it from the others like it.</source>
-        <translation type="unfinished"/>
+        <translation>同型の他コントローラーと識別できるよう、先にこのコントローラーのボタンを押してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1503"/>
         <source>%1 (built-in, not a player while other controllers are connected)</source>
-        <translation type="unfinished"/>
+        <translation>%1 (内蔵・外部コントローラー接続中は割り当て外)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1557"/>
         <source>Switching...</source>
-        <translation type="unfinished"/>
+        <translation>切り替え中...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1559"/>
         <source>No controller is a player right now.</source>
-        <translation type="unfinished"/>
+        <translation>現在割り当てられているコントローラーはありません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1561"/>
         <source>Press a button on a controller to see its player. Swaps last for this session and do not change your saved controls.</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーのボタンを押すと対応するプレイヤーが表示されます。入れ替えはこのセッション中のみ有効で、保存された操作設定は変更されません。</translation>
     </message>
 </context>
 <context>
@@ -5642,123 +5730,124 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="68"/>
         <source>Post-Processing Effects</source>
-        <translation type="unfinished"/>
+        <translation>ポストプロセス効果</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="75"/>
         <source>Changes apply immediately while a game is running.</source>
-        <translation type="unfinished"/>
+        <translation>変更はゲーム実行中でも即座に適用されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="79"/>
         <source>Enable post-processing</source>
-        <translation type="unfinished"/>
+        <translation>ポストプロセスを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="87"/>
         <source>Preset:</source>
-        <translation type="unfinished"/>
+        <translation>プリセット:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="92"/>
         <source>Apply</source>
-        <translation type="unfinished"/>
+        <translation>適用</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="103"/>
         <source>Reset Values</source>
-        <translation type="unfinished"/>
+        <translation>値をリセット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="104"/>
         <source>Return every effect to the values the preset ships with.</source>
-        <translation type="unfinished"/>
+        <translation>すべてのエフェクトをプリセットの初期値に戻します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="115"/>
         <source>Save As...</source>
-        <translation type="unfinished"/>
+        <translation>名前を付けて保存...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="119"/>
         <source>Save Preset</source>
-        <translation type="unfinished"/>
+        <translation>プリセットを保存</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="119"/>
         <source>Preset name:</source>
-        <translation type="unfinished"/>
+        <translation>プリセット名:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="130"/>
         <source>Clear</source>
-        <translation type="unfinished"/>
+        <translation>クリア</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="131"/>
         <source>Remove every effect in use and deselect the preset.</source>
-        <translation type="unfinished"/>
+        <translation>使用中のすべてのエフェクトを削除し、プリセットの選択を解除します。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="156"/>
         <source>Add Effect</source>
-        <translation type="unfinished"/>
+        <translation>エフェクトを追加</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="203"/>
         <source>None</source>
-        <translation type="unfinished"/>
+        <translation>なし</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="232"/>
         <source>No effects in use. Pick a preset and press Apply, or add effects one by one.</source>
-        <translation type="unfinished"/>
+        <translation>使用中のエフェクトはありません。プリセットを選んで「適用」を押すか、エフェクトを1つずつ追加してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="236"/>
         <source>Custom chain. Pick a preset above and press Apply to replace it.</source>
-        <translation type="unfinished"/>
+        <translation>カスタム構成です。上のプリセットを選んで「適用」を押すと置き換えられます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="242"/>
         <source>Active preset: %1 (modified). Press Reset Values to go back to how it ships.</source>
-        <translation type="unfinished"/>
+        <translation>使用中のプリセット: %1（変更あり）。初期値に戻すには「値をリセット」を押してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="247"/>
         <source>Active preset: %1</source>
-        <translation type="unfinished"/>
+        <translation>使用中のプリセット: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="308"/>
         <source>Enabled</source>
-        <translation type="unfinished"/>
+        <translation>有効</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="309"/>
         <source>Disabled</source>
-        <translation type="unfinished"/>
+        <translation>無効</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="421"/>
         <source>Reset to defaults</source>
-        <translation type="unfinished"/>
+        <translation>デフォルトに戻す</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="456"/>
         <source>Effect &apos;%1&apos; was not found.</source>
-        <translation type="unfinished"/>
+        <translation>エフェクト「%1」が見つかりませんでした。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="465"/>
         <source>Effect failed to compile:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>エフェクトのコンパイルに失敗しました:
+%1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="506"/>
         <source>No usable ReShade FX effects were found. Place .fx files in the post_shaders folder.</source>
-        <translation type="unfinished"/>
+        <translation>使用可能なReShade FXエフェクトが見つかりませんでした。post_shadersフォルダに.fxファイルを配置してください。</translation>
     </message>
 </context>
 <context>
@@ -5776,12 +5865,12 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.ui" line="25"/>
         <source>Profile Manager</source>
-        <translation>プロファイルマネージャ</translation>
+        <translation>プロファイルマネージャー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.ui" line="42"/>
         <source>Current User</source>
-        <translation>アクティブなユーザー</translation>
+        <translation>現在のユーザー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.ui" line="86"/>
@@ -5809,7 +5898,7 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="141"/>
         <source>Users</source>
-        <translation>ユーザ</translation>
+        <translation>ユーザー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="196"/>
@@ -5819,7 +5908,7 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="197"/>
         <source>Error occurred attempting to overwrite previous image at: %1.</source>
-        <translation>既存画像の上書き時にエラーが発生しました: %1 </translation>
+        <translation>既存画像の上書き時にエラーが発生しました: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="205"/>
@@ -5829,42 +5918,42 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="206"/>
         <source>Unable to delete existing file: %1.</source>
-        <translation>ファイルを削除できませんでした: %1</translation>
+        <translation>既存ファイルを削除できませんでした: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="213"/>
         <source>Error creating user image directory</source>
-        <translation>ユーザー画像ディレクトリ作成失敗</translation>
+        <translation>ユーザー画像ディレクトリ作成エラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="214"/>
         <source>Unable to create directory %1 for storing user images.</source>
-        <translation>ユーザー画像保存ディレクトリ”%1”を作成できませんでした。</translation>
+        <translation>ユーザー画像保存ディレクトリ「%1」を作成できませんでした。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="219"/>
         <source>Error saving user image</source>
-        <translation type="unfinished"/>
+        <translation>ユーザー画像保存エラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="220"/>
         <source>Unable to save image to file</source>
-        <translation type="unfinished"/>
+        <translation>画像をファイルに保存できませんでした</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="232"/>
         <source>&amp;Edit</source>
-        <translation type="unfinished"/>
+        <translation>編集(&amp;E)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="233"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"/>
+        <translation>削除(&amp;D)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="293"/>
         <source>Edit User</source>
-        <translation type="unfinished"/>
+        <translation>ユーザーを編集</translation>
     </message>
 </context>
 <context>
@@ -5872,12 +5961,12 @@ Once deleted, these can NOT be recovered. Are you 100% sure you want to delete t
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="361"/>
         <source>Delete this user? All of the user&apos;s save data will be deleted.</source>
-        <translation>このユーザを削除しますか? このユーザのすべてのセーブデータが削除されます.</translation>
+        <translation>このユーザーを削除しますか？このユーザーのセーブデータはすべて削除されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="376"/>
         <source>Confirm Delete</source>
-        <translation>ユーザの削除</translation>
+        <translation>削除の確認</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="399"/>
@@ -5897,12 +5986,12 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="26"/>
         <source>To use Ring-Con, configure player 1 as right Joy-Con (both physical and emulated), and player 2 as left Joy-Con (left physical and dual emulated) before starting the game.</source>
-        <translation type="unfinished"/>
+        <translation>リングコンを使用するには、ゲーム開始前にプレイヤー1をJoy-Con(R)（実機・エミュレートとも）、プレイヤー2をJoy-Con(L)（実機はL、エミュレートはL/R）に設定してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="52"/>
         <source>Virtual Ring Sensor Parameters</source>
-        <translation>仮想リングセンサー パラメータ</translation>
+        <translation>仮想リングセンサーパラメーター</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="84"/>
@@ -5919,12 +6008,12 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="206"/>
         <source>Deadzone: 0%</source>
-        <translation>遊び：0%</translation>
+        <translation>遊び: 0%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="233"/>
         <source>Direct Joycon Driver</source>
-        <translation type="unfinished"/>
+        <translation>Joy-Conダイレクトドライバー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="293"/>
@@ -5940,13 +6029,13 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="307"/>
         <source>Ring Sensor Value</source>
-        <translation>リングコン センサー値</translation>
+        <translation>リングコンセンサー値</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="314"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="285"/>
         <source>Not connected</source>
-        <translation>接続なし</translation>
+        <translation>未接続</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="344"/>
@@ -5972,7 +6061,7 @@ UUID: %2</translation>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="194"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="260"/>
         <source>Deadzone: %1%</source>
-        <translation>遊び：%1%</translation>
+        <translation>遊び: %1%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="282"/>
@@ -5982,7 +6071,7 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="288"/>
         <source>Direct Joycon driver is not enabled</source>
-        <translation type="unfinished"/>
+        <translation>Joy-Conダイレクトドライバーが有効になっていません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="293"/>
@@ -5992,22 +6081,22 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="305"/>
         <source>The current mapped device doesn&apos;t support the ring controller</source>
-        <translation type="unfinished"/>
+        <translation>現在割り当てられているデバイスはリングコンに対応していません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="309"/>
         <source>The current mapped device doesn&apos;t have a ring attached</source>
-        <translation type="unfinished"/>
+        <translation>現在割り当てられているデバイスにリングコンが装着されていません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="312"/>
         <source>The current mapped device is not connected</source>
-        <translation type="unfinished"/>
+        <translation>現在割り当てられているデバイスは接続されていません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="316"/>
         <source>Unexpected driver result %1</source>
-        <translation type="unfinished"/>
+        <translation>ドライバーから予期しない結果が返されました: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="339"/>
@@ -6036,7 +6125,7 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_system.cpp" line="72"/>
         <source>Warning: &quot;%1&quot; is not a valid language for region &quot;%2&quot;</source>
-        <translation type="unfinished"/>
+        <translation>警告: 言語「%1」は地域「%2」では有効ではありません</translation>
     </message>
 </context>
 <context>
@@ -6049,17 +6138,17 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="17"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reads controller input from scripts in the same format as TAS-nx scripts.&lt;br/&gt;For a more detailed explanation, please consult the user handbook.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;TAS-nxスクリプトと同じ形式のスクリプトからコントローラー入力を読み込みます。&lt;br/&gt;詳しくはユーザーハンドブックを参照してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="27"/>
         <source>To check which hotkeys control the playback/recording, please refer to the Hotkey settings (Configure -&gt; General -&gt; Hotkeys).</source>
-        <translation>どのホットキーで再生/録音を制御するかは、ホットキーの設定（設定＞一般＞ホットキー）を参照してください。</translation>
+        <translation>再生・記録に使用するホットキーは、ホットキー設定（設定 &gt; 全般 &gt; ホットキー）で確認できます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="37"/>
         <source>WARNING: This is an experimental feature.&lt;br/&gt;It will not play back scripts frame perfectly with the current, imperfect syncing method.</source>
-        <translation>警告：実験的な機能です。&lt;br/&gt;現状では完全な再生や同期はできません。</translation>
+        <translation>警告: これは実験的な機能です。&lt;br/&gt;現在の同期方式は不完全なため、フレーム単位で正確にスクリプトを再生することはできません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="54"/>
@@ -6069,12 +6158,12 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="60"/>
         <source>Enable TAS features</source>
-        <translation>TAS機能の有効化</translation>
+        <translation>TAS機能を有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="67"/>
         <source>Loop script</source>
-        <translation>スクリプトを繰り返し実行</translation>
+        <translation>スクリプトをループ再生</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="77"/>
@@ -6084,7 +6173,7 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="84"/>
         <source>Show recording dialog</source>
-        <translation type="unfinished"/>
+        <translation>記録ダイアログを表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="98"/>
@@ -6107,12 +6196,12 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.cpp" line="22"/>
         <source>TAS Configuration</source>
-        <translation>TAS 設定</translation>
+        <translation>TAS設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.cpp" line="55"/>
         <source>Select TAS Load Directory...</source>
-        <translation>TAS ロードディレクトリを選択...</translation>
+        <translation>TAS読み込みディレクトリを選択...</translation>
     </message>
 </context>
 <context>
@@ -6125,7 +6214,7 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.ui" line="22"/>
         <source>Mapping:</source>
-        <translation>マッピング：</translation>
+        <translation>マッピング:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.ui" line="48"/>
@@ -6140,19 +6229,19 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.ui" line="74"/>
         <source>Rename</source>
-        <translation>リネーム</translation>
+        <translation>名前を変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.ui" line="92"/>
         <source>Click the bottom area to add a point, then press a button to bind.
 Drag points to change position, or double-click table cells to edit values.</source>
-        <translation>下部エリア内をクリックしてタッチポイントを追加し、対象デバイスのボタンを押すことで割り当てができます。
-ポイントの位置変更はポイントをドラッグするか、表から選択して値を直接編集で可能です。</translation>
+        <translation>下部エリアをクリックしてポイントを追加し、ボタンを押して割り当てます。
+ポイントの位置はドラッグするか、表のセルをダブルクリックして値を直接編集すると変更できます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.ui" line="116"/>
         <source>Delete Point</source>
-        <translation>削除</translation>
+        <translation>ポイントを削除</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="80"/>
@@ -6179,7 +6268,7 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="197"/>
         <source>Enter the name for the new profile.</source>
-        <translation>プロファイル名を入力</translation>
+        <translation>新しいプロファイル名を入力してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="208"/>
@@ -6189,17 +6278,17 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="208"/>
         <source>Delete profile %1?</source>
-        <translation>プロファイル%1を削除しますか？</translation>
+        <translation>プロファイル「%1」を削除しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="221"/>
         <source>Rename Profile</source>
-        <translation>プロファイルのリネーム</translation>
+        <translation>プロファイル名の変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="221"/>
         <source>New name:</source>
-        <translation>新しいプロファイル名：</translation>
+        <translation>新しい名前:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="233"/>
@@ -6217,12 +6306,12 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_touchscreen_advanced.ui" line="26"/>
         <source>Warning: The settings in this page affect the inner workings of Eden&apos;s emulated touchscreen. Changing them may result in undesirable behavior, such as the touchscreen partially or not working. You should only use this page if you know what you are doing.</source>
-        <translation type="unfinished"/>
+        <translation>警告: このページの設定はEdenがエミュレートするタッチスクリーンの内部動作に影響します。変更すると、タッチスクリーンが一部または完全に動作しなくなるなどの不具合が生じる可能性があります。内容を十分に理解している場合のみ使用してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touchscreen_advanced.ui" line="52"/>
         <source>Touch Parameters</source>
-        <translation>タッチパラメータ</translation>
+        <translation>タッチパラメーター</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touchscreen_advanced.ui" line="71"/>
@@ -6309,17 +6398,17 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="31"/>
         <source>Note: Changing language will apply your configuration.</source>
-        <translation>注意：UIの言語設定は変更後すぐに適用されます。</translation>
+        <translation>注意: 言語を変更すると、現在の設定変更が適用されます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="43"/>
         <source>Interface language:</source>
-        <translation>UIの言語：</translation>
+        <translation>UIの言語:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="57"/>
         <source>Theme:</source>
-        <translation>テーマ：</translation>
+        <translation>テーマ:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="74"/>
@@ -6329,22 +6418,22 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="82"/>
         <source>Show Add-Ons Column</source>
-        <translation>アドオンを表示</translation>
+        <translation>アドオン列を表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="89"/>
         <source>Show Size Column</source>
-        <translation>サイズを表示</translation>
+        <translation>サイズ列を表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="96"/>
         <source>Show File Types Column</source>
-        <translation>ファイルタイプを表示</translation>
+        <translation>ファイル種別列を表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="103"/>
         <source>Show Play Time Column</source>
-        <translation>プレイ時間を表示</translation>
+        <translation>プレイ時間列を表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="112"/>
@@ -6354,12 +6443,12 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="126"/>
         <source>Row 1 Text:</source>
-        <translation>1行目の表示内容：</translation>
+        <translation>1行目の表示内容:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="140"/>
         <source>Row 2 Text:</source>
-        <translation>2行目の表示内容：</translation>
+        <translation>2行目の表示内容:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="157"/>
@@ -6369,12 +6458,12 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="165"/>
         <source>Ask Where To Save Screenshots (Windows Only)</source>
-        <translation>スクリーンショット時に保存先を確認する（Windowsのみ）</translation>
+        <translation>保存先を毎回確認する (Windowsのみ)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="174"/>
         <source>Screenshots Path: </source>
-        <translation>スクリーンショットの保存先：</translation>
+        <translation>スクリーンショットの保存先:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="184"/>
@@ -6384,7 +6473,7 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="200"/>
         <source>TextLabel</source>
-        <translation type="unfinished"/>
+        <translation>TextLabel</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="219"/>
@@ -6399,7 +6488,7 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.cpp" line="227"/>
         <source>&lt;System&gt;</source>
-        <translation>&lt;System&gt;</translation>
+        <translation>&lt;システム&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.cpp" line="228"/>
@@ -6410,7 +6499,7 @@ Drag points to change position, or double-click table cells to edit values.</sou
         <location filename="../../src/yuzu/configuration/configure_ui.cpp" line="311"/>
         <source>Auto (%1 x %2, %3 x %4)</source>
         <comment>Screenshot width value</comment>
-        <translation type="unfinished"/>
+        <translation>自動 (%1 x %2, %3 x %4)</translation>
     </message>
 </context>
 <context>
@@ -6490,7 +6579,7 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_vibration.ui" line="509"/>
         <source>Enable Accurate Vibration</source>
-        <translation>正確な振動の有効化</translation>
+        <translation>正確な振動を有効化</translation>
     </message>
 </context>
 <context>
@@ -6508,22 +6597,22 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/configuration/configure_web.ui" line="25"/>
         <source>Eden Web Service</source>
-        <translation type="unfinished"/>
+        <translation>Eden Webサービス</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_web.ui" line="37"/>
         <source>Username: </source>
-        <translation>ユーザー名：</translation>
+        <translation>ユーザー名:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_web.ui" line="70"/>
         <source>Web Service configuration can only be changed when a public room isn&apos;t being hosted.</source>
-        <translation>Webサービスの設定は、公開ルームがホストされていない時にのみ変更することができます。</translation>
+        <translation>Webサービスの設定は、公開ルームをホストしていないときにのみ変更できます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_web.ui" line="82"/>
         <source>Discord Presence</source>
-        <translation>Discord 連携</translation>
+        <translation>Discord連携</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_web.ui" line="88"/>
@@ -6534,13 +6623,13 @@ Drag points to change position, or double-click table cells to edit values.</sou
         <location filename="../../src/yuzu/configuration/configure_web.cpp" line="75"/>
         <source>All Good</source>
         <comment>Tooltip</comment>
-        <translation type="unfinished"/>
+        <translation>問題ありません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_web.cpp" line="78"/>
         <source>Must be between 4-20 characters</source>
         <comment>Tooltip</comment>
-        <translation type="unfinished"/>
+        <translation>4〜20文字で入力してください</translation>
     </message>
 </context>
 <context>
@@ -6548,12 +6637,12 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/debugger/controller.cpp" line="24"/>
         <source>Controller P1</source>
-        <translation>Controller P1</translation>
+        <translation>コントローラー P1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/debugger/controller.cpp" line="61"/>
         <source>&amp;Controller P1</source>
-        <translation>&amp;Controller P1</translation>
+        <translation>コントローラー P1(&amp;C)</translation>
     </message>
 </context>
 <context>
@@ -6561,37 +6650,37 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/data_dialog.ui" line="26"/>
         <source>Data Manager</source>
-        <translation type="unfinished"/>
+        <translation>データマネージャー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.ui" line="48"/>
         <source>Deleting ANY data is IRREVERSABLE!</source>
-        <translation type="unfinished"/>
+        <translation>削除したデータは一切復元できません！</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="31"/>
         <source>Shaders</source>
-        <translation type="unfinished"/>
+        <translation>シェーダー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="32"/>
         <source>User NAND</source>
-        <translation type="unfinished"/>
+        <translation>ユーザーNAND</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="33"/>
         <source>System NAND</source>
-        <translation type="unfinished"/>
+        <translation>システムNAND</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="34"/>
         <source>Mods</source>
-        <translation type="unfinished"/>
+        <translation>MOD</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="35"/>
         <source>Saves</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータ</translation>
     </message>
 </context>
 <context>
@@ -6599,37 +6688,37 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="14"/>
         <source>Form</source>
-        <translation type="unfinished"/>
+        <translation>フォーム</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="22"/>
         <source>Tooltip</source>
-        <translation type="unfinished"/>
+        <translation>ツールチップ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="70"/>
         <source>Open with your system file manager</source>
-        <translation type="unfinished"/>
+        <translation>システムのファイルマネージャーで開く</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="106"/>
         <source>Delete all data in this directory. THIS IS 100% IRREVERSABLE!</source>
-        <translation type="unfinished"/>
+        <translation>このディレクトリ内の全データを削除します。この操作は絶対に取り消せません！</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="142"/>
         <source>Export all data in this directory. This may take a while!</source>
-        <translation type="unfinished"/>
+        <translation>このディレクトリ内の全データをエクスポートします。時間がかかる場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="178"/>
         <source>Import data for this directory. This may take a while, and will delete ALL EXISTING DATA!</source>
-        <translation type="unfinished"/>
+        <translation>このディレクトリのデータをインポートします。時間がかかる場合があり、既存データはすべて削除されます！</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="95"/>
         <source>Calculating...</source>
-        <translation type="unfinished"/>
+        <translation>計算中...</translation>
     </message>
 </context>
 <context>
@@ -6637,22 +6726,22 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/deps_dialog.ui" line="14"/>
         <source>Eden Dependencies</source>
-        <translation type="unfinished"/>
+        <translation>Edenの依存ライブラリ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/deps_dialog.ui" line="72"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:28pt;&quot;&gt;Eden Dependencies&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:28pt;&quot;&gt;Edenの依存ライブラリ&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/deps_dialog.ui" line="85"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The projects that make Eden possible&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Edenを支えるオープンソースプロジェクト&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/deps_dialog.cpp" line="22"/>
         <source>Dependency</source>
-        <translation type="unfinished"/>
+        <translation>依存ライブラリ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/deps_dialog.cpp" line="22"/>
@@ -6706,12 +6795,12 @@ Drag points to change position, or double-click table cells to edit values.</sou
 <context>
     <name>DirectConnectWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="124"/>
+        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="127"/>
         <source>Connecting</source>
         <translation>接続中</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="129"/>
+        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="132"/>
         <source>Connect</source>
         <translation>接続</translation>
     </message>
@@ -6721,12 +6810,12 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="11"/>
         <source>Username is not valid. Must be 4 to 20 alphanumeric characters.</source>
-        <translation>ユーザー名が無効です。4～20文字の英数字で入力してください。</translation>
+        <translation>ユーザー名が無効です。4〜20文字の英数字で入力してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="13"/>
         <source>Room name is not valid. Must be 4 to 20 alphanumeric characters.</source>
-        <translation>ルーム名が無効です。4～20文字の英数字で入力してください。</translation>
+        <translation>ルーム名が無効です。4〜20文字の英数字で入力してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="15"/>
@@ -6741,67 +6830,67 @@ Drag points to change position, or double-click table cells to edit values.</sou
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="19"/>
         <source>Port must be a number between 0 to 65535.</source>
-        <translation>0〜65535の間を入力してください</translation>
+        <translation>ポート番号は0〜65535の間で入力してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="20"/>
         <source>You must choose a Preferred Game to host a room. If you do not have any games in your game list yet, add a game folder by clicking on the plus icon in the game list.</source>
-        <translation type="unfinished"/>
+        <translation>ルームをホストするには「優先ゲーム」を選択する必要があります。ゲームリストにゲームがない場合は、ゲームリスト内の＋アイコンをクリックしてゲームフォルダを追加してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="24"/>
         <source>Unable to find an internet connection. Check your internet settings.</source>
-        <translation type="unfinished"/>
+        <translation>インターネット接続が見つかりません。ネットワーク設定を確認してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="26"/>
         <source>Unable to connect to the host. Verify that the connection settings are correct. If you still cannot connect, contact the room host and verify that the host is properly configured with the external port forwarded.</source>
-        <translation type="unfinished"/>
+        <translation>ホストに接続できません。接続設定が正しいことを確認してください。それでも接続できない場合は、ルームホストに連絡し、外部ポートの開放（ポートフォワーディング）が正しく設定されているか確認してもらってください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="30"/>
         <source>Unable to connect to the room because it is already full.</source>
-        <translation type="unfinished"/>
+        <translation>ルームが満員のため接続できません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="32"/>
         <source>Creating a room failed. Please retry. Restarting Eden might be necessary.</source>
-        <translation type="unfinished"/>
+        <translation>ルームの作成に失敗しました。もう一度お試しください。Edenの再起動が必要な場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="34"/>
         <source>The host of the room has banned you. Speak with the host to unban you or try a different room.</source>
-        <translation type="unfinished"/>
+        <translation>このルームのホストによってBANされています。ホストに解除を依頼するか、別のルームをお試しください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="37"/>
         <source>Version mismatch! Please update to the latest version of Eden. If the problem persists, contact the room host and ask them to update the server.</source>
-        <translation type="unfinished"/>
+        <translation>バージョンが一致しません。最新版のEdenにアップデートしてください。問題が解決しない場合は、ルームホストにサーバーの更新を依頼してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="39"/>
         <source>Incorrect password.</source>
-        <translation type="unfinished"/>
+        <translation>パスワードが違います。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="40"/>
         <source>An unknown error occurred. If this error continues to occur, please open an issue</source>
-        <translation type="unfinished"/>
+        <translation>不明なエラーが発生しました。繰り返し発生する場合はIssueを作成して報告してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="43"/>
         <source>Connection to room lost. Try to reconnect.</source>
-        <translation type="unfinished"/>
+        <translation>ルームとの接続が切れました。再接続をお試しください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="45"/>
         <source>You have been kicked by the room host.</source>
-        <translation type="unfinished"/>
+        <translation>ルームホストによってキックされました。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="47"/>
         <source>IP address is already in use. Please choose another.</source>
-        <translation>IPアドレスはすでに使用されています。別のものを選択してください。</translation>
+        <translation>IPアドレスはすでに使用されています。別のアドレスを選択してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="49"/>
@@ -6812,13 +6901,15 @@ Drag points to change position, or double-click table cells to edit values.</sou
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="50"/>
         <source>The user you are trying to kick/ban could not be found.
 They may have left the room.</source>
-        <translation type="unfinished"/>
+        <translation>キック／BANしようとしたユーザーが見つかりませんでした。
+すでにルームから退出している可能性があります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="52"/>
         <source>No valid network interface is selected.
 Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
-        <translation type="unfinished"/>
+        <translation>有効なネットワークインターフェースが選択されていません。
+「設定 &gt; システム &gt; ネットワーク」で選択してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="63"/>
@@ -6837,12 +6928,12 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/yuzu/bootmanager.cpp" line="845"/>
         <source>OpenGL shared contexts are not supported.</source>
-        <translation type="unfinished"/>
+        <translation>OpenGL共有コンテキストはサポートされていません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/bootmanager.cpp" line="862"/>
         <source>Eden has not been compiled with OpenGL support.</source>
-        <translation type="unfinished"/>
+        <translation>このEdenはOpenGLサポートなしでコンパイルされています。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/bootmanager.cpp" line="886"/>
@@ -6859,194 +6950,194 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/yuzu/bootmanager.cpp" line="896"/>
         <source>Error while initializing OpenGL 4.6!</source>
-        <translation>OpenGL4.6初期化エラー!</translation>
+        <translation>OpenGL 4.6初期化エラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/bootmanager.cpp" line="897"/>
         <source>Your GPU may not support OpenGL 4.6, or you do not have the latest graphics driver.&lt;br&gt;&lt;br&gt;GL Renderer:&lt;br&gt;%1</source>
-        <translation>GPUがOpenGL4.6をサポートしていないか、グラフィックスドライバーが最新ではありません。&lt;br&gt;&lt;br&gt;GL レンダラ:&lt;br&gt;%1</translation>
+        <translation>GPUがOpenGL 4.6をサポートしていないか、グラフィックスドライバーが最新ではありません。&lt;br&gt;&lt;br&gt;GLレンダラー:&lt;br&gt;%1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/bootmanager.cpp" line="905"/>
         <source>Your GPU may not support one or more required OpenGL extensions. Please ensure you have the latest graphics driver.&lt;br&gt;&lt;br&gt;GL Renderer:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;Unsupported extensions:&lt;br&gt;%2</source>
-        <translation>GPUが1つ以上の必要なOpenGL拡張機能をサポートしていない可能性があります。最新のグラフィックドライバを使用していることを確認してください。&lt;br&gt;&lt;br&gt;GL レンダラ:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;サポートされていない拡張機能:&lt;br&gt;%2</translation>
+        <translation>GPUが必須のOpenGL拡張機能をサポートしていない可能性があります。最新のグラフィックスドライバーを使用しているか確認してください。&lt;br&gt;&lt;br&gt;GLレンダラー:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;非対応の拡張機能:&lt;br&gt;%2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/bootmanager.cpp" line="915"/>
         <source>This build doesn&apos;t have OpenGL support.</source>
-        <translation type="unfinished"/>
+        <translation>このビルドはOpenGLに対応していません。</translation>
     </message>
 </context>
 <context>
     <name>GameList</name>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="455"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="459"/>
         <source>&amp;Add New Game Directory</source>
-        <translation type="unfinished"/>
+        <translation>新しいゲームディレクトリを追加(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="491"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="495"/>
         <source>Favorite</source>
         <translation>お気に入り</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="493"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="497"/>
         <source>Start Game</source>
         <translation>ゲームを開始</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="495"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="499"/>
         <source>Start Game without Custom Configuration</source>
         <translation>カスタム設定なしでゲームを開始</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="497"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="501"/>
         <source>Open Save Data Location</source>
         <translation>セーブデータディレクトリを開く</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="498"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="502"/>
         <source>Open Mod Data Location</source>
-        <translation>Modデータディレクトリを開く</translation>
+        <translation>MODデータディレクトリを開く</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="500"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="504"/>
         <source>Open Transferable Pipeline Cache</source>
         <translation>パイプラインキャッシュを開く</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="501"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="505"/>
         <source>Link to Ryujinx</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxとリンク</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="503"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="507"/>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="504"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="508"/>
         <source>Remove Installed Update</source>
-        <translation>インストールされているアップデートを削除</translation>
+        <translation>インストール済みアップデートを削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="505"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="509"/>
         <source>Remove All Installed DLC</source>
-        <translation>全てのインストールされているDLCを削除</translation>
+        <translation>インストール済みDLCをすべて削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="506"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="510"/>
         <source>Remove Custom Configuration</source>
         <translation>カスタム設定を削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="507"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="511"/>
         <source>Remove Cache Storage</source>
         <translation>キャッシュストレージを削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="508"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="512"/>
         <source>Remove OpenGL Pipeline Cache</source>
         <translation>OpenGLパイプラインキャッシュを削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="509"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="513"/>
         <source>Remove Vulkan Pipeline Cache</source>
         <translation>Vulkanパイプラインキャッシュを削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="511"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="515"/>
         <source>Remove All Pipeline Caches</source>
         <translation>すべてのパイプラインキャッシュを削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="512"/>
-        <source>Remove All Installed Contents</source>
-        <translation>全てのインストールされているコンテンツを削除</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="513"/>
-        <source>Manage Play Time</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="514"/>
-        <source>Edit Play Time Data</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="515"/>
-        <source>Remove Play Time Data</source>
-        <translation>プレイ時間情報を削除</translation>
-    </message>
-    <message>
         <location filename="../../src/yuzu/game/game_list.cpp" line="516"/>
+        <source>Remove All Installed Contents</source>
+        <translation>インストール済みコンテンツをすべて削除</translation>
+    </message>
+    <message>
         <location filename="../../src/yuzu/game/game_list.cpp" line="517"/>
+        <source>Manage Play Time</source>
+        <translation>プレイ時間の管理</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="518"/>
+        <source>Edit Play Time Data</source>
+        <translation>プレイ時間データを編集</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="519"/>
+        <source>Remove Play Time Data</source>
+        <translation>プレイ時間データを削除</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="520"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="521"/>
         <source>Dump RomFS</source>
         <translation>RomFSをダンプ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="518"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="522"/>
         <source>Dump RomFS to SDMC</source>
         <translation>RomFSをSDMCにダンプ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="519"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="523"/>
         <source>Verify Integrity</source>
         <translation>整合性を確認</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="520"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="524"/>
         <source>Copy Title ID to Clipboard</source>
         <translation>タイトルIDをクリップボードへコピー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="522"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="526"/>
         <source>Create Shortcut</source>
         <translation>ショートカットを作成</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="523"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="527"/>
         <source>Add to Desktop</source>
         <translation>デスクトップに追加</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="525"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="529"/>
         <source>Add to Applications Menu</source>
         <translation>アプリケーションメニューに追加</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="528"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="532"/>
         <source>Configure Game</source>
-        <translation type="unfinished"/>
+        <translation>ゲームを設定</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="621"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="625"/>
         <source>Scan Subfolders</source>
-        <translation>サブフォルダをスキャンする</translation>
+        <translation>サブフォルダをスキャン</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="622"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="626"/>
         <source>Remove Game Directory</source>
-        <translation>ゲームディレクトリを削除する</translation>
+        <translation>ゲームディレクトリを削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="641"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="645"/>
         <source>▲ Move Up</source>
         <translation>▲ 上へ移動</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="642"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="646"/>
         <source>▼ Move Down</source>
         <translation>▼ 下へ移動</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="643"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="647"/>
         <source>Open Directory Location</source>
         <translation>ディレクトリの場所を開く</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="683"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="687"/>
         <source>Clear</source>
         <translation>クリア</translation>
     </message>
@@ -7056,7 +7147,7 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="197"/>
         <source>Ingame</source>
-        <translation type="unfinished"/>
+        <translation>ゲーム内動作</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="197"/>
@@ -7066,7 +7157,7 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="199"/>
         <source>Perfect</source>
-        <translation>カンペキ</translation>
+        <translation>完璧</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="199"/>
@@ -7081,12 +7172,12 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="200"/>
         <source>Game functions with minor graphical or audio glitches and is playable from start to finish.</source>
-        <translation>ゲームは、グラフィックやオーディオに小さな不具合はあるが、最初から最後までプレイできる。</translation>
+        <translation>グラフィックや音声に軽微な不具合はあるが、最初から最後までプレイできる。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="203"/>
         <source>Intro/Menu</source>
-        <translation>イントロ</translation>
+        <translation>イントロ/メニュー</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="203"/>
@@ -7101,7 +7192,7 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="204"/>
         <source>The game crashes when attempting to startup.</source>
-        <translation>ゲームは起動時にクラッシュしました。</translation>
+        <translation>起動を試みるとクラッシュする。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="205"/>
@@ -7111,7 +7202,7 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="205"/>
         <source>The game has not yet been tested.</source>
-        <translation>このゲームはまだテストされていません。</translation>
+        <translation>このゲームはまだテストされていない。</translation>
     </message>
 </context>
 <context>
@@ -7119,35 +7210,35 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/qt_common/game_list/model.cpp" line="195"/>
         <source>Name</source>
-        <translation type="unfinished"/>
+        <translation>名前</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/model.cpp" line="196"/>
         <source>Add-ons</source>
-        <translation type="unfinished"/>
+        <translation>アドオン</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/model.cpp" line="197"/>
         <source>File type</source>
-        <translation type="unfinished"/>
+        <translation>ファイル種別</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/model.cpp" line="198"/>
         <source>Size</source>
-        <translation type="unfinished"/>
+        <translation>サイズ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/model.cpp" line="199"/>
         <source>Play time</source>
-        <translation type="unfinished"/>
+        <translation>プレイ時間</translation>
     </message>
 </context>
 <context>
     <name>GameListPlaceholder</name>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="825"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="829"/>
         <source>Double-click to add a new folder to the game list</source>
-        <translation>新しいゲームリストフォルダを追加するにはダブルクリックしてください。</translation>
+        <translation>ダブルクリックしてゲームリストにフォルダを追加</translation>
     </message>
 </context>
 <context>
@@ -7155,12 +7246,12 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message numerus="yes">
         <location filename="../../src/yuzu/game/search_field.cpp" line="67"/>
         <source>%1 of %n result(s)</source>
-        <translation type="unfinished"><numerusform></numerusform></translation>
+        <translation><numerusform>%n 件中 %1 件</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/yuzu/game/search_field.cpp" line="122"/>
         <source>Filter:</source>
-        <translation>フィルター：</translation>
+        <translation>フィルター:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/game/search_field.cpp" line="123"/>
@@ -7173,7 +7264,7 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="482"/>
         <source>Close</source>
-        <translation type="unfinished"/>
+        <translation>閉じる</translation>
     </message>
 </context>
 <context>
@@ -7181,34 +7272,34 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="183"/>
         <source>Close</source>
-        <translation type="unfinished"/>
+        <translation>閉じる</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="189"/>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="242"/>
         <source>Expand</source>
-        <translation type="unfinished"/>
+        <translation>拡大</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="190"/>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="244"/>
         <source>Fill the screen</source>
-        <translation type="unfinished"/>
+        <translation>画面いっぱいに表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="242"/>
         <source>Shrink</source>
-        <translation type="unfinished"/>
+        <translation>縮小</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="243"/>
         <source>Back to its own size</source>
-        <translation type="unfinished"/>
+        <translation>元のサイズに戻す</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/util/gamescope.cpp" line="400"/>
         <source>Back</source>
-        <translation type="unfinished"/>
+        <translation>戻る</translation>
     </message>
 </context>
 <context>
@@ -7241,7 +7332,7 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="101"/>
         <source>(Leave blank for open game)</source>
-        <translation type="unfinished"/>
+        <translation>(空欄で誰でも参加可)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="118"/>
@@ -7256,12 +7347,12 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="139"/>
         <source>Room Description</source>
-        <translation>ルーム説明</translation>
+        <translation>ルームの説明</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="153"/>
         <source>Load Previous Ban List</source>
-        <translation>以前の BAN リストをロード</translation>
+        <translation>以前のBANリストを読み込み</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="184"/>
@@ -7271,26 +7362,27 @@ Please go to Configure -&gt; System -&gt; Network and make a selection.</source>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="189"/>
         <source>Unlisted</source>
-        <translation>非公開</translation>
+        <translation>限定公開</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="197"/>
         <source>Host Room</source>
-        <translation>ホストルーム</translation>
+        <translation>ルームをホスト</translation>
     </message>
 </context>
 <context>
     <name>HostRoomWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="173"/>
+        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="176"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="174"/>
+        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="177"/>
         <source>Failed to announce the room to the public lobby. In order to host a room publicly, you must have a valid Eden account configured in Emulation -&gt; Configure -&gt; Web. If you do not want to publish a room in the public lobby, then select Unlisted instead.
 Debug Message: </source>
-        <translation type="unfinished"/>
+        <translation>公開ロビーへのルーム掲載に失敗しました。ルームを公開するには、「エミュレーション &gt; 設定 &gt; Web」で有効なEdenアカウントを設定する必要があります。公開ロビーに掲載しない場合は、「限定公開」を選択してください。
+デバッグメッセージ: </translation>
     </message>
 </context>
 <context>
@@ -7352,32 +7444,32 @@ Debug Message: </source>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="37"/>
         <source>Capture Screenshot</source>
-        <translation>スクリーンショットを撮る</translation>
+        <translation>スクリーンショットを撮影</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="38"/>
         <source>Change Adapting Filter</source>
-        <translation>適応フィルターの変更</translation>
+        <translation>ウィンドウ適応フィルターを切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="39"/>
         <source>Change Docked Mode</source>
-        <translation>ドックモードを変更</translation>
+        <translation>ドック/携帯モードを切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="40"/>
         <source>Change GPU Mode</source>
-        <translation type="unfinished"/>
+        <translation>GPUモードを切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="41"/>
         <source>Configure</source>
-        <translation type="unfinished"/>
+        <translation>設定</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="42"/>
         <source>Configure Current Game</source>
-        <translation type="unfinished"/>
+        <translation>現在のゲームを設定</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="43"/>
@@ -7387,12 +7479,12 @@ Debug Message: </source>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="44"/>
         <source>Exit Fullscreen</source>
-        <translation>フルスクリーンをやめる</translation>
+        <translation>フルスクリーンを終了</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="45"/>
         <source>Exit Eden</source>
-        <translation type="unfinished"/>
+        <translation>Edenを終了</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="46"/>
@@ -7402,62 +7494,62 @@ Debug Message: </source>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="47"/>
         <source>Load File</source>
-        <translation>ファイルのロード</translation>
+        <translation>ファイルを読み込み</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="48"/>
         <source>Load/Remove Amiibo</source>
-        <translation>読み込み/解除 Amiibo</translation>
+        <translation>amiiboを読み込み/解除</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="49"/>
         <source>Browse Public Game Lobby</source>
-        <translation type="unfinished"/>
+        <translation>公開ゲームロビーを表示</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="50"/>
         <source>Create Room</source>
-        <translation type="unfinished"/>
+        <translation>ルームを作成</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="51"/>
         <source>Direct Connect to Room</source>
-        <translation type="unfinished"/>
+        <translation>ルームに直接接続</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="52"/>
         <source>Leave Room</source>
-        <translation type="unfinished"/>
+        <translation>ルームを退出</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="53"/>
         <source>Show Current Room</source>
-        <translation type="unfinished"/>
+        <translation>現在のルームを表示</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="54"/>
         <source>Restart Emulation</source>
-        <translation>エミュレーションをリスタート</translation>
+        <translation>エミュレーションを再起動</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="55"/>
         <source>Stop Emulation</source>
-        <translation>エミュレーションをやめる</translation>
+        <translation>エミュレーションを停止</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="56"/>
         <source>TAS Record</source>
-        <translation>TAS 記録</translation>
+        <translation>TAS記録</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="57"/>
         <source>TAS Reset</source>
-        <translation>TAS リセット</translation>
+        <translation>TASリセット</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="58"/>
         <source>TAS Start/Stop</source>
-        <translation>TAS 開始/停止</translation>
+        <translation>TAS開始/停止</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="59"/>
@@ -7472,22 +7564,22 @@ Debug Message: </source>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="61"/>
         <source>Toggle Turbo Speed</source>
-        <translation type="unfinished"/>
+        <translation>ターボ速度切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="62"/>
         <source>Toggle Slow Speed</source>
-        <translation type="unfinished"/>
+        <translation>スロー速度切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="63"/>
         <source>Toggle Mouse Panning</source>
-        <translation type="unfinished"/>
+        <translation>マウスパンニング切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="64"/>
         <source>Toggle Renderdoc Capture</source>
-        <translation type="unfinished"/>
+        <translation>RenderDocキャプチャ切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="65"/>
@@ -7497,17 +7589,17 @@ Debug Message: </source>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="66"/>
         <source>Toggle Performance Overlay</source>
-        <translation type="unfinished"/>
+        <translation>パフォーマンスオーバーレイ切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="67"/>
         <source>Toggle Controller Overlay</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーオーバーレイ切り替え</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="68"/>
         <source>Toggle Cheat Overlay</source>
-        <translation type="unfinished"/>
+        <translation>チートオーバーレイ切り替え</translation>
     </message>
 </context>
 <context>
@@ -7515,12 +7607,12 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/install_dialog.cpp" line="32"/>
         <source>Please confirm these are the files you wish to install.</source>
-        <translation>これらがインストールするファイルであることを確認してください。</translation>
+        <translation>インストールするファイルに間違いがないか確認してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/install_dialog.cpp" line="35"/>
         <source>Installing an Update or DLC will overwrite the previously installed one.</source>
-        <translation>アップデート、またはDLCをインストールすると、以前にインストールしたものが上書きされます。</translation>
+        <translation>アップデートまたはDLCをインストールすると、インストール済みのものが上書きされます。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/install_dialog.cpp" line="39"/>
@@ -7625,42 +7717,42 @@ Debug Message: </source>
         <translation>ロビー更新</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="127"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="129"/>
         <source>Password Required to Join</source>
-        <translation>参加にはパスワードが必要です。</translation>
+        <translation>参加にはパスワードが必要です</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="127"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="129"/>
         <source>Password:</source>
         <translation>パスワード:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="218"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="220"/>
         <source>Players</source>
         <translation>プレイヤー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="219"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="221"/>
         <source>Room Name</source>
         <translation>ルーム名</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="220"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="222"/>
         <source>Preferred Game</source>
         <translation>優先ゲーム</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="221"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="223"/>
         <source>Host</source>
         <translation>ホスト</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="228"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="230"/>
         <source>Refreshing</source>
         <translation>更新中</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="285"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="287"/>
         <source>Refresh List</source>
         <translation>リスト更新</translation>
     </message>
@@ -7685,7 +7777,7 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="62"/>
         <source>Open &amp;Eden Folders</source>
-        <translation type="unfinished"/>
+        <translation>Edenフォルダを開く(&amp;E)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="85"/>
@@ -7695,7 +7787,7 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="99"/>
         <source>&amp;Cheats</source>
-        <translation type="unfinished"/>
+        <translation>チート(&amp;C)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="104"/>
@@ -7715,47 +7807,47 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="118"/>
         <source>&amp;Game List Mode</source>
-        <translation type="unfinished"/>
+        <translation>ゲームリスト表示形式(&amp;G)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="126"/>
         <source>Game &amp;Icon Size</source>
-        <translation type="unfinished"/>
+        <translation>ゲームアイコンサイズ(&amp;I)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="131"/>
         <source>Reset Window Size to &amp;720p</source>
-        <translation>&amp;720P</translation>
+        <translation>720p(&amp;7)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="134"/>
         <source>Reset Window Size to 720p</source>
-        <translation>ウィンドウサイズを720Pにリセット</translation>
+        <translation>ウィンドウサイズを720pにリセット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="139"/>
         <source>Reset Window Size to &amp;900p</source>
-        <translation>&amp;900P</translation>
+        <translation>900p(&amp;9)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="142"/>
         <source>Reset Window Size to 900p</source>
-        <translation>ウィンドウサイズを900Pにリセット</translation>
+        <translation>ウィンドウサイズを900pにリセット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="147"/>
         <source>Reset Window Size to &amp;1080p</source>
-        <translation>&amp;1080P</translation>
+        <translation>1080p(&amp;1)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="150"/>
         <source>Reset Window Size to 1080p</source>
-        <translation>ウィンドウサイズを1080Pにリセット</translation>
+        <translation>ウィンドウサイズを1080pにリセット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="175"/>
         <source>&amp;Multiplayer</source>
-        <translation>マルチプレイヤー (&amp;M)</translation>
+        <translation>マルチプレイヤー(&amp;M)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="186"/>
@@ -7765,12 +7857,12 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="190"/>
         <source>Am&amp;iibo</source>
-        <translation type="unfinished"/>
+        <translation>amiibo(&amp;I)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="199"/>
         <source>Launch &amp;Applet</source>
-        <translation type="unfinished"/>
+        <translation>アプレットを起動(&amp;A)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="208"/>
@@ -7780,12 +7872,12 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="218"/>
         <source>&amp;Create Home Menu Shortcut</source>
-        <translation type="unfinished"/>
+        <translation>HOMEメニューのショートカットを作成(&amp;C)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="225"/>
         <source>Install &amp;Firmware</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアをインストール(&amp;F)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="244"/>
@@ -7795,17 +7887,17 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="265"/>
         <source>&amp;Install Files to NAND...</source>
-        <translation>ファイルをNANDにインストール...(&amp;I)</translation>
+        <translation>ファイルをNANDにインストール(&amp;I)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="270"/>
         <source>L&amp;oad File...</source>
-        <translation>ファイルをロード...(&amp;L)</translation>
+        <translation>ファイルを読み込み(&amp;L)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="275"/>
         <source>Load &amp;Folder...</source>
-        <translation>フォルダをロード...(&amp;F)</translation>
+        <translation>フォルダを読み込み(&amp;F)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="280"/>
@@ -7814,9 +7906,9 @@ Debug Message: </source>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="288"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="7658"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7663"/>
         <source>&amp;Pause</source>
-        <translation>中断(&amp;P)</translation>
+        <translation>一時停止(&amp;P)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="296"/>
@@ -7826,12 +7918,12 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="301"/>
         <source>&amp;Verify Installed Contents</source>
-        <translation>インストールされたコンテンツを確認(&amp;V)</translation>
+        <translation>インストール済みコンテンツを検証(&amp;V)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="306"/>
         <source>&amp;About Eden</source>
-        <translation type="unfinished"/>
+        <translation>Edenについて(&amp;A)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="314"/>
@@ -7841,27 +7933,27 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="319"/>
         <source>Con&amp;figure...</source>
-        <translation>設定...(&amp;F)</translation>
+        <translation>設定(&amp;F)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="322"/>
         <source>Ctrl+,</source>
-        <translation type="unfinished"/>
+        <translation>Ctrl+,</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="333"/>
         <source>Enable Overlay Display Applet</source>
-        <translation type="unfinished"/>
+        <translation>オーバーレイ表示アプレットを有効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="341"/>
         <source>Show &amp;Filter Bar</source>
-        <translation>フィルターバーを表示 (&amp;F)</translation>
+        <translation>フィルターバーを表示(&amp;F)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="349"/>
         <source>Show &amp;Status Bar</source>
-        <translation>ステータスバー(&amp;S)</translation>
+        <translation>ステータスバーを表示(&amp;S)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="352"/>
@@ -7871,103 +7963,103 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/main.ui" line="360"/>
         <source>&amp;Browse Public Game Lobby</source>
-        <translation>公開ゲームロビーを参照 (&amp;B)</translation>
+        <translation>公開ゲームロビーを表示(&amp;B)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="368"/>
         <source>&amp;Create Room</source>
-        <translation>ルームを作成 (&amp;C)</translation>
+        <translation>ルームを作成(&amp;C)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="376"/>
         <source>&amp;Leave Room</source>
-        <translation>ルームを退出 (&amp;L)</translation>
+        <translation>ルームを退出(&amp;L)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="381"/>
         <source>&amp;Direct Connect to Room</source>
-        <translation>ルームに直接接続 (&amp;D)</translation>
+        <translation>ルームに直接接続(&amp;D)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="389"/>
         <source>&amp;Show Current Room</source>
-        <translation>現在のルームを表示 (&amp;S)</translation>
+        <translation>現在のルームを表示(&amp;S)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="397"/>
         <source>F&amp;ullscreen</source>
-        <translation>全画面表示(&amp;F)</translation>
+        <translation>フルスクリーン(&amp;F)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="405"/>
         <source>&amp;Restart</source>
-        <translation>再実行(&amp;R)</translation>
+        <translation>再起動(&amp;R)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="413"/>
         <source>Load/Remove &amp;Amiibo...</source>
-        <translation>&amp;Amiibo をロード/削除...</translation>
+        <translation>amiiboを読み込み/解除(&amp;A)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="418"/>
         <source>Open &amp;Mods Page</source>
-        <translation>&amp;Modページを開く</translation>
+        <translation>MODページを開く(&amp;M)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="423"/>
         <source>&amp;User Handbook</source>
-        <translation type="unfinished"/>
+        <translation>ユーザーハンドブック(&amp;U)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="431"/>
         <source>&amp;Capture Screenshot</source>
-        <translation>スクリーンショットをキャプチャ(&amp;C)</translation>
+        <translation>スクリーンショットを撮影(&amp;C)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="436"/>
         <source>&amp;Album</source>
-        <translation type="unfinished"/>
+        <translation>アルバム(&amp;A)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="441"/>
         <source>&amp;Set Nickname and Owner</source>
-        <translation>オーナーとニックネームを設定 (&amp;S)</translation>
+        <translation>ニックネームとオーナーを設定(&amp;S)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="446"/>
         <source>&amp;Delete Game Data</source>
-        <translation>ゲームデータの消去 (&amp;D)</translation>
+        <translation>ゲームデータを消去(&amp;D)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="451"/>
         <source>&amp;Restore Amiibo</source>
-        <translation>Amiibo を復旧 (&amp;R)</translation>
+        <translation>amiiboを復元(&amp;R)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="456"/>
         <source>&amp;Format Amiibo</source>
-        <translation>Amiibo を初期化(&amp;F)</translation>
+        <translation>amiiboを初期化(&amp;F)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="461"/>
         <source>&amp;Mii Editor</source>
-        <translation type="unfinished"/>
+        <translation>Miiエディター(&amp;M)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="466"/>
         <source>&amp;Configure TAS...</source>
-        <translation>TASを設定... (&amp;C)</translation>
+        <translation>TASを設定(&amp;C)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="477"/>
         <source>Configure C&amp;urrent Game...</source>
-        <translation>現在のゲームを設定...(&amp;U)</translation>
+        <translation>現在のゲームを設定(&amp;U)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="488"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10127"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10132"/>
         <source>&amp;Start</source>
-        <translation>実行(&amp;S)</translation>
+        <translation>開始(&amp;S)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="496"/>
@@ -7976,1165 +8068,1175 @@ Debug Message: </source>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="504"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10128"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10133"/>
         <source>R&amp;ecord</source>
         <translation>記録(&amp;R)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="509"/>
         <source>Open &amp;Controller Menu</source>
-        <translation>コントローラーメニューを開く (&amp;C)</translation>
+        <translation>コントローラーメニューを開く(&amp;C)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="514"/>
         <source>Install Decryption &amp;Keys</source>
-        <translation type="unfinished"/>
+        <translation>復号キーをインストール(&amp;K)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="519"/>
         <source>&amp;Home Menu</source>
-        <translation type="unfinished"/>
+        <translation>HOMEメニュー(&amp;H)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="524"/>
         <source>&amp;Desktop</source>
-        <translation type="unfinished"/>
+        <translation>デスクトップ(&amp;D)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="529"/>
         <source>&amp;Application Menu</source>
-        <translation type="unfinished"/>
+        <translation>アプリケーションメニュー(&amp;A)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="534"/>
         <source>&amp;Root Data Folder</source>
-        <translation type="unfinished"/>
+        <translation>ルートデータフォルダ(&amp;R)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="539"/>
         <source>&amp;NAND Folder</source>
-        <translation type="unfinished"/>
+        <translation>NANDフォルダ(&amp;N)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="544"/>
         <source>&amp;SDMC Folder</source>
-        <translation type="unfinished"/>
+        <translation>SDMCフォルダ(&amp;S)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="549"/>
         <source>&amp;Mod Folder</source>
-        <translation type="unfinished"/>
+        <translation>MODフォルダ(&amp;M)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="554"/>
         <source>&amp;Log Folder</source>
-        <translation type="unfinished"/>
+        <translation>ログフォルダ(&amp;L)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="559"/>
         <source>From Folder</source>
-        <translation type="unfinished"/>
+        <translation>フォルダから</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="564"/>
         <source>From ZIP</source>
-        <translation type="unfinished"/>
+        <translation>ZIPから</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="569"/>
         <source>&amp;Eden Dependencies</source>
-        <translation type="unfinished"/>
+        <translation>Edenの依存ライブラリ(&amp;E)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="574"/>
         <source>&amp;Data Manager</source>
-        <translation type="unfinished"/>
+        <translation>データマネージャー(&amp;D)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="582"/>
         <source>&amp;Tree View</source>
-        <translation type="unfinished"/>
+        <translation>ツリー表示(&amp;T)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="590"/>
         <source>&amp;Grid View</source>
-        <translation type="unfinished"/>
+        <translation>グリッド表示(&amp;G)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="595"/>
         <source>Game Icon Size</source>
-        <translation type="unfinished"/>
+        <translation>ゲームアイコンサイズ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="600"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="361"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="366"/>
         <location filename="../../src/qt_common/config/shared_translation.h" line="32"/>
         <source>None</source>
-        <translation type="unfinished"/>
+        <translation>なし</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="608"/>
         <source>Show Game &amp;Name</source>
-        <translation type="unfinished"/>
+        <translation>ゲーム名を表示(&amp;N)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="616"/>
         <source>Show &amp;Performance Overlay</source>
-        <translation type="unfinished"/>
+        <translation>パフォーマンスオーバーレイを表示(&amp;P)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="624"/>
         <source>Show &amp;Controller Overlay</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーオーバーレイを表示(&amp;C)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="632"/>
         <source>Show Controller &amp;Hints</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーヒントを表示(&amp;H)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="640"/>
         <source>Show C&amp;heat Overlay</source>
-        <translation type="unfinished"/>
+        <translation>チートオーバーレイを表示(&amp;H)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="645"/>
         <source>Post-Processing &amp;Shaders...</source>
-        <translation type="unfinished"/>
+        <translation>ポストプロセスシェーダー(&amp;S)...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="653"/>
         <source>&amp;Carousel View</source>
-        <translation type="unfinished"/>
+        <translation>カルーセル表示(&amp;C)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/util/runtime_cheat_menu.cpp" line="19"/>
         <source>Unnamed Cheat</source>
-        <translation type="unfinished"/>
+        <translation>名称未設定のチート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/util/runtime_cheat_menu.cpp" line="36"/>
         <source>Disable All Cheats</source>
-        <translation type="unfinished"/>
+        <translation>すべてのチートを無効化</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/util/runtime_cheat_menu.cpp" line="38"/>
         <source>Enable All Cheats</source>
-        <translation type="unfinished"/>
+        <translation>すべてのチートを有効化</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="362"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="367"/>
         <source>Small (32x32)</source>
-        <translation type="unfinished"/>
+        <translation>小 (32x32)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="363"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="368"/>
         <source>Standard (64x64)</source>
-        <translation type="unfinished"/>
+        <translation>標準 (64x64)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="364"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="369"/>
         <source>Large (128x128)</source>
-        <translation type="unfinished"/>
+        <translation>大 (128x128)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="365"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="370"/>
         <source>Full Size (256x256)</source>
-        <translation type="unfinished"/>
+        <translation>フルサイズ (256x256)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="769"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="774"/>
         <source>Message</source>
-        <translation type="unfinished"/>
+        <translation>メッセージ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="892"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="897"/>
         <source>Broken Vulkan Installation Detected</source>
-        <translation type="unfinished"/>
+        <translation>Vulkanのインストールが破損しています</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="893"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="898"/>
         <source>Vulkan initialization failed during boot.</source>
-        <translation type="unfinished"/>
+        <translation>起動時のVulkan初期化に失敗しました。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="914"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="919"/>
         <source>Running a game</source>
         <extracomment>TRANSLATORS: This string is shown to the user to explain why yuzu needs to prevent the computer from sleeping</extracomment>
-        <translation type="unfinished"/>
+        <translation>ゲーム実行中</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1200"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1205"/>
         <source>Loading Web Applet...</source>
-        <translation type="unfinished"/>
+        <translation>Webアプレットを読み込み中...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1250"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="1253"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1255"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1258"/>
         <source>Disable Web Applet</source>
-        <translation type="unfinished"/>
+        <translation>Webアプレットを無効化</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1254"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1259"/>
         <source>Disabling the web applet can lead to undefined behavior and should only be used with Super Mario 3D All-Stars. Are you sure you want to disable the web applet?
 (This can be re-enabled in the Debug settings.)</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1369"/>
-        <source>The amount of shaders currently being built</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1371"/>
-        <source>The current selected resolution scaling multiplier.</source>
-        <translation type="unfinished"/>
+        <translation>Webアプレットを無効にすると予期しない動作を引き起こす可能性があるため、「スーパーマリオ 3Dコレクション」以外では使用しないでください。本当にWebアプレットを無効にしますか？
+（デバッグ設定から再び有効にできます。）</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="1374"/>
+        <source>The amount of shaders currently being built</source>
+        <translation>現在ビルド中のシェーダー数</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="1376"/>
+        <source>The current selected resolution scaling multiplier.</source>
+        <translation>現在選択されている解像度スケーリング倍率</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="1379"/>
         <source>Current emulation speed. Values higher or lower than 100% indicate emulation is running faster or slower than a Switch.</source>
-        <translation type="unfinished"/>
+        <translation>現在のエミュレーション速度です。100%より高い場合はSwitch実機より高速、低い場合は低速で動作しています。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1377"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1382"/>
         <source>How many frames per second the game is currently displaying. This will vary from game to game and scene to scene.</source>
-        <translation type="unfinished"/>
+        <translation>現在ゲームが表示している1秒あたりのフレーム数（FPS）です。ゲームやシーンによって変動します。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1381"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1386"/>
         <source>Time taken to emulate a Switch frame, not counting framelimiting or v-sync. For full-speed emulation this should be at most 16.67 ms.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1442"/>
-        <source>Unmute</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1442"/>
-        <source>Mute</source>
-        <translation type="unfinished"/>
+        <translation>Switchの1フレームをエミュレートするのにかかる時間です（フレームレート制限やVSyncを除く）。フルスピード動作には16.67 ms以下である必要があります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
+        <source>Unmute</source>
+        <translation>ミュート解除</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
+        <source>Mute</source>
+        <translation>ミュート</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="1452"/>
         <source>Reset Volume</source>
-        <translation type="unfinished"/>
+        <translation>音量をリセット</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1485"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1490"/>
         <source>Configure Effects...</source>
-        <translation type="unfinished"/>
+        <translation>エフェクトを設定...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1657"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1662"/>
         <source>&amp;Clear Recent Files</source>
-        <translation type="unfinished"/>
+        <translation>最近のファイルをクリア(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1924"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1929"/>
         <source>Memory editor</source>
-        <translation type="unfinished"/>
+        <translation>メモリエディター</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1924"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1929"/>
         <source>Value:</source>
-        <translation type="unfinished"/>
+        <translation>値:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3508"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3513"/>
         <source>%1 joined</source>
-        <translation type="unfinished"/>
+        <translation>%1 が参加</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3510"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3515"/>
         <source>%1 turned off</source>
-        <translation type="unfinished"/>
+        <translation>%1 の電源がオフ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3511"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3516"/>
         <source>%1 left</source>
-        <translation type="unfinished"/>
+        <translation>%1 が切断</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3762"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3767"/>
         <source>Name</source>
-        <translation type="unfinished"/>
+        <translation>名前</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3854"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3859"/>
         <source>Turn Off</source>
-        <translation type="unfinished"/>
+        <translation>電源を切る</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3855"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3860"/>
         <source>Config</source>
-        <translation type="unfinished"/>
+        <translation>設定</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="5611"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="5616"/>
         <source>Assign Handheld Controller</source>
-        <translation type="unfinished"/>
+        <translation>携帯機の内蔵コントローラーを割り当て</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="5612"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="5617"/>
         <source>Unknown handheld detected.
 
 Careful: a less popular controller could be labeled as a handheld.</source>
-        <translation type="unfinished"/>
+        <translation>不明な携帯機が検出されました。
+
+注意: 一般的でないコントローラーが携帯機として誤認識される場合があります。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6131"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6155"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6136"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6160"/>
         <source>P%1 plays as a sideways Joy-Con</source>
-        <translation type="unfinished"/>
+        <translation>P%1はJoy-Con横持ちとして使用</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6132"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6156"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6137"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6161"/>
         <source>P%1 plays as an upright Joy-Con</source>
-        <translation type="unfinished"/>
+        <translation>P%1はJoy-Con縦持ちとして使用</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6143"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6148"/>
         <source>P%1 plays as a Pro Controller again</source>
-        <translation type="unfinished"/>
+        <translation>P%1はProコントローラーに戻りました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6154"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6159"/>
         <source>P%1 plays as Dual Joy-Cons</source>
-        <translation type="unfinished"/>
+        <translation>P%1はJoy-Con(L/R)として使用</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6420"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6425"/>
         <source>No controller: connect one, or use Manual for keyboard and mouse</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーなし: コントローラーを接続するか、キーボード／マウスを使う場合は「手動」にしてください</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6596"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6647"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6601"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6652"/>
         <source>P%1 is on the built-in controls now: press a button on them, or reconnect a controller, to go on</source>
-        <translation type="unfinished"/>
+        <translation>P%1は内蔵コントローラーに切り替わりました。内蔵コントローラーのボタンを押すか、外部コントローラーを再接続すると続行できます</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6621"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6626"/>
         <source>%1 disconnected: reconnect to go on</source>
-        <translation type="unfinished"/>
+        <translation>%1 が切断されました: 再接続すると続行できます</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6622"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6627"/>
         <source>%1 disconnected: reconnect, or press + on another controller to go on without %1</source>
-        <translation type="unfinished"/>
+        <translation>%1 が切断されました: 再接続するか、他のコントローラーの+ボタンを押すと %1 なしで続行できます</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6702"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6707"/>
         <source>Going on without %1</source>
-        <translation type="unfinished"/>
+        <translation>%1 なしで続行します</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7044"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7049"/>
         <source>%1: battery low (%2%)</source>
-        <translation type="unfinished"/>
+        <translation>%1: バッテリー残量低下 (%2%)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7656"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7661"/>
         <source>&amp;Continue</source>
-        <translation type="unfinished"/>
+        <translation>再開(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7822"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7827"/>
         <source>Warning: Outdated Game Format</source>
-        <translation type="unfinished"/>
+        <translation>警告: 古いゲーム形式</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7823"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7828"/>
         <source>You are using the deconstructed ROM directory format for this game, which is an outdated format that has been superseded by others such as NCA, NAX, XCI, or NSP. Deconstructed ROM directories lack icons, metadata, and update support.&lt;br&gt;For an explanation of the various Switch formats Eden supports, out our user handbook. This message will not be shown again.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7834"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="7867"/>
-        <source>Error while loading ROM!</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7835"/>
-        <source>The ROM format is not supported.</source>
-        <translation type="unfinished"/>
+        <translation>このゲームでは展開済みROMディレクトリ形式が使用されています。これは古い形式であり、NCA・NAX・XCI・NSPなどの形式に置き換えられています。展開済みROMディレクトリ形式はアイコン、メタデータ、アップデートに対応していません。&lt;br&gt;Edenが対応する各種Switch形式の説明は、ユーザーハンドブックを参照してください。このメッセージは以後表示されません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="7839"/>
-        <source>An error occurred initializing the video core.</source>
-        <translation type="unfinished"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7872"/>
+        <source>Error while loading ROM!</source>
+        <translation>ROMの読み込みエラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="7840"/>
-        <source>This is usually caused by outdated GPU drivers. Please see the log for more details. See: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;How to access log files&lt;/a&gt;.</source>
-        <translation type="unfinished"/>
+        <source>The ROM format is not supported.</source>
+        <translation>このROM形式はサポートされていません。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7853"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7844"/>
+        <source>An error occurred initializing the video core.</source>
+        <translation>ビデオコアの初期化中にエラーが発生しました。</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="7845"/>
+        <source>This is usually caused by outdated GPU drivers. Please see the log for more details. See: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;How to access log files&lt;/a&gt;.</source>
+        <translation>通常、古いGPUドライバーが原因です。詳細はログを確認してください。参照: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;ログファイルの確認方法&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="7858"/>
         <source>Error while loading ROM! %1</source>
         <comment>%1 signifies a numeric error code.</comment>
-        <translation type="unfinished"/>
+        <translation>ROMの読み込みエラー (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7859"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7864"/>
         <source>%1&lt;br&gt;Please redump your files or ask on Discord/Stoat for help.</source>
         <comment>%1 signifies an error string.</comment>
-        <translation type="unfinished"/>
+        <translation>%1&lt;br&gt;ファイルを再ダンプするか、Discord/Stoatで質問してください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7868"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7873"/>
         <source>An unknown error occurred. Please see the log for more details.</source>
-        <translation type="unfinished"/>
+        <translation>不明なエラーが発生しました。詳細はログを確認してください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8096"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8101"/>
         <source>Closing software...</source>
-        <translation type="unfinished"/>
+        <translation>ソフトを終了中...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8262"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8267"/>
         <source>Save Data</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8293"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8298"/>
         <source>Mod Data</source>
-        <translation type="unfinished"/>
+        <translation>MODデータ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8306"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8311"/>
         <source>Error Opening %1 Folder</source>
-        <translation type="unfinished"/>
+        <translation>%1フォルダを開けませんでした</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8307"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8640"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8312"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8645"/>
         <source>Folder does not exist!</source>
-        <translation type="unfinished"/>
+        <translation>フォルダが存在しません。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8385"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8390"/>
         <source>Remove Installed Game Contents?</source>
-        <translation type="unfinished"/>
+        <translation>インストール済みゲームコンテンツを削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8387"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8392"/>
         <source>Remove Installed Game Update?</source>
-        <translation type="unfinished"/>
+        <translation>インストール済みアップデートを削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8389"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8394"/>
         <source>Remove Installed Game DLC?</source>
-        <translation type="unfinished"/>
+        <translation>インストール済みDLCを削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8395"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8400"/>
         <source>Remove Entry</source>
-        <translation type="unfinished"/>
+        <translation>項目を削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8425"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8430"/>
         <source>Delete OpenGL Transferable Shader Cache?</source>
-        <translation type="unfinished"/>
+        <translation>OpenGLの転送可能シェーダーキャッシュを削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8427"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8432"/>
         <source>Delete Vulkan Transferable Shader Cache?</source>
-        <translation type="unfinished"/>
+        <translation>Vulkanの転送可能シェーダーキャッシュを削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8429"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8434"/>
         <source>Delete All Transferable Shader Caches?</source>
-        <translation type="unfinished"/>
+        <translation>すべての転送可能シェーダーキャッシュを削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8431"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8436"/>
         <source>Remove Custom Game Configuration?</source>
-        <translation type="unfinished"/>
+        <translation>ゲームのカスタム設定を削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8433"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8438"/>
         <source>Remove Cache Storage?</source>
-        <translation type="unfinished"/>
+        <translation>キャッシュストレージを削除しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8439"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8444"/>
         <source>Remove File</source>
-        <translation type="unfinished"/>
+        <translation>ファイルを削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8476"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8481"/>
         <source>Remove Play Time Data</source>
-        <translation type="unfinished"/>
+        <translation>プレイ時間データを削除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8476"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8481"/>
         <source>Reset play time?</source>
-        <translation type="unfinished"/>
+        <translation>プレイ時間をリセットしますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8489"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8574"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8494"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8579"/>
         <source>RomFS Extraction Failed!</source>
-        <translation type="unfinished"/>
+        <translation>RomFSの展開に失敗しました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8490"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8495"/>
         <source>There was an error copying the RomFS files or the user cancelled the operation.</source>
-        <translation type="unfinished"/>
+        <translation>RomFSファイルのコピー中にエラーが発生したか、操作がキャンセルされました。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8549"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8554"/>
         <source>Full</source>
-        <translation type="unfinished"/>
+        <translation>フル</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8549"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8554"/>
         <source>Skeleton</source>
-        <translation type="unfinished"/>
+        <translation>スケルトン</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8551"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8556"/>
         <source>Select RomFS Dump Mode</source>
-        <translation type="unfinished"/>
+        <translation>RomFSダンプモードを選択</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8552"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8557"/>
         <source>Please select the how you would like the RomFS dumped.&lt;br&gt;Full will copy all of the files into the new directory while &lt;br&gt;skeleton will only create the directory structure.</source>
-        <translation type="unfinished"/>
+        <translation>RomFSのダンプ方法を選択してください。&lt;br&gt;「フル」はすべてのファイルをコピーし、&lt;br&gt;「スケルトン」はディレクトリ構造のみを作成します。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8575"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8580"/>
         <source>There is not enough free space at %1 to extract the RomFS. Please free up space or select a different dump directory at Emulation &gt; Configure &gt; System &gt; Filesystem &gt; Dump Root</source>
-        <translation type="unfinished"/>
+        <translation>%1 にRomFSを展開するための十分な空き容量がありません。空き容量を確保するか、「エミュレーション &gt; 設定 &gt; システム &gt; ファイルシステム &gt; ダンプ出力ルート」で別のダンプ先を選択してください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8582"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8587"/>
         <source>Extracting RomFS...</source>
-        <translation type="unfinished"/>
+        <translation>RomFSを展開中...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8582"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8824"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8587"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8829"/>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8592"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8597"/>
         <source>RomFS Extraction Succeeded!</source>
-        <translation type="unfinished"/>
+        <translation>RomFSの展開が完了しました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8593"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8598"/>
         <source>The operation completed successfully.</source>
-        <translation type="unfinished"/>
+        <translation>操作は正常に完了しました。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8639"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8644"/>
         <source>Error Opening %1</source>
-        <translation type="unfinished"/>
+        <translation>%1を開けませんでした</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8648"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8653"/>
         <source>Select Directory</source>
-        <translation type="unfinished"/>
+        <translation>ディレクトリを選択</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8677"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8682"/>
         <source>Properties</source>
-        <translation type="unfinished"/>
+        <translation>プロパティ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8678"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8683"/>
         <source>The game properties could not be loaded.</source>
-        <translation type="unfinished"/>
+        <translation>ゲームのプロパティを読み込めませんでした。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8740"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8745"/>
         <source>Switch Executable (%1);;All Files (*.*)</source>
         <comment>%1 is an identifier for the Switch executable file extensions.</comment>
-        <translation type="unfinished"/>
+        <translation>Switch実行ファイル (%1);;すべてのファイル (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8744"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8749"/>
         <source>Load File</source>
-        <translation type="unfinished"/>
+        <translation>ファイルを読み込み</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8757"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8762"/>
         <source>Open Extracted ROM Directory</source>
-        <translation type="unfinished"/>
+        <translation>展開済みROMディレクトリを開く</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8768"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8773"/>
         <source>Invalid Directory Selected</source>
-        <translation type="unfinished"/>
+        <translation>無効なディレクトリが選択されました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8769"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8774"/>
         <source>The directory you have selected does not contain a &apos;main&apos; file.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8779"/>
-        <source>Installable Switch File (*.nca *.nsp *.nsz *.xci *.xcz);;Nintendo Content Archive (*.nca);;Nintendo Submission Package (*.nsp *.nsz);;NX Cartridge Image (*.xci *.xcz)</source>
-        <translation type="unfinished"/>
+        <translation>選択したディレクトリに「main」ファイルが含まれていません。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="8784"/>
+        <source>Installable Switch File (*.nca *.nsp *.nsz *.xci *.xcz);;Nintendo Content Archive (*.nca);;Nintendo Submission Package (*.nsp *.nsz);;NX Cartridge Image (*.xci *.xcz)</source>
+        <translation>インストール可能なSwitchファイル (*.nca *.nsp *.nsz *.xci *.xcz);;Nintendo Content Archive (*.nca);;Nintendo Submission Package (*.nsp *.nsz);;NX Cartridge Image (*.xci *.xcz)</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="8789"/>
         <source>Install Files</source>
-        <translation type="unfinished"/>
+        <translation>ファイルをインストール</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8831"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8836"/>
         <source>%n file(s) remaining</source>
-        <translation type="unfinished"><numerusform></numerusform></translation>
+        <translation><numerusform>残り %n ファイル</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8833"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8838"/>
         <source>Installing file &quot;%1&quot;...</source>
-        <translation type="unfinished"/>
+        <translation>「%1」をインストール中...</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8890"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8904"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8895"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8909"/>
         <source>Install Results</source>
-        <translation type="unfinished"/>
+        <translation>インストール結果</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8891"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8896"/>
         <source>To avoid possible conflicts, we discourage users from installing base games to the NAND.
 Please, only use this feature to install updates and DLC.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8897"/>
-        <source>%n file(s) were newly installed
-</source>
-        <translation type="unfinished"><numerusform></numerusform></translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8900"/>
-        <source>%n file(s) were overwritten
-</source>
-        <translation type="unfinished"><numerusform></numerusform></translation>
+        <translation>競合を防ぐため、ゲーム本編をNANDにインストールすることは推奨していません。
+この機能はアップデートおよびDLCのインストールにのみ使用してください。</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/yuzu/main_window.cpp" line="8902"/>
+        <source>%n file(s) were newly installed
+</source>
+        <translation><numerusform>%n 件のファイルを新規インストールしました
+</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/yuzu/main_window.cpp" line="8905"/>
+        <source>%n file(s) were overwritten
+</source>
+        <translation><numerusform>%n 件のファイルを上書きしました
+</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/yuzu/main_window.cpp" line="8907"/>
         <source>%n file(s) failed to install
 </source>
-        <translation type="unfinished"><numerusform></numerusform></translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8912"/>
-        <source>System Application</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8913"/>
-        <source>System Archive</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8914"/>
-        <source>System Application Update</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8915"/>
-        <source>Firmware Package (Type A)</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8916"/>
-        <source>Firmware Package (Type B)</source>
-        <translation type="unfinished"/>
+        <translation><numerusform>%n 件のファイルのインストールに失敗しました
+</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="8917"/>
-        <source>Game</source>
-        <translation type="unfinished"/>
+        <source>System Application</source>
+        <translation>システムアプリケーション</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="8918"/>
-        <source>Game Update</source>
-        <translation type="unfinished"/>
+        <source>System Archive</source>
+        <translation>システムアーカイブ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="8919"/>
-        <source>Game DLC</source>
-        <translation type="unfinished"/>
+        <source>System Application Update</source>
+        <translation>システムアプリケーションアップデート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="8920"/>
-        <source>Delta Title</source>
-        <translation type="unfinished"/>
+        <source>Firmware Package (Type A)</source>
+        <translation>ファームウェアパッケージ (タイプA)</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="8921"/>
+        <source>Firmware Package (Type B)</source>
+        <translation>ファームウェアパッケージ (タイプB)</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="8922"/>
+        <source>Game</source>
+        <translation>ゲーム</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="8923"/>
-        <source>Select NCA Install Type...</source>
-        <translation type="unfinished"/>
+        <source>Game Update</source>
+        <translation>ゲームアップデート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="8924"/>
+        <source>Game DLC</source>
+        <translation>ゲームDLC</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="8925"/>
+        <source>Delta Title</source>
+        <translation>デルタタイトル</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="8928"/>
+        <source>Select NCA Install Type...</source>
+        <translation>NCAのインストール種別を選択...</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="8929"/>
         <source>Please select the type of title you would like to install this NCA as:
 (In most instances, the default &apos;Game&apos; is fine.)</source>
-        <translation type="unfinished"/>
+        <translation>このNCAをインストールするタイトルの種別を選択してください:
+（ほとんどの場合、デフォルトの「ゲーム」で問題ありません。）</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8930"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8935"/>
         <source>Failed to Install</source>
-        <translation type="unfinished"/>
+        <translation>インストールに失敗しました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8931"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8936"/>
         <source>The title type you selected for the NCA is invalid.</source>
-        <translation type="unfinished"/>
+        <translation>NCAに選択されたタイトル種別は無効です。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8966"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8971"/>
         <source>File not found</source>
-        <translation type="unfinished"/>
+        <translation>ファイルが見つかりません</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8967"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8972"/>
         <source>File &quot;%1&quot; not found</source>
-        <translation type="unfinished"/>
+        <translation>ファイル「%1」が見つかりません</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9107"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9112"/>
         <source>OK</source>
-        <translation type="unfinished"/>
+        <translation>OK</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9125"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9130"/>
         <source>Function Disabled</source>
-        <translation type="unfinished"/>
+        <translation>機能は無効です</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9126"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9131"/>
         <source>Compatibility list reporting is currently disabled. Check back later!</source>
-        <translation type="unfinished"/>
+        <translation>互換性リストへの報告機能は現在無効になっています。しばらくしてからもう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9168"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9173"/>
         <source>Error opening URL</source>
-        <translation type="unfinished"/>
+        <translation>URLを開けませんでした</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9169"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9174"/>
         <source>Unable to open the URL &quot;%1&quot;.</source>
-        <translation type="unfinished"/>
+        <translation>URL「%1」を開けませんでした。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9569"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9574"/>
         <source>TAS Recording</source>
-        <translation type="unfinished"/>
+        <translation>TAS記録</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9569"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9574"/>
         <source>Overwrite file of player 1?</source>
-        <translation type="unfinished"/>
+        <translation>プレイヤー1のファイルを上書きしますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9593"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9598"/>
         <source>Invalid config detected</source>
-        <translation type="unfinished"/>
+        <translation>無効な設定を検出</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9594"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9599"/>
         <source>Handheld controller can&apos;t be used on docked mode. Pro controller will be selected.</source>
-        <translation type="unfinished"/>
+        <translation>ドックモードでは携帯コントローラーを使用できません。Proコントローラーが選択されます。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9767"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9823"/>
         <source>Amiibo</source>
-        <translation type="unfinished"/>
+        <translation>amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9767"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9823"/>
         <source>The current amiibo has been removed</source>
-        <translation type="unfinished"/>
+        <translation>現在のamiiboが解除されました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9777"/>
         <source>Error</source>
-        <translation type="unfinished"/>
+        <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9830"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9777"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9835"/>
         <source>The current game is not looking for amiibos</source>
-        <translation type="unfinished"/>
+        <translation>現在のゲームはamiiboを受け付けていません</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9778"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9783"/>
         <source>Amiibo File (%1);; All Files (*.*)</source>
-        <translation type="unfinished"/>
+        <translation>amiiboファイル (%1);;すべてのファイル (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9779"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9784"/>
         <source>Load Amiibo</source>
-        <translation type="unfinished"/>
+        <translation>amiiboを読み込み</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9814"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9819"/>
         <source>Error loading Amiibo data</source>
-        <translation type="unfinished"/>
+        <translation>amiiboデータの読み込みエラー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9824"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9829"/>
         <source>The selected file is not a valid amiibo</source>
-        <translation type="unfinished"/>
+        <translation>選択したファイルは有効なamiiboではありません</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9827"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9832"/>
         <source>The selected file is already on use</source>
-        <translation type="unfinished"/>
+        <translation>選択したファイルはすでに使用中です</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9833"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9838"/>
         <source>An unknown error occurred</source>
-        <translation type="unfinished"/>
+        <translation>不明なエラーが発生しました</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9953"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9958"/>
         <source>No firmware available</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアが見つかりません</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9957"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9962"/>
         <source>Firmware Corrupted</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10023"/>
-        <source>Unknown applet</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10024"/>
-        <source>Applet doesn&apos;t map to a known value.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10027"/>
-        <source>Record not found</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアが破損しています</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window.cpp" line="10028"/>
+        <source>Unknown applet</source>
+        <translation>不明なアプレット</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="10029"/>
+        <source>Applet doesn&apos;t map to a known value.</source>
+        <translation>アプレットが既知の値に対応していません。</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="10032"/>
+        <source>Record not found</source>
+        <translation>レコードが見つかりません</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window.cpp" line="10033"/>
         <source>Applet not found. Please reinstall firmware.</source>
-        <translation type="unfinished"/>
+        <translation>アプレットが見つかりません。ファームウェアを再インストールしてください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10060"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10065"/>
         <source>Capture Screenshot</source>
-        <translation type="unfinished"/>
+        <translation>スクリーンショットを撮影</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10061"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10066"/>
         <source>PNG Image (*.png)</source>
-        <translation type="unfinished"/>
+        <translation>PNG画像 (*.png)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10103"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10108"/>
         <source>TAS state: Running %1/%2</source>
-        <translation type="unfinished"/>
+        <translation>TAS状態: 実行中 %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10107"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10112"/>
         <source>TAS state: Recording %1</source>
-        <translation type="unfinished"/>
+        <translation>TAS状態: 記録中 %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10109"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10114"/>
         <source>TAS state: Idle %1/%2</source>
-        <translation type="unfinished"/>
+        <translation>TAS状態: 待機中 %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10113"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10118"/>
         <source>TAS State: Invalid</source>
-        <translation type="unfinished"/>
+        <translation>TAS状態: 無効</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10127"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10132"/>
         <source>&amp;Stop Running</source>
-        <translation type="unfinished"/>
+        <translation>実行を停止(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10128"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10133"/>
         <source>Stop R&amp;ecording</source>
-        <translation type="unfinished"/>
+        <translation>記録を停止(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10167"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10172"/>
         <source>NO AA</source>
-        <translation type="unfinished"/>
+        <translation>AAなし</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10177"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10182"/>
         <source>NO FX</source>
-        <translation type="unfinished"/>
+        <translation>FXなし</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10183"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10188"/>
         <source>FX</source>
-        <translation type="unfinished"/>
+        <translation>FX</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10196"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10201"/>
         <source>VOLUME: MUTE</source>
-        <translation type="unfinished"/>
+        <translation>音量: ミュート</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10199"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10204"/>
         <source>VOLUME: %1%</source>
         <comment>Volume percentage (e.g. 50%)</comment>
-        <translation type="unfinished"/>
+        <translation>音量: %1%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10262"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10267"/>
         <source>Derivation Components Missing</source>
-        <translation type="unfinished"/>
+        <translation>鍵導出コンポーネントがありません</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10263"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10268"/>
         <source>Decryption keys are missing. Install them now?</source>
-        <translation type="unfinished"/>
+        <translation>復号キーがありません。今すぐインストールしますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10277"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10282"/>
         <source>Slow</source>
-        <translation type="unfinished"/>
+        <translation>スロー</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10280"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10285"/>
         <source>Turbo</source>
-        <translation type="unfinished"/>
+        <translation>ターボ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10284"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10289"/>
         <source>Unlocked</source>
-        <translation type="unfinished"/>
+        <translation>制限解除</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10334"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10339"/>
         <source>Select RomFS Dump Target</source>
-        <translation type="unfinished"/>
+        <translation>RomFSのダンプ対象を選択</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10335"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10340"/>
         <source>Please select which RomFS you would like to dump.</source>
-        <translation type="unfinished"/>
+        <translation>ダンプするRomFSを選択してください。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10358"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10363"/>
         <source>Are you sure you want to close Eden?</source>
-        <translation type="unfinished"/>
+        <translation>Edenを終了しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10359"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10462"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10474"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10364"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10467"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10479"/>
         <source>Eden</source>
-        <translation type="unfinished"/>
+        <translation>Eden</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10463"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10468"/>
         <source>Are you sure you want to stop the emulation? Any unsaved progress will be lost.</source>
-        <translation type="unfinished"/>
+        <translation>エミュレーションを停止しますか？未保存の進行状況は失われます。</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10471"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10476"/>
         <source>The currently running application has requested Eden to not exit.
 
 Would you like to bypass this and exit anyway?</source>
-        <translation type="unfinished"/>
+        <translation>現在実行中のソフトはEdenを終了しないよう要求しています。
+
+無視して終了しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="51"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="80"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="54"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="83"/>
         <source>(64-bit)</source>
-        <translation type="unfinished"/>
+        <translation>(64ビット)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="51"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="80"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="54"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="83"/>
         <source>(32-bit)</source>
-        <translation type="unfinished"/>
+        <translation>(32ビット)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="52"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="82"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="55"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="85"/>
         <source>%1 %2</source>
         <comment>%1 is the title name. %2 indicates if the title is 64-bit or 32-bit</comment>
-        <translation type="unfinished"/>
+        <translation>%1 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window_status.cpp" line="140"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="143"/>
         <source>Building: %n shader(s)</source>
-        <translation type="unfinished"><numerusform></numerusform></translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="149"/>
-        <source>Scale: %1x</source>
-        <comment>%1 is the resolution scaling factor</comment>
-        <translation type="unfinished"/>
+        <translation><numerusform>ビルド中: %n シェーダー</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window_status.cpp" line="152"/>
-        <source>Speed: %1% / %2%</source>
-        <translation type="unfinished"/>
+        <source>Scale: %1x</source>
+        <comment>%1 is the resolution scaling factor</comment>
+        <translation>倍率: %1x</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="156"/>
-        <source>Speed: %1%</source>
-        <translation type="unfinished"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="155"/>
+        <source>Speed: %1% / %2%</source>
+        <translation>速度: %1% / %2%</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main_window_status.cpp" line="159"/>
-        <source>Game: %1 FPS</source>
-        <translation type="unfinished"/>
+        <source>Speed: %1%</source>
+        <translation>速度: %1%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="165"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="162"/>
+        <source>Game: %1 FPS</source>
+        <translation>ゲーム: %1 FPS</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="168"/>
         <source>Frame: %1 ms</source>
-        <translation type="unfinished"/>
+        <translation>フレーム: %1 ms</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="33"/>
         <source>FXAA</source>
-        <translation type="unfinished"/>
+        <translation>FXAA</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="34"/>
         <source>SMAA</source>
-        <translation type="unfinished"/>
+        <translation>SMAA</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="39"/>
         <source>Nearest</source>
-        <translation type="unfinished"/>
+        <translation>Nearest</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="41"/>
         <source>Bilinear</source>
-        <translation type="unfinished"/>
+        <translation>Bilinear</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="42"/>
         <source>Bicubic</source>
-        <translation type="unfinished"/>
+        <translation>Bicubic</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="44"/>
         <source>Zero-Tangent</source>
-        <translation type="unfinished"/>
+        <translation>Zero-Tangent</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="45"/>
         <source>B-Spline</source>
-        <translation type="unfinished"/>
+        <translation>B-Spline</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="47"/>
         <source>Mitchell</source>
-        <translation type="unfinished"/>
+        <translation>Mitchell</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="48"/>
         <source>Spline-1</source>
-        <translation type="unfinished"/>
+        <translation>Spline-1</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="50"/>
         <source>Gaussian</source>
-        <translation type="unfinished"/>
+        <translation>Gaussian</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="51"/>
         <source>Lanczos</source>
-        <translation type="unfinished"/>
+        <translation>Lanczos</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="53"/>
         <source>ScaleForce</source>
-        <translation type="unfinished"/>
+        <translation>ScaleForce</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="54"/>
         <source>FSR</source>
-        <translation type="unfinished"/>
+        <translation>FSR</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="55"/>
         <source>Area</source>
-        <translation type="unfinished"/>
+        <translation>Area</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="56"/>
         <source>MMPX</source>
-        <translation type="unfinished"/>
+        <translation>MMPX</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="57"/>
         <source>SGSR</source>
-        <translation type="unfinished"/>
+        <translation>SGSR</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="58"/>
         <source>SGSR EdgeDir</source>
-        <translation type="unfinished"/>
+        <translation>SGSR EdgeDir</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="62"/>
         <source>Docked</source>
-        <translation type="unfinished"/>
+        <translation>ドック</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="63"/>
         <source>Handheld</source>
-        <translation type="unfinished"/>
+        <translation>携帯</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="67"/>
         <source>Fast</source>
-        <translation type="unfinished"/>
+        <translation>高速</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="68"/>
         <source>Accurate</source>
-        <translation type="unfinished"/>
+        <translation>正確</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="72"/>
         <source>Vulkan</source>
-        <translation type="unfinished"/>
+        <translation>Vulkan</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="74"/>
         <source>OpenGL GLSL</source>
-        <translation type="unfinished"/>
+        <translation>OpenGL GLSL</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="76"/>
         <source>OpenGL SPIRV</source>
-        <translation type="unfinished"/>
+        <translation>OpenGL SPIRV</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="78"/>
         <source>OpenGL GLASM</source>
-        <translation type="unfinished"/>
+        <translation>OpenGL GLASM</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.h" line="79"/>
         <source>Null</source>
-        <translation type="unfinished"/>
+        <translation>Null</translation>
     </message>
 </context>
 <context>
@@ -9143,7 +9245,8 @@ Would you like to bypass this and exit anyway?</source>
         <location filename="../../src/yuzu/migration_worker.cpp" line="51"/>
         <source>Linking the old directory failed. You may need to re-run with administrative privileges on Windows.
 OS gave error: %1</source>
-        <translation type="unfinished"/>
+        <translation>古いディレクトリのリンク作成に失敗しました。Windowsでは管理者権限での再実行が必要な場合があります。
+OSエラー: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/migration_worker.cpp" line="69"/>
@@ -9154,7 +9257,13 @@ If this is not desirable, delete the following files:
 %2
 %3
 %4</source>
-        <translation type="unfinished"/>
+        <translation>
+
+設定およびデータは %1 と共有されます。
+共有したくない場合は、以下のファイルを削除してください:
+%2
+%3
+%4</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/migration_worker.cpp" line="109"/>
@@ -9162,12 +9271,15 @@ If this is not desirable, delete the following files:
 
 If you wish to clean up the files which were left in the old data location, you can do so by deleting the following directory:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>
+
+古いデータ保存先に残っているファイルを整理したい場合は、以下のディレクトリを削除してください:
+%1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/migration_worker.h" line="74"/>
         <source>Data was migrated successfully.</source>
-        <translation type="unfinished"/>
+        <translation>データの移行が完了しました。</translation>
     </message>
 </context>
 <context>
@@ -9175,12 +9287,12 @@ If you wish to clean up the files which were left in the old data location, you 
     <message>
         <location filename="../../src/yuzu/configuration/addon/mod_select_dialog.ui" line="14"/>
         <source>Import Mods</source>
-        <translation type="unfinished"/>
+        <translation>MODをインポート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/addon/mod_select_dialog.ui" line="20"/>
         <source>The following mods were found. Select which ones to install. Double-click a name to rename it.</source>
-        <translation type="unfinished"/>
+        <translation>以下のMODが見つかりました。インストールするMODを選択してください。名前をダブルクリックすると変更できます。</translation>
     </message>
 </context>
 <context>
@@ -9188,46 +9300,46 @@ If you wish to clean up the files which were left in the old data location, you 
     <message>
         <location filename="../../src/yuzu/multiplayer/moderation_dialog.ui" line="6"/>
         <source>Moderation</source>
-        <translation type="unfinished"/>
+        <translation>モデレーション</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/moderation_dialog.ui" line="20"/>
         <source>Ban List</source>
-        <translation>Banリスト</translation>
+        <translation>BANリスト</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/moderation_dialog.ui" line="41"/>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="75"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="76"/>
         <source>Refreshing</source>
         <translation>更新中</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/moderation_dialog.ui" line="51"/>
         <source>Unban</source>
-        <translation>Ban解除</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="42"/>
-        <source>Subject</source>
-        <translation type="unfinished"/>
+        <translation>BAN解除</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="43"/>
+        <source>Subject</source>
+        <translation>対象</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="44"/>
         <source>Type</source>
         <translation>タイプ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="85"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="86"/>
         <source>Username</source>
-        <translation type="unfinished"/>
+        <translation>ユーザー名</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="90"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="91"/>
         <source>IP Address</source>
         <translation>IPアドレス</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="97"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="98"/>
         <source>Refresh</source>
         <translation>更新</translation>
     </message>
@@ -9242,7 +9354,7 @@ If you wish to clean up the files which were left in the old data location, you 
     <message>
         <location filename="../../src/yuzu/multiplayer/state.cpp" line="127"/>
         <source>Not Connected. Click here to find a room!</source>
-        <translation>接続されていません。ここをクリックしてルームを見つけてください。</translation>
+        <translation>未接続です。ここをクリックしてルームを検索してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/state.cpp" line="133"/>
@@ -9252,7 +9364,7 @@ If you wish to clean up the files which were left in the old data location, you 
     <message>
         <location filename="../../src/yuzu/multiplayer/state.cpp" line="139"/>
         <source>Connected</source>
-        <translation>接続の状態</translation>
+        <translation>接続済み</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/state.cpp" line="146"/>
@@ -9269,7 +9381,7 @@ If you wish to clean up the files which were left in the old data location, you 
         <source>Failed to update the room information. Please check your Internet connection and try hosting the room again.
 Debug Message: </source>
         <translation>ルーム情報の更新に失敗しました。インターネット接続を確認し、再度ルームのホストをお試しください。
-デバッグメッセージ:</translation>
+デバッグメッセージ: </translation>
     </message>
 </context>
 <context>
@@ -9277,19 +9389,19 @@ Debug Message: </source>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="68"/>
         <source>Game already running</source>
-        <translation>ゲーム進行中</translation>
+        <translation>ゲーム実行中</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="69"/>
         <source>Joining a room when the game is already running is discouraged and can cause the room feature not to work correctly.
 Proceed anyway?</source>
-        <translation>ゲーム進行中にルームに参加することはお勧めしません. ルーム機能が正しく動作しない原因になります.
-とにかく実行しますか?</translation>
+        <translation>ゲーム実行中にルームに参加することは推奨されません。ルーム機能が正しく動作しない原因になります。
+このまま続行しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="75"/>
         <source>Leave Room</source>
-        <translation>ルームを離れる</translation>
+        <translation>ルームを退出</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="76"/>
@@ -9313,127 +9425,127 @@ Proceed anyway?</source>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="14"/>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="62"/>
         <source>New User</source>
-        <translation type="unfinished"/>
+        <translation>新しいユーザー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="30"/>
         <source>Change Avatar</source>
-        <translation type="unfinished"/>
+        <translation>アバターを変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="37"/>
         <source>Set Image</source>
-        <translation type="unfinished"/>
+        <translation>画像を設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="53"/>
         <source>UUID</source>
-        <translation type="unfinished"/>
+        <translation>UUID</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="60"/>
         <source>Eden</source>
-        <translation type="unfinished"/>
+        <translation>Eden</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="70"/>
         <source>Username</source>
-        <translation type="unfinished"/>
+        <translation>ユーザー名</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="82"/>
         <source>UUID must be 32 hex characters (0-9, A-F)</source>
-        <translation type="unfinished"/>
+        <translation>UUIDは32桁の16進数（0-9, A-F）で入力してください</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.ui" line="89"/>
         <source>Generate</source>
-        <translation type="unfinished"/>
+        <translation>生成</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="139"/>
         <source>Select User Image</source>
-        <translation type="unfinished"/>
+        <translation>ユーザー画像を選択</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="140"/>
         <source>Image Formats (*.jpg *.jpeg *.png *.bmp)</source>
-        <translation type="unfinished"/>
+        <translation>画像形式 (*.jpg *.jpeg *.png *.bmp)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="172"/>
         <source>No firmware available</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアが見つかりません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="173"/>
         <source>Please install the firmware to use firmware avatars.</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェア内蔵のアバターを使用するには、ファームウェアをインストールしてください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="178"/>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="185"/>
         <source>Error loading archive</source>
-        <translation type="unfinished"/>
+        <translation>アーカイブ読み込みエラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="179"/>
         <source>Archive is not available. Please install/reinstall firmware.</source>
-        <translation type="unfinished"/>
+        <translation>アーカイブが利用できません。ファームウェアをインストールまたは再インストールしてください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="186"/>
         <source>Could not locate RomFS. Your file or decryption keys may be corrupted.</source>
-        <translation type="unfinished"/>
+        <translation>RomFSが見つかりませんでした。ファイルまたは復号キーが破損している可能性があります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="192"/>
         <source>Error extracting archive</source>
-        <translation type="unfinished"/>
+        <translation>アーカイブ展開エラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="193"/>
         <source>Could not extract RomFS. Your file or decryption keys may be corrupted.</source>
-        <translation type="unfinished"/>
+        <translation>RomFSを展開できませんでした。ファイルまたは復号キーが破損している可能性があります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="198"/>
         <source>Error finding image directory</source>
-        <translation type="unfinished"/>
+        <translation>画像ディレクトリの検索エラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="199"/>
         <source>Failed to find image directory in the archive.</source>
-        <translation type="unfinished"/>
+        <translation>アーカイブ内に画像ディレクトリが見つかりませんでした。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="219"/>
         <source>No images found</source>
-        <translation type="unfinished"/>
+        <translation>画像が見つかりません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="220"/>
         <source>No avatar images were found in the archive.</source>
-        <translation type="unfinished"/>
+        <translation>アーカイブ内にアバター画像が見つかりませんでした。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="339"/>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="347"/>
         <source>All Good</source>
         <comment>Tooltip</comment>
-        <translation type="unfinished"/>
+        <translation>問題ありません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="342"/>
         <source>Must be 32 hex characters (0-9, a-f)</source>
         <comment>Tooltip</comment>
-        <translation type="unfinished"/>
+        <translation>32桁の16進数（0-9, a-f）で入力してください</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/new_user_dialog.cpp" line="350"/>
         <source>Must be between 1 and 32 characters</source>
         <comment>Tooltip</comment>
-        <translation type="unfinished"/>
+        <translation>1〜32文字で入力してください</translation>
     </message>
 </context>
 <context>
@@ -9474,73 +9586,73 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="14"/>
         <source>Form</source>
-        <translation type="unfinished"/>
+        <translation>フォーム</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="32"/>
         <source>Frametime</source>
-        <translation type="unfinished"/>
+        <translation>フレーム時間</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="45"/>
         <source>0 ms</source>
-        <translation type="unfinished"/>
+        <translation>0 ms</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="63"/>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="143"/>
         <source>Min: 0</source>
-        <translation type="unfinished"/>
+        <translation>最小: 0</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="77"/>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="157"/>
         <source>Max: 0</source>
-        <translation type="unfinished"/>
+        <translation>最大: 0</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="91"/>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="171"/>
         <source>Avg: 0</source>
-        <translation type="unfinished"/>
+        <translation>平均: 0</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="112"/>
         <source>FPS</source>
-        <translation type="unfinished"/>
+        <translation>FPS</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="125"/>
         <source>0 fps</source>
-        <translation type="unfinished"/>
+        <translation>0 fps</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="103"/>
         <source>%1 fps</source>
-        <translation type="unfinished"/>
+        <translation>%1 fps</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="124"/>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="174"/>
         <source>Avg: %1</source>
-        <translation type="unfinished"/>
+        <translation>平均: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="133"/>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="163"/>
         <source>Min: %1</source>
-        <translation type="unfinished"/>
+        <translation>最小: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="134"/>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="164"/>
         <source>Max: %1</source>
-        <translation type="unfinished"/>
+        <translation>最大: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="151"/>
         <source>%1 ms</source>
-        <translation type="unfinished"/>
+        <translation>%1 ms</translation>
     </message>
 </context>
 <context>
@@ -9548,7 +9660,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player_widget.cpp" line="1660"/>
         <source>START/PAUSE</source>
-        <translation>スタート/ ポーズ</translation>
+        <translation>スタート / ポーズ</translation>
     </message>
 </context>
 <context>
@@ -9556,106 +9668,114 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../../src/yuzu/configuration/system/profile_avatar_dialog.cpp" line="18"/>
         <source>Select</source>
-        <translation type="unfinished"/>
+        <translation>選択</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/profile_avatar_dialog.cpp" line="19"/>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/profile_avatar_dialog.cpp" line="20"/>
         <source>Background Color</source>
-        <translation type="unfinished"/>
+        <translation>背景色</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/system/profile_avatar_dialog.cpp" line="41"/>
         <source>Select Firmware Avatar</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアのアバターを選択</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="614"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="619"/>
         <source>
 Battery %1% (charging)</source>
-        <translation type="unfinished"/>
+        <translation>
+バッテリー %1% (充電中)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="615"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="620"/>
         <source>
 Battery %1%</source>
-        <translation type="unfinished"/>
+        <translation>
+バッテリー %1%</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="619"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="624"/>
         <source>P%1: %2
 Click: rumble and open its settings
 Arrows, or hold then drag: change the player order</source>
-        <translation type="unfinished"/>
+        <translation>P%1: %2
+クリック: 振動させて設定を開く
+矢印または長押ししてドラッグ: プレイヤー順を変更</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="623"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="628"/>
         <source>P%1: %2
 Click: rumble and open its settings</source>
-        <translation type="unfinished"/>
+        <translation>P%1: %2
+クリック: 振動させて設定を開く</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="45"/>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="121"/>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="148"/>
         <source>Migration</source>
-        <translation type="unfinished"/>
+        <translation>データ移行</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="59"/>
         <source>Clear Shader Cache</source>
-        <translation type="unfinished"/>
+        <translation>シェーダーキャッシュを削除</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="66"/>
         <source>Keep Old Data</source>
-        <translation type="unfinished"/>
+        <translation>古いデータを残す</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="67"/>
         <source>Clear Old Data</source>
-        <translation type="unfinished"/>
+        <translation>古いデータを削除</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="68"/>
         <source>Link Old Directory</source>
-        <translation type="unfinished"/>
+        <translation>古いディレクトリにリンク</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="98"/>
         <source>
 
 </source>
-        <translation type="unfinished"/>
+        <translation>
+
+</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="102"/>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="108"/>
         <source>No</source>
-        <translation type="unfinished"/>
+        <translation>いいえ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="122"/>
         <source>You can manually re-trigger this prompt by deleting the new config directory:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>新しい設定ディレクトリを削除すると、この確認画面を手動で再表示できます:
+%1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="133"/>
         <source>Migrating</source>
-        <translation type="unfinished"/>
+        <translation>移行中</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="134"/>
         <source>Migrating, this may take a while...</source>
-        <translation type="unfinished"/>
+        <translation>移行中です。しばらくお待ちください...</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="23"/>
@@ -9703,7 +9823,7 @@ Click: rumble and open its settings</source>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="295"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="299"/>
         <source>Axis %1%2</source>
-        <translation>スティック %1%2</translation>
+        <translation>軸 %1%2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="62"/>
@@ -9795,7 +9915,7 @@ Click: rumble and open its settings</source>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="72"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="107"/>
         <source>Start</source>
-        <translation>開始</translation>
+        <translation>スタート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="74"/>
@@ -9890,7 +10010,7 @@ Click: rumble and open its settings</source>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="420"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="444"/>
         <source>%1%2Hat %3</source>
-        <translation type="unfinished"/>
+        <translation>%1%2十字キー %3</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="424"/>
@@ -9898,13 +10018,13 @@ Click: rumble and open its settings</source>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="450"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="252"/>
         <source>%1%2Axis %3</source>
-        <translation type="unfinished"/>
+        <translation>%1%2軸 %3</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="430"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="232"/>
         <source>%1%2Axis %3,%4,%5</source>
-        <translation type="unfinished"/>
+        <translation>%1%2軸 %3,%4,%5</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="434"/>
@@ -9947,12 +10067,12 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="95"/>
         <source>Stick L</source>
-        <translation>L スティック</translation>
+        <translation>Lスティック</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="97"/>
         <source>Stick R</source>
-        <translation>R スティック</translation>
+        <translation>Rスティック</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="109"/>
@@ -9978,7 +10098,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="143"/>
         <source>Touch</source>
-        <translation>タッチの設定</translation>
+        <translation>タッチ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="145"/>
@@ -9989,12 +10109,12 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="147"/>
         <source>Backward</source>
-        <translation>後ろ</translation>
+        <translation>戻る</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="149"/>
         <source>Forward</source>
-        <translation>前</translation>
+        <translation>進む</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="151"/>
@@ -10004,7 +10124,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="153"/>
         <source>Extra</source>
-        <translation type="unfinished"/>
+        <translation>拡張</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="208"/>
@@ -10015,13 +10135,13 @@ Click: rumble and open its settings</source>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="222"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="246"/>
         <source>%1%2%3Hat %4</source>
-        <translation type="unfinished"/>
+        <translation>%1%2%3十字キー %4</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="226"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="249"/>
         <source>%1%2%3Axis %4</source>
-        <translation type="unfinished"/>
+        <translation>%1%2%3軸 %4</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="240"/>
@@ -10030,278 +10150,278 @@ Click: rumble and open its settings</source>
         <translation>%1%2%3ボタン %4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="145"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="147"/>
         <source>Not playing a game</source>
-        <translation type="unfinished"/>
+        <translation>ゲームをプレイしていません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/lobby_p.h" line="264"/>
         <source>%1 is not playing a game</source>
-        <translation>%1はゲームのプレイ中ではありません</translation>
+        <translation>%1 はゲームをプレイしていません</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/lobby_p.h" line="266"/>
         <source>%1 is playing %2</source>
-        <translation>%1は%2をプレイ中です</translation>
+        <translation>%1 は %2 をプレイ中です</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="386"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1010"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1203"/>
         <source>Menu</source>
-        <translation type="unfinished"/>
+        <translation>メニュー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="388"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1062"/>
         <source>Cheats</source>
-        <translation type="unfinished"/>
+        <translation>チート</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="390"/>
         <source>Memory editor</source>
-        <translation type="unfinished"/>
+        <translation>メモリエディター</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="392"/>
         <source>Game info</source>
-        <translation type="unfinished"/>
+        <translation>ゲーム情報</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="614"/>
         <source>Set to %1</source>
-        <translation type="unfinished"/>
+        <translation>%1 に設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="615"/>
         <source>Couldn&apos;t write there</source>
-        <translation type="unfinished"/>
+        <translation>書き込めませんでした</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="630"/>
         <source>Searching the game&apos;s memory…</source>
-        <translation type="unfinished"/>
+        <translation>ゲームのメモリを検索中…</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="631"/>
         <source>Checking the places found…</source>
-        <translation type="unfinished"/>
+        <translation>見つかった箇所を確認中…</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="638"/>
         <source>%1+ found: change it in the game, then Next scan</source>
-        <translation type="unfinished"/>
+        <translation>%1件以上ヒット: ゲーム内で値を変更し「再スキャン」</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="639"/>
         <source>%1 found</source>
-        <translation type="unfinished"/>
+        <translation>%1件ヒット</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="642"/>
         <source>%1 left</source>
-        <translation type="unfinished"/>
+        <translation>残り%1件</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="848"/>
         <source>none for this game</source>
-        <translation type="unfinished"/>
+        <translation>このゲーム用のチートなし</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="849"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1086"/>
         <source>%1 of %2 on</source>
-        <translation type="unfinished"/>
+        <translation>%2件中 %1件オン</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="867"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1006"/>
         <source>Type</source>
-        <translation type="unfinished"/>
+        <translation>型</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="870"/>
         <source>Value</source>
-        <translation type="unfinished"/>
+        <translation>値</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="872"/>
         <source>New scan</source>
-        <translation type="unfinished"/>
+        <translation>新規スキャン</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="872"/>
         <source>First scan</source>
-        <translation type="unfinished"/>
+        <translation>初回スキャン</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="873"/>
         <source>find the value</source>
-        <translation type="unfinished"/>
+        <translation>値を検索</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="874"/>
         <source>Next scan</source>
-        <translation type="unfinished"/>
+        <translation>再スキャン</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="878"/>
         <source>first scan first</source>
-        <translation type="unfinished"/>
+        <translation>先に初回スキャンを実行</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="888"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1103"/>
         <source>Game ID</source>
-        <translation type="unfinished"/>
+        <translation>ゲームID</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="889"/>
         <source>Version</source>
-        <translation type="unfinished"/>
+        <translation>バージョン</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="890"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1104"/>
         <source>Build ID</source>
-        <translation type="unfinished"/>
+        <translation>ビルドID</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="891"/>
         <source>Cheat file</source>
-        <translation type="unfinished"/>
+        <translation>チートファイル</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="893"/>
         <source>In</source>
-        <translation type="unfinished"/>
+        <translation>保存先</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="898"/>
         <source>Back up your save before changing values</source>
-        <translation type="unfinished"/>
+        <translation>値を変更する前にセーブデータをバックアップしてください</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="984"/>
         <source>Controllers are on the overlay: the game gets no input</source>
-        <translation type="unfinished"/>
+        <translation>オーバーレイ操作中: ゲームへの入力は無効です</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="993"/>
         <source>Digit</source>
-        <translation type="unfinished"/>
+        <translation>桁</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="994"/>
         <source>Change</source>
-        <translation type="unfinished"/>
+        <translation>変更</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="995"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1201"/>
         <source>Done</source>
-        <translation type="unfinished"/>
+        <translation>完了</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="998"/>
         <source>Open</source>
-        <translation type="unfinished"/>
+        <translation>開く</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1001"/>
         <source>Set</source>
-        <translation type="unfinished"/>
+        <translation>設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1002"/>
         <source>Use</source>
-        <translation type="unfinished"/>
+        <translation>使用</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1006"/>
         <source>Mode</source>
-        <translation type="unfinished"/>
+        <translation>モード</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1009"/>
         <source>Close menu</source>
-        <translation type="unfinished"/>
+        <translation>メニューを閉じる</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1012"/>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1204"/>
         <source>Back</source>
-        <translation type="unfinished"/>
+        <translation>戻る</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1014"/>
         <source>Use with a controller</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーで操作</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1082"/>
         <source>Tap to hide or show</source>
-        <translation type="unfinished"/>
+        <translation>タップで表示/非表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1115"/>
         <source>No cheats for this game (see Game info)</source>
-        <translation type="unfinished"/>
+        <translation>このゲーム用のチートはありません（「ゲーム情報」を参照）</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1116"/>
         <source>All cheats are hidden</source>
-        <translation type="unfinished"/>
+        <translation>すべてのチートが非表示です</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1148"/>
         <source>%1 (master code)</source>
-        <translation type="unfinished"/>
+        <translation>%1 (マスターコード)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1182"/>
         <source>Use the cheats with a controller</source>
-        <translation type="unfinished"/>
+        <translation>チートをコントローラーで操作</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1193"/>
         <source>Controllers are on the cheats: the game gets no input</source>
-        <translation type="unfinished"/>
+        <translation>チート操作中: ゲームへの入力は無効です</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1199"/>
         <source>Hide/show</source>
-        <translation type="unfinished"/>
+        <translation>表示/非表示</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1199"/>
         <source>Switch</source>
-        <translation type="unfinished"/>
+        <translation>切替</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1201"/>
         <source>Choose</source>
-        <translation type="unfinished"/>
+        <translation>選択</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="98"/>
         <source>Play Time: %1</source>
-        <translation type="unfinished"/>
+        <translation>プレイ時間: %1</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="101"/>
         <source>Never Played</source>
-        <translation type="unfinished"/>
+        <translation>未プレイ</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="109"/>
         <source>Version: %1</source>
-        <translation type="unfinished"/>
+        <translation>バージョン: %1</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="111"/>
         <source>Version: 1.0.0</source>
-        <translation type="unfinished"/>
+        <translation>バージョン: 1.0.0</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="316"/>
@@ -10321,7 +10441,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="361"/>
         <source>Add New Game Directory</source>
-        <translation>新しいゲームディレクトリを追加する</translation>
+        <translation>新しいゲームディレクトリを追加</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="379"/>
@@ -10334,12 +10454,12 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="14"/>
         <source>Amiibo Settings</source>
-        <translation>Amiibo 設定</translation>
+        <translation>amiibo設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="169"/>
         <source>Amiibo Info</source>
-        <translation>Amiibo 情報</translation>
+        <translation>amiibo情報</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="177"/>
@@ -10359,7 +10479,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="242"/>
         <source>Amiibo Data</source>
-        <translation>Amiibo データ</translation>
+        <translation>amiiboデータ</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="250"/>
@@ -10374,7 +10494,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="290"/>
         <source>Creation Date</source>
-        <translation>作成日時</translation>
+        <translation>作成日</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="307"/>
@@ -10384,7 +10504,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="314"/>
         <source>Modification Date</source>
-        <translation>更新日時</translation>
+        <translation>更新日</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="331"/>
@@ -10404,7 +10524,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="384"/>
         <source>Mount Amiibo</source>
-        <translation type="unfinished"/>
+        <translation>amiiboをマウント</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="390"/>
@@ -10424,7 +10544,7 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="243"/>
         <source>The following amiibo data will be formatted:</source>
-        <translation type="unfinished"/>
+        <translation>以下のamiiboデータを初期化します:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="246"/>
@@ -10434,296 +10554,301 @@ Click: rumble and open its settings</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="249"/>
         <source>Set nickname and owner:</source>
-        <translation>オーナーとニックネームを設定:</translation>
+        <translation>ニックネームとオーナーを設定:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="252"/>
         <source>Do you wish to restore this amiibo?</source>
-        <translation type="unfinished"/>
+        <translation>このamiiboを復元しますか？</translation>
     </message>
 </context>
 <context>
     <name>QtCommon::Content</name>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="33"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="39"/>
         <source>Game Requires Firmware</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアが必要なゲーム</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="34"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="40"/>
         <source>This game may require firmware to function properly, and you don&apos;t have any installed. Please install firmware before launching, or press &quot;OK&quot; to launch anyways.</source>
-        <translation type="unfinished"/>
+        <translation>このゲームの正常な動作にはファームウェアが必要な場合がありますが、インストールされていません。起動前にインストールするか、「OK」を押してそのまま起動してください。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="47"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="53"/>
         <source>Installing Firmware...</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアをインストール中...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="47"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="215"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="271"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="53"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="221"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="277"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="400"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="463"/>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="59"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="65"/>
         <source>Firmware Install Failed</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアのインストール失敗</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="60"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="66"/>
         <source>Firmware Install Succeeded</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアのインストール完了</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="173"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="179"/>
         <source>Firmware integrity verification failed!</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアの整合性検証に失敗しました</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="174"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="302"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="180"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="308"/>
         <source>Verification failed for the following files:
 
 %1</source>
-        <translation type="unfinished"/>
+        <translation>以下のファイルの検証に失敗しました:
+
+%1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="215"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="271"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="221"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="277"/>
         <source>Verifying integrity...</source>
-        <translation type="unfinished"/>
+        <translation>整合性を検証中...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="230"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="289"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="236"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="295"/>
         <source>Integrity verification succeeded!</source>
-        <translation type="unfinished"/>
+        <translation>整合性の検証が完了しました</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="231"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="290"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="237"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="296"/>
         <source>The operation completed successfully.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="234"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="301"/>
-        <source>Integrity verification failed!</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="235"/>
-        <source>File contents may be corrupt or missing.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="239"/>
-        <source>Integrity verification couldn&apos;t be performed</source>
-        <translation type="unfinished"/>
+        <translation>操作は正常に完了しました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/content.cpp" line="240"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="307"/>
+        <source>Integrity verification failed!</source>
+        <translation>整合性の検証に失敗しました</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="241"/>
+        <source>File contents may be corrupt or missing.</source>
+        <translation>ファイルの内容が破損しているか、欠落している可能性があります。</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="245"/>
+        <source>Integrity verification couldn&apos;t be performed</source>
+        <translation>整合性の検証を実行できませんでした</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="246"/>
         <source>Firmware installation cancelled, firmware may be in a bad state or corrupted. File contents could not be checked for validity.</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアのインストールがキャンセルされたため、ファームウェアが破損または不完全な状態になっている可能性があります。ファイル内容の有効性を確認できませんでした。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="247"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="253"/>
         <source>Select Dumped Keys Location</source>
-        <translation type="unfinished"/>
+        <translation>ダンプしたキーの場所を選択</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="260"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="266"/>
         <source>Decryption Keys install succeeded</source>
-        <translation type="unfinished"/>
+        <translation>復号キーのインストール完了</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="263"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="269"/>
         <source>Decryption Keys install failed</source>
-        <translation type="unfinished"/>
+        <translation>復号キーのインストール失敗</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="341"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="347"/>
         <source>Orphaned Profiles Detected!</source>
-        <translation type="unfinished"/>
+        <translation>孤立したプロファイルを検出</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="342"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="348"/>
         <source>UNEXPECTED BAD THINGS MAY HAPPEN IF YOU DON&apos;T READ THIS!&lt;br&gt;Eden has detected the following save directories with no attached profile:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;The following profiles are valid:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;Click &quot;OK&quot; to open your save folder and fix up your profiles.&lt;br&gt;Hint: copy the contents of the largest or last-modified folder elsewhere, delete all orphaned profiles, and move your copied contents to the good profile.&lt;br&gt;&lt;br&gt;Still confused? See the &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt;help page&lt;/a&gt;.&lt;br&gt;</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="361"/>
-        <source>Really clear data?</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="361"/>
-        <source>Important data may be lost!</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="366"/>
-        <source>Are you REALLY sure?</source>
-        <translation type="unfinished"/>
+        <translation>よく読まずに進めると予期しない不具合が生じる恐れがあります。&lt;br&gt;Edenはプロファイルに紐づいていない以下のセーブデータディレクトリを検出しました:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;有効なプロファイルは以下のとおりです:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;「OK」をクリックしてセーブフォルダを開き、プロファイルを整理してください。&lt;br&gt;ヒント: 最も容量が大きい、または最終更新日時が新しいフォルダの中身を別の場所へコピーし、孤立したプロファイルをすべて削除してから、コピーした中身を有効なプロファイルへ移動してください。&lt;br&gt;&lt;br&gt;不明な点がある場合は、&lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt;ヘルプページ&lt;/a&gt;を参照してください。&lt;br&gt;</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/content.cpp" line="367"/>
+        <source>Really clear data?</source>
+        <translation>本当にデータを削除しますか？</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="367"/>
+        <source>Important data may be lost!</source>
+        <translation>重要なデータが失われる可能性があります。</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="372"/>
+        <source>Are you REALLY sure?</source>
+        <translation>本当に実行しますか？</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="373"/>
         <source>Once deleted, your data will NOT come back!
 Only do this if you&apos;re 100% sure you want to delete this data.</source>
-        <translation type="unfinished"/>
+        <translation>一度削除したデータは復元できません。
+完全に削除してもよい場合のみ実行してください。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="374"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="380"/>
         <source>Clearing...</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
-        <source>Select Export Location</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
-        <source>%1.zip</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="442"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="538"/>
-        <source>Zipped Archives (*.zip)</source>
-        <translation type="unfinished"/>
+        <translation>削除中...</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <source>Select Export Location</source>
+        <translation>エクスポート先を選択</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <source>%1.zip</source>
+        <translation>%1.zip</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="448"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="544"/>
+        <source>Zipped Archives (*.zip)</source>
+        <translation>ZIPアーカイブ (*.zip)</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="400"/>
         <source>Exporting data. This may take a while...</source>
-        <translation type="unfinished"/>
+        <translation>データをエクスポート中です。しばらく時間がかかる場合があります...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="396"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="402"/>
         <source>Exporting</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
-        <source>Exported Successfully</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
-        <source>Data was exported successfully.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="419"/>
-        <source>Export Cancelled</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="419"/>
-        <source>Export was cancelled by the user.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="422"/>
-        <source>Export Failed</source>
-        <translation type="unfinished"/>
+        <translation>エクスポート中</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/content.cpp" line="423"/>
-        <source>Ensure you have write permissions on the targeted directory and try again.</source>
-        <translation type="unfinished"/>
+        <source>Exported Successfully</source>
+        <translation>エクスポート完了</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="442"/>
-        <source>Select Import Location</source>
-        <translation type="unfinished"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="423"/>
+        <source>Data was exported successfully.</source>
+        <translation>データのエクスポートが完了しました。</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="425"/>
+        <source>Export Cancelled</source>
+        <translation>エクスポート中止</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="425"/>
+        <source>Export was cancelled by the user.</source>
+        <translation>ユーザーによってエクスポートがキャンセルされました。</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="428"/>
+        <source>Export Failed</source>
+        <translation>エクスポート失敗</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="429"/>
+        <source>Ensure you have write permissions on the targeted directory and try again.</source>
+        <translation>対象ディレクトリへの書き込み権限があることを確認して、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/content.cpp" line="448"/>
+        <source>Select Import Location</source>
+        <translation>インポート元を選択</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/content.cpp" line="454"/>
         <source>Import Warning</source>
-        <translation type="unfinished"/>
+        <translation>インポートの警告</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="449"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="455"/>
         <source>All previous data in this directory will be deleted. Are you sure you wish to proceed?</source>
-        <translation type="unfinished"/>
+        <translation>このディレクトリ内の既存データはすべて削除されます。続行しますか？</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="463"/>
         <source>Importing data. This may take a while...</source>
-        <translation type="unfinished"/>
+        <translation>データをインポート中です。しばらく時間がかかる場合があります...</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="459"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="465"/>
         <source>Importing</source>
-        <translation type="unfinished"/>
+        <translation>インポート中</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="498"/>
         <source>Imported Successfully</source>
-        <translation type="unfinished"/>
+        <translation>インポート完了</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="498"/>
         <source>Data was imported successfully.</source>
-        <translation type="unfinished"/>
+        <translation>データのインポートが完了しました。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="500"/>
         <source>Import Cancelled</source>
-        <translation type="unfinished"/>
+        <translation>インポート中止</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="500"/>
         <source>Import was cancelled by the user.</source>
-        <translation type="unfinished"/>
+        <translation>ユーザーによってインポートがキャンセルされました。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="496"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="502"/>
         <source>Import Failed</source>
-        <translation type="unfinished"/>
+        <translation>インポート失敗</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="497"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="503"/>
         <source>Ensure you have read permissions on the targeted directory and try again.</source>
-        <translation type="unfinished"/>
+        <translation>対象ディレクトリへの読み取り権限があることを確認して、もう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="514"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="520"/>
         <source>Keys not installed</source>
-        <translation type="unfinished"/>
+        <translation>復号キーがインストールされていません</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="515"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="521"/>
         <source>Install decryption keys and restart Eden before attempting to install firmware.</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアをインストールする前に、復号キーをインストールしてEdenを再起動してください。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="527"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="533"/>
         <source>Select Dumped Firmware Source Location</source>
-        <translation type="unfinished"/>
+        <translation>ダンプしたファームウェアの場所を選択</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="538"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="544"/>
         <source>Select Dumped Firmware ZIP</source>
-        <translation type="unfinished"/>
+        <translation>ダンプしたファームウェアのZIPを選択</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="555"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="561"/>
         <source>Firmware cleanup failed</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアのクリーンアップ失敗</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="556"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="562"/>
         <source>Failed to clean up extracted firmware cache.
 Check write permissions in the system temp directory and try again.
 OS reported error: %1</source>
-        <translation type="unfinished"/>
+        <translation>展開済みファームウェアキャッシュの削除に失敗しました。
+システムの一時ディレクトリの書き込み権限を確認して、もう一度お試しください。
+OSエラー: %1</translation>
     </message>
 </context>
 <context>
@@ -10731,17 +10856,17 @@ OS reported error: %1</source>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="24"/>
         <source>Linked Save Data</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータのリンク完了</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="24"/>
         <source>Save data has been linked.</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータをリンクしました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="27"/>
         <source>Failed to link save data</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータのリンクに失敗しました</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="28"/>
@@ -10749,354 +10874,361 @@ OS reported error: %1</source>
 	%1
 To:
 	%2</source>
-        <translation type="unfinished"/>
+        <translation>ディレクトリをリンクできませんでした:
+	%1
+リンク先:
+	%2</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="41"/>
         <source>Already Linked</source>
-        <translation type="unfinished"/>
+        <translation>リンク済み</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="42"/>
         <source>This title is already linked to Ryujinx. Would you like to unlink it?</source>
-        <translation type="unfinished"/>
+        <translation>このタイトルはすでにRyujinxとリンクされています。リンクを解除しますか？</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="69"/>
         <source>Failed to unlink old directory</source>
-        <translation type="unfinished"/>
+        <translation>古いディレクトリのリンク解除に失敗しました</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="70"/>
         <location filename="../../src/qt_common/util/fs.cpp" line="80"/>
         <source>OS returned error: %1</source>
-        <translation type="unfinished"/>
+        <translation>OSエラー: %1</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="79"/>
         <source>Failed to copy save data</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータのコピーに失敗しました</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="84"/>
         <source>Unlink Successful</source>
-        <translation type="unfinished"/>
+        <translation>リンク解除完了</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="85"/>
         <source>Successfully unlinked Ryujinx save data. Save data has been kept intact.</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxとのセーブデータリンクを解除しました。セーブデータはそのまま保持されています。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="98"/>
         <source>Could not find Ryujinx installation</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxのインストールが見つかりませんでした</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="99"/>
         <source>Could not find a valid Ryujinx installation. This may typically occur if you are using Ryujinx in portable mode.
 
 Would you like to manually select a portable folder to use?</source>
-        <translation type="unfinished"/>
+        <translation>有効なRyujinxのインストールが見つかりませんでした。Ryujinxをポータブルモードで使用している場合に起こることがあります。
+
+ポータブルフォルダを手動で選択しますか？</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="106"/>
         <source>Ryujinx Portable Location</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxポータブルフォルダの場所</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="123"/>
         <source>Not a valid Ryujinx directory</source>
-        <translation type="unfinished"/>
+        <translation>有効なRyujinxディレクトリではありません</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="124"/>
         <source>The specified directory does not contain valid Ryujinx data.</source>
-        <translation type="unfinished"/>
+        <translation>指定されたディレクトリに有効なRyujinxデータが含まれていません。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="142"/>
         <location filename="../../src/qt_common/util/fs.cpp" line="146"/>
         <source>Could not find Ryujinx save data</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxのセーブデータが見つかりませんでした</translation>
     </message>
 </context>
 <context>
     <name>QtCommon::Game</name>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="193"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="199"/>
         <source>Error Removing Contents</source>
-        <translation type="unfinished"/>
+        <translation>コンテンツ削除エラー</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="195"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="201"/>
         <source>Error Removing Update</source>
-        <translation type="unfinished"/>
+        <translation>アップデート削除エラー</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="197"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="203"/>
         <source>Error Removing DLC</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="208"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="221"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="237"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="264"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="298"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="323"/>
-        <source>Successfully Removed</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="209"/>
-        <source>Successfully removed the installed base game.</source>
-        <translation type="unfinished"/>
+        <translation>DLC削除エラー</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="214"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="227"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="243"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="270"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="304"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="329"/>
+        <source>Successfully Removed</source>
+        <translation>削除完了</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="215"/>
+        <source>Successfully removed the installed base game.</source>
+        <translation>インストール済みのゲーム本編を削除しました。</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="220"/>
         <source>The base game is not installed in the NAND and cannot be removed.</source>
-        <translation type="unfinished"/>
+        <translation>ゲーム本編はNANDにインストールされていないため削除できません。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="222"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="228"/>
         <source>Successfully removed the installed update.</source>
-        <translation type="unfinished"/>
+        <translation>インストール済みのアップデートを削除しました。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="225"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="231"/>
         <source>There is no update installed for this title.</source>
-        <translation type="unfinished"/>
+        <translation>このタイトルにはアップデートがインストールされていません。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="233"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="239"/>
         <source>There are no DLCs installed for this title.</source>
-        <translation type="unfinished"/>
+        <translation>このタイトルにはDLCがインストールされていません。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="238"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="244"/>
         <source>Successfully removed %1 installed DLC.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="259"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="267"/>
-        <source>Error Removing Transferable Shader Cache</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="260"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="294"/>
-        <source>A shader cache for this title does not exist.</source>
-        <translation type="unfinished"/>
+        <translation>インストール済みのDLCを %1 件削除しました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="265"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="273"/>
+        <source>Error Removing Transferable Shader Cache</source>
+        <translation>転送可能シェーダーキャッシュ削除エラー</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="266"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="300"/>
+        <source>A shader cache for this title does not exist.</source>
+        <translation>このタイトルのシェーダーキャッシュは存在しません。</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="271"/>
         <source>Successfully removed the transferable shader cache.</source>
-        <translation type="unfinished"/>
+        <translation>転送可能シェーダーキャッシュを削除しました。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="268"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="274"/>
         <source>Failed to remove the transferable shader cache.</source>
-        <translation type="unfinished"/>
+        <translation>転送可能シェーダーキャッシュの削除に失敗しました。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="283"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="289"/>
         <source>Error Removing Vulkan Driver Pipeline Cache</source>
-        <translation type="unfinished"/>
+        <translation>Vulkanドライバーパイプラインキャッシュ削除エラー</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="284"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="290"/>
         <source>Failed to remove the driver pipeline cache.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="293"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="303"/>
-        <source>Error Removing Transferable Shader Caches</source>
-        <translation type="unfinished"/>
+        <translation>ドライバーパイプラインキャッシュの削除に失敗しました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="299"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="309"/>
+        <source>Error Removing Transferable Shader Caches</source>
+        <translation>転送可能シェーダーキャッシュ削除エラー</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="305"/>
         <source>Successfully removed the transferable shader caches.</source>
-        <translation type="unfinished"/>
+        <translation>転送可能シェーダーキャッシュをすべて削除しました。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="304"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="310"/>
         <source>Failed to remove the transferable shader cache directory.</source>
-        <translation type="unfinished"/>
+        <translation>転送可能シェーダーキャッシュディレクトリの削除に失敗しました。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="317"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="326"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="323"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="332"/>
         <source>Error Removing Custom Configuration</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="318"/>
-        <source>A custom configuration for this title does not exist.</source>
-        <translation type="unfinished"/>
+        <translation>カスタム設定削除エラー</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="324"/>
+        <source>A custom configuration for this title does not exist.</source>
+        <translation>このタイトルのカスタム設定は存在しません。</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="330"/>
         <source>Successfully removed the custom game configuration.</source>
-        <translation type="unfinished"/>
+        <translation>ゲームのカスタム設定を削除しました。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="327"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="333"/>
         <source>Failed to remove the custom game configuration.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="348"/>
-        <source>Reset Metadata Cache</source>
-        <translation type="unfinished"/>
+        <translation>ゲームのカスタム設定の削除に失敗しました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="354"/>
-        <source>The metadata cache is already empty.</source>
-        <translation type="unfinished"/>
+        <source>Reset Metadata Cache</source>
+        <translation>メタデータキャッシュをリセット</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="359"/>
-        <source>The operation completed successfully.</source>
-        <translation type="unfinished"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="360"/>
+        <source>The metadata cache is already empty.</source>
+        <translation>メタデータキャッシュはすでに空です。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="365"/>
+        <source>The operation completed successfully.</source>
+        <translation>操作は正常に完了しました。</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="371"/>
         <source>The metadata cache couldn&apos;t be deleted. It might be in use or non-existent.</source>
-        <translation type="unfinished"/>
+        <translation>メタデータキャッシュを削除できませんでした。使用中か、存在しない可能性があります。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="382"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="388"/>
         <source>Create Shortcut</source>
-        <translation type="unfinished"/>
+        <translation>ショートカットを作成</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="382"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="388"/>
         <source>Do you want to launch the game in fullscreen?</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="386"/>
-        <source>Shortcut Created</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="386"/>
-        <source>Successfully created a shortcut to %1</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="391"/>
-        <source>Shortcut may be Volatile!</source>
-        <translation type="unfinished"/>
+        <translation>ゲームをフルスクリーンで起動しますか？</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="392"/>
-        <source>This will create a shortcut to the current AppImage. This may not work well if you update. Continue?</source>
-        <translation type="unfinished"/>
+        <source>Shortcut Created</source>
+        <translation>ショートカット作成完了</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="392"/>
+        <source>Successfully created a shortcut to %1</source>
+        <translation>%1 へのショートカットを作成しました</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="397"/>
+        <source>Shortcut may be Volatile!</source>
+        <translation>ショートカットが無効になる可能性</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="398"/>
+        <source>This will create a shortcut to the current AppImage. This may not work well if you update. Continue?</source>
+        <translation>現在のAppImageへのショートカットを作成します。アップデート後に正常に動作しなくなる可能性があります。続行しますか？</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="404"/>
         <source>Failed to Create Shortcut</source>
-        <translation type="unfinished"/>
+        <translation>ショートカット作成失敗</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="399"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="405"/>
         <source>Failed to create a shortcut to %1</source>
-        <translation type="unfinished"/>
+        <translation>%1 へのショートカットを作成できませんでした</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="465"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="471"/>
         <source>Create Icon</source>
-        <translation type="unfinished"/>
+        <translation>アイコン作成</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="466"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="472"/>
         <source>Cannot create icon file. Path &quot;%1&quot; does not exist and cannot be created.</source>
-        <translation type="unfinished"/>
+        <translation>アイコンファイルを作成できません。パス「%1」が存在せず、作成もできませんでした。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="519"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="525"/>
         <source>No firmware available</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="520"/>
-        <source>Please install firmware to use the home menu.</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアが見つかりません</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/game.cpp" line="526"/>
-        <source>Home Menu Applet</source>
-        <translation type="unfinished"/>
+        <source>Please install firmware to use the home menu.</source>
+        <translation>HOMEメニューを使用するにはファームウェアをインストールしてください。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="527"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="532"/>
+        <source>Home Menu Applet</source>
+        <translation>HOMEメニューアプレット</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="533"/>
         <source>Home Menu is not available. Please reinstall firmware.</source>
-        <translation type="unfinished"/>
+        <translation>HOMEメニューを利用できません。ファームウェアを再インストールしてください。</translation>
     </message>
 </context>
 <context>
     <name>QtCommon::Mod</name>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="54"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="56"/>
         <source>Mod Name</source>
-        <translation type="unfinished"/>
+        <translation>MOD名</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="54"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="56"/>
         <source>What should this mod be called?</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="65"/>
-        <source>RomFS</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="66"/>
-        <source>ExeFS/Patch</source>
-        <translation type="unfinished"/>
+        <translation>このMODの名前を入力してください:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/mod.cpp" line="67"/>
+        <source>RomFS</source>
+        <translation>RomFS</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/mod.cpp" line="68"/>
+        <source>ExeFS/Patch</source>
+        <translation>ExeFS/パッチ</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/mod.cpp" line="69"/>
         <source>Cheat</source>
-        <translation type="unfinished"/>
+        <translation>チート</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="72"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="74"/>
         <source>Mod Type</source>
-        <translation type="unfinished"/>
+        <translation>MOD種別</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="72"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="74"/>
         <source>Mod Type: %1</source>
-        <translation type="unfinished"/>
+        <translation>MOD種別: %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="73"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="75"/>
         <source>Could not detect mod type automatically. Please manually specify the type of mod you downloaded.
 
 Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</source>
-        <translation type="unfinished"/>
+        <translation>MODの種類を自動判別できませんでした。ダウンロードしたMODの種類を手動で指定してください。
+
+ほとんどのMODはRomFS形式ですが、パッチ（.pchtxt）は通常ExeFS形式です。</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="140"/>
-        <location filename="../../src/qt_common/util/mod.cpp" line="154"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="142"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="156"/>
         <source>Mod Extract Failed</source>
-        <translation type="unfinished"/>
+        <translation>MODの展開失敗</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="141"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="143"/>
         <source>Failed to create temporary directory %1</source>
-        <translation type="unfinished"/>
+        <translation>一時ディレクトリ「%1」の作成に失敗しました</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="155"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="157"/>
         <source>Zip file %1 is empty</source>
-        <translation type="unfinished"/>
+        <translation>ZIPファイル「%1」が空です</translation>
     </message>
 </context>
 <context>
@@ -11104,121 +11236,123 @@ Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</sourc
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="57"/>
         <source>Failed to initialize crypto context</source>
-        <translation type="unfinished"/>
+        <translation>暗号コンテキストの初期化失敗</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="58"/>
         <source>OpenSSL failed to initialize its crypto context. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>OpenSSLの暗号コンテキストを初期化できませんでした。しばらくしてからもう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="66"/>
         <source>Failed to initialize SHA256 hash context</source>
-        <translation type="unfinished"/>
+        <translation>SHA256ハッシュコンテキストの初期化失敗</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="67"/>
         <source>OpenSSL failed to initialize its SHA256 hash context. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>OpenSSLのSHA256ハッシュコンテキストを初期化できませんでした。しばらくしてからもう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="94"/>
         <location filename="../../src/qt_common/util/net.cpp" line="211"/>
         <source>Failed to save file</source>
-        <translation type="unfinished"/>
+        <translation>ファイルの保存失敗</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="95"/>
         <source>Could not write to file %1.
 OS returned error: %2</source>
-        <translation type="unfinished"/>
+        <translation>ファイル「%1」に書き込めませんでした。
+OSエラー: %2</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="114"/>
         <source>Failed to open file</source>
-        <translation type="unfinished"/>
+        <translation>ファイルを開けませんでした</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="115"/>
         <source>Failed to open file %1 for writing. Ensure you have the necessary permissions and try again.</source>
-        <translation type="unfinished"/>
+        <translation>ファイル「%1」を書き込み用として開けませんでした。必要な権限があることを確認して、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="169"/>
         <source>Download cancelled</source>
-        <translation type="unfinished"/>
+        <translation>ダウンロード中止</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="170"/>
         <source>Download was cancelled by the user.</source>
-        <translation type="unfinished"/>
+        <translation>ユーザーによってダウンロードがキャンセルされました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="212"/>
         <source>Could not commit to file %1.
 OS returned error: %2</source>
-        <translation type="unfinished"/>
+        <translation>ファイル「%1」の保存を確定できませんでした。
+OSエラー: %2</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="259"/>
         <source>No max attempts configured</source>
-        <translation type="unfinished"/>
+        <translation>最大試行回数が未設定です</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="260"/>
         <source>A function attempted to call QtCommon::Net::downloadFile, but set the max attempts to zero. This is a no-op and should be reported upstream.</source>
-        <translation type="unfinished"/>
+        <translation>QtCommon::Net::downloadFile が最大試行回数0で呼び出されました。処理は行われません。開発元へ報告してください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="269"/>
         <location filename="../../src/qt_common/util/net.cpp" line="342"/>
         <source>Downloading...</source>
-        <translation type="unfinished"/>
+        <translation>ダウンロード中...</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="282"/>
         <source>Retrying (%1/%2)...</source>
-        <translation type="unfinished"/>
+        <translation>再試行中 (%1/%2)...</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="299"/>
         <source>Verification failed</source>
-        <translation type="unfinished"/>
+        <translation>検証失敗</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="300"/>
         <source>File was successfully downloaded, but did not match the expected sha256 hash. Check your logs for more information.</source>
-        <translation type="unfinished"/>
+        <translation>ファイルのダウンロードは完了しましたが、SHA-256ハッシュが期待値と一致しませんでした。詳細はログを確認してください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="304"/>
         <source>Network Error</source>
-        <translation type="unfinished"/>
+        <translation>ネットワークエラー</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="305"/>
         <source>A network error occurred during download. Check your logs for more information.</source>
-        <translation type="unfinished"/>
+        <translation>ダウンロード中にネットワークエラーが発生しました。詳細はログを確認してください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="342"/>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="375"/>
         <source>Download Complete</source>
-        <translation type="unfinished"/>
+        <translation>ダウンロード完了</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="376"/>
         <source>Would you like to keep the old version of Eden in a separate folder (%1)?</source>
-        <translation type="unfinished"/>
+        <translation>古いバージョンのEdenを別フォルダ（%1）に残しますか？</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="390"/>
         <source>Failed to create staging directory</source>
-        <translation type="unfinished"/>
+        <translation>ステージングディレクトリの作成失敗</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="391"/>
@@ -11227,38 +11361,42 @@ OS returned error: %2</source>
 OS returned error: %2
 
 Ensure you have write permissions in the current app directory, or try manually updating.</source>
-        <translation type="unfinished"/>
+        <translation>ステージングディレクトリ「%1」を作成できませんでした。
+
+OSエラー: %2
+
+現在のアプリディレクトリへの書き込み権限を確認するか、手動でアップデートしてください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="407"/>
         <source>Extracting...</source>
-        <translation type="unfinished"/>
+        <translation>展開中...</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="421"/>
         <source>Extraction cancelled</source>
-        <translation type="unfinished"/>
+        <translation>展開中止</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="422"/>
         <source>Extraction was cancelled by the user.</source>
-        <translation type="unfinished"/>
+        <translation>ユーザーによって展開がキャンセルされました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="442"/>
         <source>Failed to extract downloaded file</source>
-        <translation type="unfinished"/>
+        <translation>ダウンロードしたファイルの展開失敗</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="443"/>
         <source>No valid files were successfully extracted from %1.</source>
-        <translation type="unfinished"/>
+        <translation>「%1」から有効なファイルを展開できませんでした。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="468"/>
         <location filename="../../src/qt_common/util/net.cpp" line="492"/>
         <source>Failed to run updater</source>
-        <translation type="unfinished"/>
+        <translation>アップデーターの実行失敗</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="469"/>
@@ -11266,14 +11404,19 @@ Ensure you have write permissions in the current app directory, or try manually 
 OS returned error: %3
 
 The new release is extracted in %4.</source>
-        <translation type="unfinished"/>
+        <translation>アップデーター実行ファイル（%1）をローカルキャッシュディレクトリ（%2）にコピーできませんでした。
+OSエラー: %3
+
+新バージョンは %4 に展開されています。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="493"/>
         <source>Could not run the updater executable (%1)
 
 The new release is extracted in %4.</source>
-        <translation type="unfinished"/>
+        <translation>アップデーター実行ファイル（%1）を実行できませんでした。
+
+新バージョンは %4 に展開されています。</translation>
     </message>
 </context>
 <context>
@@ -11281,12 +11424,12 @@ The new release is extracted in %4.</source>
     <message>
         <location filename="../../src/qt_common/util/path.cpp" line="19"/>
         <source>Error Opening Shader Cache</source>
-        <translation type="unfinished"/>
+        <translation>シェーダーキャッシュを開けませんでした</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/path.cpp" line="20"/>
         <source>Failed to create or open shader cache for this title, ensure your app data directory has write permissions.</source>
-        <translation type="unfinished"/>
+        <translation>このタイトルのシェーダーキャッシュを作成または開けませんでした。アプリデータディレクトリに書き込み権限があることを確認してください。</translation>
     </message>
 </context>
 <context>
@@ -11294,153 +11437,159 @@ The new release is extracted in %4.</source>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="66"/>
         <source>Contains game save data. DO NOT REMOVE UNLESS YOU KNOW WHAT YOU&apos;RE DOING!</source>
-        <translation type="unfinished"/>
+        <translation>ゲームのセーブデータが含まれています。内容を十分に理解していない場合は削除しないでください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="68"/>
         <source>Contains Vulkan and OpenGL pipeline caches. Generally safe to remove.</source>
-        <translation type="unfinished"/>
+        <translation>VulkanおよびOpenGLのパイプラインキャッシュが含まれています。通常は削除しても問題ありません。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="69"/>
         <source>Contains updates and DLC for games.</source>
-        <translation type="unfinished"/>
+        <translation>ゲームのアップデートおよびDLCが含まれています。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="70"/>
         <source>Contains firmware and applet data.</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアおよびアプレットデータが含まれています。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="71"/>
         <source>Contains game mods, patches, and cheats.</source>
-        <translation type="unfinished"/>
+        <translation>ゲームのMOD、パッチ、チートが含まれています。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="74"/>
         <source>Decryption Keys were successfully installed</source>
-        <translation type="unfinished"/>
+        <translation>復号キーをインストールしました</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="75"/>
         <source>Unable to read key directory, aborting</source>
-        <translation type="unfinished"/>
+        <translation>キーディレクトリを読み取れないため中断します</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="76"/>
         <source>One or more keys failed to copy.</source>
-        <translation type="unfinished"/>
+        <translation>1つ以上のキーファイルのコピーに失敗しました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="78"/>
         <source>Verify your keys file has a .keys extension and try again.</source>
-        <translation type="unfinished"/>
+        <translation>キーファイルの拡張子が .keys であることを確認し、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="79"/>
         <source>Decryption Keys failed to initialize. Check that your dumping tools are up to date and re-dump keys.</source>
-        <translation type="unfinished"/>
+        <translation>復号キーの初期化に失敗しました。ダンプツールが最新であることを確認し、キーを再ダンプしてください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="84"/>
         <source>Successfully installed firmware version %1</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェア バージョン %1 をインストールしました</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="85"/>
         <source>Unable to locate potential firmware NCA files</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアのNCAファイル候補が見つかりません</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="86"/>
         <source>Failed to delete one or more firmware files.</source>
-        <translation type="unfinished"/>
+        <translation>1つ以上のファームウェアファイルの削除に失敗しました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="87"/>
         <source>One or more firmware files failed to copy into NAND.</source>
-        <translation type="unfinished"/>
+        <translation>1つ以上のファームウェアファイルのNANDへのコピーに失敗しました。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="88"/>
         <source>Firmware installation cancelled, firmware may be in a bad state or corrupted. Restart Eden or re-install firmware.</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアのインストールがキャンセルされたため、破損または不完全な状態になっている可能性があります。Edenを再起動するか、ファームウェアを再インストールしてください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="93"/>
         <source>Firmware missing. Firmware is required to run certain games and use the Home Menu.</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアがありません。一部のゲームの実行やHOMEメニューの使用にはファームウェアが必要です。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="95"/>
         <source>Firmware reported as present, but was unable to be read. Check for decryption keys and redump firmware if necessary.</source>
-        <translation type="unfinished"/>
+        <translation>ファームウェアは存在しますが読み取れません。復号キーを確認し、必要に応じてファームウェアを再ダンプしてください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="101"/>
         <source>Eden has detected user data for the following emulators:</source>
-        <translation type="unfinished"/>
+        <translation>以下のエミュレーターのユーザーデータが検出されました:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="103"/>
         <source>Would you like to migrate your data for use in Eden?
 Select the corresponding button to migrate data from that emulator.
 This may take a while.</source>
-        <translation type="unfinished"/>
+        <translation>データをEdenへ移行しますか？
+移行元のエミュレーターに対応するボタンを選択してください。
+処理には時間がかかる場合があります。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="106"/>
         <source>Clearing shader cache is recommended for all users.
 Do not uncheck unless you know what you&apos;re doing.</source>
-        <translation type="unfinished"/>
+        <translation>シェーダーキャッシュの削除はすべてのユーザーに推奨されます。
+内容を十分に理解していない場合はチェックを外さないでください。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="110"/>
         <source>Keeps the old data directory. This is recommended if you aren't
 space-constrained and want to keep separate data for the old emulator.</source>
-        <translation type="unfinished"/>
+        <translation>古いデータディレクトリをそのまま残します。
+空き容量に余裕があり、旧エミュレーター用のデータを分けて保持したい場合に推奨されます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="113"/>
         <source>Deletes the old data directory.
 This is recommended on devices with space constraints.</source>
-        <translation type="unfinished"/>
+        <translation>古いデータディレクトリを削除します。
+ストレージ容量に余裕がないデバイスで推奨されます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="116"/>
         <source>Creates a filesystem link between the old directory and Eden directory.
 This is recommended if you want to share data between emulators.</source>
-        <translation type="unfinished"/>
+        <translation>古いディレクトリとEdenのディレクトリ間にファイルシステムリンクを作成します。
+エミュレーター間でデータを共有したい場合に推奨されます。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="120"/>
         <source>Ryujinx title database does not exist.</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxのタイトルデータベースが存在しません。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="121"/>
         <source>Invalid header on Ryujinx title database.</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxタイトルデータベースのヘッダーが無効です。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="122"/>
         <source>Invalid magic header on Ryujinx title database.</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxタイトルデータベースのマジックヘッダーが無効です。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="123"/>
         <source>Invalid byte alignment on Ryujinx title database.</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxタイトルデータベースのバイトアライメントが無効です。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="124"/>
         <source>No items found in Ryujinx title database.</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxタイトルデータベースに項目が見つかりませんでした。</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="125"/>
         <source>Title %1 not found in Ryujinx title database.</source>
-        <translation type="unfinished"/>
+        <translation>タイトル %1 はRyujinxタイトルデータベースに見つかりませんでした。</translation>
     </message>
 </context>
 <context>
@@ -11453,7 +11602,7 @@ This is recommended if you want to share data between emulators.</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="129"/>
         <source>Supported Controller Types:</source>
-        <translation>サポートされているコントローラーのタイプ:</translation>
+        <translation>対応コントローラーの種類:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="282"/>
@@ -11584,7 +11733,7 @@ This is recommended if you want to share data between emulators.</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2293"/>
         <source>Docked</source>
-        <translation>Docked</translation>
+        <translation>ドックモード</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2313"/>
@@ -11640,7 +11789,7 @@ This is recommended if you want to share data between emulators.</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2538"/>
         <source>Connected</source>
-        <translation>接続の状態</translation>
+        <translation>接続状態</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2552"/>
@@ -11665,7 +11814,7 @@ This is recommended if you want to share data between emulators.</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.ui" line="2653"/>
         <source>Not enough controllers</source>
-        <translation type="unfinished"/>
+        <translation>コントローラーが不足しています</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.cpp" line="487"/>
@@ -11675,22 +11824,22 @@ This is recommended if you want to share data between emulators.</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.cpp" line="496"/>
         <source>Poke Ball Plus</source>
-        <translation>モンスターボールプラス</translation>
+        <translation>モンスターボール Plus</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.cpp" line="500"/>
         <source>NES Controller</source>
-        <translation>ファミコン・コントローラー</translation>
+        <translation>ファミコンコントローラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.cpp" line="504"/>
         <source>SNES Controller</source>
-        <translation>スーパーファミコン・コントローラー</translation>
+        <translation>スーパーファミコンコントローラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.cpp" line="508"/>
         <source>N64 Controller</source>
-        <translation>ニンテンドウ64・コントローラー</translation>
+        <translation>NINTENDO 64コントローラー</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_controller.cpp" line="512"/>
@@ -11712,7 +11861,7 @@ This is recommended if you want to share data between emulators.</source>
         <source>An error has occurred.
 Please try again or contact the developer of the software.</source>
         <translation>エラーが発生しました。
-もう一度試すか、開発者に報告してください。</translation>
+もう一度お試しになるか、ソフトウェアの開発者に連絡してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_error.cpp" line="47"/>
@@ -11753,7 +11902,7 @@ Please try again or contact the developer of the software.</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="172"/>
         <source>Profile Creator</source>
-        <translation type="unfinished"/>
+        <translation>プロファイル作成</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="175"/>
@@ -11764,62 +11913,62 @@ Please try again or contact the developer of the software.</source>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="178"/>
         <source>Profile Icon Editor</source>
-        <translation>プロファイル アイコンエディタ</translation>
+        <translation>プロファイルアイコンエディター</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="181"/>
         <source>Profile Nickname Editor</source>
-        <translation>プロファイル ニックネームエディタ</translation>
+        <translation>プロファイルニックネームエディター</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="203"/>
         <source>Who will receive the points?</source>
-        <translation type="unfinished"/>
+        <translation>どのユーザーがポイントを受け取りますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="206"/>
         <source>Who is using Nintendo eShop?</source>
-        <translation>誰が Nintendo eShop を使用しますか?</translation>
+        <translation>どのユーザーがニンテンドーeショップを使用しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="209"/>
         <source>Who is making this purchase?</source>
-        <translation>誰が支払いを行いますか?</translation>
+        <translation>どのユーザーが購入しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="212"/>
         <source>Who is posting?</source>
-        <translation type="unfinished"/>
+        <translation>どのユーザーが投稿しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="215"/>
         <source>Select a user to link to a Nintendo Account.</source>
-        <translation>Nintendo アカウントと紐づけるユーザを選択してください.</translation>
+        <translation>ニンテンドーアカウントと連携するユーザーを選択してください。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="218"/>
         <source>Change settings for which user?</source>
-        <translation>どのユーザの設定を変更しますか?</translation>
+        <translation>どのユーザーの設定を変更しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="221"/>
         <source>Format data for which user?</source>
-        <translation>どのユーザのデータをフォーマットしますか?</translation>
+        <translation>どのユーザーのデータを初期化しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="224"/>
         <source>Which user will be transferred to another console?</source>
-        <translation>どのユーザを別のコンソールに転送しますか?</translation>
+        <translation>どのユーザーを別の本体に転送しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="227"/>
         <source>Send save data for which user?</source>
-        <translation>どのユーザにセーブデータを送信しますか?</translation>
+        <translation>どのユーザーのセーブデータを送信しますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="231"/>
         <source>Select a user:</source>
-        <translation>ユーザー選択：</translation>
+        <translation>ユーザーを選択:</translation>
     </message>
 </context>
 <context>
@@ -11864,24 +12013,26 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.ui" line="14"/>
         <source>Ryujinx Link</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxリンク</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.ui" line="26"/>
         <source>Linking save data to Ryujinx lets both Ryujinx and Eden reference the same save files for your games.
 
 By selecting &quot;From Eden&quot;, previous save data stored in Ryujinx will be deleted, and vice versa for &quot;From Ryujinx&quot;.</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータをRyujinxとリンクすると、RyujinxとEdenの両方から同じゲームのセーブデータを参照できます。
+
+「Edenから」を選ぶとRyujinx側に保存されていたセーブデータは削除されます。「Ryujinxから」を選ぶとその逆になります。</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.ui" line="40"/>
         <source>From Eden</source>
-        <translation type="unfinished"/>
+        <translation>Edenから</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.ui" line="47"/>
         <source>From Ryujinx</source>
-        <translation type="unfinished"/>
+        <translation>Ryujinxから</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.ui" line="54"/>
@@ -11891,12 +12042,12 @@ By selecting &quot;From Eden&quot;, previous save data stored in Ryujinx will be
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.cpp" line="37"/>
         <source>Failed to link save data</source>
-        <translation type="unfinished"/>
+        <translation>セーブデータのリンクに失敗しました</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.cpp" line="38"/>
         <source>OS returned error: %1</source>
-        <translation type="unfinished"/>
+        <translation>OSエラー: %1</translation>
     </message>
 </context>
 <context>
@@ -11912,27 +12063,27 @@ By selecting &quot;From Eden&quot;, previous save data stored in Ryujinx will be
     <message>
         <location filename="../../src/yuzu/set_play_time_dialog.ui" line="14"/>
         <source>Set Play Time Data</source>
-        <translation type="unfinished"/>
+        <translation>プレイ時間データの設定</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/set_play_time_dialog.ui" line="25"/>
         <source>Hours:</source>
-        <translation type="unfinished"/>
+        <translation>時間:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/set_play_time_dialog.ui" line="39"/>
         <source>Minutes:</source>
-        <translation type="unfinished"/>
+        <translation>分:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/set_play_time_dialog.ui" line="53"/>
         <source>Seconds:</source>
-        <translation type="unfinished"/>
+        <translation>秒:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/set_play_time_dialog.cpp" line="49"/>
         <source>Total play time reached maximum.</source>
-        <translation type="unfinished"/>
+        <translation>合計プレイ時間が上限に達しました。</translation>
     </message>
 </context>
 <context>
@@ -11940,29 +12091,29 @@ By selecting &quot;From Eden&quot;, previous save data stored in Ryujinx will be
     <message>
         <location filename="../../src/yuzu/updater/update_dialog.ui" line="14"/>
         <source>Update Available</source>
-        <translation type="unfinished"/>
+        <translation>アップデートがあります</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/updater/update_dialog.ui" line="20"/>
         <location filename="../../src/yuzu/updater/update_dialog.cpp" line="32"/>
         <source>&lt;a href=&quot;%1&quot;&gt;View on Forgejo&lt;/a&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;a href=&quot;%1&quot;&gt;Forgejoで表示&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/updater/update_dialog.ui" line="33"/>
         <source>Would you like to install this update?</source>
-        <translation type="unfinished"/>
+        <translation>このアップデートをインストールしますか？</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/updater/update_dialog.ui" line="50"/>
         <source>Available Versions</source>
-        <translation type="unfinished"/>
+        <translation>利用可能なバージョン</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/updater/update_dialog.ui" line="58"/>
         <location filename="../../src/yuzu/updater/update_dialog.cpp" line="30"/>
         <source>%1 is available for download.</source>
-        <translation type="unfinished"/>
+        <translation>%1 をダウンロードできます。</translation>
     </message>
 </context>
 <context>
@@ -11970,7 +12121,7 @@ By selecting &quot;From Eden&quot;, previous save data stored in Ryujinx will be
     <message>
         <location filename="../../src/yuzu/configuration/shared_widget.cpp" line="166"/>
         <source>No handheld controller is set. Pick Modern Console in Controls &gt; Controllers, turn on Portable Handheld Gaming Device, and pick or identify the handheld&apos;s controller.</source>
-        <translation type="unfinished"/>
+        <translation>携帯機の内蔵コントローラーが設定されていません。「操作 &gt; コントローラー」で「モダンコンソール」を選び、「内蔵コントローラー付きの携帯ゲーミングPC」を有効にして、携帯機のコントローラーを選択または識別してください。</translation>
     </message>
 </context>
 </TS>

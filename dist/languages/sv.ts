@@ -97,73 +97,73 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Skicka meddelande</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="184"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="186"/>
         <source>Members</source>
         <translation>Medlemmar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="319"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="321"/>
         <source>%1 has joined</source>
         <translation>%1 har gått med</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="322"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="324"/>
         <source>%1 has left</source>
         <translation>%1 har lämnat</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="325"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="327"/>
         <source>%1 has been kicked</source>
         <translation>%1 har blivit utsparkad</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="328"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="330"/>
         <source>%1 has been banned</source>
         <translation>%1 har blivit avstängd</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="331"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="333"/>
         <source>%1 has been unbanned</source>
         <translation>%1 har fått sin avstängning upphävd</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="419"/>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="429"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="421"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="431"/>
         <source>Block Player</source>
         <translation>Blockera spelare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="430"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="432"/>
         <source>When you block a player, you will no longer receive chat messages from them.&lt;br&gt;&lt;br&gt;Are you sure you would like to block %1?</source>
         <translation>När du blockerar en spelare kommer du inte längre att få chattmeddelanden från dem.&lt;br&gt;&lt;br&gt;Är du säker på att du vill blockera %1?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="443"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="445"/>
         <source>Kick</source>
         <translation>Sparka ut</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="444"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="446"/>
         <source>Ban</source>
         <translation>Stäng av</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="448"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="450"/>
         <source>Kick Player</source>
         <translation>Sparka ut spelare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="449"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="451"/>
         <source>Are you sure you would like to &lt;b&gt;kick&lt;/b&gt; %1?</source>
         <translation>Är du säker på att du vill &lt;b&gt;sparka&lt;/b&gt; %1?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="457"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="459"/>
         <source>Ban Player</source>
         <translation>Stäng av spelare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="458"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="460"/>
         <source>Are you sure you would like to &lt;b&gt;kick and ban&lt;/b&gt; %1?
 
 This would ban both their username and their IP address.</source>
@@ -198,17 +198,17 @@ Detta skulle innebära att både användarnamnet och IP-adressen spärras.</tran
 <context>
     <name>ClientRoomWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="80"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="83"/>
         <source>Connected</source>
         <translation>Ansluten</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="89"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="92"/>
         <source>Disconnected</source>
         <translation>Frånkopplad</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="102"/>
+        <location filename="../../src/yuzu/multiplayer/client_room.cpp" line="105"/>
         <source>%1 - %2 (%3/%4 members) - connected</source>
         <translation>%1 - %2 (%3/%4 medlemmar) - ansluten</translation>
     </message>
@@ -233,12 +233,12 @@ Detta skulle innebära att både användarnamnet och IP-adressen spärras.</tran
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="36"/>
         <source>Controller hints</source>
-        <translation>Styrenhetstips</translation>
+        <translation>Tips om handkontroller</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="37"/>
         <source>Names a controller in the bottom-left corner when it joins or leaves.</source>
-        <translation>Visar namnet på en styrenhet i nedre vänstra hörnet när den ansluter eller kopplas från.</translation>
+        <translation>Visar namnet på en handkontroll i nedre vänstra hörnet när den ansluter eller kopplas från.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="44"/>
@@ -273,12 +273,12 @@ Detta skulle innebära att både användarnamnet och IP-adressen spärras.</tran
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="51"/>
         <source>Button layout by label</source>
-        <translation>Knapplayout efter etikett</translation>
+        <translation>Knapplayout efter knappbeteckning</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="52"/>
         <source>Xbox and PlayStation style controllers&apos; buttons by their labels instead of their positions.</source>
-        <translation>Knapparna på styrenheter av Xbox- och PlayStation-typ efter deras etiketter i stället för positioner.</translation>
+        <translation>Använder knappbeteckningarna på handkontroller av Xbox- och PlayStation-typ i stället för knapparnas positioner.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="62"/>
@@ -318,7 +318,7 @@ Detta skulle innebära att både användarnamnet och IP-adressen spärras.</tran
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="72"/>
         <source>Software keyboard</source>
-        <translation>Programvarutangentbord</translation>
+        <translation>Skärmtangentbord</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="73"/>
@@ -328,7 +328,7 @@ Detta skulle innebära att både användarnamnet och IP-adressen spärras.</tran
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="74"/>
         <source>Online web</source>
-        <translation>Online webb</translation>
+        <translation>Webbåtkomst online</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="75"/>
@@ -409,8 +409,8 @@ Detta skulle innebära att både användarnamnet och IP-adressen spärras.</tran
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="96"/>
         <source>This option increases CPU emulation thread use from 1 to the maximum of 4.
 This is mainly a debug option and shouldn&apos;t be disabled.</source>
-        <translation>Det här alternativet ökar användningen av CPU-emulatortrådar från 1 till maximalt 4.
-Det här är främst ett felsökningsalternativ och bör inte vara inaktiverat.</translation>
+        <translation>Det här alternativet ökar antalet trådar för CPU-emulering från 1 till högst 4.
+Det är främst avsett för felsökning och bör vara aktiverat.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="98"/>
@@ -545,12 +545,12 @@ Om den inaktiveras tvingas all minnesåtkomst att använda programvaru-MMU-emule
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="154"/>
         <source>Unfuse FMA (improve performance on CPUs without FMA)</source>
-        <translation>Unfuse FMA (förbättrar prestanda på CPU:er utan FMA)</translation>
+        <translation>Dela upp FMA (förbättrar prestandan på processorer utan FMA)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="155"/>
         <source>This option improves speed by reducing accuracy of fused-multiply-add instructions on CPUs without native FMA support.</source>
-        <translation>Detta alternativ förbättrar hastigheten genom att minska noggrannheten i fused-multiply-add-instruktioner på processorer utan inbyggt FMA-stöd.</translation>
+        <translation>Det här alternativet ökar hastigheten genom att minska precisionen hos instruktioner för sammanslagen multiplikation och addition på processorer utan inbyggt FMA-stöd.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="158"/>
@@ -570,7 +570,7 @@ Om den inaktiveras tvingas all minnesåtkomst att använda programvaru-MMU-emule
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="163"/>
         <source>This option improves the speed of 32 bits ASIMD floating-point functions by running with incorrect rounding modes.</source>
-        <translation>Detta alternativ förbättrar hastigheten för 32-bitars ASIMD flyttalsfunktioner genom att köra med felaktiga avrundningslägen.</translation>
+        <translation>Det här alternativet ökar hastigheten för 32-bitars ASIMD-flyttalsfunktioner genom att använda felaktiga avrundningslägen.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="165"/>
@@ -633,7 +633,7 @@ Vulkan rekommenderas.</translation>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="182"/>
         <source>Resolution:</source>
-        <translation>Status:</translation>
+        <translation>Upplösning:</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="183"/>
@@ -761,11 +761,10 @@ CPU: Use the CPU for decoding.
 GPU: Use the GPU's compute shaders to decode ASTC textures (recommended).
 CPU Asynchronously: Use the CPU to decode ASTC textures on demand. EliminatesASTC decoding
 stuttering but may present artifacts.</source>
-        <translation>Det här alternativet att kontrollera hur ASTC-texturer ska avkodas.
-CPU: Använd CPU:n för avkodning.
-GPU: Använd GPU:ns beräkningsskuggare för att avkoda ASTC-texturer (rekommenderas).
-CPU asynkront: Använd CPU:n för att avkoda ASTC-texturer vid behov. Eliminerar ASTC-avkodningsstörningar
-men kan ge artefakter.</translation>
+        <translation>Det här alternativet styr hur ASTC-texturer avkodas.
+CPU: Använd processorn för avkodning.
+GPU: Använd GPU:ns beräkningsskuggningsprogram för att avkoda ASTC-texturer (rekommenderas).
+CPU asynkront: Använd processorn för att avkoda ASTC-texturer vid behov. Det eliminerar hackande vid ASTC-avkodning men kan ge artefakter.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="221"/>
@@ -777,14 +776,14 @@ men kan ge artefakter.</translation>
         <source>Most GPUs lack support for ASTC textures and must decompress to anintermediate format: RGBA8.
 BC1/BC3: The intermediate format will be recompressed to BC1 or BC3 format,
  saving VRAM but degrading image quality.</source>
-        <translation>De flesta GPU:er saknar stöd för ASTC-texturer och måste dekomprimeras till ett mellanliggande format: RGBA8.
-BC1/BC3: Det mellanliggande formatet kommer att komprimeras om till BC1- eller BC3-format,
+        <translation>De flesta GPU:er saknar stöd för ASTC-texturer och måste packa upp dem till ett mellanformat, RGBA8.
+BC1/BC3: Mellanformatet komprimeras om till BC1 eller BC3,
 vilket sparar VRAM men försämrar bildkvaliteten.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="226"/>
         <source>Frame Pacing Mode (Vulkan only)</source>
-        <translation>Frame Pacing Mode (endast Vulkan)</translation>
+        <translation>Bildrutepacering (endast Vulkan)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="227"/>
@@ -839,9 +838,9 @@ Immediate (ingen synkronisering) visar allt som är tillgängligt och kan uppvis
         <source>Ensures data consistency between compute and memory operations.
 This option fixes issues in games, but may degrade performance.
 Unreal Engine 4 games often see the most significant changes thereof.</source>
-        <translation>Kontrollerar datakonsistens mellan beräknings- och minnesoperationer.
-Det här alternativet åtgärdar problem i spel, men kan försämra prestandan.
-Unreal Engine 4-spel upplever ofta de mest betydande förändringarna av detta.</translation>
+        <translation>Säkerställer datakonsistens mellan beräknings- och minnesoperationer.
+Det här alternativet löser problem i spel men kan försämra prestandan.
+Spel med Unreal Engine 4 påverkas ofta mest.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="253"/>
@@ -872,8 +871,8 @@ Unreal Engine 4-spel upplever ofta de mest betydande förändringarna av detta.<
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="260"/>
         <source>Controls the quality of texture rendering at oblique angles.
 Safe to set at 16x on most GPUs.</source>
-        <translation>Kontrollerar kvaliteten på texturrendering vid sneda vinklar.
-Det går att ställa in 16× på de flesta GPU:er.</translation>
+        <translation>Kontrollerar kvaliteten på textrenderingen vid sneda vinklar.
+På de flesta GPU:er går det bra att ställa in 16×.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="262"/>
@@ -929,7 +928,7 @@ Standard följer inställningen för GPU-läge.</translation>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="270"/>
         <source>May reduce shader stutter.</source>
-        <translation>Kan minska shader-hackighet.</translation>
+        <translation>Kan minska hackande vid skuggning.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="271"/>
@@ -939,7 +938,7 @@ Standard följer inställningen för GPU-läge.</translation>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="272"/>
         <source>Makes the game believe GPU work finishes faster than it does, so it stops lowering resolution and render distance to fit the Switch&apos;s clocks.</source>
-        <translation>Får spelet att tro att GPU-arbetet avslutas snabbare än det gör, så att det slutar sänka upplösning och ritaravstånd för att passa Switch-klockfrekvenserna.</translation>
+        <translation>Får spelet att tro att GPU-arbetet går snabbare än det gör, så att det slutar sänka upplösningen och ritavståndet för att passa Switch-klockfrekvenserna.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="274"/>
@@ -1100,7 +1099,7 @@ Högre tillstånd möjliggör fler funktioner och kan öka prestandan, men kan o
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="324"/>
         <source>Allows the fragment shader to execute per sample in a multi-sampled fragment instead of once per fragment. Improves graphics quality at the cost of performance.
 Higher values improve quality but degrade performance.</source>
-        <translation>Tillåter fragment-shadern att exekveras per prov i ett multisamplade fragment istället för en gång per fragment. Förbättrar grafikens kvalitet på bekostnad av prestanda.
+        <translation>Tillåter fragment-shadern att exekveras per prov i ett multisamplade fragment i stället för en gång per fragment. Förbättrar grafikens kvalitet på bekostnad av prestanda.
 Högre värden förbättrar kvaliteten men försämrar prestandan.</translation>
     </message>
     <message>
@@ -1112,8 +1111,7 @@ Högre värden förbättrar kvaliteten men försämrar prestandan.</translation>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="332"/>
         <source>Controls the seed of the random number generator.
 Mainly used for speedrunning.</source>
-        <translation>Att kontrollera fröet till slumptalsgeneratorn.
-Används främst för speedrunning.</translation>
+        <translation>Anger slumptalsgeneratorns frö. Används främst för speedrunning.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="334"/>
@@ -1198,8 +1196,8 @@ Kan användas för att manipulera tiden i spel.</translation>
 Games will change their resolution, details and supported controllers and depending on this setting.
 Setting to Handheld can help improve performance for low end systems.</source>
         <translation>Väljer om konsolen är i dockat eller handhållet läge.
-Spel ändrar upplösning, detaljer och stödda kontroller beroende på denna inställning.
-Inställningen Handhållen kan förbättra prestandan för enklare system.</translation>
+Spel ändrar upplösning, detaljer och stöd för handkontroller beroende på den här inställningen.
+Handhållet läge kan förbättra prestandan på enklare system.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="369"/>
@@ -1251,7 +1249,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="379"/>
         <source>Whether or not to check for updates upon startup.</source>
-        <translation>Om uppdateringar ska sökas vid start eller inte.</translation>
+        <translation>Anger om uppdateringar ska sökas vid start.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="382"/>
@@ -1378,7 +1376,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="451"/>
         <source>OpenGL GLASM (Assembly Shaders, NVIDIA Only)</source>
-        <translation>OpenGL GLASM (Assembly Shaders, endast NVIDIA)</translation>
+        <translation>OpenGL GLASM (assemblerbaserade skuggningsprogram, endast NVIDIA)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="452"/>
@@ -1447,7 +1445,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="484"/>
         <source>Dynarmic</source>
-        <translation>Dynarmisk</translation>
+        <translation>Dynarmic</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="485"/>
@@ -1477,7 +1475,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="496"/>
         <source>GPU Video Decoding (Default)</source>
-        <translation>GPU videoavkodning (standard)</translation>
+        <translation>GPU-videoavkodning (standard)</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="501"/>
@@ -1547,7 +1545,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="517"/>
         <source>Nearest Neighbor</source>
-        <translation>Närmsta granne</translation>
+        <translation>Närmaste granne</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="518"/>
@@ -1880,7 +1878,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="609"/>
         <source>GB-Eire</source>
-        <translation>GB-Irland</translation>
+        <translation>GB-Eire</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="610"/>
@@ -2040,7 +2038,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="642"/>
         <source>WET</source>
-        <translation>VÅT</translation>
+        <translation>WET</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="643"/>
@@ -2375,7 +2373,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
            </source>
         <translation>
             &lt;div style=&quot;white-space: nowrap&quot;&gt;Denna optimering snabbar upp gästprogrammets minnesåtkomst.&lt;/div&gt;
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;Om du aktiverar den inlinesas åtkomst till PageTable::-pekare i den emitterade koden.&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;Om du aktiverar den åtkomst till PageTable::pointers infogas direkt i den genererade koden.&lt;/div&gt;
             &lt;div style=&quot;white-space: nowrap&quot;&gt;Om du inaktiverar detta måste all minnesåtkomst gå via funktionerna Memory::Read/Memory::Write.&lt;/div&gt;
            </translation>
     </message>
@@ -2390,7 +2388,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
             &lt;div&gt;This optimization avoids dispatcher lookups by allowing emitted basic blocks to jump directly to other basic blocks if the destination PC is static.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div&gt;Denna optimering gör att man undviker att leta efter avsändare genom att låta emitterade basblock hoppa direkt till andra basblock om destinationsdatorn är statisk.&lt;/div&gt;
+            &lt;div&gt;Denna optimering gör att man undviker att göra uppslagningar i dispatchern genom att låta emitterade basblock hoppa direkt till andra basblock om målprogramräknaren är statisk.&lt;/div&gt;
            </translation>
     </message>
     <message>
@@ -2410,7 +2408,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="72"/>
         <source>Enable return stack buffer</source>
-        <translation>Aktivera retur för stackbuffert</translation>
+        <translation>Aktivera returstackbuffert</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="79"/>
@@ -2418,13 +2416,13 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
             &lt;div&gt;Enable a two-tiered dispatch system. A faster dispatcher written in assembly has a small MRU cache of jump destinations is used first. If that fails, dispatch falls back to the slower C++ dispatcher.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div&gt;Aktivera ett tvådelat sändningssystem. En snabbare avsändare som är skriven i assembly och har en liten MRU-cache med hoppdestinationer används först. Om det misslyckas faller sändningen tillbaka till den långsammare C++-sändaren.&lt;/div&gt;
+            &lt;div&gt;Aktiverar ett dispatchsystem i två nivåer. Först används en snabbare dispatcher skriven i assembler med en liten MRU-cache för hoppmål. Om det misslyckas används den långsammare C++-dispatchern.&lt;/div&gt;
            </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="84"/>
         <source>Enable fast dispatcher</source>
-        <translation>Aktivera snabb avsändare</translation>
+        <translation>Aktivera snabb dispatcher</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="91"/>
@@ -2452,7 +2450,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="108"/>
         <source>Enable constant propagation</source>
-        <translation>Aktivera konstant propagering</translation>
+        <translation>Aktivera konstantpropagering</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="115"/>
@@ -2475,8 +2473,8 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
             &lt;div style=&quot;white-space: nowrap&quot;&gt;When disabled, a misalignment is triggered on all misaligned accesses.&lt;/div&gt;
            </source>
         <translation>
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;När funktionen är aktiverad utlöses en felinriktning endast när en åtkomst korsar en sidgräns.&lt;/div&gt;
-            &lt;div style=&quot;white-space: nowrap&quot;&gt;När den är inaktiverad utlöses en feljustering vid alla feljusterade accesser.&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;När funktionen är aktiverad utlöses en feljustering endast när en åtkomst korsar en sidgräns.&lt;/div&gt;
+            &lt;div style=&quot;white-space: nowrap&quot;&gt;När den är inaktiverad utlöses en feljustering vid alla feljusterade minnesåtkomster.&lt;/div&gt;
            </translation>
     </message>
     <message>
@@ -2500,7 +2498,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="147"/>
         <source>Enable Host MMU Emulation (general memory instructions)</source>
-        <translation>Aktivera Host MMU Emulation (allmänna minnesinstruktioner)</translation>
+        <translation>Aktivera värd-MMU-emulering (allmänna minnesinstruktioner)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="154"/>
@@ -2518,7 +2516,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="161"/>
         <source>Enable Host MMU Emulation (exclusive memory instructions)</source>
-        <translation>Aktivera Host MMU Emulation (exklusiva minnesinstruktioner)</translation>
+        <translation>Aktivera värd-MMU-emulering (exklusiva minnesinstruktioner)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="168"/>
@@ -2550,7 +2548,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="187"/>
         <source>Enable fallbacks for invalid memory accesses</source>
-        <translation>Aktivera reservfunktioner för ogiltiga minnesåtkomster</translation>
+        <translation>Aktivera reservhantering för ogiltiga minnesåtkomster</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_cpu_debug.ui" line="212"/>
@@ -2648,7 +2646,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="318"/>
         <source>Arguments String</source>
-        <translation>Argument String</translation>
+        <translation>Argumentsträng</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="335"/>
@@ -2733,7 +2731,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="449"/>
         <source>When checked, yuzu will log statistics about the compiled pipeline cache</source>
-        <translation>När den är markerad kommer yuzu att logga statistik om den kompilerade pipeline-cachen</translation>
+        <translation>När den är markerad kommer Eden att logga statistik om den kompilerade pipeline-cachen</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="452"/>
@@ -2768,7 +2766,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="488"/>
         <source>Enables yuzu to check for a working Vulkan environment when the program starts up. Disable this if this is causing issues with external programs seeing yuzu.</source>
-        <translation>Aktiverar yuzu för att kontrollera att Vulkan-miljön fungerar när programmet startas. Inaktivera detta om det orsakar problem med att externa program ser yuzu.</translation>
+        <translation>Aktiverar Eden för att kontrollera att Vulkan-miljön fungerar när programmet startas. Inaktivera detta om det orsakar problem med att externa program ser Eden.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="491"/>
@@ -2828,7 +2826,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="648"/>
         <source>Set debug knobs (bitmask)</source>
-        <translation>Ställ in felsökningsknoppar (bitmask)</translation>
+        <translation>Ställ in felsökningsreglage (bitmask)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="651"/>
@@ -2858,22 +2856,22 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="730"/>
         <source>Flush log output on each line</source>
-        <translation>Spola loggutmatningen på varje rad</translation>
+        <translation>Töm loggutmatningen efter varje rad</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="737"/>
         <source>Enable FS Access Log</source>
-        <translation>Aktivera FS Access Log</translation>
+        <translation>Aktivera loggning av filsystemsåtkomst</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="744"/>
         <source>Enable Verbose Reporting Services**</source>
-        <translation>Aktivera Verbose Reporting Services**</translation>
+        <translation>Aktivera utförlig rapportering från tjänster**</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="751"/>
         <source>Censor username in logs</source>
-        <translation>Censurera användarnamn i loggar</translation>
+        <translation>Dölj användarnamn i loggar</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_debug.ui" line="787"/>
@@ -3057,7 +3055,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="65"/>
         <source>Save Data</source>
-        <translation>Sparat data</translation>
+        <translation>Sparade data</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.ui" line="101"/>
@@ -3133,7 +3131,7 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="111"/>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="159"/>
         <source>Select Save Data Directory...</source>
-        <translation>Välj katalog för sparat data…</translation>
+        <translation>Välj katalog för sparade data…</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="114"/>
@@ -3153,12 +3151,12 @@ Om du aktiverar den hoppar du över sådana uppmaningar och avslutar emuleringen
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="148"/>
         <source>Save Data Directory</source>
-        <translation>Katalog för sparat data</translation>
+        <translation>Katalog för sparade data</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="149"/>
         <source>Choose an action for the save data directory:</source>
-        <translation>Välj en åtgärd för katalogen för sparat data:</translation>
+        <translation>Välj en åtgärd för katalogen för sparade data:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="151"/>
@@ -3179,13 +3177,13 @@ New: %2
 
 Would you like to migrate saves from the old location?
 WARNING: This will overwrite any conflicting saves in the new location!</source>
-        <translation>Sparat data finns både på den gamla och nya platsen.
+        <translation>Sparade data finns både på den gamla och nya platsen.
 
 Gamla: %1
 Nya: %2
 
 Vill du migrera sparade data från den gamla platsen?
-VARNING: Detta kommer att skriva över alla sparade data som finns på den nya platsen!</translation>
+VARNING: Detta kommer att skriva över motstridiga sparfiler som finns på den nya platsen!</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="216"/>
@@ -3193,20 +3191,18 @@ VARNING: Detta kommer att skriva över alla sparade data som finns på den nya p
 
 From: %1
 To: %2</source>
-        <translation>Vill du migrera ditt sparade data till den nya platsen?
-
-Från: %1
-Till: %2</translation>
+        <translation>Vill du flytta dina sparade data till den nya platsen?
+Från: %1 Till: %2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="224"/>
         <source>Migrate Save Data</source>
-        <translation>Migrera sparat data</translation>
+        <translation>Migrera sparade data</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="231"/>
         <source>Migrating save data...</source>
-        <translation>Migrerar sparat data…</translation>
+        <translation>Flyttar sparade data…</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="231"/>
@@ -3228,8 +3224,7 @@ Till: %2</translation>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="253"/>
         <source>Failed to migrate save data:
 %1</source>
-        <translation>Misslyckades med att migrera sparat data:
-%1</translation>
+        <translation>Det gick inte att flytta sparade data: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_filesystem.cpp" line="258"/>
@@ -3241,9 +3236,7 @@ Till: %2</translation>
         <source>Save data has been migrated successfully.
 
 Would you like to delete the old save data?</source>
-        <translation>Sparat data har migrerats utan problem.
-
-Vill du ta bort gammalt sparat data?</translation>
+        <translation>Dina sparade data har flyttats. Vill du ta bort de gamla sparade uppgifterna?</translation>
     </message>
 </context>
 <context>
@@ -3345,7 +3338,7 @@ Vill du ta bort gammalt sparat data?</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="197"/>
         <source>Steam&apos;s Game Mode does not offer this mode by default. In Steam&apos;s Performance settings, turn off Disable Frame Limit and turn on Allow Tearing, then open these settings again.</source>
-        <translation>Steams spelläge erbjuder inte det här läget som standard. I Steams prestandainställningar avaktiverar du Inaktivera bildfrekvensgräns och aktiverar Tillåt bildrivsning, och öppnar sedan dessa inställningar igen.</translation>
+        <translation>Steams spelläge erbjuder inte det här läget som standard. I Steams prestandainställningar stänger du av Inaktivera bildfrekvensgräns och aktiverar Tillåt bildrivning. Öppna sedan dessa inställningar igen.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics.cpp" line="269"/>
@@ -3422,7 +3415,7 @@ Vill du ta bort gammalt sparat data?</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.ui" line="29"/>
         <source>Changing these options from their default may cause issues. Novitii cavete!</source>
-        <translation>Ändring av dessa alternativ från deras standardvärden kan orsaka problem. Novitii cavete!</translation>
+        <translation>Om du ändrar dessa alternativ från deras standardvärden kan det uppstå problem. Novitii cavete!</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_graphics_extensions.ui" line="62"/>
@@ -3456,7 +3449,7 @@ Vill du ta bort gammalt sparat data?</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_hotkeys.ui" line="25"/>
         <source>Double-click on a binding to change it.</source>
-        <translation>Dubbelklicka på en bindning för att ändra den.</translation>
+        <translation>Dubbelklicka på en tilldelning för att ändra den.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_hotkeys.ui" line="45"/>
@@ -3469,77 +3462,77 @@ Vill du ta bort gammalt sparat data?</translation>
         <translation>Återställ till standard</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Action</source>
         <translation>Åtgärd</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Hotkey</source>
         <translation>Snabbtangent</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="117"/>
         <source>Controller Hotkey</source>
         <translation>Snabbtangent för kontroller</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="155"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="181"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="421"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="157"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="183"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="423"/>
         <source>Conflicting Key Sequence</source>
         <translation>Motstridig tangentsekvens</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="156"/>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="182"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="158"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="184"/>
         <source>The entered key sequence is already assigned to: %1</source>
         <translation>Den inmatade tangentsekvensen är redan tilldelad: %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="194"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="196"/>
         <source>[waiting]</source>
         <translation>[väntar]</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="271"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="273"/>
         <source>Invalid</source>
         <translation>Ogiltig</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="343"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="345"/>
         <source>Invalid hotkey settings</source>
         <translation>Ogiltiga inställningar för snabbtangenter</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="344"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="346"/>
         <source>An error occurred. Please report this issue on github.</source>
-        <translation>Ett fel har inträffat. Rapportera detta problem på github.</translation>
+        <translation>Ett fel har inträffat. Rapportera problemet på GitHub.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="384"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="386"/>
         <source>Restore Default</source>
         <translation>Återställ till standard</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="385"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="387"/>
         <source>Clear</source>
         <translation>Rensa</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="406"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="408"/>
         <source>Conflicting Button Sequence</source>
         <translation>Motstridig knappsekvens</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="407"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="409"/>
         <source>The default button sequence is already assigned to: %1</source>
         <translation>Standardknappsekvensen är redan tilldelad till: %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="422"/>
+        <location filename="../../src/yuzu/configuration/configure_hotkeys.cpp" line="424"/>
         <source>The default key sequence is already assigned to: %1</source>
-        <translation>Standardknappsekvensen är redan tilldelad till: %1</translation>
+        <translation>Standardtangentsekvensen är redan tilldelad: %1</translation>
     </message>
 </context>
 <context>
@@ -3692,7 +3685,7 @@ Vill du ta bort gammalt sparat data?</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="494"/>
         <source>Defaults</source>
-        <translation>Standard</translation>
+        <translation>Standardvärden</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input.ui" line="537"/>
@@ -3895,7 +3888,7 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2668"/>
         <source>Enable XInput 8 player support (disables web applet)</source>
-        <translation>Aktivera stöd för XInput 8-spelare (inaktiverar webbapplet)</translation>
+        <translation>Aktivera stöd för 8 spelare via XInput (inaktiverar webbappleten)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2681"/>
@@ -3910,7 +3903,7 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2710"/>
         <source>Enable direct JoyCon driver</source>
-        <translation>Aktivera direkt JoyCon-drivrutin</translation>
+        <translation>Aktivera direktdrivrutin för Joy-Con</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2726"/>
@@ -3925,7 +3918,7 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2742"/>
         <source>Use random Amiibo ID</source>
-        <translation>Använd slumpmässigt Amiibo ID</translation>
+        <translation>Använd slumpmässigt amiibo-ID</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2749"/>
@@ -3935,7 +3928,7 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2763"/>
         <source>Aimed to disable SDL GUIDE button hack: synthetic GUIDE(HOME) event when SELECT(MINUS) + START(PLUS) pressed. May impact Win related trigger/rumble/etc stuff</source>
-        <translation>Avsedd att stänga av SDL:s GUIDE-knappshack: syntetisk GUIDE(HOME)-händelse när SELECT(MINUS) + START(PLUS) trycks ned. Kan påverka Windows-relaterade avtryckare, vibrationer med mera</translation>
+        <translation>Avsett att inaktivera SDL:s hack för GUIDE-knappen som skapar en GUIDE(HOME)-händelse när SELECT(MINUS) + START(PLUS) trycks ned. Kan påverka Windows-relaterade avtryckare, vibrationer med mera</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_advanced.ui" line="2772"/>
@@ -4001,12 +3994,12 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
         <translation>Profil för spelare 8</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="39"/>
+        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="41"/>
         <source>Use global input configuration</source>
         <translation>Använd global konfiguration av inmatning</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="51"/>
+        <location filename="../../src/yuzu/configuration/configure_input_per_game.cpp" line="53"/>
         <source>Player %1 profile</source>
         <translation>Profil för spelare %1</translation>
     </message>
@@ -4130,13 +4123,13 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="698"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2772"/>
         <source>Deadzone: 0%</source>
-        <translation>Dödzon: 0</translation>
+        <translation>Dödzon: 0 %</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="722"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2796"/>
         <source>Modifier Range: 0%</source>
-        <translation>Modifieringsintervall: 0 %</translation>
+        <translation>Modifierarintervall: 0 %</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="755"/>
@@ -4215,7 +4208,7 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1948"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1987"/>
         <source>Capture</source>
-        <translation>Fånga</translation>
+        <translation>Ta skärmbild</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="1997"/>
@@ -4256,7 +4249,7 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2328"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="2031"/>
         <source>Right Stick</source>
-        <translation>Högerspak</translation>
+        <translation>Höger spak</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.ui" line="2851"/>
@@ -4290,7 +4283,7 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="467"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="728"/>
         <source>Invert button</source>
-        <translation>Invertera-knappen</translation>
+        <translation>Invertera knappen</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="447"/>
@@ -4301,7 +4294,7 @@ Dra åt vänster eller höger för att ändra spelarordningen</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="453"/>
         <source>Turbo button</source>
-        <translation>Turbo-knapp</translation>
+        <translation>Turboknapp</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="461"/>
@@ -4364,7 +4357,7 @@ Om du vill invertera axlarna för du joysticken först vertikalt och sedan horis
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="761"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1734"/>
         <source>Modifier Range: %1%</source>
-        <translation>Modifieringsintervall: %1 %</translation>
+        <translation>Modifierarintervall: %1 %</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="802"/>
@@ -4385,7 +4378,7 @@ Om du vill invertera axlarna för du joysticken först vertikalt och sedan horis
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1002"/>
         <source>: its controls are set automatically. Pick a controller type to set them yourself.</source>
-        <translation>: kontrollerna ställs in automatiskt. Välj en styrenhetstyp för att ställa in dem själv.</translation>
+        <translation>: reglagen ställs in automatiskt. Välj en typ av handkontroll för att ställa in dem själv.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1235"/>
@@ -4445,7 +4438,7 @@ Om du vill invertera axlarna för du joysticken först vertikalt och sedan horis
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1376"/>
         <source>Applies to this player&apos;s controller, whichever one it is.</source>
-        <translation>Gäller den här spelarens styrenhet, oavsett vilken den är.</translation>
+        <translation>Gäller den här spelarens handkontroll, oavsett vilken det är.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="1383"/>
@@ -4696,7 +4689,7 @@ Om du vill invertera axlarna för du joysticken först vertikalt och sedan horis
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="15"/>
         <source>Touch</source>
-        <translation>Touch</translation>
+        <translation>Beröring</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="23"/>
@@ -4718,17 +4711,17 @@ Om du vill invertera axlarna för du joysticken först vertikalt och sedan horis
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="57"/>
         <source>Touch from button profile:</source>
-        <translation>Touch från knapprofilen:</translation>
+        <translation>Beröring från knapprofil:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="85"/>
         <source>CemuhookUDP Config</source>
-        <translation>Konfig för CemuhookUDP</translation>
+        <translation>CemuhookUDP-konfiguration</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="91"/>
         <source>You may use any Cemuhook compatible UDP input source to provide motion and touch input.</source>
-        <translation>Du kan använda vilken UDP-ingångskälla som helst som är kompatibel med Cemuhook för att tillhandahålla rörelse- och pekinmatning.</translation>
+        <translation>Du kan använda en valfri Cemuhook-kompatibel UDP-källa för rörelse- och pekinmatning.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.ui" line="134"/>
@@ -4779,7 +4772,7 @@ Om du vill invertera axlarna för du joysticken först vertikalt och sedan horis
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="171"/>
         <source>Port has to be in range 0 and 65353</source>
-        <translation>Port måste ligga inom intervallet 0 och 65353</translation>
+        <translation>Portnumret måste ligga mellan 0 och 65353</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_motion_touch.cpp" line="175"/>
@@ -4886,12 +4879,12 @@ Om du vill invertera axlarna för du joysticken först vertikalt och sedan horis
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="94"/>
         <source>Deadzone</source>
-        <translation>Dödläge</translation>
+        <translation>Dödzon</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="123"/>
         <source>Stick decay</source>
-        <translation>Spakförsämring</translation>
+        <translation>Avklingning för spak</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_mouse_panning.ui" line="129"/>
@@ -4979,7 +4972,7 @@ Nuvarande värden är %1 % respektive %2 %.</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.ui" line="96"/>
         <source>The build of the game that runs (with its update). Cheat files are named after its first 16 characters.</source>
-        <translation>Den version av spelet som körs (med dess uppdatering). Fuskkodsfiler namnges efter dess första 16 tecken.</translation>
+        <translation>Spelversionen som körs, inklusive uppdateringen. Fuskkodsfiler namnges efter dess första 16 tecken.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.ui" line="113"/>
@@ -4989,7 +4982,7 @@ Nuvarande värden är %1 % respektive %2 %.</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.ui" line="120"/>
         <source>Title ID</source>
-        <translation>Titelns ID</translation>
+        <translation>Titel-ID</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_per_game.ui" line="157"/>
@@ -5022,71 +5015,71 @@ Nuvarande värden är %1 % respektive %2 %.</translation>
         <translation>Vissa inställningar är endast tillgängliga när ett spel inte är igång.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="109"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="112"/>
         <source>Add-Ons</source>
         <translation>Tillägg</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="110"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="113"/>
         <source>System</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="111"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="114"/>
         <source>CPU</source>
         <translation>CPU</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="112"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="115"/>
         <source>Graphics</source>
         <translation>Grafik</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="113"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="116"/>
         <source>Adv. Graphics</source>
         <translation>Avancerad grafik</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="114"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="117"/>
         <source>Ext. Graphics</source>
         <translation>Ext. grafik</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="115"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="118"/>
         <source>Audio</source>
         <translation>Ljud</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="116"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="119"/>
         <source>Input Profiles</source>
         <translation>Inmatningsprofiler</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="117"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="120"/>
         <source>Network</source>
         <translation>Nätverk</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="118"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="121"/>
         <source>Applets</source>
         <translation>Appletar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="119"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="122"/>
         <source>Modern Console</source>
         <translation>Modern konsol</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="122"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="125"/>
         <source>Properties</source>
         <translation>Egenskaper</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="201"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game.cpp" line="204"/>
         <source>Build ID: %1
 Cheat files for it: %2.txt</source>
         <translation>Bygg-ID: %1
-Fuskkodsfiler för det: %2.txt</translation>
+Fuskkodsfiler för detta: %2.txt</translation>
     </message>
 </context>
 <context>
@@ -5112,102 +5105,102 @@ Fuskkodsfiler för det: %2.txt</translation>
         <translation>Importera mod från mapp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="56"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="59"/>
         <source>Patch Name</source>
         <translation>Patchnamn</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="57"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="60"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="168"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="171"/>
         <source>Mod Install Succeeded</source>
         <translation>Mod installerad</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="169"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="172"/>
         <source>Successfully installed all mods.</source>
-        <translation>Alla mods installerade.</translation>
+        <translation>Alla moddar installerades.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="172"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="175"/>
         <source>Mod Install Failed</source>
         <translation>Installation av mod misslyckades</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="173"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="176"/>
         <source>Failed to install the following mods:
 	%1
 Check the log for details.</source>
-        <translation>Misslyckades med att installera följande mods:
+        <translation>Det gick inte att installera följande moddar:
 	%1
-Kontrollera loggen för information.</translation>
+Kontrollera loggen för mer information.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="192"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="195"/>
         <source>Mod Folder</source>
         <translation>Mapp för mod</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="202"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="205"/>
         <source>Zipped Mod Location</source>
-        <translation>Plats för zippad mod</translation>
+        <translation>Plats för mod i ZIP-arkiv</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="204"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="207"/>
         <source>Zipped Archives (*.zip)</source>
         <translation>Zip-arkiv (*.zip)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="252"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="255"/>
         <source>Invalid Selection</source>
         <translation>Ogiltigt val</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="253"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="256"/>
         <source>Only mods, cheats, and patches can be deleted.
 To delete NAND-installed updates, right-click the game in the game list and click Remove -&gt; Remove Installed Update.</source>
         <translation>Endast mods, fusk och patchar kan tas bort.
 För att ta bort NAND-installerade uppdateringar, högerklicka på spelet i spellistan och klicka på Ta bort -&gt; Ta bort installerad uppdatering.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="259"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="262"/>
         <source>You are about to delete the following installed mods:
 </source>
         <translation>Du är på väg att ta bort följande installerade mods:
 </translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="265"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="268"/>
         <source>
 Once deleted, these can NOT be recovered. Are you 100% sure you want to delete them?</source>
         <translation>
 När de har tagits bort kan de INTE återställas. Är du 100 % säker på att du vill ta bort dem?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="270"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="273"/>
         <source>Delete add-on(s)?</source>
         <translation>Ta bort tillägg?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="281"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="284"/>
         <source>Successfully deleted</source>
         <translation>Borttagning lyckades</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="282"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="285"/>
         <source>Successfully deleted all selected mods.</source>
-        <translation>Alla valda mods har tagits bort.</translation>
+        <translation>Alla valda moddar har tagits bort.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="305"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="308"/>
         <source>&amp;Delete</source>
         <translation>&amp;Ta bort</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="312"/>
+        <location filename="../../src/yuzu/configuration/configure_per_game_addons.cpp" line="315"/>
         <source>&amp;Open in File Manager</source>
         <translation>Ö&amp;ppna i filhanterare</translation>
     </message>
@@ -5217,7 +5210,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="524"/>
         <source>Controller Assignment Handler</source>
-        <translation>Hantering av styrenhetstilldelning</translation>
+        <translation>Hantering av handkontrollstilldelning</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="528"/>
@@ -5233,7 +5226,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="541"/>
         <source>Controller Applet</source>
-        <translation>Styrenhetsapplet</translation>
+        <translation>Handkontrollsapplet</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="545"/>
@@ -5308,7 +5301,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="655"/>
         <source>Handheld&apos;s controller:</source>
-        <translation>Den handhållna enhetens styrenhet:</translation>
+        <translation>Den handhållna enhetens handkontroll:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="657"/>
@@ -5361,7 +5354,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="728"/>
         <source>By Label</source>
-        <translation>Efter etikett</translation>
+        <translation>Efter knappbeteckning</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="729"/>
@@ -5371,7 +5364,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="730"/>
         <source>For Xbox and PlayStation style controllers. By Position: the button where the Switch has A acts as A. By Label: the button marked A acts as A. Nintendo controllers already match both ways.</source>
-        <translation>För styrenheter av Xbox- och PlayStation-typ. Efter position: knappen där Switch har A fungerar som A. Efter etikett: knappen märkt A fungerar som A. Nintendo-styrenheter stämmer redan på båda sätten.</translation>
+        <translation>För handkontroller av Xbox- och PlayStation-typ. Efter position: knappen där Switch har A fungerar som A. Efter knappbeteckning: knappen märkt A fungerar som A. Nintendos handkontroller stämmer redan på båda sätten.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="740"/>
@@ -5396,12 +5389,12 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="762"/>
         <source>On-Screen Display</source>
-        <translation>Bildskärmsvisning</translation>
+        <translation>Skärmvisning</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="775"/>
         <source>Controller Overlay</source>
-        <translation>Styrenhetsöverlägg</translation>
+        <translation>Handkontrollsöverlägg</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="776"/>
@@ -5446,17 +5439,17 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="825"/>
         <source>The milliseconds between inputs, never more than the expire time.</source>
-        <translation>Millisekunderna mellan inmatningar, aldrig mer än utgångstiden.</translation>
+        <translation>Antal millisekunder mellan inmatningar, högst den tid som anges för upphörande.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="849"/>
         <source>Controller Hints</source>
-        <translation>Styrenhetstips</translation>
+        <translation>Tips om handkontroller</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="850"/>
         <source>Names a controller in the bottom-left corner for a moment when it joins as a player or leaves.</source>
-        <translation>Visar namnet på en styrenhet en stund i nedre vänstra hörnet när den ansluter som spelare eller lämnar.</translation>
+        <translation>Visar handkontrollens namn en kort stund i nedre vänstra hörnet när den ansluter som spelare eller lämnar.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="859"/>
@@ -5506,7 +5499,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="992"/>
         <source>Controller assignment is automatic. Each controller is assigned to the next available player when it connects.</source>
-        <translation>Styrenhetstilldelningen är automatisk. Varje styrenhet tilldelas nästa tillgängliga spelare när den ansluts.</translation>
+        <translation>Handkontroller tilldelas automatiskt. Varje handkontroll tilldelas nästa tillgängliga spelare när den ansluts.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="996"/>
@@ -5516,7 +5509,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1000"/>
         <source>Controllers are assigned in each player&apos;s tab. Games use the configured players without showing a controller applet.</source>
-        <translation>Styrenheter tilldelas på varje spelares flik. Spel använder de konfigurerade spelarna utan att visa en styrenhetsapplet.</translation>
+        <translation>Handkontroller tilldelas på varje spelares flik. Spel använder de konfigurerade spelarna utan att visa någon handkontrollsapplet.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1004"/>
@@ -5601,12 +5594,12 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1228"/>
         <source>Click to rumble this controller. Hold, then drop on another player to swap them.</source>
-        <translation>Klicka för att vibrera denna styrenhet. Håll ned och släpp sedan på en annan spelare för att byta dem.</translation>
+        <translation>Klicka för att få handkontrollen att vibrera. Håll ned och släpp sedan på en annan spelare för att byta plats på dem.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1236"/>
         <source>Drag onto another player to swap</source>
-        <translation>Dra till en annan spelare för att byta</translation>
+        <translation>Dra till en annan spelare för att byta plats</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1262"/>
@@ -5708,7 +5701,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1503"/>
         <source>%1 (built-in, not a player while other controllers are connected)</source>
-        <translation>%1 (inbyggd, inte en spelare medan andra styrenheter är anslutna)</translation>
+        <translation>%1 (inbyggd, används inte av en spelare medan andra handkontroller är anslutna)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_player_assignment.cpp" line="1557"/>
@@ -5801,7 +5794,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="232"/>
         <source>No effects in use. Pick a preset and press Apply, or add effects one by one.</source>
-        <translation>Inga effekter används. Välj en förinställning och tryck på Verkställ, eller lägg till effekter en i taget.</translation>
+        <translation>Inga effekter används. Välj en förinställning och tryck på Tillämpa eller lägg till effekter en i taget.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_post_processing.cpp" line="236"/>
@@ -5909,7 +5902,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="197"/>
         <source>Error occurred attempting to overwrite previous image at: %1.</source>
-        <translation>Fel uppstod vid försök att skriva över föregående bild vid: %1.</translation>
+        <translation>Ett fel uppstod vid försök att skriva över den tidigare bilden på %1.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="205"/>
@@ -5929,7 +5922,7 @@ När de har tagits bort kan de INTE återställas. Är du 100 % säker på att d
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="214"/>
         <source>Unable to create directory %1 for storing user images.</source>
-        <translation>Det går inte att skapa katalog %1 f eller lagra användarbilder.</translation>
+        <translation>Det går inte att skapa katalog %1 för lagring av användarbilder.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_profile_manager.cpp" line="219"/>
@@ -6009,7 +6002,7 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="206"/>
         <source>Deadzone: 0%</source>
-        <translation>Dödzon: 0</translation>
+        <translation>Dödzon: 0 %</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.ui" line="233"/>
@@ -6139,17 +6132,17 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="17"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reads controller input from scripts in the same format as TAS-nx scripts.&lt;br/&gt;For a more detailed explanation, please consult the user handbook.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Läser in kontroller från skript i samma format som TAS-nx-skript.&lt;br/&gt;För en mer detaljerad förklaring, se användarhandboken.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Läser in handkontrollens inmatning från skript i samma format som TAS-nx-skript.&lt;br/&gt;För en mer detaljerad förklaring, se användarhandboken.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="27"/>
         <source>To check which hotkeys control the playback/recording, please refer to the Hotkey settings (Configure -&gt; General -&gt; Hotkeys).</source>
-        <translation>För att kontrollera vilka snabbtangenter som styr uppspelning/inspelning, se inställningarna för snabbtangenter (Configure -&gt; General -&gt; Hotkeys).</translation>
+        <translation>För att kontrollera vilka snabbtangenter som styr uppspelning/inspelning, se inställningarna för snabbtangenter (Konfigurera &gt; Allmänt &gt; Snabbtangenter).</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="37"/>
         <source>WARNING: This is an experimental feature.&lt;br/&gt;It will not play back scripts frame perfectly with the current, imperfect syncing method.</source>
-        <translation>VARNING: Detta är en experimentell funktion.&lt;br/&gt;Den kommer inte att spela upp scripts frame perfekt med den nuvarande, ofullkomliga synkroniseringsmetoden.</translation>
+        <translation>VARNING: Detta är en experimentell funktion.&lt;br/&gt;Den kommer inte att spela upp skript bildruteexakt med den nuvarande, ofullkomliga synkroniseringsmetoden.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="54"/>
@@ -6164,7 +6157,7 @@ UUID: %2</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="67"/>
         <source>Loop script</source>
-        <translation>Loop-skript</translation>
+        <translation>Upprepa skript</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_tas.ui" line="77"/>
@@ -6236,8 +6229,8 @@ UUID: %2</translation>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.ui" line="92"/>
         <source>Click the bottom area to add a point, then press a button to bind.
 Drag points to change position, or double-click table cells to edit values.</source>
-        <translation>Klicka på det nedre området för att lägga till en punkt och tryck sedan på en knapp för att binda.
-Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna för att redigera värden.</translation>
+        <translation>Klicka på det nedre området för att lägga till en punkt och tryck sedan på en knapp för att tilldela den.
+Dra punkterna för att ändra deras position, eller dubbelklicka på tabellcellerna för att redigera värden.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.ui" line="116"/>
@@ -6312,17 +6305,17 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/configuration/configure_touchscreen_advanced.ui" line="52"/>
         <source>Touch Parameters</source>
-        <translation>Touch-parametrar</translation>
+        <translation>Pekparametrar</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touchscreen_advanced.ui" line="71"/>
         <source>Touch Diameter Y</source>
-        <translation>Touch-diameter Y</translation>
+        <translation>Pekdiameter Y</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touchscreen_advanced.ui" line="91"/>
         <source>Touch Diameter X</source>
-        <translation>Touch-diameter X</translation>
+        <translation>Pekdiameter X</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touchscreen_advanced.ui" line="98"/>
@@ -6371,7 +6364,7 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.cpp" line="45"/>
         <source>Title ID</source>
-        <translation>Titelns ID</translation>
+        <translation>Titel-ID</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.cpp" line="46"/>
@@ -6424,7 +6417,7 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="89"/>
         <source>Show Size Column</source>
-        <translation>Visa storlek kolumn</translation>
+        <translation>Visa storlekskolumnen</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="96"/>
@@ -6479,7 +6472,7 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.ui" line="219"/>
         <source>Resolution:</source>
-        <translation>Status:</translation>
+        <translation>Upplösning:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ui.cpp" line="132"/>
@@ -6608,7 +6601,7 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/configuration/configure_web.ui" line="70"/>
         <source>Web Service configuration can only be changed when a public room isn&apos;t being hosted.</source>
-        <translation>Webbtjänstkonfigurationen kan endast ändras när ett offentligt rum inte är värd.</translation>
+        <translation>Webbtjänstens inställningar kan bara ändras när du inte är värd för ett offentligt rum.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_web.ui" line="82"/>
@@ -6656,12 +6649,12 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/data_dialog.ui" line="48"/>
         <source>Deleting ANY data is IRREVERSABLE!</source>
-        <translation>Borttagning av VALFRITT data går INTE ATT ÅNGRA!</translation>
+        <translation>Det går INTE att ångra borttagning av data!</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="31"/>
         <source>Shaders</source>
-        <translation>Shaders</translation>
+        <translation>Skuggningsprogram</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="32"/>
@@ -6681,7 +6674,7 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="35"/>
         <source>Saves</source>
-        <translation>Sparningar</translation>
+        <translation>Sparfiler</translation>
     </message>
 </context>
 <context>
@@ -6699,22 +6692,22 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="70"/>
         <source>Open with your system file manager</source>
-        <translation>Öppna med din systemfilhanterare</translation>
+        <translation>Öppna med systemets filhanterare</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="106"/>
         <source>Delete all data in this directory. THIS IS 100% IRREVERSABLE!</source>
-        <translation>Ta bort allt data i denna katalog. DETTA GÅR INTE ATT ÅNGRA!</translation>
+        <translation>Ta bort alla data i den här katalogen. DETTA GÅR INTE ATT ÅNGRA!</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="142"/>
         <source>Export all data in this directory. This may take a while!</source>
-        <translation>Exportera allt data i denna katalog. Detta kan ta en stund!</translation>
+        <translation>Exportera alla data i den här katalogen. Det kan ta en stund!</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_widget.ui" line="178"/>
         <source>Import data for this directory. This may take a while, and will delete ALL EXISTING DATA!</source>
-        <translation>Importera data för denna katalog. Detta kan ta en stund och kommer att ta bort ALLT BEFINTLIGT DATA!</translation>
+        <translation>Importera data till den här katalogen. Det kan ta en stund och ALLA BEFINTLIGA DATA TAS BORT!</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/data_dialog.cpp" line="95"/>
@@ -6796,12 +6789,12 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
 <context>
     <name>DirectConnectWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="124"/>
+        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="127"/>
         <source>Connecting</source>
         <translation>Ansluter</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="129"/>
+        <location filename="../../src/yuzu/multiplayer/direct_connect.cpp" line="132"/>
         <source>Connect</source>
         <translation>Anslut</translation>
     </message>
@@ -6836,7 +6829,7 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="20"/>
         <source>You must choose a Preferred Game to host a room. If you do not have any games in your game list yet, add a game folder by clicking on the plus icon in the game list.</source>
-        <translation>Du måste välja ett Preferred Game för att vara värd för ett rum. Om du inte har några spel i din spellista ännu kan du lägga till en spelmapp genom att klicka på plusikonen i spellistan.</translation>
+        <translation>Du måste välja ett föredraget spel för att vara värd för ett rum. Om spellistan är tom kan du lägga till en spelmapp genom att klicka på plusikonen i spellistan.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="24"/>
@@ -6881,12 +6874,12 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="43"/>
         <source>Connection to room lost. Try to reconnect.</source>
-        <translation>Anslutning till rum förlorades. Försök att återansluta.</translation>
+        <translation>Anslutningen till rummet förlorades. Försök ansluta igen.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="45"/>
         <source>You have been kicked by the room host.</source>
-        <translation>Du har blivit utsparkad av rumsvärden.</translation>
+        <translation>Du har blivit utsparkad av rummets värd.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="47"/>
@@ -6902,8 +6895,7 @@ Dra punkterna för att ändra position, eller dubbelklicka på tabellcellerna f�
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="50"/>
         <source>The user you are trying to kick/ban could not be found.
 They may have left the room.</source>
-        <translation>Användaren som du försöker sparka/förbjuda kunde inte hittas.
-De kan ha lämnat rummet.</translation>
+        <translation>Användaren du försöker sparka ut eller stänga av hittades inte. Användaren kan ha lämnat rummet.</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="52"/>
@@ -6972,173 +6964,173 @@ Gå till Konfigurera -&gt; System -&gt; Nätverk och gör ett val.</translation>
 <context>
     <name>GameList</name>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="455"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="459"/>
         <source>&amp;Add New Game Directory</source>
         <translation>&amp;Lägg till ny spelkatalog</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="491"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="495"/>
         <source>Favorite</source>
         <translation>Favorit</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="493"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="497"/>
         <source>Start Game</source>
         <translation>Starta spel</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="495"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="499"/>
         <source>Start Game without Custom Configuration</source>
         <translation>Starta spelet utan anpassad konfiguration</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="497"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="501"/>
         <source>Open Save Data Location</source>
-        <translation>Öppna plats för sparat data</translation>
+        <translation>Öppna platsen för sparade data</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="498"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="502"/>
         <source>Open Mod Data Location</source>
         <translation>Öppna plats för moddata</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="500"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="504"/>
         <source>Open Transferable Pipeline Cache</source>
         <translation>Öppna cache för överförbar pipeline</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="501"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="505"/>
         <source>Link to Ryujinx</source>
         <translation>Länka till Ryujinx</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="503"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="507"/>
         <source>Remove</source>
         <translation>Ta bort</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="504"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="508"/>
         <source>Remove Installed Update</source>
         <translation>Ta bort installerad uppdatering</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="505"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="509"/>
         <source>Remove All Installed DLC</source>
         <translation>Ta bort alla installerade DLC</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="506"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="510"/>
         <source>Remove Custom Configuration</source>
         <translation>Ta bort anpassad konfiguration</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="507"/>
-        <source>Remove Cache Storage</source>
-        <translation>Ta bort cache-lagring</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="508"/>
-        <source>Remove OpenGL Pipeline Cache</source>
-        <translation>Ta bort OpenGL Pipeline Cache</translation>
-    </message>
-    <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="509"/>
-        <source>Remove Vulkan Pipeline Cache</source>
-        <translation>Ta bort Vulkan Pipeline Cache</translation>
-    </message>
-    <message>
         <location filename="../../src/yuzu/game/game_list.cpp" line="511"/>
+        <source>Remove Cache Storage</source>
+        <translation>Ta bort cachelagring</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="512"/>
+        <source>Remove OpenGL Pipeline Cache</source>
+        <translation>Ta bort OpenGL-pipelinecache</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="513"/>
+        <source>Remove Vulkan Pipeline Cache</source>
+        <translation>Ta bort Vulkan-pipelinecache</translation>
+    </message>
+    <message>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="515"/>
         <source>Remove All Pipeline Caches</source>
         <translation>Ta bort alla pipeline-cacher</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="512"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="516"/>
         <source>Remove All Installed Contents</source>
         <translation>Ta bort allt installerat innehåll</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="513"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="517"/>
         <source>Manage Play Time</source>
         <translation>Hantera speltid</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="514"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="518"/>
         <source>Edit Play Time Data</source>
         <translation>Redigera data för speltid</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="515"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="519"/>
         <source>Remove Play Time Data</source>
-        <translation>Ta bort data om speltid</translation>
+        <translation>Ta bort speltidsdata</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="516"/>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="517"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="520"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="521"/>
         <source>Dump RomFS</source>
         <translation>Dumpa RomFS</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="518"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="522"/>
         <source>Dump RomFS to SDMC</source>
         <translation>Dumpa RomFS till SDMC</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="519"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="523"/>
         <source>Verify Integrity</source>
-        <translation>Verifiera integritet</translation>
+        <translation>Verifiera integriteten</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="520"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="524"/>
         <source>Copy Title ID to Clipboard</source>
-        <translation>Kopiera titel-id till urklipp</translation>
+        <translation>Kopiera titel-ID till urklipp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="522"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="526"/>
         <source>Create Shortcut</source>
         <translation>Skapa genväg</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="523"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="527"/>
         <source>Add to Desktop</source>
         <translation>Lägg till på skrivbordet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="525"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="529"/>
         <source>Add to Applications Menu</source>
         <translation>Lägg till i programmenyn</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="528"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="532"/>
         <source>Configure Game</source>
         <translation>Konfigurera spelet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="621"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="625"/>
         <source>Scan Subfolders</source>
         <translation>Sök igenom undermappar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="622"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="626"/>
         <source>Remove Game Directory</source>
         <translation>Ta bort spelkatalog</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="641"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="645"/>
         <source>▲ Move Up</source>
         <translation>▲ Flytta upp</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="642"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="646"/>
         <source>▼ Move Down</source>
         <translation>▼ Flytta ner</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="643"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="647"/>
         <source>Open Directory Location</source>
         <translation>Öppna katalogplats</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="683"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="687"/>
         <source>Clear</source>
         <translation>Rensa</translation>
     </message>
@@ -7148,7 +7140,7 @@ Gå till Konfigurera -&gt; System -&gt; Nätverk och gör ett val.</translation>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="197"/>
         <source>Ingame</source>
-        <translation>Spelproblem</translation>
+        <translation>I spelet</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="197"/>
@@ -7178,7 +7170,7 @@ Gå till Konfigurera -&gt; System -&gt; Nätverk och gör ett val.</translation>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="203"/>
         <source>Intro/Menu</source>
-        <translation>Intro/Meny</translation>
+        <translation>Intro/meny</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="203"/>
@@ -7193,7 +7185,7 @@ Gå till Konfigurera -&gt; System -&gt; Nätverk och gör ett val.</translation>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="204"/>
         <source>The game crashes when attempting to startup.</source>
-        <translation>Spelet kraschar när det försöker starta.</translation>
+        <translation>Spelet kraschar när det ska starta.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/game_list/game_list_p.h" line="205"/>
@@ -7237,7 +7229,7 @@ Gå till Konfigurera -&gt; System -&gt; Nätverk och gör ett val.</translation>
 <context>
     <name>GameListPlaceholder</name>
     <message>
-        <location filename="../../src/yuzu/game/game_list.cpp" line="825"/>
+        <location filename="../../src/yuzu/game/game_list.cpp" line="829"/>
         <source>Double-click to add a new folder to the game list</source>
         <translation>Dubbelklicka för att lägga till en ny mapp i spellistan</translation>
     </message>
@@ -7252,7 +7244,7 @@ Gå till Konfigurera -&gt; System -&gt; Nätverk och gör ett val.</translation>
     <message>
         <location filename="../../src/yuzu/game/search_field.cpp" line="122"/>
         <source>Filter:</source>
-        <translation>Filtrera:</translation>
+        <translation>Filter:</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/game/search_field.cpp" line="123"/>
@@ -7333,7 +7325,7 @@ Gå till Konfigurera -&gt; System -&gt; Nätverk och gör ett val.</translation>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="101"/>
         <source>(Leave blank for open game)</source>
-        <translation>(Lämna tomt för öppet spel)</translation>
+        <translation>(Lämna tomt för ett öppet spel)</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="118"/>
@@ -7368,21 +7360,21 @@ Gå till Konfigurera -&gt; System -&gt; Nätverk och gör ett val.</translation>
     <message>
         <location filename="../../src/yuzu/multiplayer/host_room.ui" line="197"/>
         <source>Host Room</source>
-        <translation>Värdrum</translation>
+        <translation>Var värd för rum</translation>
     </message>
 </context>
 <context>
     <name>HostRoomWindow</name>
     <message>
-        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="173"/>
+        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="176"/>
         <source>Error</source>
         <translation>Fel</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="174"/>
+        <location filename="../../src/yuzu/multiplayer/host_room.cpp" line="177"/>
         <source>Failed to announce the room to the public lobby. In order to host a room publicly, you must have a valid Eden account configured in Emulation -&gt; Configure -&gt; Web. If you do not want to publish a room in the public lobby, then select Unlisted instead.
 Debug Message: </source>
-        <translation>Det gick inte att annonsera rummet i den offentliga lobbyn. För att kunna vara värd för ett offentligt rum måste du ha ett giltigt Eden-konto konfigurerat i Emulering -&gt; Konfigurera -&gt; Webb. Om du inte vill publicera ett rum i den offentliga lobbyn väljer du istället Olistade.
+        <translation>Det gick inte att annonsera rummet i den offentliga lobbyn. För att kunna vara värd för ett offentligt rum måste du ha ett giltigt Eden-konto konfigurerat i Emulering -&gt; Konfigurera -&gt; Webb. Om du inte vill publicera ett rum i den offentliga lobbyn väljer du i stället Olistade.
 Felsökningsmeddelande: </translation>
     </message>
 </context>
@@ -7391,7 +7383,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="34"/>
         <source>Audio Mute/Unmute</source>
-        <translation>Ljud avstängt/aktiverat</translation>
+        <translation>Stäng av/aktivera ljud</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="34"/>
@@ -7435,12 +7427,12 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="35"/>
         <source>Audio Volume Down</source>
-        <translation>Ljudvolym ned</translation>
+        <translation>Sänk ljudvolymen</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="36"/>
         <source>Audio Volume Up</source>
-        <translation>Ljudvolym upp</translation>
+        <translation>Höj ljudvolymen</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="37"/>
@@ -7475,7 +7467,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="43"/>
         <source>Continue/Pause Emulation</source>
-        <translation>Fortsätt/Pausa emulering</translation>
+        <translation>Fortsätt/pausa emulering</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="44"/>
@@ -7540,7 +7532,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="56"/>
         <source>TAS Record</source>
-        <translation>TAS-post</translation>
+        <translation>Spela in TAS</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="57"/>
@@ -7550,7 +7542,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="58"/>
         <source>TAS Start/Stop</source>
-        <translation>TAS starta/stoppa</translation>
+        <translation>Starta/stoppa TAS</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="59"/>
@@ -7580,7 +7572,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="64"/>
         <source>Toggle Renderdoc Capture</source>
-        <translation>Växla till Renderdoc Capture</translation>
+        <translation>Växla Renderdoc-inspelning</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/uisettings.cpp" line="65"/>
@@ -7641,12 +7633,12 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/loading_screen.ui" line="84"/>
         <source>Loading Shaders 387 / 1628</source>
-        <translation>Läser in shaders 387 / 1628</translation>
+        <translation>Läser in skuggningsprogram 387 / 1628</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/loading_screen.ui" line="121"/>
         <source>Loading Shaders %v out of %m</source>
-        <translation>Läser in Shaders %v av %m</translation>
+        <translation>Läser in shaders %v av %m</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/loading_screen.ui" line="135"/>
@@ -7661,7 +7653,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/loading_screen.cpp" line="89"/>
         <source>Loading Shaders %1 / %2</source>
-        <translation>Läser in shaders %1 / %2</translation>
+        <translation>Läser in skuggningsprogram %1 / %2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/loading_screen.cpp" line="90"/>
@@ -7679,7 +7671,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/multiplayer/lobby.ui" line="14"/>
         <source>Public Room Browser</source>
-        <translation>Bläddrare för offentliga rum</translation>
+        <translation>Bläddra bland offentliga rum</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/lobby.ui" line="32"/>
@@ -7718,42 +7710,42 @@ Felsökningsmeddelande: </translation>
         <translation>Uppdatera lobbyn</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="127"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="129"/>
         <source>Password Required to Join</source>
         <translation>Lösenord krävs för att gå med</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="127"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="129"/>
         <source>Password:</source>
         <translation>Lösenord:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="218"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="220"/>
         <source>Players</source>
         <translation>Spelare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="219"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="221"/>
         <source>Room Name</source>
         <translation>Rumsnamn</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="220"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="222"/>
         <source>Preferred Game</source>
         <translation>Föredraget spel</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="221"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="223"/>
         <source>Host</source>
         <translation>Värd</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="228"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="230"/>
         <source>Refreshing</source>
         <translation>Uppdaterar</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="285"/>
+        <location filename="../../src/yuzu/multiplayer/lobby.cpp" line="287"/>
         <source>Refresh List</source>
         <translation>Uppdatera lista</translation>
     </message>
@@ -7763,7 +7755,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="14"/>
         <source>yuzu</source>
-        <translation>yuzu</translation>
+        <translation>Eden</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="53"/>
@@ -7907,7 +7899,7 @@ Felsökningsmeddelande: </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="288"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="7658"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7663"/>
         <source>&amp;Pause</source>
         <translation>&amp;Paus</translation>
     </message>
@@ -7929,7 +7921,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="314"/>
         <source>Single &amp;Window Mode</source>
-        <translation>Enkelt &amp;fönsterläge</translation>
+        <translation>&amp;Ett fönster</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="319"/>
@@ -7979,7 +7971,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="381"/>
         <source>&amp;Direct Connect to Room</source>
-        <translation>&amp;Direkt anslutning till rum</translation>
+        <translation>&amp;Direktanslutning till rum</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="389"/>
@@ -7994,7 +7986,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="405"/>
         <source>&amp;Restart</source>
-        <translation>Starta o&amp;m</translation>
+        <translation>&amp;Starta om</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="413"/>
@@ -8004,7 +7996,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="418"/>
         <source>Open &amp;Mods Page</source>
-        <translation>Öppna &amp;Mods-sidan</translation>
+        <translation>Öppna sidan för &amp;moddar</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="423"/>
@@ -8014,7 +8006,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="431"/>
         <source>&amp;Capture Screenshot</source>
-        <translation>&amp;Ta skärmdump</translation>
+        <translation>&amp;Ta skärmbild</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="436"/>
@@ -8058,7 +8050,7 @@ Felsökningsmeddelande: </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="488"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10127"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10132"/>
         <source>&amp;Start</source>
         <translation>&amp;Starta</translation>
     </message>
@@ -8069,7 +8061,7 @@ Felsökningsmeddelande: </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="504"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10128"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10133"/>
         <source>R&amp;ecord</source>
         <translation>Spela &amp;in</translation>
     </message>
@@ -8096,7 +8088,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="529"/>
         <source>&amp;Application Menu</source>
-        <translation>&amp;Applikationsmeny</translation>
+        <translation>&amp;Programsmeny</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="534"/>
@@ -8160,7 +8152,7 @@ Felsökningsmeddelande: </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="600"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="361"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="366"/>
         <location filename="../../src/qt_common/config/shared_translation.h" line="32"/>
         <source>None</source>
         <translation>Ingen</translation>
@@ -8178,12 +8170,12 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="624"/>
         <source>Show &amp;Controller Overlay</source>
-        <translation>Visa &amp;styrenhetsöverlägg</translation>
+        <translation>Visa &amp;handkontrollsöverlägg</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="632"/>
         <source>Show Controller &amp;Hints</source>
-        <translation>Visa styrenhets&amp;tips</translation>
+        <translation>Visa &amp;handkontrollstips</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="640"/>
@@ -8193,7 +8185,7 @@ Felsökningsmeddelande: </translation>
     <message>
         <location filename="../../src/yuzu/main.ui" line="645"/>
         <source>Post-Processing &amp;Shaders...</source>
-        <translation>Efterbearbetning och &amp;skuggning…</translation>
+        <translation>Skuggningsprogram för &amp;efterbearbetning…</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/main.ui" line="653"/>
@@ -8216,161 +8208,161 @@ Felsökningsmeddelande: </translation>
         <translation>Aktivera alla fuskkoder</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="362"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="367"/>
         <source>Small (32x32)</source>
         <translation>Liten (32x32)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="363"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="368"/>
         <source>Standard (64x64)</source>
         <translation>Standard (64x64)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="364"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="369"/>
         <source>Large (128x128)</source>
         <translation>Stor (128x128)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="365"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="370"/>
         <source>Full Size (256x256)</source>
         <translation>Full storlek (256x256)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="769"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="774"/>
         <source>Message</source>
         <translation>Meddelande</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="892"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="897"/>
         <source>Broken Vulkan Installation Detected</source>
         <translation>Felaktig Vulkan-installation upptäcktes</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="893"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="898"/>
         <source>Vulkan initialization failed during boot.</source>
         <translation>Vulkan-initialiseringen misslyckades under uppstarten.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="914"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="919"/>
         <source>Running a game</source>
         <extracomment>TRANSLATORS: This string is shown to the user to explain why yuzu needs to prevent the computer from sleeping</extracomment>
         <translation>Kör ett spel</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1200"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1205"/>
         <source>Loading Web Applet...</source>
         <translation>Läser in webbapplet…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1250"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="1253"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1255"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1258"/>
         <source>Disable Web Applet</source>
         <translation>Inaktivera webbapplet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1254"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1259"/>
         <source>Disabling the web applet can lead to undefined behavior and should only be used with Super Mario 3D All-Stars. Are you sure you want to disable the web applet?
 (This can be re-enabled in the Debug settings.)</source>
         <translation>Att inaktivera webbappletten kan leda till odefinierat beteende och bör endast användas med Super Mario 3D All-Stars. Är du säker på att du vill inaktivera webbappletten?
 (Detta kan återaktiveras i felsökningsinställningarna.)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1369"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1374"/>
         <source>The amount of shaders currently being built</source>
-        <translation>Antalet shaders som för närvarande byggs</translation>
+        <translation>Antalet skuggningsprogram som byggs just nu</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1371"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1376"/>
         <source>The current selected resolution scaling multiplier.</source>
         <translation>Den aktuella valda multiplikatorn för upplösningsskalning.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1374"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1379"/>
         <source>Current emulation speed. Values higher or lower than 100% indicate emulation is running faster or slower than a Switch.</source>
         <translation>Aktuell emuleringshastighet. Värden högre eller lägre än 100 % indikerar att emuleringen körs snabbare eller långsammare än en Switch.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1377"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1382"/>
         <source>How many frames per second the game is currently displaying. This will vary from game to game and scene to scene.</source>
         <translation>Hur många bildrutor per sekund spelet för närvarande visar. Detta varierar från spel till spel och från scen till scen.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1381"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1386"/>
         <source>Time taken to emulate a Switch frame, not counting framelimiting or v-sync. For full-speed emulation this should be at most 16.67 ms.</source>
         <translation>Tid som krävs för att emulera en Switch-bildruta, exklusive bildbegränsning eller v-synkronisering. För emulering i full hastighet bör detta vara högst 16,67 ms.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1442"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
         <source>Unmute</source>
         <translation>Aktivera ljud</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1442"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
         <source>Mute</source>
         <translation>Tyst</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1447"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1452"/>
         <source>Reset Volume</source>
         <translation>Återställ volym</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1485"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1490"/>
         <source>Configure Effects...</source>
         <translation>Konfigurera effekter…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1657"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1662"/>
         <source>&amp;Clear Recent Files</source>
         <translation>&amp;Töm listan över senaste filer</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1924"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1929"/>
         <source>Memory editor</source>
         <translation>Minnesredigerare</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="1924"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="1929"/>
         <source>Value:</source>
         <translation>Värde:</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3508"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3513"/>
         <source>%1 joined</source>
         <translation>%1 anslöt</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3510"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3515"/>
         <source>%1 turned off</source>
         <translation>%1 stängdes av</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3511"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3516"/>
         <source>%1 left</source>
         <translation>%1 lämnade</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3762"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3767"/>
         <source>Name</source>
         <translation>Namn</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3854"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3859"/>
         <source>Turn Off</source>
         <translation>Stäng av</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="3855"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="3860"/>
         <source>Config</source>
         <translation>Konfigurera</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="5611"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="5616"/>
         <source>Assign Handheld Controller</source>
         <translation>Tilldela handhållen styrenhet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="5612"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="5617"/>
         <source>Unknown handheld detected.
 
 Careful: a less popular controller could be labeled as a handheld.</source>
@@ -8379,335 +8371,335 @@ Careful: a less popular controller could be labeled as a handheld.</source>
 Observera: en mindre vanlig styrenhet kan felaktigt märkas som en handhållen enhet.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6131"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6155"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6136"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6160"/>
         <source>P%1 plays as a sideways Joy-Con</source>
         <translation>P%1 spelar med en sidställd Joy-Con</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6132"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6156"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6137"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6161"/>
         <source>P%1 plays as an upright Joy-Con</source>
         <translation>P%1 spelar med en stående Joy-Con</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6143"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6148"/>
         <source>P%1 plays as a Pro Controller again</source>
         <translation>P%1 spelar åter med Pro Controller</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6154"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6159"/>
         <source>P%1 plays as Dual Joy-Cons</source>
         <translation>P%1 spelar med dubbla Joy-Con</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6420"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6425"/>
         <source>No controller: connect one, or use Manual for keyboard and mouse</source>
-        <translation>Ingen styrenhet: anslut en eller använd Manuell för tangentbord och mus</translation>
+        <translation>Ingen handkontroll: anslut en eller använd Manuell för tangentbord och mus</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6596"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="6647"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6601"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6652"/>
         <source>P%1 is on the built-in controls now: press a button on them, or reconnect a controller, to go on</source>
         <translation>P%1 använder nu de inbyggda kontrollerna: tryck på en knapp på dem eller återanslut en styrenhet för att fortsätta</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6621"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6626"/>
         <source>%1 disconnected: reconnect to go on</source>
         <translation>%1 kopplades från: återanslut för att fortsätta</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6622"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6627"/>
         <source>%1 disconnected: reconnect, or press + on another controller to go on without %1</source>
         <translation>%1 kopplades från: återanslut eller tryck på + på en annan styrenhet för att fortsätta utan %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="6702"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="6707"/>
         <source>Going on without %1</source>
         <translation>Fortsätter utan %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7044"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7049"/>
         <source>%1: battery low (%2%)</source>
         <translation>%1: låg batterinivå (%2 %)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7656"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7661"/>
         <source>&amp;Continue</source>
         <translation>&amp;Fortsätt</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7822"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7827"/>
         <source>Warning: Outdated Game Format</source>
         <translation>Varning: Föråldrat spelformat</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7823"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7828"/>
         <source>You are using the deconstructed ROM directory format for this game, which is an outdated format that has been superseded by others such as NCA, NAX, XCI, or NSP. Deconstructed ROM directories lack icons, metadata, and update support.&lt;br&gt;For an explanation of the various Switch formats Eden supports, out our user handbook. This message will not be shown again.</source>
         <translation>Du använder det dekonstruerade ROM-katalogformatet för detta spel, vilket är ett föråldrat format som har ersatts av andra format såsom NCA, NAX, XCI eller NSP. Dekonstruerade ROM-kataloger saknar ikoner, metadata och uppdateringsstöd.&lt;br&gt; För en förklaring av de olika Switch-format som Eden har stöd för, se vår användarhandbok. Detta meddelande kommer inte att visas igen.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7834"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="7867"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7839"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7872"/>
         <source>Error while loading ROM!</source>
         <translation>Fel vid inläsning av ROM!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7835"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7840"/>
         <source>The ROM format is not supported.</source>
         <translation>ROM-formatet stöds inte.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7839"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7844"/>
         <source>An error occurred initializing the video core.</source>
         <translation>Ett fel uppstod vid initialiseringen av videokärnan.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7840"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7845"/>
         <source>This is usually caused by outdated GPU drivers. Please see the log for more details. See: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;How to access log files&lt;/a&gt;.</source>
         <translation>Detta orsakas vanligtvis av inaktuella grafikdrivrutiner. Se loggen för mer information. Se: &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/HowToAccessLogs.md&apos;&gt;Så här kommer du åt loggfiler&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7853"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7858"/>
         <source>Error while loading ROM! %1</source>
         <comment>%1 signifies a numeric error code.</comment>
         <translation>Fel vid inläsning av ROM! %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7859"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7864"/>
         <source>%1&lt;br&gt;Please redump your files or ask on Discord/Stoat for help.</source>
         <comment>%1 signifies an error string.</comment>
         <translation>%1&lt;br&gt;Dumpa dina filer igen eller fråga på Discord/Stoat för hjälp.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="7868"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="7873"/>
         <source>An unknown error occurred. Please see the log for more details.</source>
         <translation>Ett okänt fel har uppstått. Se loggen för mer information.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8096"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8101"/>
         <source>Closing software...</source>
         <translation>Stänger programvara…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8262"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8267"/>
         <source>Save Data</source>
-        <translation>Sparat data</translation>
+        <translation>Sparade data</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8293"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8298"/>
         <source>Mod Data</source>
         <translation>Mod-data</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8306"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8311"/>
         <source>Error Opening %1 Folder</source>
         <translation>Fel vid öppning av mappen %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8307"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8640"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8312"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8645"/>
         <source>Folder does not exist!</source>
         <translation>Mappen finns inte!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8385"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8390"/>
         <source>Remove Installed Game Contents?</source>
         <translation>Ta bort installerat spelinnehåll?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8387"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8392"/>
         <source>Remove Installed Game Update?</source>
         <translation>Ta bort installerad speluppdatering?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8389"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8394"/>
         <source>Remove Installed Game DLC?</source>
         <translation>Ta bort installerat spel-DLC?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8395"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8400"/>
         <source>Remove Entry</source>
         <translation>Ta bort post</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8425"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8430"/>
         <source>Delete OpenGL Transferable Shader Cache?</source>
-        <translation>Ta bort OpenGL Transferable Shader Cache?</translation>
+        <translation>Ta bort överförbar OpenGL-skuggningscache?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8427"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8432"/>
         <source>Delete Vulkan Transferable Shader Cache?</source>
-        <translation>Ta bort Vulkan Transferable Shader Cache?</translation>
+        <translation>Ta bort överförbar Vulkan-skuggningscache?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8429"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8434"/>
         <source>Delete All Transferable Shader Caches?</source>
-        <translation>Ta bort alla Transferable Shader Caches?</translation>
+        <translation>Ta bort alla överförbara skuggningscacheminnen?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8431"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8436"/>
         <source>Remove Custom Game Configuration?</source>
         <translation>Ta bort anpassad spelkonfiguration?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8433"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8438"/>
         <source>Remove Cache Storage?</source>
         <translation>Ta bort cachelagring?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8439"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8444"/>
         <source>Remove File</source>
         <translation>Ta bort fil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8476"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8481"/>
         <source>Remove Play Time Data</source>
         <translation>Ta bort data om speltid</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8476"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8481"/>
         <source>Reset play time?</source>
         <translation>Nollställ speltid?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8489"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8574"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8494"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8579"/>
         <source>RomFS Extraction Failed!</source>
         <translation>Extrahering av RomFS misslyckades!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8490"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8495"/>
         <source>There was an error copying the RomFS files or the user cancelled the operation.</source>
         <translation>Det uppstod ett fel vid kopieringen av RomFS-filerna eller så avbröt användaren åtgärden.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8549"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8554"/>
         <source>Full</source>
         <translation>Fullständigt</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8549"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8554"/>
         <source>Skeleton</source>
         <translation>Skelett</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8551"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8556"/>
         <source>Select RomFS Dump Mode</source>
         <translation>Välj dumpläge för RomFS</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8552"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8557"/>
         <source>Please select the how you would like the RomFS dumped.&lt;br&gt;Full will copy all of the files into the new directory while &lt;br&gt;skeleton will only create the directory structure.</source>
         <translation>Välj hur du vill att RomFS ska dumpas. &lt;br&gt;Fullständigt kopierar alla filer till den nya katalogen, medan &lt;br&gt;skelett endast skapar katalogstrukturen.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8575"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8580"/>
         <source>There is not enough free space at %1 to extract the RomFS. Please free up space or select a different dump directory at Emulation &gt; Configure &gt; System &gt; Filesystem &gt; Dump Root</source>
         <translation>Det finns inte tillräckligt med ledigt utrymme på %1 för att extrahera RomFS. Frigör utrymme eller välj en annan dumpkatalog under Emulering &gt; Konfigurera &gt; System &gt; Filsystem &gt; Dumprot</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8582"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8587"/>
         <source>Extracting RomFS...</source>
         <translation>Extraherar RomFS…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8582"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8824"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8587"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8829"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8592"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8597"/>
         <source>RomFS Extraction Succeeded!</source>
         <translation>Extrahering av RomFS lyckades!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8593"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8598"/>
         <source>The operation completed successfully.</source>
         <translation>Operationen slutfördes.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8639"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8644"/>
         <source>Error Opening %1</source>
         <translation>Fel vid öppning av %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8648"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8653"/>
         <source>Select Directory</source>
         <translation>Välj katalog</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8677"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8682"/>
         <source>Properties</source>
         <translation>Egenskaper</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8678"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8683"/>
         <source>The game properties could not be loaded.</source>
         <translation>Spelegenskaperna kunde inte läsas in.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8740"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8745"/>
         <source>Switch Executable (%1);;All Files (*.*)</source>
         <comment>%1 is an identifier for the Switch executable file extensions.</comment>
         <translation>Körbar Switch-fil (%1);;Alla filer (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8744"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8749"/>
         <source>Load File</source>
         <translation>Läs in fil</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8757"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8762"/>
         <source>Open Extracted ROM Directory</source>
         <translation>Öppna katalog för extraherad ROM</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8768"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8773"/>
         <source>Invalid Directory Selected</source>
         <translation>Ogiltig katalog valdes</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8769"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8774"/>
         <source>The directory you have selected does not contain a &apos;main&apos; file.</source>
         <translation>Den katalog du har valt innehåller ingen ”main”-fil.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8779"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8784"/>
         <source>Installable Switch File (*.nca *.nsp *.nsz *.xci *.xcz);;Nintendo Content Archive (*.nca);;Nintendo Submission Package (*.nsp *.nsz);;NX Cartridge Image (*.xci *.xcz)</source>
-        <translation>Installerbar Switch-fil(*.nca*.nsp*.nsz*.xci*.xcz);;Nintendo Content Archive(*.nca);;Nintendo Submission Package(*.nsp*.nsz);;NX Cartridge Image(*.xci*.xcz);</translation>
+        <translation>Installerbar Switch-fil (*.nca *.nsp *.nsz *.xci *.xcz);;Nintendo Content Archive (*.nca);;Nintendo Submission Package (*.nsp *.nsz);;NX Cartridge Image (*.xci *.xcz)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8784"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8789"/>
         <source>Install Files</source>
         <translation>Installera filer</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8831"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8836"/>
         <source>%n file(s) remaining</source>
         <translation><numerusform>%n fil återstår</numerusform><numerusform>%n filer återstår</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8833"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8838"/>
         <source>Installing file &quot;%1&quot;...</source>
         <translation>Installerar filen &quot;%1&quot;…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8890"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="8904"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8895"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8909"/>
         <source>Install Results</source>
         <translation>Installationsresultat</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8891"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8896"/>
         <source>To avoid possible conflicts, we discourage users from installing base games to the NAND.
 Please, only use this feature to install updates and DLC.</source>
         <translation>För att undvika eventuella konflikter avråder vi användare från att installera basspel på NAND.
 Använd endast denna funktion för att installera uppdateringar och DLC.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8897"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8902"/>
         <source>%n file(s) were newly installed
 </source>
         <translation><numerusform>%n ny fil installerades
@@ -8715,7 +8707,7 @@ Använd endast denna funktion för att installera uppdateringar och DLC.</transl
 </numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8900"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8905"/>
         <source>%n file(s) were overwritten
 </source>
         <translation><numerusform>%n fil skrevs över
@@ -8723,7 +8715,7 @@ Använd endast denna funktion för att installera uppdateringar och DLC.</transl
 </numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window.cpp" line="8902"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8907"/>
         <source>%n file(s) failed to install
 </source>
         <translation><numerusform>%n fil gick inte att installera
@@ -8731,384 +8723,384 @@ Använd endast denna funktion för att installera uppdateringar och DLC.</transl
 </numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8912"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8917"/>
         <source>System Application</source>
-        <translation>Systemapplikation</translation>
+        <translation>Systemprogram</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8913"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8918"/>
         <source>System Archive</source>
         <translation>Systemarkiv</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8914"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8919"/>
         <source>System Application Update</source>
-        <translation>Uppdatering för systemapplikation</translation>
+        <translation>Uppdatering för systemprogram</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8915"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8920"/>
         <source>Firmware Package (Type A)</source>
-        <translation>Firmware-paket (Type A)</translation>
+        <translation>Firmware-paket (typ A)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8916"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8921"/>
         <source>Firmware Package (Type B)</source>
-        <translation>Firmware-paket (Type B)</translation>
+        <translation>Firmware-paket (typ B)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8917"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8922"/>
         <source>Game</source>
         <translation>Spel</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8918"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8923"/>
         <source>Game Update</source>
         <translation>Speluppdatering</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8919"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8924"/>
         <source>Game DLC</source>
         <translation>DLC för spel</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8920"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8925"/>
         <source>Delta Title</source>
         <translation>Deltatitel</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8923"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8928"/>
         <source>Select NCA Install Type...</source>
         <translation>Välj NCA-installationstyp…</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8924"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8929"/>
         <source>Please select the type of title you would like to install this NCA as:
 (In most instances, the default &apos;Game&apos; is fine.)</source>
         <translation>Välj vilken typ av titel du vill installera denna NCA som:
 (I de flesta fall är standardinställningen ”Spel” tillräcklig.)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8930"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8935"/>
         <source>Failed to Install</source>
         <translation>Misslyckades med att installera</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8931"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8936"/>
         <source>The title type you selected for the NCA is invalid.</source>
         <translation>Den titeltypen du valt för NCA är ogiltig.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8966"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8971"/>
         <source>File not found</source>
         <translation>Filen hittades inte</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="8967"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="8972"/>
         <source>File &quot;%1&quot; not found</source>
         <translation>Filen &quot;%1&quot; hittades inte</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9107"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9112"/>
         <source>OK</source>
         <translation>Ok</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9125"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9130"/>
         <source>Function Disabled</source>
         <translation>Funktion inaktiverad</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9126"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9131"/>
         <source>Compatibility list reporting is currently disabled. Check back later!</source>
         <translation>Rapportering till kompatibilitetslistan är för närvarande inaktiverad. Kom tillbaka senare!</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9168"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9173"/>
         <source>Error opening URL</source>
         <translation>Fel vid öppning av URL</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9169"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9174"/>
         <source>Unable to open the URL &quot;%1&quot;.</source>
-        <translation>Det går inte att öppna URL:en ”%1”.</translation>
+        <translation>Det går inte att öppna webbadressen ”%1”.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9569"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9574"/>
         <source>TAS Recording</source>
         <translation>TAS-inspelning</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9569"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9574"/>
         <source>Overwrite file of player 1?</source>
         <translation>Skriv över fil för spelare 1?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9593"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9598"/>
         <source>Invalid config detected</source>
         <translation>Ogiltig konfiguration upptäcktes</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9594"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9599"/>
         <source>Handheld controller can&apos;t be used on docked mode. Pro controller will be selected.</source>
         <translation>Handhållen kontroller kan inte användas i dockat läge. Pro-kontrollern kommer att väljas.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9767"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9823"/>
         <source>Amiibo</source>
         <translation>Amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9767"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9818"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9823"/>
         <source>The current amiibo has been removed</source>
         <translation>Den aktuella amiibo har tagits bort</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9777"/>
         <source>Error</source>
         <translation>Fel</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9772"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="9830"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9777"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9835"/>
         <source>The current game is not looking for amiibos</source>
         <translation>Det aktuella spelet letar inte efter amiibos</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9778"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9783"/>
         <source>Amiibo File (%1);; All Files (*.*)</source>
         <translation>Amiibo-fil (%1);; Alla filer (*.*)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9779"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9784"/>
         <source>Load Amiibo</source>
         <translation>Läs in Amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9814"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9819"/>
         <source>Error loading Amiibo data</source>
         <translation>Fel vid läsning av Amiibo-data</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9824"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9829"/>
         <source>The selected file is not a valid amiibo</source>
         <translation>Den valda filen är inte en giltig amiibo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9827"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9832"/>
         <source>The selected file is already on use</source>
         <translation>Den valda filen används redan</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9833"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9838"/>
         <source>An unknown error occurred</source>
         <translation>Ett okänt fel uppstod</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9953"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9958"/>
         <source>No firmware available</source>
         <translation>Ingen firmware tillgänglig</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="9957"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="9962"/>
         <source>Firmware Corrupted</source>
-        <translation>Firmware är skadat</translation>
+        <translation>Firmware är skadad</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10023"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10028"/>
         <source>Unknown applet</source>
         <translation>Okänd applet</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10024"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10029"/>
         <source>Applet doesn&apos;t map to a known value.</source>
         <translation>Appleten mappar inte till ett känt värde.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10027"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10032"/>
         <source>Record not found</source>
         <translation>Posten hittades inte</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10028"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10033"/>
         <source>Applet not found. Please reinstall firmware.</source>
-        <translation>Appleten hittades inte. Installera om fast programvara.</translation>
+        <translation>Appleten hittades inte. Installera om den fasta programvaran.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10060"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10065"/>
         <source>Capture Screenshot</source>
         <translation>Ta skärmbild</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10061"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10066"/>
         <source>PNG Image (*.png)</source>
         <translation>PNG-bild (*.png)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10103"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10108"/>
         <source>TAS state: Running %1/%2</source>
         <translation>TAS-tillstånd: Kör %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10107"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10112"/>
         <source>TAS state: Recording %1</source>
         <translation>TAS-tillstånd: Spelar in %1</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10109"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10114"/>
         <source>TAS state: Idle %1/%2</source>
         <translation>TAS-tillstånd: Overksam %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10113"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10118"/>
         <source>TAS State: Invalid</source>
         <translation>TAS-tillstånd: Ogiltig</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10127"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10132"/>
         <source>&amp;Stop Running</source>
         <translation>&amp;Stoppa körning</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10128"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10133"/>
         <source>Stop R&amp;ecording</source>
         <translation>Stoppa i&amp;nspelning</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10167"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10172"/>
         <source>NO AA</source>
         <translation>NO AA</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10177"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10182"/>
         <source>NO FX</source>
         <translation>INGA FX</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10183"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10188"/>
         <source>FX</source>
         <translation>FX</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10196"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10201"/>
         <source>VOLUME: MUTE</source>
-        <translation>VOLYM: TYST</translation>
+        <translation>VOLYM: AVSTÄNGD</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10199"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10204"/>
         <source>VOLUME: %1%</source>
         <comment>Volume percentage (e.g. 50%)</comment>
         <translation>VOLYM: %1 %</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10262"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10267"/>
         <source>Derivation Components Missing</source>
         <translation>Deriveringskomponenter saknas</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10263"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10268"/>
         <source>Decryption keys are missing. Install them now?</source>
         <translation>Avkrypteringsnycklar saknas. Installera dem nu?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10277"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10282"/>
         <source>Slow</source>
         <translation>Långsam</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10280"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10285"/>
         <source>Turbo</source>
         <translation>Turbo</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10284"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10289"/>
         <source>Unlocked</source>
         <translation>Upplåst</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10334"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10339"/>
         <source>Select RomFS Dump Target</source>
         <translation>Välj RomFS-dumpmål</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10335"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10340"/>
         <source>Please select which RomFS you would like to dump.</source>
         <translation>Välj vilken RomFS du vill dumpa.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10358"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10363"/>
         <source>Are you sure you want to close Eden?</source>
         <translation>Är du säker på att du vill stänga Eden?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10359"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10462"/>
-        <location filename="../../src/yuzu/main_window.cpp" line="10474"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10364"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10467"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10479"/>
         <source>Eden</source>
         <translation>Eden</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10463"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10468"/>
         <source>Are you sure you want to stop the emulation? Any unsaved progress will be lost.</source>
         <translation>Är du säker på att du vill stoppa emuleringen? Alla osparade framsteg kommer att gå förlorade.</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="10471"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="10476"/>
         <source>The currently running application has requested Eden to not exit.
 
 Would you like to bypass this and exit anyway?</source>
-        <translation>Den aktuella applikationen har begärt att Eden inte ska stängas.
+        <translation>Det aktuella programmet har begärt att Eden inte ska stängas.
 
 Vill du kringgå detta och stänga ändå?</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="51"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="80"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="54"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="83"/>
         <source>(64-bit)</source>
-        <translation>(64-bitar)</translation>
+        <translation>(64-bitars)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="51"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="80"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="54"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="83"/>
         <source>(32-bit)</source>
-        <translation>(32-bitar)</translation>
+        <translation>(32-bitars)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="52"/>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="82"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="55"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="85"/>
         <source>%1 %2</source>
         <comment>%1 is the title name. %2 indicates if the title is 64-bit or 32-bit</comment>
         <translation>%1 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/yuzu/main_window_status.cpp" line="140"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="143"/>
         <source>Building: %n shader(s)</source>
-        <translation><numerusform>Bygger: %n shader</numerusform><numerusform>Bygger: %n shaders</numerusform></translation>
+        <translation><numerusform>Bygger: %n skuggningsprogram</numerusform><numerusform>Bygger: %n skuggningsprogram</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="149"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="152"/>
         <source>Scale: %1x</source>
         <comment>%1 is the resolution scaling factor</comment>
         <translation>Skala: %1x</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="152"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="155"/>
         <source>Speed: %1% / %2%</source>
         <translation>Hastighet: %1 % / %2 %</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="156"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="159"/>
         <source>Speed: %1%</source>
         <translation>Hastighet: %1 %</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="159"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="162"/>
         <source>Game: %1 FPS</source>
         <translation>Spel: %1 bilder/s</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window_status.cpp" line="165"/>
+        <location filename="../../src/yuzu/main_window_status.cpp" line="168"/>
         <source>Frame: %1 ms</source>
         <translation>Bildruta: %1 ms</translation>
     </message>
@@ -9296,7 +9288,7 @@ Om du vill rensa upp bland de filer som låg kvar på den gamla dataplatsen kan 
     <message>
         <location filename="../../src/yuzu/configuration/addon/mod_select_dialog.ui" line="20"/>
         <source>The following mods were found. Select which ones to install. Double-click a name to rename it.</source>
-        <translation type="unfinished"/>
+        <translation>Följande moddar hittades. Välj vilka som ska installeras. Dubbelklicka på ett namn för att byta namn på det.</translation>
     </message>
 </context>
 <context>
@@ -9313,7 +9305,7 @@ Om du vill rensa upp bland de filer som låg kvar på den gamla dataplatsen kan 
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/moderation_dialog.ui" line="41"/>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="75"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="76"/>
         <source>Refreshing</source>
         <translation>Uppdaterar</translation>
     </message>
@@ -9323,27 +9315,27 @@ Om du vill rensa upp bland de filer som låg kvar på den gamla dataplatsen kan 
         <translation>Ta bort avstängning</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="42"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="43"/>
         <source>Subject</source>
         <translation>Ämne</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="43"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="44"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="85"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="86"/>
         <source>Username</source>
         <translation>Användarnamn</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="90"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="91"/>
         <source>IP Address</source>
         <translation>IP-adress</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="97"/>
+        <location filename="../../src/yuzu/multiplayer/moderation_dialog.cpp" line="98"/>
         <source>Refresh</source>
         <translation>Uppdatera</translation>
     </message>
@@ -9399,8 +9391,8 @@ Felsökningsmeddelande: </translation>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="69"/>
         <source>Joining a room when the game is already running is discouraged and can cause the room feature not to work correctly.
 Proceed anyway?</source>
-        <translation>Att gå med i ett rum när spelet redan är igång avråds och kan leda till att rumsfunktionen inte fungerar korrekt.
-Fortsätt ändå?</translation>
+        <translation>Vi avråder från att gå med i ett rum när spelet redan körs. Det kan göra att rumsfunktionen inte fungerar korrekt.
+Fortsätta ändå?</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/multiplayer/message.cpp" line="75"/>
@@ -9618,7 +9610,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="91"/>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="171"/>
         <source>Avg: 0</source>
-        <translation>Genoms: 0</translation>
+        <translation>Snitt: 0</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.ui" line="112"/>
@@ -9639,7 +9631,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="124"/>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="174"/>
         <source>Avg: %1</source>
-        <translation>Genoms: %1</translation>
+        <translation>Snitt: %1</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/render/performance_overlay.cpp" line="133"/>
@@ -9693,30 +9685,30 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="614"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="619"/>
         <source>
 Battery %1% (charging)</source>
         <translation>
 Batteri %1 % (laddar)</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="615"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="620"/>
         <source>
 Battery %1%</source>
         <translation>
 Batteri %1 %</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="619"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="624"/>
         <source>P%1: %2
 Click: rumble and open its settings
 Arrows, or hold then drag: change the player order</source>
         <translation>P%1: %2
 Klicka: vibrera och öppna inställningarna
-Piltangenter, eller håll ned och dra: ändra spelarordningen</translation>
+Pilar eller håll ned och dra: ändra spelarordningen</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/main_window.cpp" line="623"/>
+        <location filename="../../src/yuzu/main_window.cpp" line="628"/>
         <source>P%1: %2
 Click: rumble and open its settings</source>
         <translation>P%1: %2
@@ -9737,12 +9729,12 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="66"/>
         <source>Keep Old Data</source>
-        <translation>Behåll gammal data</translation>
+        <translation>Behåll gamla data</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="67"/>
         <source>Clear Old Data</source>
-        <translation>Töm gammal data</translation>
+        <translation>Rensa gamla data</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/user_data_migration.cpp" line="68"/>
@@ -9814,7 +9806,7 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="49"/>
         <source>Hat %1 %2</source>
-        <translation>Hatt %1 %2</translation>
+        <translation>Riktningsknapp %1 %2</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_touch_from_button.cpp" line="56"/>
@@ -10014,7 +10006,7 @@ Klicka: vibrera och öppna inställningarna</translation>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="420"/>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="444"/>
         <source>%1%2Hat %3</source>
-        <translation>%1%2Hatt %3</translation>
+        <translation>%1%2Riktningsknapp %3</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="424"/>
@@ -10034,7 +10026,7 @@ Klicka: vibrera och öppna inställningarna</translation>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="434"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="236"/>
         <source>%1%2Motion %3</source>
-        <translation>%1%2Motion %3</translation>
+        <translation>%1%2Rörelse %3</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_ringcon.cpp" line="438"/>
@@ -10139,13 +10131,13 @@ Klicka: vibrera och öppna inställningarna</translation>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="222"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="246"/>
         <source>%1%2%3Hat %4</source>
-        <translation>%1%2%3Hatt %4</translation>
+        <translation>%1%2%3Riktningsknapp %4</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="226"/>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="249"/>
         <source>%1%2%3Axis %4</source>
-        <translation>%1%2%3Axis %4</translation>
+        <translation>%1%2%3Axel %4</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/configuration/configure_input_player.cpp" line="240"/>
@@ -10154,7 +10146,7 @@ Klicka: vibrera och öppna inställningarna</translation>
         <translation>%1%2%3Knapp %4</translation>
     </message>
     <message>
-        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="145"/>
+        <location filename="../../src/yuzu/multiplayer/chat_room.cpp" line="147"/>
         <source>Not playing a game</source>
         <translation>Spelar inget spel</translation>
     </message>
@@ -10214,12 +10206,12 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="638"/>
         <source>%1+ found: change it in the game, then Next scan</source>
-        <translation>%1+ hittade: ändra det i spelet och välj sedan Nästa genomsökning</translation>
+        <translation>%1+ hittades: ändra värdet i spelet och välj sedan Nästa genomsökning</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="639"/>
         <source>%1 found</source>
-        <translation>%1 hittade</translation>
+        <translation>%1 hittades</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="642"/>
@@ -10308,7 +10300,7 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="984"/>
         <source>Controllers are on the overlay: the game gets no input</source>
-        <translation>Styrenheterna är i överlägget: spelet tar inte emot några inmatningar</translation>
+        <translation>Handkontrollerna styr överlägget och spelet får ingen inmatning</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="993"/>
@@ -10390,7 +10382,7 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1193"/>
         <source>Controllers are on the cheats: the game gets no input</source>
-        <translation>Styrenheterna är på fuskkoderna: spelet tar inte emot några inmatningar</translation>
+        <translation>Handkontrollerna styr fuskkoderna och spelet får ingen inmatning</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/cheat_overlay.cpp" line="1199"/>
@@ -10498,12 +10490,12 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="290"/>
         <source>Creation Date</source>
-        <translation>Skapat den</translation>
+        <translation>Skapandedatum</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="307"/>
         <source>dd/MM/yyyy</source>
-        <translation>dd/MM/åååå</translation>
+        <translation>dd/MM/yyyy</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="314"/>
@@ -10513,7 +10505,7 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="331"/>
         <source>dd/MM/yyyy </source>
-        <translation>dd/MM/åååå </translation>
+        <translation>dd/MM/yyyy </translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="349"/>
@@ -10523,7 +10515,7 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="355"/>
         <source>Game Id</source>
-        <translation>Spel-id</translation>
+        <translation>Spel-ID</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.ui" line="384"/>
@@ -10543,7 +10535,7 @@ Klicka: vibrera och öppna inställningarna</translation>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="203"/>
         <source>No game data present</source>
-        <translation>Inga speldata närvarande</translation>
+        <translation>Inga speldata finns</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_amiibo_settings.cpp" line="243"/>
@@ -10569,47 +10561,47 @@ Klicka: vibrera och öppna inställningarna</translation>
 <context>
     <name>QtCommon::Content</name>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="33"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="39"/>
         <source>Game Requires Firmware</source>
         <translation>Spelet kräver firmware</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="34"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="40"/>
         <source>This game may require firmware to function properly, and you don&apos;t have any installed. Please install firmware before launching, or press &quot;OK&quot; to launch anyways.</source>
         <translation>Det här spelet kan kräva fast programvara för att fungera korrekt, men du har ingen installerad. Installera fast programvara innan du startar spelet, eller tryck på &quot;OK&quot; för att starta ändå.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="47"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="53"/>
         <source>Installing Firmware...</source>
         <translation>Installerar firmware…</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="47"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="215"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="271"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="53"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="221"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="277"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="400"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="463"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="59"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="65"/>
         <source>Firmware Install Failed</source>
         <translation>Installation av firmware misslyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="60"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="66"/>
         <source>Firmware Install Succeeded</source>
         <translation>Installation av firmware lyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="173"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="179"/>
         <source>Firmware integrity verification failed!</source>
         <translation>Verifieringen av firmwareintegriteten misslyckades!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="174"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="302"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="180"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="308"/>
         <source>Verification failed for the following files:
 
 %1</source>
@@ -10618,235 +10610,235 @@ Klicka: vibrera och öppna inställningarna</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="215"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="271"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="221"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="277"/>
         <source>Verifying integrity...</source>
         <translation>Verifierar integritet…</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="230"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="289"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="236"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="295"/>
         <source>Integrity verification succeeded!</source>
         <translation>Integritetsverifieringen lyckades!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="231"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="290"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="237"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="296"/>
         <source>The operation completed successfully.</source>
         <translation>Operationen slutfördes utan problem.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="234"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="301"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="240"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="307"/>
         <source>Integrity verification failed!</source>
         <translation>Integritetsverifieringen misslyckades!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="235"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="241"/>
         <source>File contents may be corrupt or missing.</source>
         <translation>Filens innehåll kan vara skadat eller saknas.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="239"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="245"/>
         <source>Integrity verification couldn&apos;t be performed</source>
         <translation>Integritetsverifiering kunde inte utföras</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="240"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="246"/>
         <source>Firmware installation cancelled, firmware may be in a bad state or corrupted. File contents could not be checked for validity.</source>
-        <translation>Firmwareinstallationen avbruten, firmware kan vara i dåligt skick eller skadad. Filens innehåll kunde inte kontrolleras för giltighet.</translation>
+        <translation>Firmwareinstallationen avbröts. Den fasta programvaran kan vara i dåligt skick eller skadad. Filinnehållets giltighet kunde inte kontrolleras.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="247"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="253"/>
         <source>Select Dumped Keys Location</source>
         <translation>Välj plats för dumpade nycklar</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="260"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="266"/>
         <source>Decryption Keys install succeeded</source>
         <translation>Installation av avkrypteringsnycklar lyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="263"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="269"/>
         <source>Decryption Keys install failed</source>
         <translation>Installationen av avkrypteringsnycklar misslyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="341"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="347"/>
         <source>Orphaned Profiles Detected!</source>
         <translation>Föräldralösa profiler upptäcktes!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="342"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="348"/>
         <source>UNEXPECTED BAD THINGS MAY HAPPEN IF YOU DON&apos;T READ THIS!&lt;br&gt;Eden has detected the following save directories with no attached profile:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;The following profiles are valid:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;Click &quot;OK&quot; to open your save folder and fix up your profiles.&lt;br&gt;Hint: copy the contents of the largest or last-modified folder elsewhere, delete all orphaned profiles, and move your copied contents to the good profile.&lt;br&gt;&lt;br&gt;Still confused? See the &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt;help page&lt;/a&gt;.&lt;br&gt;</source>
-        <translation>OVÄNTADE PROBLEM KAN UPPSTÅ OM DU INTE LÄSER DETTA!&lt;br&gt;Eden har upptäckt följande sparningskataloger utan bifogade profiler:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;Följande profiler är giltiga:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;Klicka på ”OK” för att öppna din sparningsmapp och rätta till dina profiler.&lt;br&gt;Tips: kopiera innehållet i den största eller senast ändrade mappen till en annan plats, ta bort alla övergivna profiler och flytta det kopierade innehållet till den giltiga profilen.&lt;br&gt;&lt;br&gt;Fortfarande förvirrad? Se &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt;hjälpsidan&lt;/a&gt;.&lt;br&gt;</translation>
+        <translation>OVÄNTADE PROBLEM KAN UPPSTÅ OM DU INTE LÄSER DETTA!&lt;br&gt;Eden har upptäckt följande kataloger med sparfiler utan bifogade profiler:&lt;br&gt;%1&lt;br&gt;&lt;br&gt;Följande profiler är giltiga:&lt;br&gt;%2&lt;br&gt;&lt;br&gt;Klicka på ”OK” för att öppna din sparningsmapp och rätta till dina profiler.&lt;br&gt;Tips: kopiera innehållet i den största eller senast ändrade mappen till en annan plats, ta bort alla övergivna profiler och flytta det kopierade innehållet till den giltiga profilen.&lt;br&gt;&lt;br&gt;Fortfarande förvirrad? Se &lt;a href=&apos;https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Orphaned.md&apos;&gt;hjälpsidan&lt;/a&gt;.&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="361"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="367"/>
         <source>Really clear data?</source>
         <translation>Verkligen tömma data?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="361"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="367"/>
         <source>Important data may be lost!</source>
         <translation>Viktig data kan gå förlorad!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="366"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="372"/>
         <source>Are you REALLY sure?</source>
         <translation>Är du VERKLIGEN säker?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="367"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="373"/>
         <source>Once deleted, your data will NOT come back!
 Only do this if you&apos;re 100% sure you want to delete this data.</source>
         <translation>När dina data har raderats kan de INTE återställas!
 Gör detta endast om du är 100 % säker på att du vill radera dessa data.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="374"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="380"/>
         <source>Clearing...</source>
         <translation>Tömmer…</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
         <source>Select Export Location</source>
         <translation>Välj exportplats</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
         <source>%1.zip</source>
         <translation>%1.zip</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="388"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="442"/>
-        <location filename="../../src/qt_common/util/content.cpp" line="538"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="448"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="544"/>
         <source>Zipped Archives (*.zip)</source>
         <translation>Zippade arkiv (*.zip)</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="394"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="400"/>
         <source>Exporting data. This may take a while...</source>
         <translation>Exporterar data. Detta kan ta en stund…</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="396"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="402"/>
         <source>Exporting</source>
         <translation>Exporterar</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="423"/>
         <source>Exported Successfully</source>
         <translation>Exporten lyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="417"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="423"/>
         <source>Data was exported successfully.</source>
         <translation>Data har exporterats.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="419"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="425"/>
         <source>Export Cancelled</source>
         <translation>Exporten avbröts</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="419"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="425"/>
         <source>Export was cancelled by the user.</source>
         <translation>Exporten avbröts av användaren.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="422"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="428"/>
         <source>Export Failed</source>
         <translation>Exporten misslyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="423"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="429"/>
         <source>Ensure you have write permissions on the targeted directory and try again.</source>
         <translation>Kontrollera att du har skrivbehörighet till den aktuella katalogen och försök igen.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="442"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="448"/>
         <source>Select Import Location</source>
         <translation>Välj importplats</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="448"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="454"/>
         <source>Import Warning</source>
         <translation>Importvarning</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="449"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="455"/>
         <source>All previous data in this directory will be deleted. Are you sure you wish to proceed?</source>
         <translation>Alla tidigare data i denna katalog kommer att raderas. Är du säker på att du vill fortsätta?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="457"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="463"/>
         <source>Importing data. This may take a while...</source>
         <translation>Importerar data. Detta kan ta en stund…</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="459"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="465"/>
         <source>Importing</source>
         <translation>Importerar</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="498"/>
         <source>Imported Successfully</source>
         <translation>Importen lyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="492"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="498"/>
         <source>Data was imported successfully.</source>
         <translation>Data har importerats.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="500"/>
         <source>Import Cancelled</source>
         <translation>Importen avbröts</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="494"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="500"/>
         <source>Import was cancelled by the user.</source>
         <translation>Importen avbröts av användaren.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="496"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="502"/>
         <source>Import Failed</source>
         <translation>Importen misslyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="497"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="503"/>
         <source>Ensure you have read permissions on the targeted directory and try again.</source>
         <translation>Kontrollera att du har läsbehörighet till den aktuella katalogen och försök igen.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="514"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="520"/>
         <source>Keys not installed</source>
         <translation>Nycklar är inte installerade</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="515"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="521"/>
         <source>Install decryption keys and restart Eden before attempting to install firmware.</source>
         <translation>Installera dekrypteringsnycklar och starta om Eden innan du försöker installera fast programvara.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="527"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="533"/>
         <source>Select Dumped Firmware Source Location</source>
         <translation>Välj platsen för den dumpade fasta programvaran</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="538"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="544"/>
         <source>Select Dumped Firmware ZIP</source>
         <translation>Välj ZIP-fil med dumpad fast programvara</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="555"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="561"/>
         <source>Firmware cleanup failed</source>
         <translation>Rensning av fast programvara misslyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/content.cpp" line="556"/>
+        <location filename="../../src/qt_common/util/content.cpp" line="562"/>
         <source>Failed to clean up extracted firmware cache.
 Check write permissions in the system temp directory and try again.
 OS reported error: %1</source>
@@ -10860,17 +10852,17 @@ Operativsystemet rapporterade fel: %1</translation>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="24"/>
         <source>Linked Save Data</source>
-        <translation>Länkat sparat data</translation>
+        <translation>Länkade sparade data</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="24"/>
         <source>Save data has been linked.</source>
-        <translation>Sparat data har länkats.</translation>
+        <translation>Sparade data har länkats.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="27"/>
         <source>Failed to link save data</source>
-        <translation>Misslyckades med att länka sparat data</translation>
+        <translation>Misslyckades med att länka sparade data</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="28"/>
@@ -10907,7 +10899,7 @@ Till:
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="79"/>
         <source>Failed to copy save data</source>
-        <translation>Misslyckades med att kopiera sparat data</translation>
+        <translation>Misslyckades med att kopiera sparade data</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="84"/>
@@ -10917,7 +10909,7 @@ Till:
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="85"/>
         <source>Successfully unlinked Ryujinx save data. Save data has been kept intact.</source>
-        <translation>Sparat data i Ryujinx avlänkades. Sparat data har behållits intakt.</translation>
+        <translation>Ryujinx-länkningen av sparade data togs bort. De sparade uppgifterna behölls oförändrade.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/fs.cpp" line="98"/>
@@ -10958,216 +10950,216 @@ Vill du manuellt välja en portabel mapp att använda?</translation>
 <context>
     <name>QtCommon::Game</name>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="193"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="199"/>
         <source>Error Removing Contents</source>
         <translation>Fel vid borttagning av innehåll</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="195"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="201"/>
         <source>Error Removing Update</source>
         <translation>Fel vid borttagning av uppdatering</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="197"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="203"/>
         <source>Error Removing DLC</source>
         <translation>Fel vid borttagning av DLC</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="208"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="221"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="237"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="264"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="298"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="323"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="214"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="227"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="243"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="270"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="304"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="329"/>
         <source>Successfully Removed</source>
         <translation>Borttagning lyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="209"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="215"/>
         <source>Successfully removed the installed base game.</source>
         <translation>Tog bort det installerade basspelet.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="214"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="220"/>
         <source>The base game is not installed in the NAND and cannot be removed.</source>
         <translation>Basversionen av spelet är inte installerad i NAND och kan inte tas bort.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="222"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="228"/>
         <source>Successfully removed the installed update.</source>
         <translation>Tog bort den installerade uppdateringen.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="225"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="231"/>
         <source>There is no update installed for this title.</source>
         <translation>Det finns ingen uppdatering installerad för denna titel.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="233"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="239"/>
         <source>There are no DLCs installed for this title.</source>
         <translation>Det finns inga DLC:er installerade för denna titel.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="238"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="244"/>
         <source>Successfully removed %1 installed DLC.</source>
         <translation>Tog bort %1 installerat DLC.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="259"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="267"/>
-        <source>Error Removing Transferable Shader Cache</source>
-        <translation>Fel vid borttagning av överförbar shader-cache</translation>
-    </message>
-    <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="260"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="294"/>
-        <source>A shader cache for this title does not exist.</source>
-        <translation>Det finns ingen shader-cache för denna titel.</translation>
-    </message>
-    <message>
         <location filename="../../src/qt_common/util/game.cpp" line="265"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="273"/>
+        <source>Error Removing Transferable Shader Cache</source>
+        <translation>Fel vid borttagning av överförbar skuggningscache</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="266"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="300"/>
+        <source>A shader cache for this title does not exist.</source>
+        <translation>Det finns ingen skuggningscache för denna titel.</translation>
+    </message>
+    <message>
+        <location filename="../../src/qt_common/util/game.cpp" line="271"/>
         <source>Successfully removed the transferable shader cache.</source>
         <translation>Den överförbara shader-cachen har tagits bort.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="268"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="274"/>
         <source>Failed to remove the transferable shader cache.</source>
         <translation>Det gick inte att ta bort den överförbara shader-cachen.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="283"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="289"/>
         <source>Error Removing Vulkan Driver Pipeline Cache</source>
         <translation>Fel vid borttagning av Vulkan-drivrutinens pipeline-cache</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="284"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="290"/>
         <source>Failed to remove the driver pipeline cache.</source>
         <translation>Det gick inte att ta bort drivrutinens pipeline-cache.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="293"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="303"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="299"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="309"/>
         <source>Error Removing Transferable Shader Caches</source>
         <translation>Fel vid borttagning av överförbara shader-cacher</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="299"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="305"/>
         <source>Successfully removed the transferable shader caches.</source>
         <translation>De överförbara shader-cacherna har tagits bort.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="304"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="310"/>
         <source>Failed to remove the transferable shader cache directory.</source>
         <translation>Det gick inte att ta bort den överförbara shader-cachekatalogen.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="317"/>
-        <location filename="../../src/qt_common/util/game.cpp" line="326"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="323"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="332"/>
         <source>Error Removing Custom Configuration</source>
         <translation>Fel vid borttagning av anpassad konfiguration</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="318"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="324"/>
         <source>A custom configuration for this title does not exist.</source>
         <translation>Det finns ingen anpassad konfiguration för denna titel.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="324"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="330"/>
         <source>Successfully removed the custom game configuration.</source>
         <translation>Den anpassade konfigurationen för spelet har tagits bort.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="327"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="333"/>
         <source>Failed to remove the custom game configuration.</source>
         <translation>Det gick inte att ta bort den anpassade spelkonfigurationen.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="348"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="354"/>
         <source>Reset Metadata Cache</source>
         <translation>Återställ metadata-cache</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="354"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="360"/>
         <source>The metadata cache is already empty.</source>
         <translation>Metadatacachen är redan tom.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="359"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="365"/>
         <source>The operation completed successfully.</source>
         <translation>Operationen slutfördes utan problem.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="365"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="371"/>
         <source>The metadata cache couldn&apos;t be deleted. It might be in use or non-existent.</source>
         <translation>Metadatacachen kunde inte tas bort. Den kan vara i bruk eller finns inte.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="382"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="388"/>
         <source>Create Shortcut</source>
         <translation>Skapa genväg</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="382"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="388"/>
         <source>Do you want to launch the game in fullscreen?</source>
         <translation>Vill du starta spelet i helskärm?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="386"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="392"/>
         <source>Shortcut Created</source>
         <translation>Genväg skapad</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="386"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="392"/>
         <source>Successfully created a shortcut to %1</source>
         <translation>Skapade en genväg till %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="391"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="397"/>
         <source>Shortcut may be Volatile!</source>
         <translation>Genvägen kan vara instabil!</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="392"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="398"/>
         <source>This will create a shortcut to the current AppImage. This may not work well if you update. Continue?</source>
         <translation>Detta skapar en genväg till den aktuella AppImage. Detta kanske inte fungerar bra om du uppdaterar. Vill du fortsätta?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="398"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="404"/>
         <source>Failed to Create Shortcut</source>
         <translation>Misslyckades med att skapa genväg</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="399"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="405"/>
         <source>Failed to create a shortcut to %1</source>
         <translation>Misslyckades med att skapa en genväg till %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="465"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="471"/>
         <source>Create Icon</source>
         <translation>Skapa ikon</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="466"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="472"/>
         <source>Cannot create icon file. Path &quot;%1&quot; does not exist and cannot be created.</source>
         <translation>Det går inte att skapa ikonfilen. Sökvägen ”%1” finns inte och kan inte skapas.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="519"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="525"/>
         <source>No firmware available</source>
         <translation>Inget firmware tillgängligt</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="520"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="526"/>
         <source>Please install firmware to use the home menu.</source>
         <translation>Installera firmware för att använda hemmenyn.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="526"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="532"/>
         <source>Home Menu Applet</source>
         <translation>Applet för hemmeny</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="527"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="533"/>
         <source>Home Menu is not available. Please reinstall firmware.</source>
         <translation>Hemmenyn är inte tillgänglig. Installera om firmware.</translation>
     </message>
@@ -11175,42 +11167,42 @@ Vill du manuellt välja en portabel mapp att använda?</translation>
 <context>
     <name>QtCommon::Mod</name>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="54"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="56"/>
         <source>Mod Name</source>
         <translation>Modnamn</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="54"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="56"/>
         <source>What should this mod be called?</source>
         <translation>Vad ska denna mod heta?</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="65"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="67"/>
         <source>RomFS</source>
         <translation>RomFS</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="66"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="68"/>
         <source>ExeFS/Patch</source>
         <translation>ExeFS/Patch</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="67"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="69"/>
         <source>Cheat</source>
         <translation>Fusk</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="72"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="74"/>
         <source>Mod Type</source>
         <translation>Modtyp</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="72"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="74"/>
         <source>Mod Type: %1</source>
-        <translation type="unfinished"/>
+        <translation>Moddtyp: %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="73"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="75"/>
         <source>Could not detect mod type automatically. Please manually specify the type of mod you downloaded.
 
 Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</source>
@@ -11219,18 +11211,18 @@ Most mods are RomFS mods, but patches (.pchtxt) are typically ExeFS mods.</sourc
 De flesta mods är RomFS-mods, men patchar (.pchtxt) är vanligtvis ExeFS-mods.</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="140"/>
-        <location filename="../../src/qt_common/util/mod.cpp" line="154"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="142"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="156"/>
         <source>Mod Extract Failed</source>
-        <translation>Mod-extrahering misslyckades</translation>
+        <translation>Extrahering av mod misslyckades</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="141"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="143"/>
         <source>Failed to create temporary directory %1</source>
         <translation>Det gick inte att skapa den tillfälliga katalogen %1</translation>
     </message>
     <message>
-        <location filename="../../src/qt_common/util/mod.cpp" line="155"/>
+        <location filename="../../src/qt_common/util/mod.cpp" line="157"/>
         <source>Zip file %1 is empty</source>
         <translation>Zip-filen %1 är tom</translation>
     </message>
@@ -11305,7 +11297,7 @@ OS returnerade felet: %2</translation>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="260"/>
         <source>A function attempted to call QtCommon::Net::downloadFile, but set the max attempts to zero. This is a no-op and should be reported upstream.</source>
-        <translation>En funktion försökte anropa QtCommon::Net::downloadFile, men angav maximalt antal försök till noll. Detta gör inget och bör rapporteras uppströms.</translation>
+        <translation>En funktion försökte anropa QtCommon::Net::downloadFile men angav noll som maximalt antal försök. Anropet gör ingenting och bör rapporteras till projektet.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/util/net.cpp" line="269"/>
@@ -11433,7 +11425,7 @@ Den nya versionen har extraherats i %4.</translation>
     <message>
         <location filename="../../src/qt_common/util/path.cpp" line="20"/>
         <source>Failed to create or open shader cache for this title, ensure your app data directory has write permissions.</source>
-        <translation>Det gick inte att skapa eller öppna shader-cache för den här titeln. Kontrollera att din appdatakatalog har skrivbehörighet.</translation>
+        <translation>Det gick inte att skapa eller öppna skuggningscachen för den här titeln. Kontrollera att du har skrivbehörighet till programmets datakatalog.</translation>
     </message>
 </context>
 <context>
@@ -11441,7 +11433,7 @@ Den nya versionen har extraherats i %4.</translation>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="66"/>
         <source>Contains game save data. DO NOT REMOVE UNLESS YOU KNOW WHAT YOU&apos;RE DOING!</source>
-        <translation>Innehåller sparat speldata. TA INTE BORT DEN OM DU INTE VET VAD DU GÖR!</translation>
+        <translation>Innehåller sparade speldata. TA INTE BORT DEM OM DU INTE VET VAD DU GÖR!</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="68"/>
@@ -11476,7 +11468,7 @@ Den nya versionen har extraherats i %4.</translation>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="76"/>
         <source>One or more keys failed to copy.</source>
-        <translation>En eller flera nycklar misslyckades att kopieras.</translation>
+        <translation>Det gick inte att kopiera en eller flera nycklar.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="78"/>
@@ -11573,17 +11565,17 @@ Detta rekommenderas om du vill dela data mellan emulatorer.</translation>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="121"/>
         <source>Invalid header on Ryujinx title database.</source>
-        <translation>Ogiltigt huvud på Ryujinx titeldatabas.</translation>
+        <translation>Ogiltigt huvud i Ryujinx titeldatabas.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="122"/>
         <source>Invalid magic header on Ryujinx title database.</source>
-        <translation>Ogiltig magic header på Ryujinx titeldatabas.</translation>
+        <translation>Ogiltigt signaturhuvud i Ryujinx titeldatabas.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="123"/>
         <source>Invalid byte alignment on Ryujinx title database.</source>
-        <translation>Ogiltig byteordning på Ryujinx titeldatabas.</translation>
+        <translation>Ogiltig bytejustering i Ryujinx titeldatabas.</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="124"/>
@@ -11593,7 +11585,7 @@ Detta rekommenderas om du vill dela data mellan emulatorer.</translation>
     <message>
         <location filename="../../src/qt_common/qt_string_lookup.h" line="125"/>
         <source>Title %1 not found in Ryujinx title database.</source>
-        <translation>Titeln %1 hittades inte i Ruijinx titeldatabas.</translation>
+        <translation>Titeln %1 hittades inte i Ryujinx titeldatabas.</translation>
     </message>
 </context>
 <context>
@@ -11967,7 +11959,7 @@ Försök igen eller kontakta programvarans utvecklare.</translation>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="227"/>
         <source>Send save data for which user?</source>
-        <translation>Skicka spara data för vilken användare?</translation>
+        <translation>Skicka sparade data för vilken användare?</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_profile_select.cpp" line="231"/>
@@ -11980,7 +11972,7 @@ Försök igen eller kontakta programvarans utvecklare.</translation>
     <message>
         <location filename="../../src/yuzu/applets/qt_software_keyboard.ui" line="14"/>
         <source>Software Keyboard</source>
-        <translation>Programvarutangentbord</translation>
+        <translation>Skärmtangentbord</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/applets/qt_software_keyboard.ui" line="199"/>
@@ -12046,7 +12038,7 @@ Om du väljer ”Från Eden” tas tidigare sparade data bort som lagrats i Ryuj
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.cpp" line="37"/>
         <source>Failed to link save data</source>
-        <translation>Misslyckades med att länka sparat data</translation>
+        <translation>Det gick inte att länka sparade data</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/ryujinx_dialog.cpp" line="38"/>
@@ -12067,7 +12059,7 @@ Om du väljer ”Från Eden” tas tidigare sparade data bort som lagrats i Ryuj
     <message>
         <location filename="../../src/yuzu/set_play_time_dialog.ui" line="14"/>
         <source>Set Play Time Data</source>
-        <translation>Ställ in data för speltid</translation>
+        <translation>Ställ in speltid</translation>
     </message>
     <message>
         <location filename="../../src/yuzu/set_play_time_dialog.ui" line="25"/>
@@ -12117,7 +12109,7 @@ Om du väljer ”Från Eden” tas tidigare sparade data bort som lagrats i Ryuj
         <location filename="../../src/yuzu/updater/update_dialog.ui" line="58"/>
         <location filename="../../src/yuzu/updater/update_dialog.cpp" line="30"/>
         <source>%1 is available for download.</source>
-        <translation>%1 finns tillgänglig för hämtning.</translation>
+        <translation>%1 finns att hämta</translation>
     </message>
 </context>
 <context>

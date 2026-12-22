@@ -1,9 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
+    <string name="app_disclaimer">本ソフトウェアはNintendo Switch用ゲームを実行するためのものです。ゲームタイトルやキーは含まれていません。&lt;br /&gt;&lt;br /&gt;開始する前に、端末ストレージ上の <![CDATA[<b> prod.keys </b>]]> ファイルを確認してください。&lt;br /&gt;&lt;br /&gt;<![CDATA[<a href=\"https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/QuickStart.md\">詳細を見る</a>]]></string>
     <string name="notice_notification_channel_name">通知とエラー</string>
     <string name="notice_notification_channel_description">問題の発生時に通知を表示します。</string>
-    <string name="notification_permission_not_granted">通知が許可されていません!</string>
+    <string name="notification_permission_not_granted">通知が許可されていません！</string>
+    <string name="app_notification_channel_description">Eden Switchエミュレーターの通知</string>
+    <string name="app_notification_running">Edenを実行中</string>
+    <string name="seconds">秒</string>
+
+    <!-- Spinbox strings -->
+    <string name="increment">増やす</string>
+    <string name="decrement">減らす</string>
+    <string name="value_too_low">値は %1$d 以上にしてください</string>
+    <string name="value_too_high">値は %1$d 以下にしてください</string>
+    <string name="invalid_value">無効な値です</string>
+
+    <string name="using_per_game_config">ゲーム別設定を使用中</string>
+
+    <!-- Input Overlay -->
+    <string name="show_input_overlay">入力オーバーレイを表示</string>
+    <string name="show_input_overlay_description">エミュレーション中にタッチ操作オーバーレイを表示</string>
+    <string name="overlay_snap_to_grid">グリッドにスナップ</string>
+    <string name="overlay_snap_to_grid_description">編集時にオーバーレイの各ボタンをグリッドに吸着</string>
+    <string name="overlay_grid_size">グリッドサイズ</string>
+    <string name="overlay_grid_size_description">グリッドセルのサイズ（ピクセル単位）</string>
+    <string name="input_overlay_behavior">動作</string>
+    <string name="overlay_color">オーバーレイの色を変更</string>
+    <string name="overlay_color_customize">オーバーレイカラーのカスタマイズ</string>
+    <string name="overlay_color_customize_summary">画面上の操作ボタンの色を変更</string>
+    <string name="overlay_color_section_create_use">オーバーレイの作成／使用</string>
+    <string name="overlay_color_section_manage_files">オーバーレイファイルの管理</string>
+    <string name="overlay_import_color_config">カラー設定をインポート</string>
+    <string name="overlay_import_color_config_summary">.edenovlファイルから保存済みのカラーデザインを読み込み</string>
+    <string name="overlay_export_color_config">カラー設定をエクスポート</string>
+    <string name="overlay_export_color_config_summary">カスタムのカラーデザインを.edenovlファイルに保存</string>
+    <string name="overlay_color_app_theme">アプリのテーマ</string>
+    <string name="overlay_color_default">オリジナル</string>
+    <string name="overlay_color_hex">16進カラーコード</string>
+    <string name="overlay_color_presets">プリセット</string>
+    <string name="overlay_color_presets_summary">組み込みのデザインを使用するか、保存済みのカスタムデザインを参照</string>
+    <string name="overlay_color_builtin_header">組み込みテンプレート</string>
+    <string name="overlay_color_save_preset_hint">カスタムデザインを保存</string>
+    <string name="overlay_color_create_template">カスタムデザイン</string>
+    <string name="overlay_color_create_template_summary">ベースカラーと各ボタンの色を設定</string>
+    <string name="overlay_color_base">ベースカラー</string>
+    <string name="overlay_color_buttons">ボタン</string>
+    <string name="overlay_color_left_stick">Lスティック</string>
+    <string name="overlay_color_right_stick">Rスティック</string>
+    <string name="overlay_color_match_base">ベースカラーを使用</string>
+    <string name="overlay_color_using_base">ベースカラーを使用中</string>
+    <string name="overlay_preset_applied">プリセット「%1$s」を適用しました</string>
+    <string name="overlay_preset_eden">Eden</string>
+    <string name="overlay_preset_joycon">Joy-Con</string>
+    <string name="overlay_preset_super_famicom">スーパーファミコン</string>
+    <string name="overlay_preset_snes">Super NES</string>
+    <string name="overlay_preset_gamecube">ゲームキューブ</string>
+    <string name="overlay_preset_save">プリセットを保存</string>
+    <string name="overlay_preset_name">プリセット名</string>
+    <string name="overlay_preset_saved">%1$s を保存しました</string>
+    <string name="overlay_preset_saved_header">保存完了</string>
+    <string name="overlay_preset_imported_one">%1$s を適用しました</string>
+    <string name="overlay_import_pick_one">インポートするデザインを選択</string>
+    <string name="overlay_export_pick_one">エクスポートするデザインを選択</string>
+    <string name="overlay_export_current">現在の画面上のカラー</string>
+    <string name="overlay_export_none">エクスポートできるデータがありません。先にカスタムデザインを保存するか、組み込みプリセットから色を変更してください。</string>
+    <string name="overlay_preset_same_as_builtin">この配色はすでに %1$s と一致しています。コピーを保存する代わりにプリセットから選択してください。</string>
+    <string name="overlay_preset_name_taken">その名前は組み込みプリセットと重複しています。別の名前を入力してください。</string>
+    <string name="overlay_preset_overwrite">保存済みデザインを置き換えますか？</string>
+    <string name="overlay_preset_overwrite_message">デザイン「%1$s」はすでに保存されています。現在のデザインで置き換えますか？</string>
+    <string name="overlay_preset_overwrite_confirm">置き換える</string>
+    <string name="overlay_preset_exported">デザインをエクスポートしました</string>
+    <string name="overlay_preset_import_failed">インポートに失敗しました。ファイルの構文にエラーがないか確認してください。</string>
+    <string name="overlay_import_edenovl_only">インポートできるのは.edenovlファイルのみです</string>
+    <string name="overlay_preset_delete">プリセットを削除</string>
+    <string name="overlay_preset_delete_message">%1$s を削除しますか？画面上の配色は変更されません。</string>
+    <string name="overlay_preset_nes">NES</string>
+    <string name="overlay_preset_famicom">ファミコン</string>
+    <string name="overlay_stick_left_press">Lスティック押し込み</string>
+    <string name="overlay_stick_right_press">Rスティック押し込み</string>
+    <string name="overlay_auto_hide">オーバーレイの自動非表示</string>
+    <string name="overlay_auto_hide_description">指定した時間操作がない場合、タッチ操作オーバーレイを自動的に非表示にします。</string>
+    <string name="enable_input_overlay_auto_hide">オーバーレイの自動非表示を有効化</string>
+    <string name="hide_overlay_on_controller_input">コントローラー入力時にオーバーレイを非表示</string>
+    <string name="hide_overlay_on_controller_input_description">物理コントローラーの使用中はタッチ操作オーバーレイを自動的に非表示にします。コントローラーを切断すると再表示されます。</string>
+    <string name="invert_confirm_back_controller_buttons">コントローラーの決定／戻るボタンを反転</string>
+    <string name="invert_confirm_back_controller_buttons_description">アプリUIの操作時に、Androidの決定／戻るボタンの割り当てを入れ替えてSwitch・Xboxスタイルに対応させます。</string>
+
+    <string name="input_overlay_options">入力オーバーレイ</string>
+    <string name="input_overlay_options_description">画面上の操作ボタンを設定</string>
+    <string name="edit_overlay_layout">オーバーレイレイアウトを編集</string>
+    <string name="edit_overlay_layout_description">画面上の操作ボタンの位置とサイズを調整</string>
+
+
     <!-- Stats Overlay settings -->
     <string name="process_ram">プロセスRAM: %1$d MB</string>
     <string name="shaders_prefix">シェーダー</string>
@@ -14,22 +103,24 @@
     <string name="show_stats_overlay">パフォーマンス統計オーバーレイを表示</string>
     <string name="stats_overlay_customization">カスタマイズ</string>
     <string name="stats_overlay_items">表示項目</string>
-    <string name="stats_overlay_options">パーフォーマンスオーバーレイ</string>
+    <string name="stats_overlay_options">パフォーマンスオーバーレイ</string>
     <string name="enable_stats_overlay_">パフォーマンス統計オーバーレイを有効化</string>
-    <string name="stats_overlay_options_description">オーバーレイ統計に表示される情報を設定</string>
-    <string name="show_fps">FPS表示</string>
+    <string name="stats_overlay_options_description">パフォーマンス統計オーバーレイに表示する項目を設定</string>
+    <string name="show_fps">FPSを表示</string>
     <string name="show_fps_description">現在のFPSを表示</string>
-    <string name="show_frametime">フレーム時間表示</string>
-    <string name="show_app_ram_usage">アプリRAM使用量</string>
+    <string name="show_frametime">フレーム時間を表示</string>
+    <string name="show_app_ram_usage">アプリのRAM使用量を表示</string>
     <string name="show_app_ram_usage_description">エミュレーターが使用しているRAMの量を表示</string>
-    <string name="show_system_ram_usage">システムRAM使用量</string>
+    <string name="show_system_ram_usage">システムのRAM使用量を表示</string>
     <string name="show_system_ram_usage_description">システムが使用しているRAMの量を表示</string>
-    <string name="show_bat_temperature">バッテリー温度</string>
-    <string name="bat_temperature_unit">バッテリー温度単位</string>
+    <string name="show_bat_temperature">バッテリー温度を表示</string>
+    <string name="bat_temperature_unit">バッテリー温度の単位</string>
     <string name="show_power_info">バッテリー情報を表示</string>
-    <string name="show_power_info_description">現在の電力消費量とバッテリー残量を表示</string>
-    <string name="show_shaders_building">シェーダー構築を表示</string>
+    <string name="show_power_info_description">現在の消費電力とバッテリー残量を表示</string>
+    <string name="show_shaders_building">シェーダー構築数を表示</string>
     <string name="show_shaders_building_description">現在構築中のシェーダー数を表示</string>
+    <string name="pipeline_worker_cores">パイプラインワーカースレッド数</string>
+    <string name="pipeline_worker_cores_description">Vulkanパイプラインの構築に使用するコア数を調整します。値を上げるとコンパイル速度が向上しますが、端末の発熱も大きくなります。</string>
     <string name="overlay_position">オーバーレイ位置</string>
     <string name="overlay_position_description">オーバーレイの表示位置を設定</string>
     <string name="overlay_position_top_left">左上</string>
@@ -47,21 +138,28 @@
     <string name="soc_overlay_options">デバイスオーバーレイ</string>
     <string name="soc_overlay_options_description">デバイスオーバーレイに表示される情報を設定</string>
 
+    <string name="show_build_id">ビルドIDを表示</string>
+    <string name="show_driver_version">ドライバーバージョンを表示</string>
     <string name="show_device_model">デバイスモデルを表示</string>
     <string name="show_gpu_model">GPUモデルを表示</string>
     <string name="show_soc_model">SoCモデルを表示</string>
     <string name="show_fw_version">ファームウェアバージョンを表示</string>
 
     <!-- Eden\'s Veil -->
-    <string name="buffer_reorder_disable">バッファの再並べ替えを無効化</string>
-    <string name="buffer_reorder_disable_description">チェック時、マップされたメモリのアップロードの再並べ替えを無効化し、特定の描画に関連付けることができます。場合によってはパフォーマンスが低下する可能性があります。</string>
+    <string name="buffer_reorder_disable">バッファ並べ替えを無効化</string>
+    <string name="buffer_reorder_disable_description">有効にすると、マップ済みメモリのアップロードの並べ替えを無効にし、アップロードと特定の描画を関連付けられるようにします。場合によってはパフォーマンスが低下します。</string>
 
     <string name="use_sync_core">コア速度の同期</string>
-    <string name="use_sync_core_description">コアの速度を最大速度パーセンテージに同期させ、ゲームの実際の速度を変えずにパフォーマンスを向上させます。</string>
+    <string name="use_sync_core_description">コアのティック速度をエミュレーション速度の上限割合に同期させ、ゲーム本来の速度を変えずにパフォーマンスを向上させます。</string>
     <string name="cpuopt_unsafe_host_mmu">ホストMMUエミュレーションを有効化</string>
-    <string name="cpuopt_unsafe_host_mmu_description">この最適化により、ゲストプログラムによるメモリアクセスが高速化されます。有効にすると、ゲストのメモリ読み書きが直接メモリ内で実行され、ホストのMMUを利用します。無効にすると、すべてのメモリアクセスでソフトウェアMMUエミュレーションが使用されます。</string>
+    <string name="cpuopt_unsafe_host_mmu_description">この最適化により、ゲストプログラムによるメモリアクセスが高速化されます。有効にすると、ホストのMMUを利用してゲストメモリの読み書きを直接行います。無効にすると、すべてのメモリアクセスでソフトウェアMMUエミュレーションが使用されます。</string>
+    <string name="debug_knobs">デバッグノブ</string>
+    <string name="debug_knobs_description">開発専用です。</string>
+    <string name="debug_knobs_hint">0〜65535</string>
+
     <!-- NVDEC Emulation -->
     <string name="nvdec_emulation">NVDECエミュレーション</string>
+    <string name="nvdec_emulation_description">動画再生時にクラッシュする場合はCPUに変更してください。</string>
     <string name="nvdec_emulation_none">無効</string>
 
     <!-- Optimize SPIRV output -->
@@ -82,31 +180,31 @@
     <string name="multiplayer_join_room_success">ルームに参加しました</string>
     <string name="multiplayer_exit_room">ルームを退出</string>
     <string name="multiplayer_network_error">ネットワークエラー</string>
-    <string name="multiplayer_lost_connection">接続が切断されました</string>
-    <string name="multiplayer_name_collision">ユーザー名が既に使用されています</string>
+    <string name="multiplayer_lost_connection">接続が切れました</string>
+    <string name="multiplayer_name_collision">ユーザー名はすでに使用されています</string>
     <string name="multiplayer_mac_collision">MACアドレスが重複</string>
     <string name="multiplayer_console_id_collision">コンソールIDが重複</string>
     <string name="multiplayer_wrong_version">バージョンが異なります</string>
     <string name="multiplayer_wrong_password">パスワードが間違っています</string>
     <string name="multiplayer_could_not_connect">接続できませんでした</string>
     <string name="multiplayer_room_is_full">ルームが満員です</string>
-    <string name="multiplayer_host_banned">このルームから追放されました</string>
+    <string name="multiplayer_host_banned">このルームからBANされています</string>
     <string name="multiplayer_permission_denied">権限がありません</string>
     <string name="multiplayer_no_such_user">ユーザーが存在しません</string>
-    <string name="multiplayer_already_in_room">既にルームに参加しています</string>
+    <string name="multiplayer_already_in_room">すでにルームに参加しています</string>
     <string name="multiplayer_create_room_error">ルーム作成エラー</string>
-    <string name="multiplayer_host_kicked">ホストがキックされました</string>
+    <string name="multiplayer_host_kicked">ホストにキックされました</string>
     <string name="multiplayer_unknown_error">不明なエラー</string>
     <string name="multiplayer_room_uninitialized">ルームが初期化されていません</string>
-    <string name="multiplayer_room_idle">ルームがアイドル状態です</string>
+    <string name="multiplayer_room_idle">ルーム待機中</string>
     <string name="multiplayer_room_joining">ルームに参加中...</string>
     <string name="multiplayer_room_joined">ルームに参加しました</string>
     <string name="multiplayer_room_moderator">ルームモデレーター</string>
-    <string name="multiplayer_member_join">%1$sが参加しました</string>
-    <string name="multiplayer_member_leave">%1$sが退出しました</string>
-    <string name="multiplayer_member_kicked">%1$sがキックされました</string>
-    <string name="multiplayer_member_banned">%1$sが禁止されました</string>
-    <string name="multiplayer_address_unbanned">アドレスの禁止を解除しました</string>
+    <string name="multiplayer_member_join">%1$s が参加しました</string>
+    <string name="multiplayer_member_leave">%1$s が退出しました</string>
+    <string name="multiplayer_member_kicked">%1$s がキックされました</string>
+    <string name="multiplayer_member_banned">%1$s がBANされました</string>
+    <string name="multiplayer_address_unbanned">アドレスのBANを解除しました</string>
     <string name="multiplayer_kick_member">キック</string>
     <string name="multiplayer_password">パスワード</string>
     <string name="multiplayer_joining">参加中...</string>
@@ -116,15 +214,16 @@
     <string name="multiplayer_chat">チャット</string>
     <string name="multiplayer_more_options">その他のオプション</string>
     <string name="chat">チャット</string>
+    <string name="clear">クリア</string>
     <string name="type_message">メッセージを入力...</string>
     <string name="send_message">メッセージを送信</string>
     <string name="multiplayer_moderation">モデレーション</string>
-    <string name="multiplayer_moderation_title">禁止リスト</string>
-    <string name="multiplayer_no_bans">禁止されたユーザーはいません</string>
-    <string name="multiplayer_unban_title">ユーザーの禁止を解除</string>
-    <string name="multiplayer_unban">禁止解除</string>
-    <string name="multiplayer_unban_message">%1$sの禁止を解除しますか？</string>
-    <string name="multiplayer_ban">ユーザーを禁止</string>
+    <string name="multiplayer_moderation_title">BANリスト</string>
+    <string name="multiplayer_no_bans">BANされたユーザーはいません</string>
+    <string name="multiplayer_unban_title">ユーザーのBANを解除</string>
+    <string name="multiplayer_unban">BAN解除</string>
+    <string name="multiplayer_unban_message">%1$s のBANを解除しますか？</string>
+    <string name="multiplayer_ban">ユーザーをBAN</string>
     <string name="multiplayer_room_browser">公開ルーム</string>
     <string name="multiplayer_no_rooms_found">公開ルームが見つかりませんでした</string>
     <string name="multiplayer_password_required">パスワードが必要です</string>
@@ -134,37 +233,39 @@
     <string name="multiplayer_password_protected">パスワードで保護されたルーム</string>
     <string name="multiplayer_hide_full_rooms">満員のルームを非表示</string>
     <string name="multiplayer_hide_empty_rooms">空のルームを非表示</string>
-    <string name="multiplayer_tap_refresh_to_check_again">タップして再確認</string>
+    <string name="multiplayer_tap_refresh_to_check_again">更新をタップして再確認</string>
     <string name="multiplayer_search_public_lobbies">ルームを検索...</string>
     <string name="multiplayer_preferred_game_name">優先ゲーム</string>
     <string name="multiplayer_lobby_type">ロビータイプ</string>
     <string name="multiplayer_room_name_error">3〜20文字で入力してください</string>
     <string name="multiplayer_required">必須</string>
     <string name="multiplayer_ip_error">無効なIP形式</string>
-    <string name="multiplayer_username_error">4～20文字の英数字、ピリオド、ハイフン、アンダースコア、スペースのみ使用可能</string>
-    <string name="multiplayer_nickname_invalid">無効なユーザー名です。システム→ネットワークで正しく設定されていることを確認してください</string>
+    <string name="multiplayer_username_error">4〜20文字の英数字、ピリオド、ハイフン、アンダースコア、スペースのみ使用可能</string>
+    <string name="multiplayer_nickname_invalid">無効なユーザー名です。「システム > ネットワーク」で正しく設定されているか確認してください</string>
     <string name="multiplayer_port_error">1〜65535の間で入力してください</string>
     <string name="cancel">キャンセル</string>
     <string name="ok">OK</string>
     <string name="refresh">更新</string>
     <string name="room_list">ルーム一覧</string>
     <string name="multiplayer_public_visibility">公開</string>
-    <string name="multiplayer_unlisted_visibility">非公開</string>
+    <string name="multiplayer_unlisted_visibility">限定公開</string>
 
     <!-- Setup strings -->
-    <string name="welcome">ようこそ!</string>
-    <string name="welcome_description">&lt;b>Eden&lt;/b> のセットアップ方法を学び、エミュレーションに飛び込みましょう。</string>
+    <string name="welcome">ようこそ！</string>
+    <string name="welcome_description">&lt;b>Eden&lt;/b> のセットアップ方法を確認して、エミュレーションを始めましょう。</string>
     <string name="get_started">はじめる</string>
     <string name="keys">キー</string>
     <string name="keys_description">下のボタンから &lt;b>prod.keys&lt;/b> ファイルを選択してください。</string>
     <string name="firmware">ファームウェア</string>
+    <string name="firmware_description">下のボタンから &lt;b>firmware.zip&lt;/b> ファイルを選択してください。</string>
     <string name="games">ゲーム</string>
     <string name="games_description">下のボタンから&lt;b>ゲーム&lt;/b>のあるフォルダを選択してください。</string>
     <string name="done">完了</string>
+    <string name="done_description">準備が整いました。\nゲームをお楽しみください！</string>
     <string name="next">次へ</string>
     <string name="back">戻る</string>
     <string name="add_games">ゲームを追加</string>
-    <string name="step_complete">完了!</string>
+    <string name="step_complete">完了！</string>
 
     <!-- Home strings -->
 
@@ -173,104 +274,228 @@
     <string name="view_grid">グリッド表示</string>
     <string name="view_grid_compact">コンパクトグリッド</string>
     <string name="view_carousel">カルーセル</string>
-    <string name="game_image_desc"> のスクリーンショット  %1$s</string>
+    <string name="game_image_desc">%1$s のスクリーンショット</string>
     <string name="folder">フォルダ</string>
     <string name="dont_show_again">再表示しない</string>
+    <string name="add_directory_success">新しいゲームディレクトリを追加しました</string>
+    <string name="enable_update_checks">アップデートを確認</string>
+    <string name="enable_update_checks_description">起動時にアップデートの有無を確認し、必要に応じてダウンロードおよびインストールを行います。</string>
+    <string name="update_available">アップデートがあります</string>
+    <string name="update_available_description">新しいバージョンが利用可能です: %1$s\n\nダウンロードしますか？</string>
+    <string name="downloading_update">アップデートをダウンロード中</string>
+    <string name="update_download_failed">アップデートのダウンロードに失敗しました</string>
+    <string name="update_installed_successfully">アップデートをインストールしました</string>
+    <string name="update_install_failed">アップデートのインストールに失敗しました: %1$s</string>
     <string name="home_search">検索</string>
     <string name="home_settings">設定</string>
     <string name="empty_gamelist">ファイルが存在しないかゲームフォルダが選択されていません。</string>
     <string name="manage_game_folders">ゲームフォルダの管理</string>
     <string name="select_games_folder_description">ゲームをEdenのゲームリストに追加します</string>
-    <string name="add_games_warning">ゲームフォルダの選択をスキップしますか?</string>
+    <string name="add_games_warning">ゲームフォルダの選択をスキップしますか？</string>
     <string name="add_games_warning_description">フォルダを選択しないと、ゲームがリストに表示されません。</string>
+    <string name="add_games_warning_help">https://yuzu-mirror.github.io/help/quickstart/#dumping-games</string>
     <string name="home_search_games">ゲームを検索</string>
     <string name="search_settings">設定を検索</string>
-    <string name="install_prod_keys">プロッドキーをインストール</string>
-    <string name="install_prod_keys_description">製品版ゲームの復号化に必要です</string>
+    <string name="install_prod_keys">prod.keysをインストール</string>
+    <string name="install_prod_keys_description">製品版ゲームの復号に必要です</string>
     <string name="install_prod_keys_warning">キーの追加をスキップしますか？</string>
-    <string name="install_prod_keys_warning_description">製品版ゲームのエミュレーションには、有効なキーが必要です。続行すると自作アプリしか機能しません。</string>
+    <string name="install_prod_keys_warning_description">製品版ゲームのエミュレーションには有効なキーが必要です。続行すると自作アプリ（Homebrew）のみ動作します。</string>
+    <string name="install_prod_keys_warning_help">https://yuzu-mirror.github.io/help/quickstart/#guide-introduction</string>
     <string name="install_firmware_warning">ファームウェアの追加をスキップしますか？</string>
+    <string name="emulator_data">エミュレーターデータのセットアップ</string>
+    <string name="emulator_data_description">エミュレーターの動作にはキーが必須です。ファームウェアの導入は推奨されており、Qlaunchアプレットの使用には必須です。</string>
+    <string name="permissions">権限を許可</string>
+    <string name="permissions_description">特定の機能を使用するための任意の権限を許可します</string>
     <string name="install_firmware_warning_description">多くのゲームは正常に動作するためにファームウェアへのアクセスが必要です。</string>
+    <string name="install_firmware_warning_help">https://yuzu-mirror.github.io/help/quickstart/#guide-introduction</string>
     <string name="notifications">通知</string>
     <string name="notifications_description">下のボタンで通知を許可してください。</string>
     <string name="permission_denied">権限が拒否されました</string>
-    <string name="permission_denied_description">この権限を複数回拒否したため、設定から手動で許可する必要があります。</string>
+    <string name="permission_denied_description">この権限が複数回拒否されたため、端末のシステム設定から手動で許可する必要があります。</string>
     <string name="about">情報</string>
     <string name="about_description">ビルドバージョン、クレジットなど</string>
+    <string name="system_information">システム情報</string>
+    <string name="system_information_description">端末の詳細情報を表示</string>
+    <string name="device_manufacturer">メーカー</string>
+    <string name="device_model">モデル</string>
+    <string name="product">製品名</string>
+    <string name="android_version">Androidバージョン</string>
+    <string name="android_security_patch">セキュリティパッチ</string>
+    <string name="build_id">ビルドID</string>
+    <string name="general_information">基本情報</string>
+    <string name="hardware">ハードウェア</string>
+    <string name="supported_abis">対応ABI</string>
+    <string name="cpu_info">CPU情報</string>
+    <string name="gpu_information">GPU情報</string>
+    <string name="vulkan_driver_version">Vulkanドライバーバージョン</string>
+    <string name="error_getting_emulator_info">エミュレーター情報の取得エラー</string>
+    <string name="memory_info">メモリ情報</string>
+    <string name="total_memory">総メモリ</string>
+    <string name="soc">SoC:</string>
+
     <string name="warning_help">ヘルプ</string>
     <string name="warning">警告</string>
     <string name="warning_skip">スキップ</string>
     <string name="warning_cancel">キャンセル</string>
-    <string name="install_amiibo_keys">Amiibo</string>
-    <string name="install_amiibo_keys_description">ゲーム内での Amiibo の使用に必要です</string>
+    <string name="install_amiibo_keys">amiiboキーをインストール</string>
+    <string name="install_amiibo_keys_description">ゲーム内でのamiiboの使用に必要です</string>
     <string name="gpu_driver_fetcher">GPUドライバーフェッチャー</string>
     <string name="gpu_driver_manager">GPUドライバーの管理</string>
-    <string name="install_gpu_driver_description">代替ドライバーをインストールしてパフォーマンスや精度を向上させます</string>
+    <string name="install_gpu_driver_description">代替ドライバーをインストールすると、パフォーマンスや精度が向上する場合があります</string>
+    <string name="post_processing">ポストプロセス効果</string>
+    <string name="post_processing_description">レンダリング後に適用するReShade FXエフェクト</string>
+    <string name="post_processing_per_game_description">このゲームのエフェクト構成を設定</string>
+    <string name="post_processing_add">エフェクトを追加</string>
+    <string name="post_processing_remove">削除</string>
+    <string name="post_processing_open_list">リストを開く</string>
+    <string name="post_processing_close_list">リストを閉じる</string>
+    <string name="post_processing_remove_all">エフェクトをすべて削除</string>
+    <string name="post_processing_preset_locked">プリセットが有効です。編集するにはゲーム開始前に「ポストプロセス効果」で変更してください。</string>
+    <string name="post_processing_preset_modified">元のプリセットから値が変更されています。</string>
+    <string name="post_processing_presets">プリセット</string>
+    <string name="post_processing_preset_new">新規プリセット</string>
+    <string name="post_processing_preset_new_description">現在読み込まれているエフェクトと設定値を、後で選べるプリセットとして保存します。</string>
+    <string name="post_processing_preset_name_invalid">プリセット名にはイコール記号（=）を含めないでください。</string>
+    <string name="post_processing_preset_none">プリセットなし</string>
+    <string name="post_processing_preset_delete">プリセットを削除</string>
+    <string name="post_processing_preset_reset">プリセットの値をリセット</string>
+    <string name="post_processing_reset">デフォルトに戻す</string>
+    <string name="post_processing_empty">エフェクトが見つかりません。以下のフォルダに.fxファイルを配置してください:</string>
+    <string name="frame_gen">フレーム生成</string>
+    <string name="frame_gen_per_game_description">このゲームのフレーム生成を設定</string>
+    <string name="frame_gen_description">Lossless Scalingを使用してレンダリングフレーム間に補間フレームを挿入します。有効時はFIFO表示が強制されます。</string>
+    <string name="frame_gen_multiplier">フレーム倍率</string>
+    <string name="frame_gen_multiplier_description">レンダリング1フレームあたりに表示するフレーム数を設定します。値を上げるほどGPU負荷も比例して増え、ディスプレイの表示能力を超える設定ではエミュレーション速度が低下します。</string>
+    <string name="frame_gen_multiplier_2x">2x</string>
+    <string name="frame_gen_multiplier_3x">3x</string>
+    <string name="frame_gen_multiplier_4x">4x</string>
+    <string name="frame_gen_target_rate">目標フレームレート</string>
+    <string name="frame_gen_target_rate_description">ディスプレイが実際に表示できるレートを選択してください。維持できるよう倍率が自動調整され、ゲーム本体の速度低下を招く段階には自動で戻ります。</string>
+    <string name="frame_gen_target_rate_off">固定倍率を使用</string>
+    <string name="frame_gen_target_rate_60">60 FPS</string>
+    <string name="frame_gen_target_rate_90">90 FPS</string>
+    <string name="frame_gen_target_rate_120">120 FPS</string>
+    <string name="frame_gen_on">オン</string>
+    <string name="frame_gen_off">オフ</string>
+    <string name="frame_gen_fixed">固定</string>
+    <string name="frame_gen_flow_auto">自動</string>
+    <string name="frame_gen_quick_description">フレーム生成のオン／オフを切り替え、フレーム倍率を選択します。</string>
+    <string name="frame_gen_target_rate_quick_description">目標フレームレートまでフレームを生成します。倍率は自動調整されます。</string>
+    <string name="frame_gen_flow_scale_quick_description">フレーム間の動き推定に使用する解像度です。値を下げるとGPU負荷を抑えられます。</string>
+    <string name="frame_gen_queue_target">フレームキュー目標数</string>
+    <string name="frame_gen_queue_target_description">表示待ちに保持できる完了済みフレームの上限数です。値を大きくするとGPU負荷の急増を吸収できますが、入力遅延が増加します。</string>
+    <string name="frame_gen_queue_target_0">最小遅延（バッファなし）</string>
+    <string name="frame_gen_queue_target_1">バランス（1フレーム）</string>
+    <string name="frame_gen_queue_target_2">滑らかさ優先（2フレーム）</string>
+    <string name="frame_gen_flow_scale_auto">動き推定の解像度をゲームに合わせる</string>
+    <string name="frame_gen_flow_scale_auto_description">アップスケール後の出力ではなく、ゲームが実際に描画する解像度で動きを推定します。アップスケールによって動きの情報は増えないため、精度は低下しません。</string>
+    <string name="frame_gen_flow_scale">動き推定の解像度</string>
+    <string name="frame_gen_flow_scale_description">出力解像度に対するオプティカルフロー処理の解像度比率です。下げることで最も手軽にパフォーマンスを確保できます。</string>
+    <string name="frame_gen_unsupported">フレーム生成は利用できません</string>
+    <string name="frame_gen_unsupported_description">このGPUドライバーは、Lossless Scalingのシェーダーに必要なVulkanメモリモデルまたは半精度浮動小数点（float16）に対応していません。</string>
+    <string name="lossless_scaling_setup_description">任意。後からフレーム生成を有効にする場合は、お持ちのLossless.dllを指定してください</string>
+    <string name="lossless_scaling_install">Lossless.dllをインストール</string>
+    <string name="lossless_scaling_install_description">フレーム生成には、Lossless Scalingから正規に入手したLossless.dllが必要です</string>
+    <string name="lossless_scaling_replace_description">別のLossless.dllファイルを選択</string>
+    <string name="frame_generation_support">フレーム生成</string>
+    <string name="frame_generation_supported">対応</string>
+    <string name="frame_generation_unsupported">非対応（Vulkanメモリモデルまたはfloat16未対応）</string>
+    <string name="lossless_scaling">Lossless Scaling</string>
+    <string name="lossless_scaling_description">お持ちのLossless.dllを指定してフレーム生成を有効化</string>
+    <string name="lossless_scaling_installed">インストール済み</string>
+    <string name="lossless_scaling_not_installed">未インストール</string>
+    <string name="lossless_scaling_replace">置き換える</string>
+    <string name="lossless_scaling_remove">削除</string>
+    <string name="lossless_scaling_remove_description">インストール済みのLossless.dllと準備済みシェーダーを削除</string>
+    <string name="lossless_scaling_remove_confirmation">Lossless.dllを再度インストールするまでフレーム生成は動作しなくなります。元のファイルには影響しません。</string>
+    <string name="lossless_scaling_missing">Lossless.dllがインストールされていません</string>
+    <string name="lossless_scaling_missing_description">フレーム生成を使用するには、「設定 › Lossless Scaling」からインストールしてください。</string>
+    <string name="lossless_scaling_locked">先にゲームを終了してください</string>
+    <string name="lossless_scaling_locked_description">ゲームの実行中はLossless.dllを変更できません。</string>
+    <string name="lossless_scaling_remove_unavailable">削除する項目がありません</string>
+    <string name="lossless_scaling_remove_unavailable_description">Lossless.dllはまだインストールされていません。</string>
+    <string name="lossless_scaling_installing">フレーム生成シェーダーを準備中…</string>
+    <string name="lossless_scaling_install_success">Lossless.dllをインストールしました</string>
+    <string name="lossless_scaling_install_failed">Lossless.dllをインストールできませんでした</string>
+    <string name="error_lossless_copy_failed">選択したファイルをコピーできませんでした。</string>
+    <string name="error_lossless_unreadable">選択したファイルを読み取れませんでした。</string>
+    <string name="error_lossless_not_pe">選択したファイルはWindowsライブラリではありません。Lossless Scalingのインストール先にあるLossless.dllを選択してください。</string>
+    <string name="error_lossless_missing_shaders">このLossless.dllにはフレーム生成シェーダーが含まれていません。Lossless Scalingをアップデートしてから再試行してください。</string>
+    <string name="error_lossless_translation_failed">フレーム生成シェーダーを変換できませんでした。このバージョンのLossless Scalingにはまだ対応していません。</string>
+    <string name="error_lossless_cache_failed">変換済みシェーダーをストレージに書き込めませんでした。空き容量があるか確認してください。</string>
     <string name="advanced_settings">高度な設定</string>
-    <string name="settings_description">エミュレーターの設定を構成します</string>
+    <string name="settings_description">エミュレーターの設定を変更します</string>
     <string name="search_recently_played">最近プレイした</string>
     <string name="search_recently_added">最近追加された</string>
-    <string name="open_user_folder">Eden フォルダを開く</string>
+    <string name="open_user_folder">Edenフォルダを開く</string>
     <string name="open_user_folder_description">Eden内部のファイルを管理します</string>
+    <string name="app_settings_description">アプリの動作や外観を変更</string>
     <string name="no_file_manager">ファイルマネージャーが見つかりませんでした</string>
     <string name="notification_no_directory_link">Edenのディレクトリを開けません</string>
-    <string name="notification_no_directory_link_description">ファイルマネージャのサイドパネルでユーザーフォルダを手動で探してください。</string>
-    <string name="manage_save_data">セーブデータ</string>
+    <string name="notification_no_directory_link_description">ファイルマネージャーのサイドパネルからユーザーフォルダを手動で探してください。</string>
+    <string name="manage_save_data">セーブデータを管理</string>
     <string name="manage_save_data_description">セーブデータが見つかりました。操作を選択してください。</string>
     <string name="import_save_warning">セーブデータをインポート</string>
-    <string name="import_save_warning_description">警告：選択したファイルで全てのセーブファイルを上書きします。そのまま続きましょうか？</string>
+    <string name="import_save_warning_description">選択したファイルですべての既存セーブデータを上書きします。続行しますか？</string>
     <string name="save_files_importing">セーブファイルをインポート中...</string>
-    <string name="save_files_exporting">セーブファイルを エクスポート </string>
+    <string name="save_files_exporting">セーブファイルをエクスポート中...</string>
     <string name="save_file_imported_success">インポートが完了しました</string>
     <string name="save_file_invalid_zip_structure">セーブデータのディレクトリ構造が無効</string>
     <string name="save_file_invalid_zip_structure_description">最初のサブフォルダ名は、ゲームのタイトルIDである必要があります。</string>
-    <string name="install_firmware">ファームウェア</string>
-    <string name="install_firmware_description">ファームウェアは必ずzipの中にある事を確認してください。数々のゲームを起動させるために不可欠だ。</string>
+    <string name="install_firmware">ファームウェアをインストール</string>
+    <string name="install_firmware_description">一部のゲームの起動に必要です。ファームウェアはZIP形式で用意してください</string>
     <string name="firmware_installing">ファームウェアをインストール中</string>
-    <string name="firmware_installed_failure">インストール失敗</string>
-    <string name="firmware_installed_failure_description">ファームウェアのncaだけはzipの中にある事を確認して機能を再び行ってください</string>
-    <string name="firmware_uninstalled_failure">ファームウェアのアンインストールで失敗しました</string>
+    <string name="firmware_installed_failure">ファームウェアのインストール失敗</string>
+    <string name="firmware_installed_failure_description">ファームウェアのNCAファイルがZIPのルート直下にあることを確認して、もう一度お試しください。</string>
+    <string name="firmware_uninstalled_failure">ファームウェアのアンインストールに失敗しました</string>
     <string name="share_log">デバッグログを共有</string>
     <string name="share_log_description">Edenのログファイルを共有して問題をデバッグします</string>
     <string name="share_log_missing">ログが見つかりません</string>
-    <string name="install_game_content">追加コンテンツ</string>
+    <string name="share_gpu_log">GPUログを共有</string>
+    <string name="share_gpu_log_description">描画の不具合を調査するためにEdenのGPUログファイルを共有します</string>
+    <string name="share_gpu_log_missing">GPUログファイルが見つかりません</string>
+    <string name="install_game_content">ゲームコンテンツをインストール</string>
     <string name="install_game_content_description">更新データやDLCをインストールします</string>
     <string name="installing_game_content">コンテンツをインストール中...</string>
-    <string name="install_game_content_failure">ファイルをNANDにインストール出来なかった</string>
-    <string name="install_game_content_failure_description">内容は有効だと確認してプロッドキーをインストールしてください</string>
-    <string name="install_game_content_failure_base">問題が発生しないように、ベースゲームはインストール禁止</string>
-    <string name="install_game_content_failed_count">%1$d のインストールエラー</string>
+    <string name="install_game_content_failure">NANDへのインストールに失敗しました</string>
+    <string name="install_game_content_failure_description">コンテンツが有効であることと、prod.keysがインストールされていることを確認してください。</string>
+    <string name="install_game_content_failure_base">競合を防ぐため、ゲーム本編のインストールは許可されていません。</string>
+    <string name="install_game_content_failed_count">%1$d 件のインストールエラー</string>
     <string name="install_game_content_success">ゲームコンテンツのインストールに成功しました</string>
-    <string name="install_game_content_success_install">%1$d のインストールに成功しました</string>
-    <string name="install_game_content_success_overwrite">%1$d の上書きに成功しました</string>
-    <string name="custom_driver_not_supported">カスタムドライバはサポートされていません</string>
-    <string name="manage_yuzu_data">Eden データを管理</string>
-    <string name="manage_yuzu_data_description">ファームウェア、キー、ユーザデータなどのインポート・エクスポート</string>
+    <string name="install_game_content_success_install">%1$d 件をインストールしました</string>
+    <string name="install_game_content_success_overwrite">%1$d 件を上書きしました</string>
+    <string name="install_game_content_help_link">https://yuzu-mirror.github.io/help/quickstart/#dumping-installed-updates</string>
+    <string name="custom_driver_not_supported">カスタムドライバーはサポートされていません</string>
+    <string name="custom_driver_not_supported_description">この端末では現在、カスタムドライバーの読み込みに対応していません。\n今後のアップデートで対応するか再度ご確認ください。</string>
+    <string name="manage_yuzu_data">Edenデータを管理</string>
+    <string name="manage_yuzu_data_description">ファームウェア、キー、ユーザーデータなどのインポート・エクスポート</string>
     <string name="game_folders">ゲームフォルダ</string>
     <string name="deep_scan">詳細スキャン</string>
     <string name="add_game_folder">ゲームフォルダを追加</string>
-    <string name="folder_already_added">このフォルダは既に追加されています</string>
+    <string name="folder_already_added">このフォルダはすでに追加されています</string>
     <string name="game_folder_properties">ゲームフォルダのプロパティ</string>
     <plurals name="saves_import_failed">
-        <item quantity="other">%d件のセーブインポート失敗</item>
+        <item quantity="other">%d件のセーブデータのインポートに失敗しました</item>
     </plurals>
     <plurals name="saves_import_success">
-        <item quantity="other">%d件のセーブインポート成功</item>
+        <item quantity="other">%d件のセーブデータをインポートしました</item>
     </plurals>
     <string name="no_save_data_found">セーブデータが見つかりません</string>
     <string name="verify_installed_content">インストール済みコンテンツを検証</string>
     <string name="verify_installed_content_description">すべてのインストール済みコンテンツの整合性を確認</string>
 
-    <string name="keys_missing">暗号化キーが不足</string>
-    <string name="keys_missing_description">ファームウェアと製品版ゲームを復号化できません</string>
+    <string name="keys_missing">暗号化キーがありません</string>
+    <string name="keys_missing_description">ファームウェアと製品版ゲームを復号できません</string>
+    <string name="keys_missing_help">https://yuzu-mirror.github.io/help/quickstart/#dumping-decryption-keys</string>
+
     <string name="uninstall_firmware">ファームウェアをアンインストール</string>
     <string name="uninstall_firmware_description">ファームウェアをアンインストールするとデバイスから削除され、ゲームの互換性に影響する可能性があります。</string>
     <string name="firmware_uninstalling">ファームウェアをアンインストール中...</string>
-    <string name="firmware_uninstalled_success">ファームウェアのアンインストールが成功しました</string>
+    <string name="firmware_uninstalled_success">ファームウェアをアンインストールしました</string>
 
 
     <string name="keys_failed">キーのインストールに失敗</string>
-    <string name="keys_install_success">キーが正常にインストールされました</string>
+    <string name="keys_install_success">キーをインストールしました</string>
     <string name="error_keys_copy_failed">1つ以上のキーのコピーに失敗しました。</string>
     <string name="error_keys_invalid_filename">キーファイルの拡張子が.keysであることを確認し、再度お試しください。</string>
     <string name="error_keys_failed_init">キーの初期化に失敗しました。ダンプツールが最新であることを確認し、キーを再ダンプしてください。</string>
@@ -280,15 +505,17 @@
     <string name="qlaunch_description">システムホーム画面からアプリを起動</string>
     <string name="applets">アプレットランチャー</string>
     <string name="applets_description">インストール済みファームウェアでシステムアプレットを起動</string>
+    <string name="applets_error_firmware">ファームウェアがインストールされていません</string>
     <string name="applets_error_applet">アプレット利用不可</string>
+    <string name="applets_error_description"><![CDATA[<a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-prodkeys-and-titlekeys\">prod.keys</a> ファイルと<a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-system-firmware\">ファームウェア</a>がインストールされていることを確認して、もう一度お試しください。]]></string>
     <string name="album_applet">アルバム</string>
-    <string name="album_applet_description">システムフォトビューアでスクリーンショットを表示</string>
+    <string name="album_applet_description">システムフォトビューアーでスクリーンショットを表示</string>
     <string name="mii_edit_applet">Mii編集</string>
     <string name="mii_edit_applet_description">Miiを表示・編集</string>
     <string name="cabinet_applet">キャビネット</string>
     <string name="cabinet_applet_description">amiiboに保存されたデータを編集・削除</string>
     <string name="cabinet_launcher">キャビネットランチャー</string>
-    <string name="cabinet_nickname_and_owner">ニックネームと所有者の設定</string>
+    <string name="cabinet_nickname_and_owner">ニックネームとオーナーの設定</string>
     <string name="cabinet_game_data_eraser">ゲームデータ消去</string>
     <string name="cabinet_restorer">復元</string>
     <string name="cabinet_formatter">フォーマット</string>
@@ -296,126 +523,240 @@
     <!-- About screen strings -->
     <string name="gaia_is_not_real">ガイアは実在しない</string>
     <string name="copied_to_clipboard">クリップボードにコピーしました</string>
-    <string name="about_app_description">オープンソースのSwitchエミュレータ</string>
+    <string name="about_app_description">オープンソースのSwitchエミュレーター</string>
     <string name="contributors">貢献者</string>
-    <string name="licenses_description">Eden for Androidの作成を可能にしたプロジェクト</string>
+    <string name="contributors_description">Eden for Androidの開発に携わる貢献者</string>
+    <string name="licenses_description">Eden for Androidを支えるプロジェクト</string>
     <string name="build">ビルド</string>
-    <string name="user_data">ユーザデータ</string>
-    <string name="exporting_user_data">ユーザデータをエクスポート中...</string>
-    <string name="importing_user_data">ユーザデータをインポート中...</string>
-    <string name="invalid_yuzu_backup">Edenのバックアップは無効</string>
-    <string name="user_data_export_success">ユーザデータのエクスポートに成功しました</string>
-    <string name="user_data_import_success">ユーザデータのインポートに成功しました</string>
+    <string name="user_data">ユーザーデータ</string>
+    <string name="user_data_description">アプリの全データをインポート／エクスポートします。\n\nインポートを実行すると、既存のユーザーデータはすべて削除されます！\n\nCitronからのデータ移行は不具合の原因になる場合があるため、必要なデータのみ手動で移行することを推奨します。</string>
+    <string name="exporting_user_data">ユーザーデータをエクスポート中...</string>
+    <string name="importing_user_data">ユーザーデータをインポート中...</string>
+    <string name="invalid_yuzu_backup">無効なEdenバックアップ</string>
+    <string name="user_data_export_success">ユーザーデータをエクスポートしました</string>
+    <string name="user_data_import_success">ユーザーデータをインポートしました</string>
     <string name="user_data_export_cancelled">エクスポートをキャンセルしました</string>
+    <string name="user_data_import_failed_description">ユーザーデータフォルダがZIPのルート直下にあり、config/config.ini が含まれていることを確認して、もう一度お試しください。</string>
     <!-- General settings strings -->
     <string name="frame_limit_enable">エミュレーション速度を制限</string>
     <string name="frame_limit_enable_description">エミュレーション速度を指定した割合に制限します。</string>
     <string name="frame_limit_slider">エミュレーション速度</string>
     <string name="frame_limit_slider_description">エミュレーション速度を制限するパーセンテージを指定します。100%は通常速度です。値の増減で速度も増減します。</string>
+    <string name="turbo_speed_limit">ターボ速度</string>
+    <string name="turbo_speed_limit_description">ターボモード有効時のエミュレーション速度を設定します。</string>
+    <string name="slow_speed_limit">スロー速度</string>
+    <string name="slow_speed_limit_description">スローモード有効時のエミュレーション速度を設定します。</string>
     <string name="cpu_backend">CPUバックエンド</string>
     <string name="cpu_accuracy">CPU精度</string>
+    <string name="value_with_units">%1$s%2$s</string>
+
+    <string name="program_args">Homebrew引数</string>
+    <string name="program_args_description">Homebrew起動時に渡すコマンドライン引数（例: -noglsl）</string>
+
     <!-- System settings strings -->
     <string name="device_name">デバイス名</string>
     <string name="use_docked_mode">TVモード</string>
-    <string name="use_docked_mode_description">高解像度、低パフォーマンス。無効時には携帯モードが使用されます（低解像度、高パフォーマンス）。</string>
+    <string name="use_docked_mode_description">有効にすると解像度が上がり、パフォーマンスは低下します。無効時は携帯モード（低解像度・高パフォーマンス）になります。</string>
     <string name="emulated_region">地域</string>
     <string name="emulated_language">言語</string>
     <string name="select_rtc_date">RTCの日付を選択</string>
     <string name="select_rtc_time">RTCの時刻を選択</string>
-    <string name="use_custom_rtc">カスタム RTC</string>
+    <string name="use_custom_rtc">カスタムRTC</string>
     <string name="use_custom_rtc_description">現在のシステム時間とは別に、任意のリアルタイムクロックを設定できます。</string>
     <string name="set_custom_rtc">カスタムRTCを設定</string>
 
+    <!-- CPU -->
+    <string name="fast_cpu_time">CPUクロック</string>
+    <string name="fast_cpu_time_description">エミュレートするCPUが報告するクロックを引き上げ、一部のFPS制限を解除します。性能の低いCPUではパフォーマンスが低下する場合があり、ゲームによっては正常に動作しなくなることがあります。</string>
     <string name="custom_cpu_ticks">カスタムCPUティック</string>
-    <string name="custom_cpu_ticks_description">CPUティックのカスタム値を設定します。高い値はパフォーマンスを向上させる可能性がありますが、ゲームがフリーズする可能性もあります。77〜21000の範囲が推奨されます。</string>
+    <string name="custom_cpu_ticks_description">CPUティックに任意の値を設定します。値を上げるとパフォーマンスが向上する場合がありますが、ゲームがフリーズする恐れもあります。77〜21000の範囲を推奨します。</string>
     <string name="cpu_ticks">ティック</string>
     <string name="memory_layout">メモリレイアウト</string>
-    <string name="memory_layout_description">(実験的) エミュレートされたメモリレイアウトを変更します。この設定はパフォーマンスを向上させませんが、modを介して高解像度を利用するゲームに役立つ場合があります。8GB以下のRAMを搭載した電話では使用しないでください。</string>
+    <string name="memory_layout_description">（実験的）エミュレートするメモリレイアウトを変更します。パフォーマンス自体は向上しませんが、MODで高解像度化する場合などに役立つことがあります。RAM 8GB以下の端末では使用しないでください。Dynarmic (JIT) バックエンドでのみ動作します。</string>
 
     <string name="generate">生成</string>
 
     <!-- Network settings strings -->
     <string name="web_username">ウェブユーザー名</string>
-    <string name="web_username_description">マルチプレイヤールームに表示されるユーザー名。4～20文字の英数字、ハイフン、ピリオド、アンダースコア、スペースのみ使用可能。</string>
+    <string name="web_username_description">マルチプレイヤールームに表示されるユーザー名。4〜20文字の英数字、ハイフン、ピリオド、アンダースコア、スペースのみ使用可能。</string>
     <string name="network">ネットワーク</string>
 
     <!-- Graphics settings strings -->
     <string name="renderer_resolution">解像度（携帯モード/TVモード）</string>
     <string name="renderer_vsync">垂直同期モード</string>
     <string name="renderer_scaling_filter">ウィンドウ適応フィルター</string>
+    <string name="fsr_sharpness">FSR/SGSRシャープネス</string>
+    <string name="fsr_sharpness_description">FSRまたはSGSRフィルター使用時のシャープネスの強さを調整</string>
     <string name="renderer_anti_aliasing">アンチエイリアス方式</string>
 
 
+    <string name="advanced">高度な設定</string>
+
+    <string name="renderer_accuracy">GPUモード</string>
+    <string name="renderer_accuracy_description">GPUエミュレーションモードを制御します。ほとんどのゲームは「高速」で問題なく描画されますが、一部では「正確」が必要です。パーティクル表現は「正確」でのみ正しく描画される傾向があります。</string>
     <string name="dma_accuracy">DMA精度</string>
-    <string name="dma_accuracy_description">DMAの精度を制御します。安全な精度は一部のゲームの問題を修正できる場合がありますが、場合によってはパフォーマンスに影響を与える可能性もあります。不明な場合は、これをデフォルトのままにしてください。</string>
+    <string name="dma_accuracy_description">DMAの精度を制御します。「安全」を選ぶと一部ゲームの不具合を修正できる場合がありますが、パフォーマンスに影響することもあります。不明な場合はデフォルトのままにしてください。</string>
+    <string name="gpu_fence_behavior">GPUフェンスの動作</string>
+    <string name="gpu_fence_behavior_description">GPUフェンス同期の動作を制御します。「即時」は最速ですが不具合が生じることがあります。「バランス」は互換性を高め、一部ゲームの問題を改善する場合があります。「正確」はパフォーマンスを多少犠牲にして互換性をさらに高めます。「厳格」は最も低速ですが、より厳密な同期が必要な問題を修正できる場合があります。「デフォルト」はGPUモードの設定に従います。</string>
     <string name="anisotropic_filtering">異方性フィルタリング</string>
-    <string name="anisotropic_filtering_description">斜めから見たときのテクスチャーの質感を向上させます</string>
+    <string name="anisotropic_filtering_description">斜め角度から見たテクスチャの描画品質を向上させます</string>
     <string name="vram_usage_mode">VRAM使用モード</string>
-    <string name="vram_usage_mode_description">VRAMの使用効率を設定</string>
-    <string name="accelerate_astc">ASTCデコード方法</string>
+    <string name="vram_usage_mode_description">GPUメモリの確保・解放をどの程度積極的に行うかを設定します</string>
+    <string name="accelerate_astc">ASTCデコード方式</string>
     <string name="accelerate_astc_description">ASTC圧縮テクスチャのデコード方法を選択: CPU (低速、安全)、GPU (高速、推奨)、またはCPU非同期 (カクつきなし、問題が発生する可能性あり)</string>
 
     <string name="sync_memory_operations">メモリ操作の同期</string>
-    <string name="sync_memory_operations_description">計算処理とメモリ操作間のデータ一貫性を保証します。 このオプションは一部のゲームの問題を修正しますが、場合によってはパフォーマンスが低下する可能性があります。 Unreal Engine 4のゲームが最も影響を受けるようです。</string>
+    <string name="sync_memory_operations_description">コンピュート処理とメモリ操作のデータ整合性を確保します。一部ゲームの不具合を修正できますが、パフォーマンスが低下する場合があります。特にUnreal Engine 4製のゲームで顕著な効果が見られる傾向があります。</string>
     <string name="use_disk_shader_cache">ディスクシェーダーキャッシュ</string>
-    <string name="use_disk_shader_cache_description">生成したシェーダーを端末に保存して読み込み、コマ落ちを軽減します。</string>
+    <string name="use_disk_shader_cache_description">生成したシェーダーを端末に保存して読み込み、カクつきを軽減します。</string>
     <string name="renderer_force_max_clock">最大クロックを強制 (Adrenoのみ)</string>
-    <string name="renderer_force_max_clock_description">GPUを最大限可能な周波数で動作させます (過熱制限は引き続き適用されます)。</string>
-    <string name="renderer_reactive_flushing">即時書き込み</string>
-    <string name="renderer_reactive_flushing_description">一部のゲームにおいて、パフォーマンスを犠牲にしながらも、レンダリング精度を向上させます。</string>
+    <string name="renderer_force_max_clock_description">GPUを可能な限り高いクロックで動作させます（熱制限は引き続き適用されます）。</string>
+    <string name="renderer_asynchronous_gpu_emulation">非同期GPUエミュレーション</string>
+    <string name="renderer_asynchronous_gpu_emulation_description">GPUエミュレーションを非同期で実行して高速化を図るハックです。タイミング依存の処理により、描画崩れやクラッシュ率の上昇を招く恐れがあります。</string>
+    <string name="renderer_reactive_flushing">リアクティブフラッシュを使用</string>
+    <string name="renderer_reactive_flushing_description">パフォーマンスを犠牲にして、一部ゲームの描画精度を向上させます。</string>
+    <string name="enable_buffer_history">バッファ履歴を有効化</string>
+    <string name="enable_buffer_history_description">過去のバッファ状態へのアクセスを有効にします。一部のゲームで描画品質やパフォーマンスの安定性が向上する場合があります。</string>
+    <string name="use_optimized_vertex_buffers">最適化された頂点バッファ</string>
+    <string name="use_optimized_vertex_buffers_description">頂点バッファのバインドを最適化してパフォーマンスを向上させます。Mesa 26.0以降のTurnipドライバーまたはQCOMドライバーが必要です。古いTurnipドライバー（25.3以前）ではクラッシュします。</string>
+
+    <string name="hacks">ハック</string>
+
+    <string name="fast_gpu_time">GPUクロック</string>
+    <string name="fast_gpu_time_description">GPU処理が実際より早く完了したとゲームに認識させ、Switch本体のクロックに合わせた解像度や描画距離の低下を抑えます。</string>
     <string name="skip_cpu_inner_invalidation">CPU内部無効化をスキップ</string>
-    <string name="skip_cpu_inner_invalidation_description">メモリ更新時のCPU側キャッシュ無効化をスキップし、CPU使用率を減らして性能を向上させます。一部のゲームで不具合やクラッシュが発生する可能性があります。</string>
-    <string name="renderer_asynchronous_shaders">非同期シェーダー</string>
-    <string name="renderer_asynchronous_shaders_description">シェーダーを非同期でコンパイルします。これによりカクつきが減る可能性がありますが、グラフィックの不具合が発生する場合もあります。</string>
+    <string name="skip_cpu_inner_invalidation_description">メモリ更新時のCPU側キャッシュ無効化を一部省略し、CPU負荷を抑えてパフォーマンスを向上させます。一部のゲームで不具合やクラッシュが発生する可能性があります。</string>
+    <string name="fix_bloom_effects">ブルーム効果を修正</string>
+    <string name="fix_bloom_effects_description">Burnoutのブルーム効果を除去します。</string>
+    <string name="emulate_bgr565">BGR565をエミュレート</string>
+    <string name="emulate_bgr565_description">ゲーム内の色反転や描画崩れ、影の表示異常を修正します。</string>
+    <string name="rescale_hack">レガシーリスケールパスを有効化</string>
+    <string name="rescale_hack_description">高速なリスケール経路を使用して、ゲームのリスケール設定パスを従来方式で処理します</string>
+    <string name="renderer_asynchronous_shaders">非同期シェーダーを使用</string>
+    <string name="renderer_asynchronous_shaders_description">シェーダーを非同期でコンパイルします。カクつきを軽減できる場合がありますが、描画の不具合が発生することもあります。</string>
+    <string name="gpu_unswizzle_settings">GPUアンスウィズル設定</string>
+    <string name="gpu_unswizzle_settings_description">GPUによるテクスチャのアンスウィズル処理のパラメーターを設定するか、無効化します。パフォーマンスと読み込み品質のバランスに応じて調整してください。</string>
+    <string name="gpu_unswizzle_enable">GPUアンスウィズルを有効化</string>
+    <string name="gpu_unswizzle_disabled">無効</string>
+    <string name="gpu_unswizzle_texture_size">GPUアンスウィズル 最大テクスチャサイズ</string>
+    <string name="gpu_unswizzle_texture_size_description">GPUでテクスチャのアンスウィズルを行う最大サイズ（MB）を設定します。中〜大容量のテクスチャはGPUの方が高速ですが、極小のものはCPUの方が効率的な場合があります。GPU高速化とCPUオーバーヘッドのバランスに応じて調整してください。</string>
+    <string name="gpu_unswizzle_stream_size">GPUアンスウィズル ストリームサイズ</string>
+    <string name="gpu_unswizzle_stream_size_description">大容量テクスチャのアンスウィズルを行う1フレームあたりのデータ上限を設定します。値を上げると読み込みが速くなる代わりにフレーム遅延が増え、下げるとGPU負荷を抑えられる代わりにテクスチャのポップインが目立つ場合があります。</string>
+    <string name="gpu_unswizzle_chunk_size">GPUアンスウィズル チャンクサイズ</string>
+    <string name="gpu_unswizzle_chunk_size_description">3Dテクスチャで1回のバッチ処理に含める深度スライス数を設定します。値を上げると高性能GPUでスループットが向上しますが、低性能環境ではカクつきやドライバーのタイムアウトが発生する恐れがあります。</string>
+    <string name="gpu_unswizzle_default_button">デフォルト</string>
+
+
+    <string name="extensions">拡張機能</string>
+
     <string name="dyna_state">拡張ダイナミックステート</string>
+    <string name="dyna_state_description">拡張ダイナミックステート（EDS）で使用できる機能の範囲を制御します。値を上げると、ドライバーが対応する動的ステートを活用してパイプラインコンパイルの回数を削減できます。</string>
     <string name="disabled">無効</string>
+    <string name="vertex_input_dynamic_state">Vertex Input Dynamic State</string>
+    <string name="vertex_input_dynamic_state_description">頂点入力をより柔軟に扱えるようになり、頂点／バッファ関連のパイプラインコンパイル時間を短縮できる場合があります。</string>
+    <string name="sample_shading_fraction">サンプルシェーディング</string>
+    <string name="sample_shading_fraction_description">マルチサンプルされたフラグメントに対し、1フラグメントごとではなくサンプルごとにフラグメントシェーダーを実行します。パフォーマンスを多少犠牲にして画質を向上させます。</string>
+
+
     <string name="display">ディスプレイ</string>
 
     <string name="renderer_screen_layout">画面の向き</string>
     <string name="renderer_aspect_ratio">アスペクト比</string>
     <string name="vertical_alignment">垂直位置</string>
     <string name="picture_in_picture">ピクチャーインピクチャー</string>
-    <string name="picture_in_picture_description">バックグラウンド時にウインドウを最小化する</string>
+    <string name="picture_in_picture_description">バックグラウンド時にウィンドウを最小化</string>
 
-    <string name="warning_resolution">解像度を2倍以上にスケーリングすると問題が発生する可能性があり、デバイスが大幅に遅くなる場合があります。</string>
+    <string name="warning_resolution">解像度を2倍以上にスケーリングすると不具合が発生する可能性があり、端末の動作が大幅に重くなる場合があります。</string>
 
     <!-- Debug settings strings -->
     <string name="cpu">CPU</string>
+    <string name="clocks">クロック</string>
     <string name="use_auto_stub">自動スタブを使用</string>
-    <string name="use_auto_stub_description">不足しているサービスや機能を自動的にスタブします。互換性が向上する可能性がありますが、クラッシュや安定性の問題を引き起こす可能性があります。</string>
+    <string name="use_auto_stub_description">不足しているサービスや機能を自動的にスタブします。互換性が向上する場合がありますが、クラッシュや不安定な動作の原因になることがあります。</string>
 
     <string name="gpu">GPU</string>
     <string name="renderer_api">API</string>
     <string name="renderer_debug">グラフィックデバッグ</string>
-    <string name="renderer_debug_description">グラフィックAPIを低速デバッグモードに設定します。</string>
+    <string name="renderer_debug_description">グラフィックスAPIを低速なデバッグモードに設定します。</string>
+    <string name="patch_old_qcom_drivers">BCnテクスチャパッチ</string>
+    <string name="patch_old_qcom_drivers_description">Adreno GPUにおけるBCnテクスチャ形式の自動検出を上書きします。通常はAndroidバージョンに基づいて自動判定されます（API 28以降で有効）。</string>
     <string name="fastmem">Fastmem</string>
 
-    <string name="log">ロギング</string>
+    <string name="log">ログ</string>
     <string name="flush_by_line">デバッグログを行ごとにフラッシュ</string>
     <string name="flush_by_line_description">デバッグログを行ごとにフラッシュし、クラッシュやフリーズ時のデバッグを容易にします。</string>
+    <string name="extended_logging">拡張ログを有効化</string>
+    <string name="extended_logging_description">ログファイルの最大サイズを100 MiBから1 GiBに引き上げます。</string>
+    <string name="log_filter">ログフィルター</string>
+    <string name="log_filter_description">Edenのログカテゴリを制御します。例: *:Info Service.LM:Debug</string>
+
+    <!-- GPU Logging strings -->
+    <string name="gpu_logging_header">GPUログ</string>
+    <string name="gpu_log_level">ログレベル</string>
+    <string name="gpu_log_level_description">GPUログの詳細レベルを設定（高いほど詳細になりますが負荷も増えます）</string>
+    <string name="gpu_log_vulkan_calls">Vulkan API呼び出しをログ出力</string>
+    <string name="gpu_log_vulkan_calls_description">すべてのVulkan API呼び出しをリングバッファに記録</string>
+    <string name="gpu_log_shader_dumps">SPIR-Vシェーダーをダンプ</string>
+    <string name="gpu_log_shader_dumps_description">リコンパイル後のSPIR-Vバイナリ（.spv）をダンプフォルダに保存します。spirv-dis / spirv-cross / spirv-val で解析できます。</string>
+    <string name="dump_guest_shaders">ゲスト (Maxwell) シェーダーをダンプ</string>
+    <string name="dump_guest_shaders_description">Maxwellゲストシェーダーのバイトコード（*.ash）をダンプフォルダに保存します。nvdisasmで解析できます。</string>
+    <string name="dump_macros">Maxwellマクロをダンプ</string>
+    <string name="dump_macros_description">Maxwellマクロプログラム（*.macro）をダンプフォルダに保存します。envydisで解析できます。</string>
+    <string name="gpu_log_memory_tracking">GPUメモリを追跡</string>
+    <string name="gpu_log_memory_tracking_description">GPUメモリの確保と解放を監視</string>
+    <string name="gpu_log_driver_debug">ドライバーデバッグ情報</string>
+    <string name="gpu_log_driver_debug_description">ドライバー固有のデバッグ情報（Turnipブレッドクラムなど）を記録</string>
+    <string name="gpu_log_ring_buffer_size">リングバッファサイズ</string>
+    <string name="gpu_log_ring_buffer_size_description">記録する直近のVulkan呼び出し回数（デフォルト: 512）</string>
+    <string name="gpu_log_ring_buffer_size_hint">64〜4096件</string>
+
+    <string name="general">全般</string>
+
     <!-- Audio settings strings -->
     <string name="audio_output_engine">出力エンジン</string>
     <string name="audio_volume">音量</string>
-    <string name="audio_volume_description">オーディオ出力の音量を指定します</string>
+    <string name="audio_volume_description">音声出力の音量を指定します</string>
 
+    <!-- Input strings -->
+    <string name="buttons">ボタン</string>
     <string name="button_plus">+</string>
     <string name="button_minus">-</string>
     <string name="button_home">HOMEボタン</string>
     <string name="button_capture">キャプチャ</string>
+    <string name="start_pause">スタート / ポーズ</string>
     <string name="dpad">方向ボタン</string>
     <string name="up">上</string>
     <string name="down">下</string>
     <string name="left">左</string>
     <string name="right">右</string>
     <string name="left_stick">Lスティック</string>
+    <string name="control_stick">コントロールスティック</string>
     <string name="right_stick">Rスティック</string>
     <string name="c_stick">Cスティック</string>
-    <string name="pressed">押下</string>
+    <string name="pressed">押し込み</string>
     <string name="range">範囲</string>
     <string name="deadzone">遊び</string>
-    <string name="modifier">変更</string>
+    <string name="modifier">モディファイア</string>
+    <string name="modifier_range">モディファイア範囲</string>
+    <string name="triggers">トリガー</string>
+    <string name="button_sl_left">左SL</string>
+    <string name="button_sr_left">左SR</string>
+    <string name="button_sl_right">右SL</string>
+    <string name="button_sr_right">右SR</string>
     <string name="invalid">無効</string>
+    <string name="not_set">未設定</string>
     <string name="unknown">不明</string>
+    <string name="qualified_hat">%1$s%2$s%3$s十字キー %4$s</string>
+    <string name="qualified_button_stick_axis">%1$s%2$s%3$s軸 %4$s</string>
+    <string name="qualified_button">%1$s%2$s%3$sボタン %4$s</string>
+    <string name="qualified_axis">軸 %1$s%2$s</string>
+    <string name="unused">未使用</string>
+    <string name="input_mapping_filter">入力マッピングフィルター</string>
+    <string name="input_mapping_filter_description">マッピング入力を絞り込むデバイスを選択</string>
+    <string name="auto_map">コントローラーを自動割り当て</string>
+    <string name="auto_map_description">自動割り当てを試みるデバイスを選択</string>
+    <string name="attempted_auto_map">%1$s で自動割り当てを試行しました</string>
+    <string name="controller_type">コントローラーの種類</string>
     <string name="pro_controller">Proコントローラー</string>
     <string name="handheld">携帯コントローラー</string>
     <string name="dual_joycons">Joy-Con(L/R)</string>
@@ -424,18 +765,41 @@
     <string name="gamecube_controller">ゲームキューブコントローラー</string>
     <string name="invert_axis">軸を反転</string>
     <string name="invert_button">ボタンを反転</string>
+    <string name="toggle_button">ボタンをトグル化</string>
     <string name="turbo_button">ターボボタン</string>
     <string name="set_threshold">しきい値を設定</string>
-    <string name="connected">接続の状態</string>
+    <string name="toggle_axis">軸をトグル化</string>
+    <string name="connected">接続状態</string>
+    <string name="use_system_vibrator">端末のバイブレーションを使用</string>
+    <string name="input_overlay">入力オーバーレイ</string>
     <string name="vibration">振動</string>
+    <string name="vibration_strength">振動の強さ</string>
     <string name="profile">プロファイル</string>
+    <string name="create_new_profile">新規プロファイルを作成</string>
+    <string name="enter_profile_name">プロファイル名を入力</string>
+    <string name="profile_name_already_exists">同名のプロファイルがすでに存在します</string>
+    <string name="invalid_profile_name">無効なプロファイル名です</string>
     <string name="use_global_input_configuration">グローバル入力設定を使用</string>
+    <string name="player_num_profile">プレイヤー%d プロファイル</string>
+    <string name="delete_input_profile">入力プロファイルを削除</string>
+    <string name="delete_input_profile_description">このプロファイルを削除しますか？この操作は取り消せません。</string>
+    <string name="stick_map_description">スティックを左、次に上に倒すか、ボタンを押してください</string>
+    <string name="button_map_description">ボタンを押すか、トリガー／スティックを動かしてください</string>
+    <string name="map_dpad_direction">方向ボタン %1$s に割り当て</string>
+    <string name="map_control">%1$s に割り当て</string>
+    <string name="failed_to_load_profile">プロファイルの読み込みに失敗しました</string>
+    <string name="failed_to_save_profile">プロファイルの保存に失敗しました</string>
+    <string name="reset_mapping">割り当てをリセット</string>
+    <string name="reset_mapping_description">このコントローラーの割り当てをすべてデフォルトに戻しますか？この操作は元に戻せません。</string>
+
     <!-- Miscellaneous -->
     <string name="slider_default">デフォルト</string>
+    <string name="default_string">デフォルト</string>
     <string name="loading">読み込み中…</string>
     <string name="shutting_down">終了中...</string>
-    <string name="reset_setting_confirmation">この設定を初期値にリセットしますか?</string>
+    <string name="reset_setting_confirmation">この設定を初期値にリセットしますか？</string>
     <string name="reset_to_default">初期設定に戻す</string>
+    <string name="reset_to_default_description">すべての詳細設定をリセット</string>
     <string name="reset_all_settings">すべての設定をリセットしますか？</string>
     <string name="reset_all_settings_description">すべての詳細設定が初期値に戻されます。この操作は元に戻せません。</string>
     <string name="settings_reset">設定をリセットしました</string>
@@ -443,6 +807,7 @@
     <string name="learn_more">詳細情報</string>
     <string name="auto">自動</string>
     <string name="submit">送信</string>
+    <string name="string_null">Null</string>
     <string name="string_import">インポート</string>
     <string name="export">エクスポート</string>
     <string name="export_failed">エクスポート失敗</string>
@@ -451,13 +816,25 @@
     <string name="install">インストール</string>
     <string name="fetch">取得</string>
     <string name="delete">削除</string>
+    <string name="edit">編集</string>
+    <string name="import_success">インポートしました</string>
+    <string name="export_success">エクスポートしました</string>
     <string name="start">開始</string>
+    <string name="global">グローバル</string>
     <string name="custom">カスタム</string>
+    <string name="import_complete">インポート完了</string>
+    <string name="use_global_setting">グローバル設定を使用</string>
+    <string name="operation_completed_successfully">操作は正常に完了しました</string>
+    <string name="confirm">確認</string>
+    <string name="load">読み込み</string>
     <string name="save">保存</string>
 
     <!-- GPU driver installation -->
     <string name="select_gpu_driver_default">デフォルト</string>
-    <string name="system_gpu_driver">システムのGPUドライバ</string>
+    <string name="select_gpu_driver_error">無効なドライバーが選択されました</string>
+    <string name="driver_already_installed">このドライバーはすでにインストールされています</string>
+    <string name="installed_label">%1$s（インストール済み）</string>
+    <string name="system_gpu_driver">システムのGPUドライバー</string>
     <string name="installing_driver">インストール中…</string>
 
     <!-- GPU driver fetcher -->
@@ -467,52 +844,154 @@
     <string name="show_downloads">ダウンロードを表示</string>
     <string name="hide_downloads">ダウンロードを非表示</string>
     <string name="failed_cache_dir">キャッシュディレクトリが利用できません</string>
-    <string name="empty_response_body">空のレスポンスボディ</string>
-    <string name="successfully_installed">%1$sのインストールに成功しました</string>
+    <string name="empty_response_body">レスポンスが空です</string>
+    <string name="successfully_installed">%1$s をインストールしました</string>
     <string name="driver_failed_title">ドライバーのインストールに失敗しました</string>
-    <string name="failed_install_driver">%1$sドライバーのインストールに失敗しました、システムがサポートしていますか？</string>
-    <string name="driver_empty">ダウンロードしたドライバーが空です、インターネット接続を確認してください</string>
+    <string name="failed_install_driver">%1$s ドライバーのインストールに失敗しました。この端末が対応しているか確認してください。</string>
+    <string name="driver_empty">ダウンロードしたドライバーが空です。インターネット接続を確認してください。</string>
     <string name="downloading">ダウンロード中…</string>
     <string name="installing">インストール中…</string>
     <string name="latest">最新</string>
     <string name="recommended_driver">推奨ドライバー:</string>
-    <string name="unsupported_gpu">サポートされていないGPU</string>
-    <string name="unsupported_gpu_warning">あなたのGPUはドライバーインジェクションをサポートしていません。カスタムドライバーの設定は推奨されません。</string>
+    <string name="gpu_model">GPUモデル</string>
+    <string name="unsupported_gpu">非対応のGPU</string>
+    <string name="unsupported_gpu_warning">このGPUはドライバーインジェクションに対応していません。カスタムドライバーの使用は推奨されません。</string>
 
     <!-- Preferences Screen -->
     <string name="preferences_settings">設定</string>
     <string name="preferences_system">システム</string>
+    <string name="preferences_system_description">ドックモード、地域、言語</string>
     <string name="preferences_graphics">グラフィック</string>
+    <string name="preferences_graphics_description">精度レベル、解像度、シェーダーキャッシュ</string>
+    <string name="quick_settings">クイック設定</string>
+    <string name="cheats">チート</string>
+    <string name="enable_all_cheats">すべてのチートを有効化</string>
+    <string name="disable_all_cheats">すべてのチートを無効化</string>
+    <string name="unnamed_cheat">名称未設定のチート</string>
+    <string name="cheat_submenu_expanded">展開</string>
+    <string name="cheat_submenu_collapsed">折りたたみ</string>
+    <string name="enable_cheats_by_default">チートをデフォルトで有効化</string>
+    <string name="enable_cheats_by_default_description">ゲーム起動時に通常のチートを有効化</string>
+    <string name="enable_quick_settings">クイック設定を有効化</string>
+    <string name="enable_quick_settings_description">スワイプやメニューボタンからクイック設定メニューを開けるようにします</string>
     <string name="preferences_audio">サウンド</string>
+    <string name="preferences_audio_description">出力エンジン、音量</string>
     <string name="preferences_controls">操作</string>
+    <string name="preferences_controls_description">コントローラー入力の割り当て</string>
+    <string name="preferences_player">プレイヤー%d</string>
     <string name="preferences_debug">デバッグ</string>
+    <string name="preferences_debug_description">CPU/GPUデバッグ、グラフィックスAPI、fastmem</string>
+    <string name="preferences_custom_paths">カスタムパス</string>
+    <string name="preferences_custom_paths_description">セーブデータディレクトリ</string>
+
+    <!-- Custom Paths settings -->
+    <string name="custom_save_directory">セーブデータディレクトリ</string>
+    <string name="custom_save_directory_description">セーブデータの保存先にカスタムパスを設定</string>
+    <string name="reset_to_nand">デフォルトに戻す</string>
+    <string name="migrate_save_data">セーブデータを移行</string>
+    <string name="migrate_save_data_question">既存のセーブデータを新しい場所に移行しますか？</string>
+    <string name="save_migration_complete">セーブデータの移行が完了しました</string>
+    <string name="save_migration_failed">セーブデータの移行に失敗しました</string>
+    <string name="save_directory_set">セーブデータディレクトリを設定しました</string>
+    <string name="destination_has_saves">移行先にすでにデータが存在します。上書きしますか？</string>
+    <string name="all_files_permission_required">カスタムパスの使用には「全ファイルへのアクセス」権限が必要です</string>
+    <string name="grant_permission">権限を許可</string>
+    <string name="custom_nand_directory">NANDディレクトリ</string>
+    <string name="custom_nand_directory_description">NANDストレージの保存先にカスタムパスを設定</string>
+    <string name="custom_sdmc_directory">SDカードディレクトリ</string>
+    <string name="custom_sdmc_directory_description">仮想SDカードの保存先にカスタムパスを設定</string>
+    <string name="path_set">パスを設定しました</string>
+    <string name="skip_migration">スキップ</string>
+
     <!-- Game properties -->
     <string name="info">情報</string>
+    <string name="info_description">プログラムID、開発元、バージョン</string>
+    <string name="per_game_settings">ゲーム別設定</string>
+    <string name="per_game_settings_description">このゲーム専用の設定を編集</string>
+    <string name="launch_options">起動設定</string>
     <string name="path">パス</string>
+    <string name="program_id">プログラムID</string>
     <string name="developer">開発元</string>
     <string name="version">バージョン</string>
+    <string name="copy_details">詳細をコピー</string>
     <string name="add_ons">アドオン</string>
+    <string name="add_ons_description">MOD、アップデート、DLCを切り替え</string>
+    <string name="playtime">プレイ時間:</string>
+    <string name="reset_playtime">プレイ時間を消去</string>
+    <string name="reset_playtime_description">現在のゲームのプレイ時間を0秒にリセット</string>
+    <string name="reset_playtime_warning_description">現在のゲームのプレイ時間データを消去します。よろしいですか？</string>
+    <string name="playtime_reset_successfully">プレイ時間をリセットしました</string>
+    <string name="edit_playtime">プレイ時間を編集</string>
+    <string name="hours">時間</string>
+    <string name="minutes">分</string>
+    <string name="hours_abbr">時間</string>
+    <string name="minutes_abbr">分</string>
+    <string name="seconds_abbr">秒</string>
+    <string name="hours_must_be_between_0_and_9999">時間は0〜9999の間で入力してください</string>
+    <string name="minutes_must_be_between_0_and_59">分は0〜59の間で入力してください</string>
+    <string name="seconds_must_be_between_0_and_59">秒は0〜59の間で入力してください</string>
+    <string name="playtime_updated_successfully">プレイ時間を更新しました</string>
+    <string name="clear_shader_cache">シェーダーキャッシュを消去</string>
+    <string name="clear_shader_cache_description">このゲームのプレイ中に構築されたシェーダーをすべて削除</string>
+    <string name="clear_shader_cache_warning_description">シェーダーキャッシュを再生成するため、一時的にカクつきが増えます</string>
+    <string name="cleared_shaders_successfully">シェーダーを消去しました</string>
+    <string name="driver_shader_wipe_dialog_title">シェーダーを消去しました</string>
+    <string name="driver_shader_wipe_dialog_message">Vulkanパイプラインの整合性を維持するため、Edenはすべてのシェーダーキャッシュを自動消去しました。GPUドライバー切り替え時のクラッシュや描画崩れを防ぐための必要な処理です。シェーダーの再構築中は一時的にカクつきが発生する場合があります。</string>
+    <string name="addons_game">アドオン: %1$s</string>
+    <string name="save_data">セーブデータ</string>
+    <string name="save_data_description">このゲームのセーブデータを管理</string>
+    <string name="delete_save_data">セーブデータを削除</string>
+    <string name="delete_save_data_description">このゲームのセーブデータをすべて削除</string>
+    <string name="delete_save_data_warning_description">このゲームのセーブデータを完全に削除します（復元できません）。続行しますか？</string>
+    <string name="save_data_deleted_successfully">セーブデータを削除しました</string>
+    <string name="select_content_type">コンテンツの種類</string>
+    <string name="updates_and_dlc">アップデートとDLC</string>
+    <string name="mods_and_cheats">MODとチート</string>
+    <string name="addon_notice">アドオンに関する重要な注意</string>
+    <!-- \"cheats/" "romfs/" and \"exefs/ should not be translated -->
+    <string name="addon_notice_description">MODやチートをインストールするには、cheats/・romfs/・exefs/ のいずれかのディレクトリを含むフォルダを選択してください。互換性は確認できないためご注意ください。</string>
     <string name="invalid_directory">無効なディレクトリ</string>
-    <string name="verify_success">整合性の確認に成功しました!</string>
-    <string name="verify_failure">整合性の確認に失敗しました!</string>
+    <!-- \"cheats/" "romfs/" and \"exefs/ should not be translated -->
+    <string name="invalid_directory_description">選択したディレクトリに cheats/・romfs/・exefs/ フォルダのいずれかが含まれていることを確認して、もう一度お試しください。</string>
+    <string name="addon_installed_successfully">アドオンをインストールしました</string>
+    <string name="verifying_content">コンテンツを確認中…</string>
+    <string name="content_install_notice">コンテンツのインストールに関する注意</string>
+    <string name="content_install_notice_description">選択したコンテンツはこのゲームと一致しません。\nこのままインストールしますか？</string>
+    <string name="confirm_uninstall">アンインストールの確認</string>
+    <string name="confirm_uninstall_description">このアドオンをアンインストールしますか？</string>
+    <string name="verify_integrity">整合性を確認</string>
+    <string name="verifying">確認中...</string>
+    <string name="verify_success">整合性の確認に成功しました！</string>
+    <string name="verify_failure">整合性の確認に失敗しました！</string>
+    <string name="verify_failure_description">ファイルの内容が破損している可能性があります</string>
+    <string name="verify_no_result">整合性の確認を実行できませんでした</string>
+    <string name="verify_no_result_description">ファイル内容の有効性を確認できませんでした</string>
+    <string name="verification_failed_for">以下のファイルの確認に失敗しました:\n%1$s</string>
+    <string name="share_game_settings">設定を共有</string>
+    <string name="import_config">設定をインポート</string>
+    <string name="export_config">設定をエクスポート</string>
+    <string name="share_config_failed">設定ファイルの共有に失敗しました</string>
+
     <!-- ROM loading errors -->
     <string name="loader_error_encrypted">ROMが暗号化されています</string>
-    <string name="loader_error_encrypted_roms_description"><![CDATA[<a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-physical-titles-game-cards\">ゲームカード</a>または<a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-digital-titles-eshop\">デジタルタイトル</a>を再ダンプするにはガイドに従ってください。]]></string>
-    <string name="loader_error_encrypted_keys_description"><![CDATA[ゲームの復号化に必要な <a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-prodkeys-and-titlekeys\">prod.keys</a> ファイルがインストールされていることを確認してください。]]></string>
+    <string name="loader_error_encrypted_roms_description"><![CDATA[ガイドに従って、<a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-physical-titles-game-cards\">ゲームカード</a>または<a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-digital-titles-eshop\">インストール済みタイトル</a>を再ダンプしてください。]]></string>
+    <string name="loader_error_encrypted_keys_description"><![CDATA[ゲームの復号に必要な <a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-prodkeys-and-titlekeys\">prod.keys</a> ファイルがインストールされていることを確認してください。]]></string>
     <string name="loader_error_video_core">ビデオコアの初期化中にエラーが発生しました</string>
-    <string name="loader_error_video_core_description">これは通常、互換性のないGPUドライバーが原因で発生します。 カスタムGPUドライバーをインストールすると、問題が解決する可能性があります。</string>
+    <string name="loader_error_video_core_description">通常、互換性のないGPUドライバーが原因で発生します。カスタムGPUドライバーをインストールすると解決する場合があります。</string>
     <string name="loader_error_file_not_found">ROMファイルが存在しません</string>
 
-    <string name="loader_requires_firmware">ゲームにはファームウェアが必要です</string>
+    <string name="loader_requires_firmware">ファームウェアが必要なゲーム</string>
+    <string name="loader_requires_firmware_description"><![CDATA[このゲームの正常な動作にはファームウェアが必要な場合がありますが、インストールされていません。起動前にインストールするか、「OK」を押してそのまま起動してください。]]></string>
+
     <!-- Intent Launch strings -->
     <string name="searching_for_game">ゲームを検索中...</string>
     <string name="game_not_found_for_title_id">タイトルID: %1$s のゲームが見つかりません</string>
-    <string name="custom_settings_failed_title">カスタム設定の失敗</string>
+    <string name="custom_settings_failed_title">カスタム設定の適用失敗</string>
     <string name="custom_settings_failed_message">%1$s のカスタム設定の適用に失敗しました: %2$s</string>
     <string name="launch_with_default_settings">デフォルト設定で起動</string>
-    <string name="launch_cancelled">起動がキャンセルされました</string>
-    <string name="custom_settings_failure_reasons">要求された設定を適用できません。GPUドライバーの不足または設定の問題が原因である可能性があります。</string>
-    <string name="custom_settings_applied">カスタム設定が適用されました</string>
+    <string name="launch_cancelled">起動をキャンセルしました</string>
+    <string name="custom_settings_failure_reasons">指定された設定を適用できません。必要なGPUドライバーが不足しているか、設定に問題がある可能性があります。</string>
+    <string name="custom_settings_applied">カスタム設定を適用しました</string>
     <string name="launching_game">%1$s を起動中...</string>
     <string name="failed_to_initialize_game">ゲームの初期化に失敗しました</string>
     <string name="custom_intent_launch_message_with_settings">%1$s をカスタム設定で起動しますか？</string>
@@ -523,16 +1002,18 @@
     <!-- Custom Config strings -->
     <string name="config_write_failed">設定ファイルの書き込みに失敗しました</string>
     <string name="config_apply_failed">設定の適用に失敗しました</string>
-    <string name="config_already_exists_title">設定が既に存在します</string>
+    <string name="config_already_exists_title">設定がすでに存在します</string>
+    <string name="config_already_exists_message">%1$s のカスタム設定はすでに存在します。\n\n既存の設定を上書きしますか？\n\nこの操作は取り消せません。</string>
     <string name="config_exists_prompt">既存の設定を確認中...</string>
-    <string name="overwrite_cancelled">上書きがキャンセルされました</string>
+    <string name="overwrite_cancelled">上書きをキャンセルしました</string>
     <string name="overwrite">上書き</string>
 
     <!-- Driver strings -->
     <string name="driver_not_found">必要なドライバーがインストールされていません: %s</string>
     <string name="invalid_driver_file">無効なドライバーファイル: %s</string>
-    <string name="network_unavailable">ネットワーク接続が利用できません。インターネット接続を確認してからもう一度お試しください。</string>
+    <string name="network_unavailable">ネットワークに接続できません。インターネット接続を確認してから、もう一度お試しください。</string>
     <string name="driver_missing_title">GPUドライバーが必要です</string>
+    <string name="driver_missing_message">このゲームの設定にはGPUドライバー「%s」が必要ですが、端末にインストールされていません。\n\n今すぐダウンロードしてインストールしますか？</string>
     <string name="driver_download_cancelled">ドライバーのダウンロードがキャンセルされました。必要なドライバーがないとゲームを起動できません。</string>
     <string name="download">ダウンロード</string>
 
@@ -551,10 +1032,26 @@
     <string name="emulation_control_opacity">不透明度</string>
     <string name="emulation_touch_overlay_reset">リセット</string>
     <string name="emulation_touch_overlay_edit">位置を編集</string>
+    <string name="emulation_snap_to_grid">グリッドにスナップ</string>
     <string name="emulation_pause">一時停止</string>
     <string name="emulation_unpause">再開</string>
     <string name="emulation_input_overlay">表示オプション</string>
+    <string name="load_amiibo">amiiboを読み込み</string>
     <string name="touchscreen">タッチスクリーン</string>
+    <string name="lock_drawer">ドロワーをロック</string>
+    <string name="unlock_drawer">ドロワーのロックを解除</string>
+    <string name="reset">リセット</string>
+
+    <!-- Amiibo -->
+    <string name="amiibo_title">amiibo</string>
+    <string name="amiibo_removed_message">現在のamiiboが解除されました</string>
+    <string name="amiibo_wrong_state">現在のゲームはamiiboを受け付けていません</string>
+    <string name="amiibo_not_valid">選択したファイルは有効なamiiboではありません</string>
+    <string name="amiibo_in_use">選択したファイルはすでに使用中です</string>
+    <string name="amiibo_unknown_error">不明なエラーが発生しました</string>
+    <string name="amiibo_load_success">amiiboを読み込みました</string>
+
+
     <!-- Software keyboard -->
     <string name="software_keyboard">ソフトウェアキーボード</string>
 
@@ -562,11 +1059,14 @@
     <string name="abort_button">中断</string>
     <string name="continue_button">続行</string>
     <string name="system_archive_not_found">システムアーカイブが見つかりません</string>
+    <string name="system_archive_not_found_message">%s が見つかりません。システムアーカイブをダンプしてください。\nエミュレーションを続行するとクラッシュする場合があります。</string>
     <string name="system_archive_general">システムアーカイブ</string>
     <string name="save_load_error">セーブ/ロードエラー</string>
     <string name="fatal_error">致命的なエラー</string>
+    <string name="fatal_error_message">致命的なエラーが発生しました。詳細はログを確認してください。\nエミュレーションを続行するとクラッシュする場合があります。</string>
+    <string name="device_memory_inadequate">端末のRAM: %1$s\n推奨: %2$s</string>
     <string name="memory_formatted">%1$s %2$s</string>
-    <string name="no_game_present">起動できるゲームがありません!</string>
+    <string name="no_game_present">起動できるゲームがありません！</string>
 
     <!-- Region Names -->
     <string name="region_japan">日本</string>
@@ -579,8 +1079,39 @@
 
     <!-- Memory Layouts -->
     <string name="memory_4gb">4GB (推奨)</string>
-    <string name="memory_6gb">6GB (安全でない)</string>
-    <string name="memory_8gb">8GB (安全でない)</string>
+    <string name="memory_6gb">6GB (不安定)</string>
+    <string name="memory_8gb">8GB (不安定)</string>
+
+    <!-- CPU clock levels -->
+    <string name="clock_normal">標準</string>
+    <string name="clock_boost">ブースト</string>
+    <string name="clock_fast">オーバークロック</string>
+
+    <!-- GPU clock levels -->
+    <string name="fast_gpu_normal">標準</string>
+    <string name="fast_gpu_medium">ブースト</string>
+    <string name="fast_gpu_high">オーバークロック</string>
+
+    <!-- GPU swizzle texture size -->
+    <string name="gpu_texturesizeswizzle_verysmall">極小 (16 MB)</string>
+    <string name="gpu_texturesizeswizzle_small">小 (32 MB)</string>
+    <string name="gpu_texturesizeswizzle_normal">標準 (128 MB)</string>
+    <string name="gpu_texturesizeswizzle_large">大 (256 MB)</string>
+    <string name="gpu_texturesizeswizzle_verylarge">極大 (512 MB)</string>
+
+    <!-- GPU swizzle streams -->
+    <string name="gpu_swizzle_verylow">極低 (4 MB)</string>
+    <string name="gpu_swizzle_low">低 (8 MB)</string>
+    <string name="gpu_swizzle_normal">標準 (16 MB)</string>
+    <string name="gpu_swizzle_medium">中 (32 MB)</string>
+    <string name="gpu_swizzle_high">高 (64 MB)</string>
+
+    <!-- GPU swizzle chunks -->
+    <string name="gpu_swizzlechunk_verylow">極低 (32)</string>
+    <string name="gpu_swizzlechunk_low">低 (64)</string>
+    <string name="gpu_swizzlechunk_normal">標準 (128)</string>
+    <string name="gpu_swizzlechunk_medium">中 (256)</string>
+    <string name="gpu_swizzlechunk_high">高 (512)</string>
 
     <!-- Temperature Units -->
     <string name="temperature_celsius">摂氏</string>
@@ -597,9 +1128,22 @@
 
     <string name="renderer_none">なし</string>
 
+    <!-- Renderer Accuracy -->
+    <string name="renderer_accuracy_low">高速</string>
+    <string name="renderer_accuracy_high">正確</string>
+
     <!-- DMA Accuracy -->
     <string name="dma_accuracy_default">デフォルト</string>
-    <string name="vram_usage_conservative">保守的</string>
+    <string name="dma_accuracy_unsafe">不安定</string>
+    <string name="dma_accuracy_safe">安全</string>
+
+    <!-- GPU Fence Behavior -->
+    <string name="gpu_fence_behavior_default">デフォルト</string>
+    <string name="gpu_fence_behavior_immediate">即時</string>
+    <string name="gpu_fence_behavior_balanced">バランス</string>
+    <string name="gpu_fence_behavior_accurate">正確</string>
+
+    <string name="vram_usage_conservative">節約</string>
     <string name="vram_usage_aggressive">積極的</string>
 
     <!-- Renderer VSync -->
@@ -612,20 +1156,49 @@
     <string name="anti_aliasing_none">なし</string>
     <!-- Screen Layouts -->
     <string name="screen_layout_auto">自動</string>
-    <string name="screen_layout_landscape">横長</string>
-    <string name="screen_layout_portrait">縦長</string>
+    <string name="screen_layout_sensor_landscape">横向き (センサー)</string>
+    <string name="screen_layout_landscape">横向き</string>
+    <string name="screen_layout_reverse_landscape">横向き (反転)</string>
+    <string name="screen_layout_sensor_portrait">縦向き (センサー)</string>
+    <string name="screen_layout_portrait">縦向き</string>
+    <string name="screen_layout_reverse_portrait">縦向き (反転)</string>
+
     <string name="ratio_stretch">画面に合わせる</string>
 
     <!-- CPU Accuracy -->
     <string name="cpu_accuracy_accurate">正確</string>
     <string name="cpu_accuracy_unsafe">不安定</string>
     <string name="cpu_accuracy_paranoid">パラノイド</string>
+    <string name="cpu_accuracy_debugging">デバッグ</string>
+
+    <!-- Freedreno Settings -->
+    <string name="freedreno_settings_title">Freedreno設定</string>
+    <string name="gpu_driver_settings">GPUドライバー設定</string>
+    <string name="freedreno_presets">クイックプリセット</string>
+    <string name="freedreno_current_settings">現在の設定</string>
+    <string name="freedreno_debug">詳細設定</string>
+    <string name="freedreno_var_name">変数名（例: TU_DEBUG）</string>
+    <string name="freedreno_var_value">変数の値</string>
+    <string name="freedreno_add_variable">変数を追加</string>
+    <string name="freedreno_clear_all">すべて消去</string>
+    <string name="freedreno_saved">Freedreno設定を保存しました</string>
+    <string name="freedreno_cleared_all">すべてのFreedreno変数を消去しました</string>
+    <string name="freedreno_variable_added">変数 %1$s を追加しました</string>
+    <string name="freedreno_preset_applied">プリセット「%1$s」を適用しました</string>
+    <string name="freedreno_error_empty_name">変数名は空にできません</string>
+    <string name="freedreno_error_setting_variable">変数の設定に失敗しました</string>
+    <string name="freedreno_info_title">Freedreno設定について</string>
+    <string name="freedreno_info_description">デバッグ、プロファイリング、パフォーマンス最適化のためのFreedreno/Turnip GPUドライバーオプションを設定します。変更は自動保存されます。詳細は https://docs.mesa3d.org/drivers/freedreno.html を参照してください。</string>
+    <string name="freedreno_per_game_title">Freedreno設定</string>
+    <string name="freedreno_per_game_description">このゲームのGPUドライバー設定を変更</string>
+    <string name="freedreno_per_game_saved">Freedreno設定を保存しました</string>
+
     <!-- Gamepad Buttons -->
     <string name="gamepad_d_pad">方向ボタン</string>
     <string name="gamepad_left_stick">Lスティック</string>
     <string name="gamepad_right_stick">Rスティック</string>
     <string name="gamepad_home">HOMEボタン</string>
-    <string name="gamepad_screenshot">キャプチャーボタン</string>
+    <string name="gamepad_screenshot">キャプチャボタン</string>
 
     <!-- Disk shader cache -->
     <string name="building_shaders">シェーダーを構築しています</string>
@@ -634,6 +1207,11 @@
     <string name="change_app_theme">アプリのテーマ</string>
     <string name="theme_default">デフォルト</string>
     <string name="theme_material_you">Material You</string>
+    <string name="app_settings">アプリ設定</string>
+    <string name="theme_and_color">テーマとカラー</string>
+    <string name="fullscreen_mode">フルスクリーンモード</string>
+    <string name="fullscreen_mode_description">アプリ画面全体でAndroidのシステムバーを非表示にします。画面端からスワイプすると一時的に表示されます。</string>
+
     <!-- Theme Modes -->
     <string name="change_theme_mode">テーマモード</string>
     <string name="theme_mode_follow_system">システムに従う</string>
@@ -642,24 +1220,36 @@
 
     <!-- Black backgrounds theme -->
     <string name="use_black_backgrounds">完全な黒を使用</string>
-    <string name="use_black_backgrounds_description">ダークテーマの背景色に黒が適用されます。</string>
+    <string name="use_black_backgrounds_description">ダークテーマ使用時の背景色を完全な黒にします。</string>
 
+    <!-- Buttons -->
+    <string name="enable_folder_button">フォルダボタン</string>
+    <string name="enable_folder_button_description">ゲームフォルダを追加するボタンを表示</string>
+    <string name="enable_qlaunch_button">QLaunchボタン</string>
+    <string name="enable_qlaunch_button_description">QLaunchを起動するボタンを表示</string>
+
+    <!-- App Language -->
+    <string name="app_language">アプリの言語</string>
+    <string name="app_language_description">アプリ画面の表示言語を変更</string>
+    <string name="app_language_system">システムに従う</string>
     <!-- Static Themes -->
     <string name="static_theme_color">テーマカラー</string>
-    <string name="violet">紫（デフォルト）</string>
+    <string name="eden_theme">Eden</string>
+    <string name="violet">紫</string>
     <string name="blue">青</string>
     <string name="cyan">シアン</string>
     <string name="red">赤</string>
+    <string name="green">緑</string>
     <string name="yellow">黄</string>
     <string name="orange">オレンジ</string>
     <string name="pink">ピンク</string>
     <string name="gray">グレー</string>
 
     <!-- Picture-In-Picture -->
-    <string name="pause">中断</string>
-    <string name="play">プレイ</string>
-    <string name="mute">消音</string>
-    <string name="unmute">消音解除</string>
+    <string name="pause">一時停止</string>
+    <string name="play">再生</string>
+    <string name="mute">ミュート</string>
+    <string name="unmute">ミュート解除</string>
 
     <!-- Emulation vertical alignment -->
     <string name="top">上</string>
@@ -668,15 +1258,53 @@
 
     <!-- Applet Modes -->
     <string name="applets_menu">アプレット</string>
+    <string name="applets_menu_description">アプレットのフロントエンドや設定を変更</string>
+
     <string name="applet_hle">カスタムフロントエンド</string>
     <string name="applet_lle">リアルアプレット</string>
 
     <string name="swkbd_applet">ソフトウェアキーボード</string>
 
     <string name="airplane_mode">機内モード</string>
-    <string name="airplane_mode_description">機内モードをSwitch OSに渡します</string>
+    <string name="airplane_mode_description">機内モードの設定をSwitch OSに渡します</string>
+
+    <string name="enable_overlay">オーバーレイアプレットを有効化</string>
+    <string name="enable_overlay_description">Horizon OS内蔵のオーバーレイアプレットを有効にします。HOMEボタンを1秒間長押しすると表示されます。</string>
+
+    <!-- Profile Management -->
+    <string name="profile_manager">プロファイルマネージャー</string>
+    <string name="profile_manager_description">ユーザープロファイルの管理</string>
+    <string name="profile_add_user">ユーザーを追加</string>
+    <string name="profile_new_user">新規ユーザー</string>
+    <string name="profile_edit_user">ユーザーを編集</string>
+    <string name="profile_edit">編集</string>
+    <string name="profile_delete">削除</string>
+    <string name="profile_username">ユーザー名</string>
+    <string name="profile_uuid">ユーザーID（UUID）</string>
+    <string name="profile_uuid_description">このユーザープロファイル固有の識別子です。作成後は変更できません。</string>
+    <string name="profile_generate">生成</string>
+    <string name="profile_avatar">ユーザーアバター</string>
+    <string name="profile_select_image">画像を選択</string>
+    <string name="profile_firmware_avatars">ファームウェアのアバター</string>
+    <string name="profile_firmware_avatars_unavailable">ファームウェアのアバターは利用できません。この機能を使用するにはファームウェアをインストールしてください。</string>
+    <string name="profile_revert_image">デフォルトに戻す</string>
+    <string name="profile_current_user">現在のユーザー</string>
+    <string name="profile_max_users_title">ユーザー数の上限に達しました</string>
+    <string name="profile_max_users_message">ユーザープロファイルは8つまでしか作成できません。新しく作成するには、既存のプロファイルを削除してください。</string>
+    <string name="profile_delete_confirm_title">プロファイルを削除しますか？</string>
+    <string name="profile_delete_confirm_message">%1$s を削除しますか？このユーザーのセーブデータはすべて削除されます。</string>
+    <string name="profile_delete_current_user_message">%1$s を削除しますか？現在選択中のユーザーのため、削除後は先頭の別ユーザーが自動的に選択されます。</string>
+    <string name="profile_create_failed">ユーザープロファイルの作成に失敗しました</string>
+    <string name="profile_update_failed">ユーザープロファイルの更新に失敗しました</string>
+    <string name="profile_image_load_error">画像の読み込みに失敗しました: %1$s</string>
+    <string name="profile_image_save_error">画像の保存に失敗しました: %1$s</string>
+    <string name="error">エラー</string>
 
     <!-- Licenses screen strings -->
     <string name="licenses">ライセンス</string>
     <string name="license_fidelityfx_fsr_description">AMDの高品質アップスケーリング</string>
-    </resources>
+    <string name="external_content">外部コンテンツ</string>
+    <string name="add_folders">フォルダを追加</string>
+    <string name="percent">%1$d%%</string>
+
+</resources>
