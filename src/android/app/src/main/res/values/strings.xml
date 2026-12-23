@@ -731,6 +731,8 @@
     <!-- Audio settings strings -->
     <string name="audio_output_engine">Output engine</string>
     <string name="audio_volume">Volume</string>
+    <string name="hwopus_software_fallback">Request software Opus fallback</string>
+    <string name="hwopus_software_fallback_description">Reports hardware Opus decoders as unavailable for this game. Enable only for games that support a software fallback. Audio may be missing if the game cannot fall back.</string>
     <string name="audio_volume_description">Specifies the volume of audio output.</string>
 
     <!-- Input strings -->

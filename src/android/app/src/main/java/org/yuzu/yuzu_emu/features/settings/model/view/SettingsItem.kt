@@ -934,6 +934,13 @@ abstract class SettingsItem(
                 )
             )
             put(
+                SwitchSetting(
+                    BooleanSetting.HWOPUS_SOFTWARE_FALLBACK,
+                    titleId = R.string.hwopus_software_fallback,
+                    descriptionId = R.string.hwopus_software_fallback_description
+                )
+            )
+            put(
                 SliderSetting(
                     ByteSetting.AUDIO_VOLUME,
                     titleId = R.string.audio_volume,

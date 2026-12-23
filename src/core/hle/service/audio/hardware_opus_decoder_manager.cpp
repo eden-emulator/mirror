@@ -4,14 +4,29 @@
 // SPDX-FileCopyrightText: Copyright 2018 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include "audio_core/errors.h"
 #include "core/hle/kernel/k_transfer_memory.h"
 #include "core/hle/service/audio/hardware_opus_decoder.h"
 #include "core/hle/service/audio/hardware_opus_decoder_manager.h"
 #include "core/hle/service/cmif_serialization.h"
 
+import common.settings;
+
 namespace Service::Audio {
 
 using namespace AudioCore::OpusDecoder;
+
+namespace {
+Result CheckHwOpusAvailability() {
+    auto& fallback = Settings::values.hwopus_software_fallback;
+    if (fallback.UsingGlobal() || !fallback.GetValue()) {
+        return ResultSuccess;
+    }
+    // The guest may choose its software decoder only when hardware creation fails.
+    LOG_DEBUG(Service_Audio, "HwOpus disabled by the per-game software fallback setting");
+    return ResultOutOfOpusDecoders;
+}
+} // namespace
 
 IHardwareOpusDecoderManager::IHardwareOpusDecoderManager(Core::System& system_)
     : ServiceFramework{system_, "hwopus"}, system{system_}, impl{system} {
@@ -40,6 +55,7 @@ Result IHardwareOpusDecoderManager::OpenHardwareOpusDecoder(
     LOG_DEBUG(Service_Audio, "sample_rate {} channel_count {} transfer_memory_size {:#x}",
               params.sample_rate, params.channel_count, tmem_size);
 
+    R_TRY(CheckHwOpusAvailability());
     auto decoder{std::make_shared<IHardwareOpusDecoder>(system, impl.GetHardwareOpus())};
     OpusParametersEx ex{
         .sample_rate = params.sample_rate,
@@ -69,6 +85,7 @@ Result IHardwareOpusDecoderManager::OpenHardwareOpusDecoderForMultiStream(
               params->sample_rate, params->channel_count, params->total_stream_count,
               params->stereo_stream_count, tmem_size);
 
+    R_TRY(CheckHwOpusAvailability());
     auto decoder{std::make_shared<IHardwareOpusDecoder>(system, impl.GetHardwareOpus())};
 
     OpusMultiStreamParametersEx ex{
@@ -99,6 +116,7 @@ Result IHardwareOpusDecoderManager::OpenHardwareOpusDecoderEx(
     LOG_DEBUG(Service_Audio, "sample_rate {} channel_count {} transfer_memory_size {:#x}",
               params.sample_rate, params.channel_count, tmem_size);
 
+    R_TRY(CheckHwOpusAvailability());
     auto decoder{std::make_shared<IHardwareOpusDecoder>(system, impl.GetHardwareOpus())};
     R_TRY(decoder->Initialize(params, tmem_handle.Get(), tmem_size));
 
@@ -124,6 +142,7 @@ Result IHardwareOpusDecoderManager::OpenHardwareOpusDecoderForMultiStreamEx(
               params->sample_rate, params->channel_count, params->total_stream_count,
               params->stereo_stream_count, params->use_large_frame_size, tmem_size);
 
+    R_TRY(CheckHwOpusAvailability());
     auto decoder{std::make_shared<IHardwareOpusDecoder>(system, impl.GetHardwareOpus())};
 
     R_TRY(decoder->Initialize(*params, tmem_handle.Get(), tmem_size));
