@@ -145,7 +145,7 @@ void DmaPusher::ProcessCommands(std::span<const CommandHeader> commands) {
                     break;
                 }
 
-                // Queue consecutive register writes up to the first trigger or segment boundary.
+                // Queue consecutive register writes up to the first trigger or segment boundary
                 const auto count = std::min<size_t>(dma_state.method_count, commands.size() - index - 1);
                 auto* const engine = subchannels[dma_state.subchannel];
                 u32 queued = 0;
