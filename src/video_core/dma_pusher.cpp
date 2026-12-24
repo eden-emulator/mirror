@@ -137,11 +137,32 @@ void DmaPusher::ProcessCommands(std::span<const CommandHeader> commands) {
             auto const command_header = commands[index]; //can copy
             // No command active - this is the first word of a new one
             switch (command_header.mode) {
-            case SubmissionMode::Increasing:
+            case SubmissionMode::Increasing: {
                 SetState(command_header);
                 dma_state.non_incrementing = false;
                 dma_increment_once = false;
+                if (dma_state.method < non_puller_methods || dma_state.method_count < 2) {
+                    break;
+                }
+
+                // Queue consecutive register writes up to the first trigger or segment boundary.
+                const auto count = std::min<size_t>(dma_state.method_count, commands.size() - index - 1);
+                auto* const engine = subchannels[dma_state.subchannel];
+                u32 queued = 0;
+                while (queued < count && !engine->execution_mask[dma_state.method + queued]) {
+                    engine->method_sink.emplace_back(dma_state.method + queued,
+                                                     commands[index + 1 + queued].argument);
+                    ++queued;
+                }
+                if (queued != 0) {
+                    index += queued;
+                    dma_state.dma_word_offset = u32(index * sizeof(u32));
+                    dma_state.method += queued;
+                    dma_state.method_count -= queued;
+                    dma_state.is_last_call = dma_state.method_count == 0;
+                }
                 break;
+            }
             case SubmissionMode::NonIncreasing:
                 SetState(command_header);
                 dma_state.non_incrementing = true;

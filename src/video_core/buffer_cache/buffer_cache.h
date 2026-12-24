@@ -868,9 +868,12 @@ void BufferCache<P>::BindHostVertexBuffers() {
         auto& flags = maxwell3d->dirty.flags;
         for (u32 index = 0; index < NUM_VERTEX_BUFFERS; ++index) {
             const Binding& binding = channel_state->vertex_buffers[index];
-            Buffer& buffer = slot_buffers[binding.buffer_id];
-            TouchBuffer(buffer, binding.buffer_id);
-            SynchronizeBuffer(buffer, binding.device_addr, binding.size);
+            // Empty slots still need rebinding when a vertex stream is disabled.
+            if (binding.size != 0) {
+                Buffer& buffer = slot_buffers[binding.buffer_id];
+                TouchBuffer(buffer, binding.buffer_id);
+                SynchronizeBuffer(buffer, binding.device_addr, binding.size);
+            }
             if (!flags[Dirty::VertexBuffer0 + index]) {
                 continue;
             }
@@ -891,7 +894,9 @@ void BufferCache<P>::BindHostVertexBuffers() {
 
                 const u32 stride = maxwell3d->regs.vertex_streams[index].stride;
                 const u32 offset = buffer.Offset(binding.device_addr);
-                buffer.MarkUsage(offset, binding.size);
+                if (binding.size != 0) {
+                    buffer.MarkUsage(offset, binding.size);
+                }
 
                 host_bindings.buffers.push_back(&buffer);
                 host_bindings.offsets.push_back(offset);

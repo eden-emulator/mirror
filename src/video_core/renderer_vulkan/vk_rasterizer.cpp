@@ -1137,7 +1137,10 @@ void RasterizerVulkan::FlushWork() {
         return;
     }
     if (draw_counter < DRAWS_TO_DISPATCH) {
+        // On Android, let the scheduler dispatch on chunk overflow, waits and submissions.
+#ifndef __ANDROID__
         scheduler.DispatchWork();
+#endif
         return;
     }
     scheduler.Flush();
