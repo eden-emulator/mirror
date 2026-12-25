@@ -128,9 +128,20 @@ void BufferCache<P>::WriteMemory(DAddr device_addr, u64 size) {
     if (IsRegionGpuModified(device_addr, size)) {
         ClearDownload(device_addr, size);
         gpu_modified_ranges.Subtract(device_addr, size);
+        LazyRelease(device_addr, size);
     }
     const DAddr page_start = Common::AlignDown(device_addr, DEVICE_PAGESIZE);
     memory_tracker.MarkRegionAsCpuModified(device_addr, size,IsRegionGpuModified(page_start, Common::AlignUp(device_addr + size, DEVICE_PAGESIZE) - page_start));
+}
+
+template <class P>
+void BufferCache<P>::UnmapMemory(DAddr device_addr, u64 size) {
+    WriteMemory(device_addr, size);
+    const DAddr start = Common::AlignUp(device_addr, DEVICE_PAGESIZE);
+    const DAddr end = Common::AlignDown(device_addr + size, DEVICE_PAGESIZE);
+    if (start < end) {
+        lazy_hot_pages.Subtract(start, end - start);
+    }
 }
 
 template <class P>
@@ -158,8 +169,17 @@ bool BufferCache<P>::OnCPUWrite(DAddr device_addr, u64 size) {
     if (!is_dirty) {
         return false;
     }
-    if (IsRegionGpuModified(device_addr, size)) {
-        return true;
+    if constexpr (IS_OPENGL) {
+        if (IsRegionGpuModified(device_addr, size)) {
+            return true;
+        }
+    } else {
+        // A lazy fault can request a download before the CPU write journal is drained.
+        // Learn at page granularity, but cancel only the bytes being written below.
+        gpu_modified_ranges.ForEachInRange(device_addr, size, [&](DAddr start, DAddr end) {
+            const DAddr first = Common::AlignDown(start, DEVICE_PAGESIZE);
+            lazy_hot_pages.Add(first, Common::AlignUp(end, DEVICE_PAGESIZE) - first);
+        });
     }
     WriteMemory(device_addr, size);
     return false;
@@ -194,7 +214,10 @@ void BufferCache<P>::DownloadMemory(DAddr device_addr, u64 size) {
 
 template <class P>
 void BufferCache<P>::ClearDownload(DAddr device_addr, u64 size) {
-    async_downloads.DeleteAll(device_addr, size);
+    // A newer download of the same address must never revive a cancelled copy.
+    for (auto& batch : pending_downloads) {
+        batch.valid.Subtract(device_addr, size);
+    }
     uncommitted_gpu_modified_ranges.Subtract(device_addr, size);
     for (auto& interval_set : committed_gpu_modified_ranges) {
         interval_set.Subtract(device_addr, size);
@@ -248,6 +271,7 @@ bool BufferCache<P>::DMACopy(GPUVAddr src_address, GPUVAddr dest_address, u64 am
     for (const auto& pair : tmp_intervals) {
         gpu_modified_ranges.Add(pair.first, pair.second);
     }
+    LazyRelease(*cpu_dest_address, amount);
     const auto& copy = copies[0];
     src_buffer.MarkUsage(copy.src_offset, copy.size);
     dest_buffer.MarkUsage(copy.dst_offset, copy.size);
@@ -280,6 +304,7 @@ bool BufferCache<P>::DMAClear(GPUVAddr dst_address, u64 amount, u32 value) {
     const size_t size = amount * sizeof(u32);
     ClearDownload(*cpu_dst_address, size);
     gpu_modified_ranges.Subtract(*cpu_dst_address, size);
+    LazyRelease(*cpu_dst_address, size);
 
     const BufferId buffer = FindBuffer(*cpu_dst_address, static_cast<u32>(size), false);
     Buffer& dest_buffer = slot_buffers[buffer];
@@ -322,6 +347,7 @@ std::pair<typename P::Buffer*, u32> BufferCache<P>::ObtainCPUBuffer(
     case ObtainBufferOperation::DiscardWrite: {
         ClearDownload(device_addr, size);
         gpu_modified_ranges.Subtract(device_addr, size);
+        LazyRelease(device_addr, size);
         break;
     }
     default:
@@ -596,17 +622,58 @@ void BufferCache<P>::CommitAsyncFlushesHigh() {
         return;
     }
 
-    auto it = committed_gpu_modified_ranges.begin();
-    while (it != committed_gpu_modified_ranges.end()) {
-        auto& current_intervals = *it;
-        auto next_it = std::next(it);
-        while (next_it != committed_gpu_modified_ranges.end()) {
-            next_it->ForEach([&current_intervals](DAddr start, DAddr end) {
-                current_intervals.Subtract(start, end - start);
+    if constexpr (!IS_OPENGL) {
+        Common::RangeSet<DAddr> eager;
+        if (!lazy_hot_pages.Empty()) {
+            for (const auto& range_set : committed_gpu_modified_ranges) {
+                range_set.ForEach([&](DAddr start, DAddr end) {
+                    lazy_hot_pages.ForEachInRange(start, end - start, [&](DAddr s, DAddr e) {
+                        eager.Add(s, e - s);
+                    });
+                });
+            }
+            eager.ForEach([&](DAddr start, DAddr end) {
+                for (Common::RangeSet<DAddr>& range_set : committed_gpu_modified_ranges) {
+                    range_set.Subtract(start, end - start);
+                }
             });
-            next_it++;
         }
-        it++;
+        std::vector<u64> pages;
+        for (const Common::RangeSet<DAddr>& range_set : committed_gpu_modified_ranges) {
+            range_set.ForEach([&](DAddr start, DAddr end) {
+                gpu_modified_ranges.ForEachInRange(start, end - start, [&](DAddr s, DAddr e) {
+                    if (e <= s) {
+                        return;
+                    }
+                    for (u64 page = s >> Core::DEVICE_PAGEBITS;
+                         page <= (e - 1) >> Core::DEVICE_PAGEBITS; ++page) {
+                        if (lazy_pages.insert(page).second) {
+                            pages.push_back(page);
+                        }
+                    }
+                });
+            });
+        }
+        LazyUpdateProtect(pages, 1);
+        committed_gpu_modified_ranges.clear();
+        if (eager.Empty()) {
+            async_buffers.emplace_back(std::optional<Async_Buffer>{});
+            return;
+        }
+        committed_gpu_modified_ranges.emplace_back(std::move(eager));
+    } else {
+        auto it = committed_gpu_modified_ranges.begin();
+        while (it != committed_gpu_modified_ranges.end()) {
+            auto& current_intervals = *it;
+            auto next_it = std::next(it);
+            while (next_it != committed_gpu_modified_ranges.end()) {
+                next_it->ForEach([&current_intervals](DAddr start, DAddr end) {
+                    current_intervals.Subtract(start, end - start);
+                });
+                next_it++;
+            }
+            it++;
+        }
     }
 
     boost::container::small_vector<std::pair<BufferCopy, BufferId>, 16> downloads;
@@ -655,7 +722,7 @@ void BufferCache<P>::CommitAsyncFlushesHigh() {
         return;
     }
     auto download_staging = runtime.DownloadStagingBuffer(total_size_bytes, true);
-    boost::container::small_vector<BufferCopy, 4> normalized_copies;
+    auto& batch = pending_downloads.emplace_back();
     runtime.PreCopyBarrier();
     for (auto& [copy, buffer_id] : downloads) {
         copy.dst_offset += download_staging.offset;
@@ -664,13 +731,12 @@ void BufferCache<P>::CommitAsyncFlushesHigh() {
         Buffer& buffer = slot_buffers[buffer_id];
         second_copy.src_offset = static_cast<size_t>(buffer.CpuAddr()) + copy.src_offset;
         const DAddr orig_device_addr = static_cast<DAddr>(second_copy.src_offset);
-        async_downloads.Add(orig_device_addr, copy.size);
+        batch.valid.Add(orig_device_addr, copy.size);
         buffer.MarkUsage(copy.src_offset, copy.size);
         runtime.CopyBuffer(download_staging.buffer, buffer, copies, false);
-        normalized_copies.push_back(second_copy);
+        batch.copies.push_back(second_copy);
     }
     runtime.PostCopyBarrier();
-    pending_downloads.emplace_back(std::move(normalized_copies));
     async_buffers.emplace_back(download_staging);
 }
 
@@ -693,22 +759,34 @@ void BufferCache<P>::PopAsyncBuffers() {
         async_buffers.pop_front();
         return;
     }
-    auto& downloads = pending_downloads.front();
+    auto& batch = pending_downloads.front();
     auto& async_buffer = async_buffers.front();
     u8* base = async_buffer->mapped_span.data();
     const size_t base_offset = async_buffer->offset;
-    for (const auto& copy : downloads) {
+    for (const auto& copy : batch.copies) {
         const DAddr device_addr = static_cast<DAddr>(copy.src_offset);
         const u64 dst_offset = copy.dst_offset - base_offset;
         const u8* read_mapped_memory = base + dst_offset;
-        async_downloads.ForEachInRange(device_addr, copy.size, [&](DAddr start, DAddr end, s32) {
+        batch.valid.ForEachInRange(device_addr, copy.size, [&](DAddr start, DAddr end) {
             device_memory.WriteBlockUnsafe(start, &read_mapped_memory[start - device_addr],
                                            end - start);
         });
-        async_downloads.Subtract(device_addr, copy.size, [&](DAddr start, DAddr end) {
-            gpu_modified_ranges.Subtract(start, end - start);
-        });
     }
+    // Publishing this fence cannot retire a later GPU write to the same bytes.
+    const auto keep_dirty = [&](DAddr start, DAddr end) {
+        batch.valid.Subtract(start, end - start);
+    };
+    for (auto it = std::next(pending_downloads.begin()); it != pending_downloads.end(); ++it) {
+        it->valid.ForEach(keep_dirty);
+    }
+    for (const auto& ranges : committed_gpu_modified_ranges) {
+        ranges.ForEach(keep_dirty);
+    }
+    uncommitted_gpu_modified_ranges.ForEach(keep_dirty);
+    batch.valid.ForEach([&](DAddr start, DAddr end) {
+        gpu_modified_ranges.Subtract(start, end - start);
+        LazyRelease(start, end - start);
+    });
     async_buffers_death_ring.emplace_back(*async_buffer);
     async_buffers.pop_front();
     pending_downloads.pop_front();
@@ -723,23 +801,16 @@ bool BufferCache<P>::IsRegionGpuModified(DAddr addr, size_t size) {
 
 template <class P>
 bool BufferCache<P>::IsRegionRegistered(DAddr addr, size_t size) {
-    const DAddr end_addr = addr + size;
-    const u64 page_end = Common::DivCeil(end_addr, CACHING_PAGESIZE);
-    for (u64 page = addr >> CACHING_PAGEBITS; page < page_end;) {
-        const BufferId buffer_id = page_table[page];
-        if (!buffer_id) {
-            ++page;
-            continue;
-        }
-        Buffer& buffer = slot_buffers[buffer_id];
-        const DAddr buf_start_addr = buffer.CpuAddr();
-        const DAddr buf_end_addr = buf_start_addr + buffer.SizeBytes();
-        if (buf_start_addr < end_addr && addr < buf_end_addr) {
-            return true;
-        }
-        page = Common::DivCeil(end_addr, CACHING_PAGESIZE);
+    const BufferId buffer_id = LookupBuffer(addr);
+    if (buffer_id && size != 0 && slot_buffers[buffer_id].IsInBounds(addr, 1)) {
+        return true;
     }
-    return false;
+    bool registered = false;
+    ForEachBufferInRange(addr, size, [&](BufferId, Buffer&) {
+        registered = true;
+        return true;
+    });
+    return registered;
 }
 
 template <class P>
@@ -1328,7 +1399,7 @@ void BufferCache<P>::UpdateIndexBuffer() {
     flags[Dirty::IndexBuffer] = false;
     if (!draw_state.inline_index_draw_indexes.empty()) [[unlikely]] {
         auto inline_index_size = static_cast<u32>(draw_state.inline_index_draw_indexes.size());
-        u32 buffer_size = Common::AlignUp(inline_index_size, CACHING_PAGESIZE);
+        u32 buffer_size = Common::AlignUp(inline_index_size, Core::DEVICE_PAGESIZE);
         if (inline_buffer_id == NULL_BUFFER_ID) [[unlikely]] {
             inline_buffer_id = CreateBuffer(0, buffer_size, false);
         }
@@ -1546,12 +1617,21 @@ void BufferCache<P>::MarkWrittenBuffer(BufferId buffer_id, DAddr device_addr, u3
 }
 
 template <class P>
+BufferId BufferCache<P>::LookupBuffer(DAddr device_addr) const {
+    const BufferId page_id = page_table[device_addr >> CACHING_PAGEBITS];
+    if (page_id && (page_id.index & BufferId::TAGGED_VALUE)) {
+        return boundary_pages[BufferId{page_id.Value()}]
+                             [(device_addr % CACHING_PAGESIZE) >> Core::DEVICE_PAGEBITS];
+    }
+    return page_id;
+}
+
+template <class P>
 BufferId BufferCache<P>::FindBuffer(DAddr device_addr, u32 size, bool sparse_compatible) {
     if (device_addr == 0) {
         return NULL_BUFFER_ID;
     }
-    const u64 page = device_addr >> CACHING_PAGEBITS;
-    const BufferId buffer_id = page_table[page];
+    const BufferId buffer_id = LookupBuffer(device_addr);
     if (buffer_id) {
         Buffer& buffer = slot_buffers[buffer_id];
         if (buffer.IsInBounds(device_addr, size)) {
@@ -1593,22 +1673,20 @@ typename BufferCache<P>::OverlapResult BufferCache<P>::ResolveOverlaps(DAddr dev
     int stream_score = 0;
     bool has_stream_leap = false;
     auto expand_begin = [&](DAddr add_value) {
-        static constexpr DAddr min_page = CACHING_PAGESIZE + Core::DEVICE_PAGESIZE;
-        if (add_value > begin - min_page) {
-            begin = min_page;
-            device_addr = Core::DEVICE_PAGESIZE;
-            return;
-        }
-        begin -= add_value;
-        device_addr = begin - CACHING_PAGESIZE;
+        DAddr new_begin = begin - (std::min)(add_value, begin - Core::DEVICE_PAGESIZE);
+        ForEachBufferInRange(new_begin, begin - new_begin, [&](BufferId, Buffer& neighbor) {
+            new_begin = (std::max)(new_begin, neighbor.CpuAddr() + neighbor.SizeBytes());
+        });
+        begin = new_begin;
     };
     auto expand_end = [&](DAddr add_value) {
         static constexpr DAddr max_page = 1ULL << Tegra::MaxwellDeviceMemoryManager::AS_BITS;
-        if (add_value > max_page - end) {
-            end = max_page;
-            return;
-        }
-        end += add_value;
+        DAddr new_end = end + (std::min)(add_value, max_page - end);
+        ForEachBufferInRange(end, new_end - end, [&](BufferId, Buffer& neighbor) {
+            new_end = (std::min)(new_end, neighbor.CpuAddr());
+            return true;
+        });
+        end = new_end;
     };
     if (begin == 0) {
         return OverlapResult{
@@ -1618,15 +1696,10 @@ typename BufferCache<P>::OverlapResult BufferCache<P>::ResolveOverlaps(DAddr dev
             .has_stream_leap = has_stream_leap,
         };
     }
-    for (; device_addr >> CACHING_PAGEBITS < Common::DivCeil(end, CACHING_PAGESIZE);
-         device_addr += CACHING_PAGESIZE) {
-        const BufferId overlap_id = page_table[device_addr >> CACHING_PAGEBITS];
-        if (!overlap_id) {
-            continue;
-        }
-        Buffer& overlap = slot_buffers[overlap_id];
+    // Growth stops at other owners, so the original range contains every owner we must join.
+    ForEachBufferInRange(begin, wanted_size, [&](BufferId overlap_id, Buffer& overlap) {
         if (overlap.IsPicked()) {
-            continue;
+            return;
         }
         overlap_ids.push_back(overlap_id);
         overlap.Pick();
@@ -1652,7 +1725,7 @@ typename BufferCache<P>::OverlapResult BufferCache<P>::ResolveOverlaps(DAddr dev
                 expand_end(CACHING_PAGESIZE * 128);
             }
         }
-    }
+    });
     return OverlapResult{
         .ids = std::move(overlap_ids),
         .begin = begin,
@@ -1688,8 +1761,8 @@ void BufferCache<P>::JoinOverlap(BufferId new_buffer_id, BufferId overlap_id,
 template <class P>
 BufferId BufferCache<P>::CreateBuffer(DAddr device_addr, u32 wanted_size,
                                       bool sparse_compatible) {
-    DAddr device_addr_end = Common::AlignUp(device_addr + wanted_size, CACHING_PAGESIZE);
-    device_addr = Common::AlignDown(device_addr, CACHING_PAGESIZE);
+    DAddr device_addr_end = Common::AlignUp(device_addr + wanted_size, Core::DEVICE_PAGESIZE);
+    device_addr = Common::AlignDown(device_addr, Core::DEVICE_PAGESIZE);
     wanted_size = static_cast<u32>(device_addr_end - device_addr);
     const OverlapResult overlap = ResolveOverlaps(device_addr, wanted_size);
     const u32 size = static_cast<u32>(overlap.end - overlap.begin);
@@ -1729,15 +1802,74 @@ void BufferCache<P>::ChangeRegister(BufferId buffer_id) {
         total_used_memory -= Common::AlignUp(size, 1024);
         lru_cache.Free(buffer.getLRUID());
     }
-    const DAddr device_addr_begin = buffer.CpuAddr();
-    const DAddr device_addr_end = device_addr_begin + size;
-    const u64 page_begin = device_addr_begin / CACHING_PAGESIZE;
-    const u64 page_end = Common::DivCeil(device_addr_end, CACHING_PAGESIZE);
-    for (u64 page = page_begin; page != page_end; ++page) {
-        if constexpr (insert) {
-            page_table[page] = buffer_id;
-        } else {
-            page_table[page] = BufferId{};
+    ASSERT(!(buffer_id.index & BufferId::TAGGED_VALUE));
+    const DAddr begin = buffer.CpuAddr();
+    const DAddr end = begin + size;
+    if (begin == 0) {
+        // Inline indices do not own guest memory.
+        return;
+    }
+    const u64 page_end = Common::DivCeil(end, CACHING_PAGESIZE);
+    for (u64 page = begin >> CACHING_PAGEBITS; page < page_end; ++page) {
+        auto& page_id = page_table[page];
+        const DAddr page_begin = page << CACHING_PAGEBITS;
+        if (!page_id || !(page_id.index & BufferId::TAGGED_VALUE)) {
+            if constexpr (insert) {
+                if (!page_id || page_id == buffer_id) {
+                    page_id = buffer_id;
+                    continue;
+                }
+                const BufferId old_id = page_id;
+                const Buffer& old = slot_buffers[old_id];
+                ASSERT(old.CpuAddr() + old.SizeBytes() <= begin || end <= old.CpuAddr());
+                const BufferId split_id = boundary_pages.insert(BoundaryPage{});
+                ASSERT(!(split_id.index & BufferId::TAGGED_VALUE));
+                auto& slots = boundary_pages[split_id];
+                const auto old_first =
+                    ((std::max)(old.CpuAddr(), page_begin) - page_begin) >> Core::DEVICE_PAGEBITS;
+                const auto old_last =
+                    ((std::min)(old.CpuAddr() + old.SizeBytes(), page_begin + CACHING_PAGESIZE) -
+                     page_begin) >>
+                    Core::DEVICE_PAGEBITS;
+                std::fill(slots.begin() + old_first, slots.begin() + old_last, old_id);
+                page_id = BufferId{split_id.index | BufferId::TAGGED_VALUE};
+            } else {
+                ASSERT(page_id == buffer_id);
+                page_id = BufferId{};
+                continue;
+            }
+        }
+        const BufferId split_id{page_id.Value()};
+        auto& slots = boundary_pages[split_id];
+        const auto first = ((std::max)(begin, page_begin) - page_begin) >> Core::DEVICE_PAGEBITS;
+        const auto last =
+            ((std::min)(end, page_begin + CACHING_PAGESIZE) - page_begin) >> Core::DEVICE_PAGEBITS;
+        for (auto slot = first; slot < last; ++slot) {
+            if constexpr (insert) {
+                ASSERT(!slots[slot] || slots[slot] == buffer_id);
+                slots[slot] = buffer_id;
+            } else {
+                ASSERT(slots[slot] == buffer_id);
+                slots[slot] = BufferId{};
+            }
+        }
+        if constexpr (!insert) {
+            BufferId remaining;
+            bool mixed = false;
+            for (const BufferId id : slots) {
+                if (!id) {
+                    continue;
+                }
+                if (remaining && remaining != id) {
+                    mixed = true;
+                    break;
+                }
+                remaining = id;
+            }
+            if (!mixed) {
+                page_id = remaining;
+                boundary_pages.erase(split_id);
+            }
         }
     }
 }
@@ -1899,6 +2031,7 @@ void BufferCache<P>::InlineMemoryImplementation(DAddr dest_address, size_t copy_
                                                 std::span<const u8> inlined_buffer) {
     ClearDownload(dest_address, copy_size);
     gpu_modified_ranges.Subtract(dest_address, copy_size);
+    LazyRelease(dest_address, copy_size);
 
     BufferId buffer_id = FindBuffer(dest_address, static_cast<u32>(copy_size), false);
     auto& buffer = slot_buffers[buffer_id];
@@ -1927,6 +2060,9 @@ void BufferCache<P>::DownloadBufferMemory(Buffer& buffer) {
 
 template <class P>
 void BufferCache<P>::DownloadBufferMemory(Buffer& buffer, DAddr device_addr, u64 size) {
+    SCOPE_EXIT {
+        LazyRelease(device_addr, size);
+    };
     boost::container::small_vector<BufferCopy, 1> copies;
     u64 total_size_bytes = 0;
     u64 largest_copy = 0;
@@ -1985,6 +2121,79 @@ void BufferCache<P>::DownloadBufferMemory(Buffer& buffer, DAddr device_addr, u64
 }
 
 template <class P>
+bool BufferCache<P>::HasLazyReadback(DAddr device_addr, u64 size) {
+    if (lazy_pages.empty() || size == 0) {
+        return false;
+    }
+    const u64 first = device_addr >> Core::DEVICE_PAGEBITS;
+    const u64 last = (device_addr + size - 1) >> Core::DEVICE_PAGEBITS;
+    bool found = false;
+    for (u64 page = first; page <= last; ++page) {
+        if (lazy_pages.contains(page)) {
+            lazy_hot_pages.Add(page << Core::DEVICE_PAGEBITS, Core::DEVICE_PAGESIZE);
+            found = true;
+        }
+    }
+    return found;
+}
+
+template <class P>
+void BufferCache<P>::LazyUpdateProtect(std::vector<u64>& pages, s32 delta) {
+    if (pages.empty()) {
+        return;
+    }
+    std::sort(pages.begin(), pages.end());
+    u64 run_begin = pages[0];
+    u64 run_pages = 1;
+    const auto flush = [&] {
+        device_memory.UpdatePagesReadProtectCount(run_begin << Core::DEVICE_PAGEBITS,
+                                                  run_pages << Core::DEVICE_PAGEBITS, delta);
+    };
+    for (size_t i = 1; i < pages.size(); ++i) {
+        if (pages[i] == run_begin + run_pages) {
+            ++run_pages;
+            continue;
+        }
+        flush();
+        run_begin = pages[i];
+        run_pages = 1;
+    }
+    flush();
+}
+
+template <class P>
+void BufferCache<P>::LazyRelease(DAddr device_addr, u64 size) {
+    if (lazy_pages.empty() || size == 0) {
+        return;
+    }
+    const u64 first = device_addr >> Core::DEVICE_PAGEBITS;
+    const u64 last = (device_addr + size - 1) >> Core::DEVICE_PAGEBITS;
+    std::vector<u64> pages;
+    const auto check = [&](u64 page) {
+        if (!IsRegionGpuModified(page << Core::DEVICE_PAGEBITS, Core::DEVICE_PAGESIZE)) {
+            pages.push_back(page);
+        }
+    };
+    if (last - first + 1 > lazy_pages.size()) {
+        for (const u64 page : lazy_pages) {
+            if (page >= first && page <= last) {
+                check(page);
+            }
+        }
+    } else {
+        for (u64 page = first; page <= last; ++page) {
+            if (lazy_pages.contains(page)) {
+                check(page);
+            }
+        }
+    }
+    for (const u64 page : pages) {
+        lazy_pages.erase(page);
+    }
+    LazyUpdateProtect(pages, -1);
+}
+
+template <class P>
 void BufferCache<P>::DeleteBuffer(BufferId buffer_id, bool do_not_mark) {
     if constexpr (requires { runtime.OnBufferDeleted(slot_buffers[buffer_id]); }) {
         runtime.OnBufferDeleted(slot_buffers[buffer_id]);
@@ -2022,6 +2231,7 @@ void BufferCache<P>::DeleteBuffer(BufferId buffer_id, bool do_not_mark) {
     // Mark the whole buffer as CPU written to stop tracking CPU writes
     if (!do_not_mark) {
         Buffer& buffer = slot_buffers[buffer_id];
+        lazy_hot_pages.Subtract(buffer.CpuAddr(), buffer.SizeBytes());
         memory_tracker.MarkRegionAsCpuModified(buffer.CpuAddr(), buffer.SizeBytes());
     }
 

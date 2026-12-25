@@ -48,6 +48,10 @@ public:
     /// Dispatches an indirect draw invocation
     virtual void DrawIndirect() {}
 
+    virtual bool DrawMultiIndirectCount(GPUVAddr, GPUVAddr, u32, u32, u32, u32, bool) {
+        return false;
+    }
+
     /// Dispatches an draw texture invocation
     virtual void DrawTexture() = 0;
 

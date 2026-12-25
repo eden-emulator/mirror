@@ -4,8 +4,10 @@
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
 #include <cstring>
 #include <fstream>
+#include <limits>
 #include <optional>
 #include <span>
 #include <format>
@@ -62,6 +64,68 @@ bool IsTopologySafe(Maxwell3D::Regs::PrimitiveTopology topology) {
     default:
         return false;
     }
+}
+
+bool DrawMultiIndirectCount(VideoCore::Host& system, Maxwell3D& maxwell3d, std::span<const u32> parameters, bool indexed) {
+    const u32 first = parameters[0];
+    const u32 end = parameters[1];
+    const u64 stride = (4ULL + indexed + parameters[3]) * sizeof(u32);
+    if (first >= end || stride > (std::numeric_limits<u32>::max)()) {
+        return false;
+    }
+    const u64 words = (u64{end - first - 1} * stride) / sizeof(u32) + 4 + indexed;
+    const auto topology = Maxwell3D::Regs::PrimitiveTopology(parameters[2]);
+    const auto& draw_state = maxwell3d.draw_manager.draw_state;
+    const u32 draw_mask = maxwell3d.GetRegisterValue(0xD1B);
+    if (!IsTopologySafe(topology) || words == 0 || words > parameters.size() - 5 ||
+        draw_mask == 0 || (indexed && draw_mask != 0xFFFFFFFFU) ||
+        maxwell3d.shadow_state.shadow_ram_control == Maxwell3D::Regs::ShadowRamControl::Replay ||
+        draw_state.instance_count != 0 || (!indexed && draw_state.draw_indexed) ||
+        draw_state.draw_mode == Maxwell3D::DrawManager::DrawMode::InlineIndex) {
+        return false;
+    }
+    const GPUVAddr cb_address = maxwell3d.regs.const_buffer.Address();
+    if (cb_address == 0 || maxwell3d.regs.const_buffer.size < 0x64C) {
+        return false;
+    }
+    for (const auto& stage : maxwell3d.state.shader_stages) {
+        const auto& cb = stage.const_buffers[0];
+        if (cb.enabled && (cb.address != cb_address || cb.size < 0x64C)) {
+            return false;
+        }
+    }
+    const GPUVAddr count = maxwell3d.GetMacroAddress(4);
+    const GPUVAddr records = maxwell3d.GetMacroAddress(5, static_cast<size_t>(words));
+    if (count == 0 || records == 0) {
+        return false;
+    }
+    const auto old_hint = maxwell3d.engine_state;
+    auto replacements = std::move(maxwell3d.replace_table);
+    SCOPE_EXIT {
+        maxwell3d.engine_state = old_hint;
+        maxwell3d.replace_table = std::move(replacements);
+    };
+    maxwell3d.engine_state = indexed ? Maxwell3D::EngineHint::OnHLEMultiDrawIndexed : Maxwell3D::EngineHint::OnHLEMultiDrawArrays;
+    if (indexed) {
+        maxwell3d.SetHLEReplacementAttributeType(0, 0x640, Maxwell3D::HLEReplacementAttributeType::BaseVertex);
+    }
+    maxwell3d.SetHLEReplacementAttributeType(0, 0x644, Maxwell3D::HLEReplacementAttributeType::BaseInstance);
+    maxwell3d.SetHLEReplacementAttributeType(0, 0x648, Maxwell3D::HLEReplacementAttributeType::DrawID);
+    if (!indexed) {
+        maxwell3d.CallMethod(system, 0xD08, parameters[2], true);
+    }
+    if (!maxwell3d.Rasterizer().DrawMultiIndirectCount(count, records, first, end, static_cast<u32>(stride), parameters[2], indexed)) {
+        return false;
+    }
+    if (indexed) {
+        maxwell3d.regs.vertex_id_base = 0;
+    } else {
+        maxwell3d.CallMethod(system, 0x50E, 0, true);
+        maxwell3d.CallMethod(system, 0x8E3, 0x644, true);
+        maxwell3d.CallMethod(system, 0x8E4, 0, true);
+        maxwell3d.CallMethod(system, 0x8E5, 0, true);
+    }
+    return true;
 }
 
 } // Anonymous namespace
@@ -199,21 +263,25 @@ void HLE_MultiLayerClear::Execute(VideoCore::Host& system, Engines::Maxwell3D& m
     maxwell3d.draw_manager.Clear(maxwell3d, num_layers);
 }
 void HLE_MultiDrawIndexedIndirectCount::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
-    const auto topology = Maxwell3D::Regs::PrimitiveTopology(parameters[2]);
-    if (IsTopologySafe(topology)) {
-        const u32 start_indirect = parameters[0];
-        const u32 end_indirect = parameters[1];
-        if (start_indirect >= end_indirect) {
-            // Nothing to do.
+    if (parameters.size() < 5) {
+        return;
+    }
+    maxwell3d.RefreshParameters(0, 4);
+    const u32 start_indirect = parameters[0];
+    if (start_indirect == 0) {
+        const auto topology = Maxwell3D::Regs::PrimitiveTopology(parameters[2]);
+        if (!IsTopologySafe(topology)) {
+            return Fallback(system, maxwell3d, parameters);
+        }
+        const std::size_t draw_count = parameters[1];
+        if (draw_count == 0) {
             return;
         }
         const u32 padding = parameters[3]; // padding is in words
         // size of each indirect segment
         const u32 indirect_words = 5 + padding;
         const u32 stride = indirect_words * sizeof(u32);
-        const std::size_t draw_count = end_indirect - start_indirect;
         const u32 estimate = u32(maxwell3d.EstimateIndexBufferSize());
-        maxwell3d.dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
         auto& params = maxwell3d.draw_manager.indirect_state;
         params.is_byte_count = false;
         params.is_indexed = true;
@@ -231,7 +299,7 @@ void HLE_MultiDrawIndexedIndirectCount::Execute(VideoCore::Host& system, Engines
         maxwell3d.draw_manager.DrawIndexedIndirect(maxwell3d, topology, 0, estimate);
         maxwell3d.engine_state = Maxwell3D::EngineHint::None;
         maxwell3d.replace_table.clear();
-    } else {
+    } else if (!DrawMultiIndirectCount(system, maxwell3d, parameters, true)) {
         Fallback(system, maxwell3d, parameters);
     }
 }
@@ -242,7 +310,7 @@ void HLE_MultiDrawIndexedIndirectCount::Fallback(VideoCore::Host& system, Engine
         maxwell3d.engine_state = Maxwell3D::EngineHint::None;
         maxwell3d.replace_table.clear();
     };
-    maxwell3d.RefreshParameters();
+    maxwell3d.RefreshParameters(0, 5);
     const u32 start_indirect = parameters[0];
     const u32 end_indirect = parameters[1];
     if (start_indirect >= end_indirect) {
@@ -251,13 +319,20 @@ void HLE_MultiDrawIndexedIndirectCount::Fallback(VideoCore::Host& system, Engine
     }
     const auto topology = Maxwell3D::Regs::PrimitiveTopology(parameters[2]);
     const u32 padding = parameters[3];
-    const std::size_t max_draws = parameters[4];
+    const u32 draw_count = parameters[4];
     const u32 indirect_words = 5 + padding;
-    const std::size_t first_draw = start_indirect;
-    const std::size_t effective_draws = end_indirect - start_indirect;
-    const std::size_t last_draw = start_indirect + (std::min)(effective_draws, max_draws);
-    for (std::size_t index = first_draw; index < last_draw; index++) {
-        const std::size_t base = index * indirect_words + 5;
+    const u32 last_draw = (std::min)(end_indirect, draw_count);
+    const u64 active_words = start_indirect < last_draw ? u64{last_draw - start_indirect - 1} * (5ULL + padding) + 5 : 0;
+    if (active_words != 0 && active_words <= parameters.size() - 5) {
+        maxwell3d.RefreshParameters(5, static_cast<size_t>(active_words));
+    } else if (active_words != 0) {
+        maxwell3d.RefreshParameters();
+    }
+    for (u32 index = start_indirect; index < last_draw; index++) {
+        const std::size_t base = std::size_t(index - start_indirect) * indirect_words + 5;
+        if (base + 4 >= parameters.size()) {
+            break;
+        }
         const u32 base_vertex = parameters[base + 3];
         const u32 base_instance = parameters[base + 4];
         maxwell3d.regs.vertex_id_base = base_vertex;
@@ -265,10 +340,66 @@ void HLE_MultiDrawIndexedIndirectCount::Fallback(VideoCore::Host& system, Engine
         maxwell3d.SetHLEReplacementAttributeType(0, 0x640, Maxwell3D::HLEReplacementAttributeType::BaseVertex);
         maxwell3d.SetHLEReplacementAttributeType(0, 0x644, Maxwell3D::HLEReplacementAttributeType::BaseInstance);
         maxwell3d.CallMethod(system, 0x8e3, 0x648, true);
-        maxwell3d.CallMethod(system, 0x8e4, u32(index), true);
+        maxwell3d.CallMethod(system, 0x8e4, index, true);
         maxwell3d.dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
         maxwell3d.draw_manager.DrawIndex(maxwell3d, topology, parameters[base + 2], parameters[base], base_vertex, base_instance, parameters[base + 1]);
     }
+}
+void HLE_MultiDrawArraysIndirectCount::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d,
+                                             std::span<const u32> parameters, u32 method) {
+    if (parameters.size() >= 5) {
+        maxwell3d.RefreshParameters(0, 4);
+        if (DrawMultiIndirectCount(system, maxwell3d, parameters, false)) {
+            return;
+        }
+    }
+    Fallback(system, maxwell3d, parameters, method);
+}
+void HLE_MultiDrawArraysIndirectCount::Fallback(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d,
+                                              std::span<const u32> parameters, u32 method) {
+    const auto interpret = [&] {
+        maxwell3d.RefreshParameters(0, parameters.size());
+        MacroInterpreterImpl{code}.Execute(system, maxwell3d, parameters, method);
+    };
+    if (parameters.size() < 5) {
+        return interpret();
+    }
+
+    maxwell3d.RefreshParameters(0, 5);
+    const u32 first = parameters[0];
+    // Match the guest macro's signed subtraction comparisons, including wraparound.
+    const u32 end = static_cast<s32>(parameters[1] - parameters[4]) < 0 ? parameters[1] : parameters[4];
+    const u32 draw_count = maxwell3d.GetRegisterValue(0xD1B) != 0 && static_cast<s32>(first - end) < 0 ? end - first : 0;
+    const u64 record_words = 4ULL + parameters[3];
+    const u64 active_words = draw_count != 0 ? (u64{draw_count} - 1) * record_words + 4 : 0;
+    if (active_words > parameters.size() - 5) {
+        return interpret();
+    }
+    maxwell3d.RefreshParameters(5, static_cast<size_t>(active_words));
+
+    maxwell3d.CallMethod(system, 0xD08, parameters[2], true);
+    if (draw_count != 0) {
+        maxwell3d.CallMethod(system, 0xD09, (maxwell3d.GetRegisterValue(0xD08) & ~(3U << 26)) | (1U << 26), true);
+    }
+    for (u32 draw = 0; draw < draw_count; ++draw) {
+        const size_t base = 5 + static_cast<size_t>(draw * record_words);
+        maxwell3d.CallMethod(system, 0x35D, parameters[base + 2], true);
+        maxwell3d.CallMethod(system, 0x50E, parameters[base + 3], true);
+        maxwell3d.CallMethod(system, 0x8E3, 0x644, true);
+        maxwell3d.CallMethod(system, 0x8E4, parameters[base + 3], true);
+        maxwell3d.CallMethod(system, 0x8E5, first + draw, true);
+        const u32 instance_count = parameters[base + 1];
+        for (u32 instance = 0; instance < instance_count; ++instance) {
+            maxwell3d.CallMethod(system, 0x586, maxwell3d.GetRegisterValue(instance == 0 ? 0xD08 : 0xD09), true);
+            maxwell3d.CallMethod(system, 0x35E, parameters[base], true);
+            maxwell3d.CallMethod(system, 0x585, 0, true);
+        }
+    }
+
+    maxwell3d.CallMethod(system, 0x50E, 0, true);
+    maxwell3d.CallMethod(system, 0x8E3, 0x644, true);
+    maxwell3d.CallMethod(system, 0x8E4, 0, true);
+    maxwell3d.CallMethod(system, 0x8E5, 0, true);
 }
 void HLE_DrawIndirectByteCount::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
     const bool force = maxwell3d.Rasterizer().HasDrawTransformFeedback();
@@ -306,7 +437,7 @@ void HLE_C713C83D8F63CCF3::Execute(VideoCore::Host& system, Engines::Maxwell3D& 
     const_buffer.size = 0x7000;
     const_buffer.address_high = (address >> 24) & 0xFF;
     const_buffer.address_low = address << 8;
-    const_buffer.offset = offset;
+    maxwell3d.SetConstBufferOffset(offset);
 }
 void HLE_D7333D26E0A93EDE::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
     maxwell3d.RefreshParameters();
@@ -358,7 +489,7 @@ void HLE_ClearConstBuffer::Execute(VideoCore::Host& system, Engines::Maxwell3D& 
     regs.const_buffer.size = u32(base_size);
     regs.const_buffer.address_high = parameters[0];
     regs.const_buffer.address_low = parameters[1];
-    regs.const_buffer.offset = 0;
+    maxwell3d.SetConstBufferOffset(0);
     maxwell3d.ProcessCBMultiData(zeroes.data(), parameters[2] * 4);
 }
 void HLE_ClearMemory::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, [[maybe_unused]] u32 method) {
@@ -398,6 +529,7 @@ void HLE_TransformFeedbackSetup::Execute(VideoCore::Host& system, Engines::Maxwe
     HLE_MACRO_ELEM(0x771BB18C62444DA0ULL, HLE_DrawIndexedIndirect, (false)) \
     HLE_MACRO_ELEM(0x0217920100488FF7ULL, HLE_DrawIndexedIndirect, (true)) \
     HLE_MACRO_ELEM(0x3F5E74B9C9A50164ULL, HLE_MultiDrawIndexedIndirectCount, ()) \
+    HLE_MACRO_ELEM(0xDCD62034B70B4980ULL, HLE_MultiDrawArraysIndirectCount, (code)) \
     HLE_MACRO_ELEM(0xEAD26C3E2109B06BULL, HLE_MultiLayerClear, ()) \
     HLE_MACRO_ELEM(0xC713C83D8F63CCF3ULL, HLE_C713C83D8F63CCF3, ()) \
     HLE_MACRO_ELEM(0xD7333D26E0A93EDEULL, HLE_D7333D26E0A93EDE, ()) \
@@ -410,7 +542,7 @@ void HLE_TransformFeedbackSetup::Execute(VideoCore::Host& system, Engines::Maxwe
     HLE_MACRO_ELEM(0xB5F74EDB717278ECULL, HLE_DrawIndirectByteCount, ()) \
 
 // Allocates and returns a cached macro if the hash matches a known function.
-[[nodiscard]] inline AnyCachedMacro GetHLEProgram(u64 hash) noexcept {
+[[nodiscard]] inline AnyCachedMacro GetHLEProgram(u64 hash, std::span<const u32> code) noexcept {
     // Compiler will make you a GREAT job at making an ad-hoc hash table :)
     switch (hash) {
 #define HLE_MACRO_ELEM(HASH, TY, VAL) case HASH: return TY VAL;
@@ -771,6 +903,8 @@ struct MacroJITx64Impl final : public Xbyak::CodeGenerator, public DynamicCached
 
 void MacroJITx64Impl::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d, std::span<const u32> parameters, u32 method) {
     ASSERT_OR_EXECUTE(program != nullptr, { return; });
+    // JIT register reads access reg_array directly.
+    maxwell3d.ResolveIndirectState();
     JITState state{};
     state.maxwell3d = &maxwell3d;
     state.system = &system;
@@ -1355,6 +1489,8 @@ void MacroEngine::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d
             return program->Execute(system, maxwell3d, parameters, method);
         if (auto program = std::get_if<HLE_MultiDrawIndexedIndirectCount>(&cached))
             return program->Execute(system, maxwell3d, parameters, method);
+        if (auto program = std::get_if<HLE_MultiDrawArraysIndirectCount>(&cached))
+            return program->Execute(system, maxwell3d, parameters, method);
         if (auto program = std::get_if<HLE_MultiLayerClear>(&cached))
             return program->Execute(system, maxwell3d, parameters, method);
         if (auto program = std::get_if<HLE_C713C83D8F63CCF3>(&cached))
@@ -1416,7 +1552,7 @@ void MacroEngine::Execute(VideoCore::Host& system, Engines::Maxwell3D& maxwell3d
     auto& ci = macro_cache[method];
     ci.hash = Common::HashRange(code.begin(), code.end());
     if (!Settings::values.disable_macro_hle) {
-        ci.program = GetHLEProgram(ci.hash);
+        ci.program = GetHLEProgram(ci.hash, code);
     }
     if (std::holds_alternative<std::monostate>(ci.program)) {
         ci.program = Compile(system, maxwell3d, code);

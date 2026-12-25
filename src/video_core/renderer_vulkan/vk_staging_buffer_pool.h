@@ -56,6 +56,7 @@ private:
     struct StagingBuffer {
         vk::Buffer buffer;
         VkDeviceAddress device_address;
+        VkDeviceSize size;
         std::span<u8> mapped_span;
         MemoryUsage usage;
         u32 log2_level;
@@ -125,6 +126,7 @@ private:
     StagingBuffersCache download_cache;
 
     size_t current_delete_level = 0;
+    u64 oversized_upload_levels{};
     u64 buffer_index = 0;
     u64 unique_ids{};
 };

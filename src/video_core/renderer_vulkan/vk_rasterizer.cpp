@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstring>
 #include <memory>
 #include <mutex>
 
@@ -28,6 +29,7 @@
 #include "video_core/renderer_vulkan/maxwell_to_vk.h"
 #include "video_core/renderer_vulkan/vk_buffer_cache.h"
 #include "video_core/renderer_vulkan/vk_compute_pipeline.h"
+#include "video_core/renderer_vulkan/vk_compute_pass.h"
 #include "video_core/renderer_vulkan/vk_descriptor_pool.h"
 #include "video_core/renderer_vulkan/vk_pipeline_cache.h"
 #include "video_core/renderer_vulkan/vk_query_cache.h"
@@ -450,6 +452,206 @@ void RasterizerVulkan::DrawIndirect() {
     buffer_cache.SetDrawIndirect(nullptr);
 }
 
+bool RasterizerVulkan::DrawMultiIndirectCount(GPUVAddr count, GPUVAddr records, u32 first, u32 end,
+                                              u32 stride, u32 topology, bool indexed) {
+    PruneIndirectSnapshots();
+    constexpr u32 MAX_COMMANDS = 65536;
+    const u32 command_size =
+        indexed ? sizeof(VkDrawIndexedIndirectCommand) : sizeof(VkDrawIndirectCommand);
+    if (first >= end || end > (std::min)(MAX_COMMANDS, device.GetMaxDrawIndirectCount()) ||
+        stride < command_size || (count | records | stride) % sizeof(u32) != 0) {
+        return false;
+    }
+    const u64 size = u64{end - first - 1} * stride + command_size;
+    if (size + device.GetStorageBufferAlignment() > device.GetMaxStorageBufferRange()) {
+        return false;
+    }
+    const auto count_cpu = gpu_memory->GpuToCpuAddress(count);
+    const auto records_cpu = gpu_memory->GpuToCpuAddress(records);
+    const GPUVAddr draw_id = maxwell3d->regs.const_buffer.Address() + 0x648;
+    const auto draw_id_cpu = gpu_memory->GpuToCpuAddress(draw_id);
+    if (!count_cpu || !records_cpu || !gpu_memory->IsContinuousRange(records, size) ||
+        (indexed && (!draw_id_cpu || (draw_id | *draw_id_cpu) % sizeof(u32) != 0))) {
+        return false;
+    }
+    if (indexed &&
+        ((*draw_id_cpu < *count_cpu + sizeof(u32) && *draw_id_cpu + sizeof(u32) > *count_cpu) ||
+         (*draw_id_cpu < *records_cpu + size && *draw_id_cpu + sizeof(u32) > *records_cpu))) {
+        return false;
+    }
+    {
+        std::scoped_lock lock{buffer_cache.mutex};
+        if (!buffer_cache.IsRegionGpuModified(*count_cpu, sizeof(u32)) &&
+            !buffer_cache.IsRegionGpuModified(*records_cpu, size)) {
+            return false;
+        }
+    }
+    gpu_memory->FlushCaching();
+    const GPUVAddr changed_cb = maxwell3d->regs.const_buffer.Address() + (indexed ? 0x640 : 0x644);
+    const u32 changed_size = indexed ? 12 : 8;
+    const auto changed_cpu = gpu_memory->GpuToCpuAddress(changed_cb);
+    if (!changed_cpu || !gpu_memory->IsContinuousRange(changed_cb, changed_size)) {
+        return false;
+    }
+    for (const auto& stage : maxwell3d->state.shader_stages) {
+        for (size_t bank = 1; bank < stage.const_buffers.size(); ++bank) {
+            const auto& cb = stage.const_buffers[bank];
+            if (!cb.enabled) {
+                continue;
+            }
+            const auto address = gpu_memory->GpuToCpuAddress(cb.address);
+            if (!address || !gpu_memory->IsContinuousRange(cb.address, cb.size) ||
+                (*address < *changed_cpu + changed_size && *address + cb.size > *changed_cpu)) {
+                return false;
+            }
+        }
+    }
+    auto& manager = maxwell3d->draw_manager;
+    const auto old_topology = manager.draw_state.topology;
+    const auto old_index_buffer = manager.draw_state.index_buffer;
+    const auto old_params = manager.indirect_state;
+    const auto restore = [&] {
+        buffer_cache.SetDrawIndirect(nullptr);
+        manager.indirect_state = old_params;
+        manager.draw_state.topology = old_topology;
+        if (indexed) {
+            manager.draw_state.index_buffer = old_index_buffer;
+            maxwell3d->dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
+        }
+    };
+    auto restore_state = SCOPE_GUARD {
+        restore();
+    };
+    if (indexed) {
+        manager.draw_state.index_buffer = maxwell3d->regs.index_buffer;
+        manager.draw_state.index_buffer.first = 0;
+        manager.draw_state.index_buffer.count =
+            static_cast<u32>(maxwell3d->EstimateIndexBufferSize());
+        maxwell3d->dirty.flags[VideoCommon::Dirty::IndexBuffer] = true;
+    }
+    manager.draw_state.topology = static_cast<Maxwell::PrimitiveTopology>(topology & 0xFFFF);
+    manager.UpdateTopology(*maxwell3d);
+    const auto effective_topology = manager.draw_state.topology;
+    if (effective_topology == Maxwell::PrimitiveTopology::LineLoop ||
+        effective_topology == Maxwell::PrimitiveTopology::Quads ||
+        effective_topology == Maxwell::PrimitiveTopology::QuadStrip ||
+        effective_topology == Maxwell::PrimitiveTopology::Polygon) {
+        return false;
+    }
+    const auto pipeline = pipeline_cache.CurrentGraphicsPipeline();
+    if (!pipeline || !pipeline->SupportsIndirectParameters()) {
+        return false;
+    }
+    VkBuffer count_buffer;
+    VkBuffer records_buffer;
+    VkBuffer draw_id_buffer = VK_NULL_HANDLE;
+    u32 count_offset;
+    u32 records_offset;
+    u32 draw_id_offset = 0;
+    {
+        std::scoped_lock lock{buffer_cache.mutex, texture_cache.mutex};
+        const auto other_cache_dirty = [&](DAddr address, u64 bytes) {
+            return texture_cache.IsRegionGpuModified(address, bytes) ||
+                   query_cache.IsRegionGpuModified(address, bytes);
+        };
+        if (other_cache_dirty(*count_cpu, sizeof(u32)) || other_cache_dirty(*records_cpu, size) ||
+            (indexed && other_cache_dirty(*draw_id_cpu, sizeof(u32)))) {
+            return false;
+        }
+        using VideoCommon::ObtainBufferOperation;
+        using VideoCommon::ObtainBufferSynchronize;
+        const auto obtain = [&](GPUVAddr address, u32 bytes,
+                                ObtainBufferOperation operation =
+                                    ObtainBufferOperation::DoNothing) {
+            return buffer_cache.ObtainBuffer(address, bytes,
+                                             ObtainBufferSynchronize::FullSynchronize, operation);
+        };
+        // Create every range before retaining references: a later obtain can merge buffers.
+        obtain(count, sizeof(u32));
+        obtain(records, static_cast<u32>(size));
+        if (indexed) {
+            obtain(draw_id, sizeof(u32));
+        }
+        const auto count_binding = obtain(count, sizeof(u32));
+        const auto records_binding = obtain(records, static_cast<u32>(size));
+        count_buffer = count_binding.first->Handle();
+        count_offset = count_binding.second;
+        records_buffer = records_binding.first->Handle();
+        records_offset = records_binding.second;
+        count_binding.first->MarkUsage(count_offset, sizeof(u32));
+        records_binding.first->MarkUsage(records_offset, size);
+        if (indexed) {
+            const auto binding = obtain(draw_id, sizeof(u32), ObtainBufferOperation::MarkAsWritten);
+            draw_id_buffer = binding.first->Handle();
+            draw_id_offset = binding.second;
+            binding.first->MarkUsage(draw_id_offset, sizeof(u32));
+        }
+    }
+    if (!draw_indirect_count_pass) {
+        draw_indirect_count_pass = std::make_unique<DrawIndirectCountPass>(
+            device, scheduler, descriptor_pool, compute_pass_descriptor_queue);
+    }
+    auto snapshot = std::make_shared<IndirectSnapshot>();
+    snapshot->commands =
+        staging_pool.Request(32 + u64{end} * command_size, MemoryUsage::DeviceLocal, true);
+    snapshot->state = staging_pool.Request(32, MemoryUsage::Download, true);
+    draw_indirect_count_pass->Run(count_buffer, count_offset, records_buffer, records_offset,
+                                  snapshot->commands.buffer,
+                                  indexed ? draw_id_buffer : snapshot->commands.buffer,
+                                  draw_id_offset, first, end, stride, indexed);
+    scheduler.Record([src = snapshot->commands.buffer, dst = snapshot->state.buffer,
+                      dst_offset = snapshot->state.offset](vk::CommandBuffer cmdbuf) {
+        const VkBufferCopy copy{.srcOffset = 0, .dstOffset = dst_offset, .size = 32};
+        cmdbuf.CopyBuffer(src, dst, copy);
+        const VkMemoryBarrier barrier{
+            .sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER,
+            .srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
+            .dstAccessMask = VK_ACCESS_HOST_READ_BIT,
+        };
+        cmdbuf.PipelineBarrier(VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_HOST_BIT, 0,
+                               barrier);
+    });
+    manager.indirect_state = {
+        .is_byte_count = false,
+        .is_indexed = indexed,
+        .include_count = true,
+        .count_start_address = count,
+        .indirect_start_address = records,
+        .buffer_size = static_cast<u32>(size),
+        .max_draw_counts = end - first,
+        .stride = stride,
+    };
+    buffer_cache.SetDrawIndirect(&manager.indirect_state);
+    if (maxwell3d->ShouldExecute()) {
+        PrepareDraw(
+            indexed, [this, buffer = snapshot->commands.buffer, end, indexed, command_size] {
+                scheduler.Record([buffer, end, indexed, command_size](vk::CommandBuffer cmdbuf) {
+                    if (indexed) {
+                        cmdbuf.DrawIndexedIndirectCount(buffer, 32, buffer, 0, end, command_size);
+                    } else {
+                        cmdbuf.DrawIndirectCount(buffer, 32, buffer, 0, end, command_size);
+                    }
+                });
+            });
+    }
+    restore();
+    restore_state.Cancel();
+    snapshot->tick = scheduler.CurrentTick();
+    indirect_snapshots.push_back(snapshot);
+    maxwell3d->DeferIndirectState(
+        [this, snapshot](bool wait, std::array<u32, 8>& state) {
+            if (wait) {
+                scheduler.Wait(snapshot->tick);
+            } else if (!scheduler.IsFree(snapshot->tick)) {
+                return false;
+            }
+            std::memcpy(state.data(), snapshot->state.mapped_span.data(), sizeof(state));
+            return true;
+        },
+        topology, effective_topology, indexed);
+    return true;
+}
+
 void RasterizerVulkan::DrawTexture() {
 
     SCOPE_EXIT {
@@ -852,6 +1054,16 @@ VideoCore::RasterizerDownloadArea RasterizerVulkan::GetFlushArea(DAddr addr, u64
             return *area;
         }
     }
+    {
+        std::scoped_lock lock{buffer_cache.mutex};
+        if (buffer_cache.HasLazyReadback(addr, size)) {
+            return VideoCore::RasterizerDownloadArea{
+                .start_address = Common::AlignDown(addr, Core::DEVICE_PAGESIZE),
+                .end_address = Common::AlignUp(addr + size, Core::DEVICE_PAGESIZE),
+                .preemtive = false,
+            };
+        }
+    }
     VideoCore::RasterizerDownloadArea new_area{
         .start_address = Common::AlignDown(addr, Core::DEVICE_PAGESIZE),
         .end_address = Common::AlignUp(addr + size, Core::DEVICE_PAGESIZE),
@@ -904,17 +1116,13 @@ void RasterizerVulkan::InnerInvalidation(std::span<const std::pair<DAddr, std::s
 bool RasterizerVulkan::OnCPUWrite(DAddr addr, u64 size) {
     DEBUG_ASSERT(addr != 0 || size != 0);
     {
-        std::scoped_lock lock{buffer_cache.mutex};
-        if (buffer_cache.OnCPUWrite(addr, size)) {
-            return true;
-        }
-    }
-    {
         std::scoped_lock lock{texture_cache.mutex};
         texture_cache.WriteMemory(addr, size);
     }
     pipeline_cache.InvalidateRegion(addr, size);
-    return false;
+    // Avoid waiting on other caches between marking the buffer dirty and the CPU store.
+    std::scoped_lock lock{buffer_cache.mutex};
+    return buffer_cache.OnCPUWrite(addr, size);
 }
 
 void RasterizerVulkan::OnCacheInvalidation(DAddr addr, u64 size) {
@@ -944,7 +1152,7 @@ void RasterizerVulkan::UnmapMemory(DAddr addr, u64 size) {
     }
     {
         std::scoped_lock lock{buffer_cache.mutex};
-        buffer_cache.WriteMemory(addr, size);
+        buffer_cache.UnmapMemory(addr, size);
     }
     pipeline_cache.OnCacheInvalidation(addr, size);
 }
@@ -1033,8 +1241,20 @@ void RasterizerVulkan::FlushCommands() {
     scheduler.Flush();
 }
 
+void RasterizerVulkan::PruneIndirectSnapshots() {
+    std::erase_if(indirect_snapshots, [this](const auto& snapshot) {
+        if (snapshot.use_count() != 1 || !scheduler.IsFree(snapshot->tick)) {
+            return false;
+        }
+        staging_pool.FreeDeferred(snapshot->commands);
+        staging_pool.FreeDeferred(snapshot->state);
+        return true;
+    });
+}
+
 void RasterizerVulkan::TickFrame() {
     draw_counter = 0;
+    PruneIndirectSnapshots();
     guest_descriptor_queue.TickFrame();
     compute_pass_descriptor_queue.TickFrame();
     descriptor_buffer_ring.TickFrame();
