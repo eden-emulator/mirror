@@ -661,6 +661,9 @@ class SettingsFragmentPresenter(
         sl.apply {
             add(IntSetting.AUDIO_OUTPUT_ENGINE.key)
             add(ByteSetting.AUDIO_VOLUME.key)
+            if (NativeConfig.isPerGameConfigLoaded()) {
+                add(BooleanSetting.HWOPUS_SOFTWARE_FALLBACK.key)
+            }
         }
     }
 
