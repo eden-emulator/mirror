@@ -22,6 +22,7 @@ add_executable(tests
     core/loader/extracted_nsp.cpp
     core/internal_network/network.cpp
     video_core/memory_tracker.cpp
+    video_core/sw_blitter.cpp
     input_common/calibration_configuration_job.cpp
 )
 
