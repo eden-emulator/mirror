@@ -77,14 +77,12 @@ struct KernelCore::SlabHeapContainer {
     KSlabHeap<KDebug> debug;
 };
 
-// Can only be used by a single implementation PER THREAD
 struct ThreadLocalData {
     std::optional<KThread> raw_thread;
     KThread* current_thread = nullptr;
     KThread* thread = nullptr;
     u8 host_thread_id = UINT8_MAX;
     bool is_phantom_mode_for_singlecore = false;
-    bool lock = false;
 };
 
 struct KernelCore::Impl {
@@ -92,23 +90,25 @@ struct KernelCore::Impl {
     static constexpr size_t SystemMemoryBlockSlabHeapSize = 10000;
     static constexpr size_t BlockInfoSlabHeapSize = 4000;
     static constexpr size_t ReservedDynamicPageCount = 64;
-    // Be very careful when handling TLS data
-    // We do not want to concern ourselves with the appropriate way to manage them
-    // across **all** threads, we just need these for a few spare threads (+host/guest threads)
-    //
-    // Do not just read straight from here, use a reference beforehand, the cost of reading
-    // from TLS is greater than the cost of reading normal variables.
-    // But account that this Impl() is instanced once per program, and shared across threads
-    // so we can't use a reference for now.
-    //
-    // And we have the guarantee that the data won't move out of the way so we can safely
-    // take a reference to it. This isn't always universally true but this is "global" data
-    // so it will be statically given a TLS slot anyways.
-    static inline thread_local ThreadLocalData tls_data = {};
 
-    explicit Impl(Core::System& system_, KernelCore& kernel_) : system{system_} {
-        tls_data.lock = true;
+    static void DestroyThreadLocalData(void* ptr) {
+        delete static_cast<ThreadLocalData*>(ptr);
     }
+
+    YUZU_NO_INLINE ThreadLocalData& CreateTlsData() const {
+        auto* data = new ThreadLocalData{};
+        tls_slot.Set(data);
+        return *data;
+    }
+
+    [[nodiscard]] ThreadLocalData& GetOrCreateTlsData() const {
+        if (auto* data = static_cast<ThreadLocalData*>(tls_slot.Get())) {
+            return *data;
+        }
+        return CreateTlsData();
+    }
+
+    explicit Impl(Core::System& system_, KernelCore& kernel_) : system{system_} {}
 
     void SetMulticore(bool is_multi) {
         is_multicore = is_multi;
@@ -402,18 +402,20 @@ struct KernelCore::Impl {
 
     /// Sets the host thread ID for the caller.
     u32 SetHostThreadId(std::size_t core_id) {
+        auto& t = GetOrCreateTlsData();
         // This should only be called during core init.
-        ASSERT(tls_data.host_thread_id == UINT8_MAX);
+        ASSERT(t.host_thread_id == UINT8_MAX);
 
         // The first four slots are reserved for CPU core threads
         ASSERT(core_id < Core::Hardware::NUM_CPU_CORES);
-        tls_data.host_thread_id = u8(core_id);
-        return tls_data.host_thread_id;
+        t.host_thread_id = u8(core_id);
+        return t.host_thread_id;
     }
 
     /// Gets the host thread ID for the caller
     u32 GetHostThreadId() const {
-        return tls_data.host_thread_id;
+        const auto* data = static_cast<const ThreadLocalData*>(tls_slot.Get());
+        return data ? data->host_thread_id : UINT8_MAX;
     }
 
     // Gets the dummy KThread for the caller, allocating a new one if this is the first time
@@ -440,7 +442,7 @@ struct KernelCore::Impl {
 
     /// Registers a new host thread by allocating a host thread ID for it
     void RegisterHostThread(KThread* existing_thread) {
-        (void)GetHostDummyThread(tls_data, existing_thread);
+        (void)GetHostDummyThread(GetOrCreateTlsData(), existing_thread);
     }
 
     [[nodiscard]] u32 GetCurrentHostThreadID() {
@@ -452,23 +454,25 @@ struct KernelCore::Impl {
 
     // Forces singlecore
     bool IsPhantomModeForSingleCore() const {
-        return tls_data.is_phantom_mode_for_singlecore;
+        const auto* data = static_cast<const ThreadLocalData*>(tls_slot.Get());
+        return data ? data->is_phantom_mode_for_singlecore : false;
     }
     void SetIsPhantomModeForSingleCore(bool value) {
         ASSERT(!is_multicore);
-        tls_data.is_phantom_mode_for_singlecore = value;
+        GetOrCreateTlsData().is_phantom_mode_for_singlecore = value;
     }
 
     bool IsShuttingDown() const {
         return is_shutting_down.load(std::memory_order_relaxed);
     }
 
-    KThread* GetCurrentEmuThread(ThreadLocalData& t) {
+    KThread* GetCurrentEmuThread() {
+        auto& t = GetOrCreateTlsData();
         return t.current_thread ? t.current_thread : (t.current_thread = GetHostDummyThread(t, nullptr));
     }
 
     void SetCurrentEmuThread(KThread* thread) {
-        tls_data.current_thread = thread;
+        GetOrCreateTlsData().current_thread = thread;
     }
 
     void DeriveInitialMemoryLayout() {
@@ -883,6 +887,10 @@ struct KernelCore::Impl {
 
     // System context
     Core::System& system;
+
+    // Declared last so ~ThreadLocalSlot() destroys ThreadLocalData (including any dummy KThread)
+    // before other kernel members are torn down.
+    Common::ThreadLocalSlot tls_slot{&DestroyThreadLocalData};
 };
 
 KernelCore::KernelCore(Core::System& system) : impl{std::make_unique<Impl>(system, *this)} {}
@@ -1195,7 +1203,7 @@ u32 KernelCore::GetCurrentHostThreadID() const {
 }
 
 KThread* KernelCore::GetCurrentEmuThread() const {
-    return impl->GetCurrentEmuThread(Impl::tls_data);
+    return impl->GetCurrentEmuThread();
 }
 
 void KernelCore::SetCurrentEmuThread(KThread* thread) {
