@@ -154,7 +154,7 @@ private:
     static constexpr size_t MAX_IMAGE_VIEWS = MAX_TEXTURES + MAX_IMAGES;
 
     template <typename Func>
-    void PrepareDraw(bool is_indexed, Func&&);
+    void PrepareDraw(bool is_indexed, bool is_indirect, Func&&);
 
     /// Syncs state to match guest's
     void SyncState();
