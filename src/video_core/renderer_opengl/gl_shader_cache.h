@@ -42,14 +42,15 @@ public:
     void LoadDiskResources(u64 title_id, std::stop_token stop_loading,
                            const VideoCore::DiskResourceLoadCallback& callback);
 
-    [[nodiscard]] GraphicsPipeline* CurrentGraphicsPipeline();
+    [[nodiscard]] GraphicsPipeline* CurrentGraphicsPipeline(bool is_indexed, bool is_indirect);
 
     [[nodiscard]] ComputePipeline* CurrentComputePipeline();
 
 private:
-    GraphicsPipeline* CurrentGraphicsPipelineSlowPath();
+    GraphicsPipeline* CurrentGraphicsPipelineSlowPath(bool is_indexed, bool is_indirect);
 
-    [[nodiscard]] GraphicsPipeline* BuiltPipeline(GraphicsPipeline* pipeline) const noexcept;
+    [[nodiscard]] GraphicsPipeline* BuiltPipeline(GraphicsPipeline* pipeline, bool is_indexed,
+                                                  bool is_indirect) const noexcept;
 
     std::unique_ptr<GraphicsPipeline> CreateGraphicsPipeline();
 
