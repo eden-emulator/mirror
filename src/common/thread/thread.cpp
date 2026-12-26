@@ -18,6 +18,11 @@ module;
 #include "common/logging.h"
 #include "common/assert.h"
 
+#ifndef _WIN32
+#include <pthread.h>
+#include <unistd.h>
+#endif
+
 #ifdef __APPLE__
 #include <mach/mach.h>
 #elif defined(__HAIKU__)
@@ -42,12 +47,7 @@ import common.windows;
 #elif defined(__DragonFly__) || defined(__OpenBSD__) || defined(__Bitrig__)
 #include <pthread_np.h>
 #endif
-#include <pthread.h>
 #include <sched.h>
-#endif
-
-#ifndef _WIN32
-#include <unistd.h>
 #endif
 
 #ifdef __linux__
@@ -744,5 +744,61 @@ bool Event::WaitFor(const std::chrono::nanoseconds time) {
 #endif
 }
 #endif
+
+#ifdef _WIN32
+static_assert(sizeof(DWORD) <= sizeof(u64));
+#else
+static_assert(sizeof(pthread_key_t) <= sizeof(u64));
+#endif
+
+ThreadLocalSlot::ThreadLocalSlot(Destructor destructor_)
+#ifndef _WIN32
+    : destructor{destructor_}
+#endif
+{
+#ifdef _WIN32
+    const DWORD index = FlsAlloc(destructor_);
+    ASSERT_MSG(index != FLS_OUT_OF_INDEXES, "FlsAlloc failed");
+    key = static_cast<u64>(index);
+#else
+    pthread_key_t k{};
+    const int rc = pthread_key_create(&k, destructor_);
+    ASSERT_MSG(rc == 0, "pthread_key_create failed with error {}", rc);
+    key = static_cast<u64>(k);
+#endif
+}
+
+ThreadLocalSlot::~ThreadLocalSlot() {
+#ifdef _WIN32
+    FlsFree(static_cast<DWORD>(key));
+#else
+    const auto k = static_cast<pthread_key_t>(key);
+    if (destructor) {
+        if (void* ptr = pthread_getspecific(k)) {
+            (void)pthread_setspecific(k, nullptr);
+            destructor(ptr);
+        }
+    }
+    pthread_key_delete(k);
+#endif
+}
+
+void* ThreadLocalSlot::Get() const noexcept {
+#ifdef _WIN32
+    return FlsGetValue(static_cast<DWORD>(key));
+#else
+    return pthread_getspecific(static_cast<pthread_key_t>(key));
+#endif
+}
+
+void ThreadLocalSlot::Set(void* value) const {
+#ifdef _WIN32
+    const BOOL ok = FlsSetValue(static_cast<DWORD>(key), value);
+    ASSERT_MSG(ok != 0, "FlsSetValue failed");
+#else
+    const int rc = pthread_setspecific(static_cast<pthread_key_t>(key), value);
+    ASSERT_MSG(rc == 0, "pthread_setspecific failed with error {}", rc);
+#endif
+}
 
 } // namespace Common

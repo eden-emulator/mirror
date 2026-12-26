@@ -104,6 +104,29 @@ bool StoppableTimedWait(std::stop_token token, const std::chrono::duration<Rep, 
     return !cv.wait_for(lk, token, rel_time, [&] { return token.stop_requested(); });
 }
 
+/// OS-backed per-host-thread pointer slot (pthread_getspecific on POSIX, FlsGetValue on Windows).
+/// Unlike C++ thread_local, lookups are external OS calls that compilers will not hoist or cache
+/// in registers across user-space fiber migrations (Common::Fiber::YieldTo) under LTO.
+class ThreadLocalSlot {
+public:
+    using Destructor = void (*)(void*);
+
+    explicit ThreadLocalSlot(Destructor destructor_ = nullptr);
+    ~ThreadLocalSlot();
+
+    ThreadLocalSlot(const ThreadLocalSlot&) = delete;
+    ThreadLocalSlot& operator=(const ThreadLocalSlot&) = delete;
+
+    [[nodiscard]] void* Get() const noexcept;
+    void Set(void* value) const;
+
+private:
+    u64 key{};
+#ifndef _WIN32
+    Destructor destructor{};
+#endif
+};
+
 enum class ThreadPriority : u32 {
     Low = 0,
     Normal = 1,
