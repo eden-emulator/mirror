@@ -83,7 +83,7 @@
     <string name="overlay_auto_hide_description">إخفاء طبقة التحكم باللمس تلقائيًا بعد مرور الوقت المحدد من عدم النشاط.</string>
     <string name="enable_input_overlay_auto_hide">تفعيل إخفاء الطبقة تلقائيًا</string>
     <string name="hide_overlay_on_controller_input">إخفاء الطبقة لحظة مدخلات يد التحكم</string>
-    <string name="hide_overlay_on_controller_input_description">إخفاء تلقائي لطبقة عناصر التحكم باللمس عند استخدام يد تحكم. تظهر الطبقة مرة أخرى عند فصل ذراع التحكم.</string>
+    <string name="hide_overlay_on_controller_input_description">إخفاء تلقائي لطبقة عناصر التحكم باللمس عند استخدام يد تحكم. تظهر الطبقة مرة أخرى عند فصل يد التحكم.</string>
     <string name="invert_confirm_back_controller_buttons">عكس أزرار التأكيد/الرجوع في يد التحكم</string>
     <string name="invert_confirm_back_controller_buttons_description">تبديل طريقة التعامل مع زري \'تأكيد\' و \'رجوع\' في نظام أندرويد لتتوافق مع أنماط أجهزة Switch وXbox أثناء استخدام واجهة المستخدم الخاصة بالتطبيق.</string>
 
@@ -886,7 +886,7 @@
     <string name="enable_quick_settings_description">السماح بالوصول إلى قائمة الإعدادات السريعة عن طريق التمرير و زر القائمة</string>
     <string name="preferences_audio">الصوت</string>
     <string name="preferences_audio_description">محرك الإخراج، مستوى الصوت</string>
-    <string name="preferences_controls">ذراع التحكم</string>
+    <string name="preferences_controls">يد التحكم</string>
     <string name="preferences_controls_description">تعيين مدخلات يد التحكم</string>
     <string name="preferences_player">اللاعب %d</string>
     <string name="preferences_debug">تصحيح الأخطاء</string>
