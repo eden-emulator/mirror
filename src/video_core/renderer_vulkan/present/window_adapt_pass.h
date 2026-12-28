@@ -9,7 +9,9 @@
 #include <array>
 #include <cstdint>
 #include <list>
+#include <vector>
 
+#include "video_core/renderer_vulkan/present/present_push_constants.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
 
 import common;
@@ -40,10 +42,17 @@ public:
               std::list<Layer>& layers, std::span<const Tegra::FramebufferConfig> configs,
               const Layout::FramebufferLayout& layout, Frame* dst, bool overlay_panels = false);
 
+    void DrawGenerated(const Device& device, Scheduler& scheduler, std::list<Layer>& layers,
+                       size_t generation, VkImage image, VkImageView view, VkExtent2D extent,
+                       const Layout::FramebufferLayout& layout, Frame* dst);
+
     VkDescriptorSetLayout GetDescriptorSetLayout();
     VkRenderPass GetRenderPass();
 
 private:
+    void Record(Scheduler& scheduler, Frame* dst, std::vector<PresentPushConstants> push_constants,
+                std::vector<VkDescriptorSet> descriptor_sets) const;
+
     void CreateDescriptorSetLayout(const Device& device);
     void CreatePipelineLayout(const Device& device);
     void CreateVertexShader(const Device& device);
@@ -88,6 +97,14 @@ private:
         std::uint64_t used_tick = 0;
     };
     std::array<OverlayQuad, Common::OverlayPanelCount> overlays;
+    std::array<bool, Common::OverlayPanelCount> overlay_draw{};
+    std::array<PresentPushConstants, Common::OverlayPanelCount> overlay_push{};
+    std::array<VkDescriptorSet, Common::OverlayPanelCount> overlay_set{};
+
+    std::vector<VkPipeline> layer_pipelines;
+    std::vector<PresentPushConstants> layer_push_constants;
+    std::vector<VkDescriptorSet> layer_descriptor_sets;
+    size_t layer_image_index{};
 };
 
 } // namespace Vulkan

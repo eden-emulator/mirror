@@ -2,14 +2,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
+#include <span>
 #include <string>
 #include <vector>
 #include <filesystem>
 
+#include "common/logging.h"
+#include "video_core/host_shaders/vulkan_fidelityfx_fsr_vert_spv.h"
+#include "video_core/host_shaders/vulkan_present_frag_spv.h"
 #include "video_core/renderer_vulkan/present/frame_gen.h"
 #include "video_core/renderer_vulkan/present/util.h"
-#include "video_core/renderer_vulkan/vk_present_manager.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
+#include "video_core/renderer_vulkan/vk_shader_util.h"
 #include "video_core/vulkan_common/vulkan_device.h"
 
 import common.fs;
@@ -22,26 +26,13 @@ namespace {
 constexpr size_t COLOR_CHANNELS = 4;
 constexpr u64 LSFG_REQUIRED_FRAMES = 2;
 constexpr u32 LSFG_RECURRENCE_FRAMES = 2;
+constexpr u32 SHRINK_FRAMES = 300;
 
-[[nodiscard]] f32 ManualFlowScale() {
+[[nodiscard]] f32 ConfiguredFlowScale() {
+    if (Settings::values.frame_gen_flow_scale_auto.GetValue()) {
+        return std::clamp(1.0f / Settings::values.resolution_info.up_factor, 0.25f, 1.0f);
+    }
     return static_cast<f32>(Settings::values.frame_gen_flow_scale.GetValue()) / 100.0f;
-}
-
-[[nodiscard]] f32 ConfiguredFlowScale(VkExtent2D guest_extent, VkExtent2D presented_extent) {
-    if (!Settings::values.frame_gen_flow_scale_auto.GetValue()) {
-        return ManualFlowScale();
-    }
-    if (guest_extent.width == 0 || presented_extent.width == 0) {
-        return 1.0f;
-    }
-
-    const f32 rendered_width = static_cast<f32>(guest_extent.width) *
-                               Settings::values.resolution_info.up_factor;
-    const f32 ratio = rendered_width / static_cast<f32>(presented_extent.width);
-
-    constexpr f32 FLOW_SCALE_STEPS = 20.0f;
-    const f32 stepped = std::ceil(ratio * FLOW_SCALE_STEPS) / FLOW_SCALE_STEPS;
-    return std::clamp(stepped, 0.25f, 1.0f);
 }
 
 bool IsBlueFirst(VkFormat format) {
@@ -113,78 +104,46 @@ void WriteColorPpm(const std::filesystem::path& path, VkExtent2D extent,
     WritePortablePixmap(path, "P6", extent, rgb);
 }
 
-VkImageMemoryBarrier MakeTransitionBarrier(VkImage image, VkAccessFlags src_access,
-                                           VkAccessFlags dst_access, VkImageLayout old_layout,
-                                           VkImageLayout new_layout) {
-    return VkImageMemoryBarrier{
-        .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+void DrawSourceFrame(vk::CommandBuffer cmdbuf, VkRenderPass render_pass, VkFramebuffer framebuffer,
+                     VkPipeline pipeline, VkPipelineLayout layout, VkDescriptorSet set,
+                     const VkViewport& viewport, VkExtent2D extent) {
+    static constexpr VkMemoryBarrier written{
+        .sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER,
         .pNext = nullptr,
-        .srcAccessMask = src_access,
-        .dstAccessMask = dst_access,
-        .oldLayout = old_layout,
-        .newLayout = new_layout,
-        .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
-        .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
-        .image = image,
-        .subresourceRange{
-            .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
-            .baseMipLevel = 0,
-            .levelCount = 1,
-            .baseArrayLayer = 0,
-            .layerCount = 1,
-        },
+        .srcAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+        .dstAccessMask = VK_ACCESS_SHADER_READ_BIT,
     };
+    cmdbuf.PipelineBarrier(VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                           VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
+    BeginRenderPass(cmdbuf, render_pass, framebuffer, extent);
+    cmdbuf.SetViewport(0, viewport);
+    cmdbuf.BindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+    cmdbuf.BindDescriptorSets(VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 0, set, {});
+    cmdbuf.Draw(3, 1, 0, 0);
+    cmdbuf.EndRenderPass();
+    cmdbuf.PipelineBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+                           VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, written);
 }
 
-VkImageCopy MakeCopyRegion(VkExtent2D extent) {
-    return VkImageCopy{
-        .srcSubresource{
-            .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
-            .mipLevel = 0,
-            .baseArrayLayer = 0,
-            .layerCount = 1,
-        },
-        .srcOffset = {},
-        .dstSubresource{
-            .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
-            .mipLevel = 0,
-            .baseArrayLayer = 0,
-            .layerCount = 1,
-        },
-        .dstOffset = {},
-        .extent = {.width = extent.width, .height = extent.height, .depth = 1},
-    };
+void UpdateSourceSet(const Device& device, VkDescriptorSet set, VkSampler sampler,
+                     VkImageView view) {
+    std::vector<VkDescriptorImageInfo> images;
+    images.reserve(1);
+    device.GetLogical().UpdateDescriptorSets(
+        std::array{CreateWriteDescriptorSet(images, sampler, view, set, 0)}, {});
 }
 
-void CopyPresentedFrame(vk::CommandBuffer cmdbuf, VkImage source, LsfgImage& destination,
-                        VkExtent2D extent) {
-    const auto make_barrier = MakeTransitionBarrier;
-
-    const std::array before{
-        make_barrier(source, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, VK_ACCESS_TRANSFER_READ_BIT,
-                     VK_IMAGE_LAYOUT_GENERAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL),
-        make_barrier(destination.Handle(), VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_TRANSFER_WRITE_BIT,
-                     destination.Layout(), VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL),
+VkViewport MakeSourceViewport(const FrameGenSource& source, VkExtent2D destination) {
+    const f32 scale_x = f32(destination.width) / f32(source.region.extent.width);
+    const f32 scale_y = f32(destination.height) / f32(source.region.extent.height);
+    return VkViewport{
+        .x = -f32(source.region.offset.x) * scale_x,
+        .y = -f32(source.region.offset.y) * scale_y,
+        .width = f32(source.extent.width) * scale_x,
+        .height = f32(source.extent.height) * scale_y,
+        .minDepth = 0.0f,
+        .maxDepth = 1.0f,
     };
-    cmdbuf.PipelineBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT |
-                               VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
-                           VK_PIPELINE_STAGE_TRANSFER_BIT, 0, {}, {}, before);
-
-    cmdbuf.CopyImage(source, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, destination.Handle(),
-                     VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, MakeCopyRegion(extent));
-
-    const std::array after{
-        make_barrier(source, VK_ACCESS_TRANSFER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
-                     VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL),
-        make_barrier(destination.Handle(), VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_SHADER_READ_BIT,
-                     VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL),
-    };
-    cmdbuf.PipelineBarrier(VK_PIPELINE_STAGE_TRANSFER_BIT,
-                           VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT |
-                               VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
-                           0, {}, {}, after);
-
-    destination.SetLayout(VK_IMAGE_LAYOUT_GENERAL);
 }
 
 } // Anonymous namespace
@@ -194,65 +153,86 @@ FrameGen::FrameGen(MemoryAllocator& memory_allocator_, Scheduler& scheduler_)
 
 FrameGen::~FrameGen() = default;
 
-void FrameGen::Process(const Device& device, Frame* frame, VkFormat format,
-                       VkExtent2D guest_extent) {
-    generated = false;
-
-    if (!shaders) {
-        shaders.emplace(device);
+VkExtent2D FrameGen::SelectExtent(VkExtent2D requested) {
+    if (!chain || requested.width > built_extent.width || requested.height > built_extent.height) {
+        smaller_streak = 0;
+        return requested;
     }
+    const bool smaller =
+        requested.width < built_extent.width || requested.height < built_extent.height;
+    smaller_streak = smaller ? smaller_streak + 1 : 0;
+    if (smaller_streak < SHRINK_FRAMES) {
+        return built_extent;
+    }
+    smaller_streak = 0;
+    return requested;
+}
+
+void FrameGen::Process(const Device& device, const FrameGenSource& source) {
+    generated = false;
 
     if (unavailable || !Settings::values.frame_gen.GetValue()) {
         if (chain) {
             scheduler.Finish();
             chain.reset();
+            outputs = {};
+            input_framebuffers = {};
         }
         warm_streak = 0;
         return;
     }
 
+    if (!shaders) {
+        shaders.emplace(device);
+    }
     if (!shaders->IsValid()) {
         unavailable = true;
         return;
     }
 
-    if (!frame->storage_view) {
+    if (source.view == VK_NULL_HANDLE) {
         warm_streak = 0;
         return;
     }
 
-    peak_guest_extent.width = std::max(peak_guest_extent.width, guest_extent.width);
-    peak_guest_extent.height = std::max(peak_guest_extent.height, guest_extent.height);
-
-    const VkExtent2D extent{.width = frame->width, .height = frame->height};
-    const f32 flow_scale = ConfiguredFlowScale(peak_guest_extent, extent);
+    const VkExtent2D extent = SelectExtent(source.region.extent);
+    const f32 flow_scale = ConfiguredFlowScale();
+    const size_t generations = Settings::FrameGenMaxGenerations();
     if (!chain || built_extent.width != extent.width || built_extent.height != extent.height ||
-        built_format != format || built_flow_scale != flow_scale) {
-        Rebuild(device, extent, format, flow_scale);
+        built_flow_scale != flow_scale || built_generations != generations) {
+        Rebuild(device, extent, flow_scale, generations);
     }
 
     const u64 count = frame_count++;
     last_count = count;
-    last_generations = plan.generations;
+    last_generations = std::min(plan.generations, built_generations);
 
-    const bool warm = plan.warm && count + 1 >= LSFG_REQUIRED_FRAMES;
+    const size_t input_slot = count % INPUT_SLOTS;
+    const bool warm = plan.warm && count + 1 >= LSFG_REQUIRED_FRAMES &&
+                      scheduler.IsFree(input_ticks[input_slot]);
     warm_streak = warm ? warm_streak + 1 : 0;
-    generated = warm && warm_streak >= LSFG_RECURRENCE_FRAMES && plan.generations > 0;
+    generated = warm && warm_streak >= LSFG_RECURRENCE_FRAMES && last_generations > 0;
 
-    scheduler.RequestOutsideRenderPassOperationContext();
-    scheduler.Record([this, source = *frame->image, extent, count,
-                      dispatch = warm](vk::CommandBuffer cmdbuf) {
-        CopyPresentedFrame(cmdbuf, source, chain->Input(count), extent);
-        if (dispatch) {
+    if (warm) {
+        const VkDescriptorSet set = input_sets[input_slot];
+        UpdateSourceSet(device, set, *input_sampler, source.view);
+        scheduler.RequestOutsideRenderPassOperationContext();
+        input_ticks[input_slot] = scheduler.CurrentTick();
+        scheduler.Record([this, set, count, extent,
+                          viewport = MakeSourceViewport(source, extent)](vk::CommandBuffer cmdbuf) {
+            chain->Prepare(cmdbuf);
+            DrawSourceFrame(cmdbuf, *input_render_pass,
+                            *input_framebuffers[count % input_framebuffers.size()],
+                            *input_pipeline, *input_layout, set, viewport, extent);
             chain->DispatchShared(cmdbuf, count);
-        }
-    });
+        });
+    }
 
     const bool dump_requested = generated && Settings::values.frame_gen_dump_flow.GetValue();
     if (!dump_requested) {
         dumped = false;
     } else if (!dumped) {
-        DumpDebugImages(count);
+        DumpDebugImages();
         dumped = true;
     }
 }
@@ -270,43 +250,75 @@ size_t FrameGen::GeneratedFrameCount() const {
     return generated ? last_generations : 0;
 }
 
-void FrameGen::GenerateInto(const Device& device, Frame* destination, size_t generation) {
-    chain->SetTarget(device, last_generations, generation, destination->index,
-                     *destination->storage_view);
+std::chrono::nanoseconds FrameGen::PaceStep() const {
+    const f32 step = plan.interval / static_cast<f32>(last_generations + 1);
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<f32>(step));
+}
 
-    const VkExtent2D extent{.width = destination->width, .height = destination->height};
+const LsfgImage& FrameGen::Generate(size_t generation) {
+    const LsfgImage& output = outputs[generation];
 
     scheduler.RequestOutsideRenderPassOperationContext();
     scheduler.Record([this, count = last_count, generation_count = last_generations, generation,
-                      target = destination->index, image = *destination->image,
-                      extent](vk::CommandBuffer cmdbuf) {
-        chain->DispatchGeneration(cmdbuf, count, generation_count, generation, target, image,
-                                  extent);
+                      image = output.Handle()](vk::CommandBuffer cmdbuf) {
+        chain->DispatchGeneration(cmdbuf, count, generation_count, generation, image);
     });
+    return output;
 }
 
-void FrameGen::Rebuild(const Device& device, VkExtent2D extent, VkFormat format, f32 flow_scale) {
+void FrameGen::CreateInputPass(const Device& device) {
+    input_set_layout =
+        CreateWrappedDescriptorSetLayout(device, {VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER});
+    input_layout = CreateWrappedPipelineLayout(device, input_set_layout);
+    input_pool = CreateWrappedDescriptorPool(device, INPUT_SLOTS, INPUT_SLOTS);
+    const std::vector layouts(INPUT_SLOTS, *input_set_layout);
+    input_sets = CreateWrappedDescriptorSets(input_pool, layouts);
+    input_vertex_shader = BuildShader(device, VULKAN_FIDELITYFX_FSR_VERT_SPV);
+    input_fragment_shader = BuildShader(device, VULKAN_PRESENT_FRAG_SPV);
+    input_render_pass =
+        CreateWrappedRenderPass(device, LSFG_DEFAULT_FORMAT, VK_IMAGE_LAYOUT_UNDEFINED);
+    input_pipeline = CreateWrappedPipeline(device, input_render_pass, input_layout,
+                                           std::tie(input_vertex_shader, input_fragment_shader));
+    input_sampler = CreateBilinearSampler(device);
+}
+
+void FrameGen::Rebuild(const Device& device, VkExtent2D extent, f32 flow_scale,
+                       size_t generations) {
     scheduler.Finish();
     chain.reset();
 
-    built_flow_scale = flow_scale;
-
-    chain.emplace(device, memory_allocator, *shaders, extent, format, built_flow_scale);
+    if (!input_pipeline) {
+        CreateInputPass(device);
+    }
+    outputs = {};
+    const std::span targets = std::span{outputs}.first(generations);
+    for (LsfgImage& output : targets) {
+        output = LsfgImage(device, memory_allocator, extent);
+    }
+    chain.emplace(device, memory_allocator, *shaders, extent, flow_scale, targets);
+    for (size_t i = 0; i < input_framebuffers.size(); ++i) {
+        input_framebuffers[i] =
+            CreateWrappedFramebuffer(device, input_render_pass, chain->InputView(i), extent);
+    }
     built_extent = extent;
-    built_format = format;
+    built_flow_scale = flow_scale;
+    built_generations = generations;
     frame_count = 0;
     warm_streak = 0;
     generated = false;
+
+    LOG_INFO(Render_Vulkan, "LSFG active: input {}x{}, flow scale {:.0f}%, up to x{}",
+             extent.width, extent.height, flow_scale * 100.0f, generations + 1);
 }
 
-void FrameGen::DumpDebugImages(u64 count) {
+void FrameGen::DumpDebugImages() {
     const std::filesystem::path directory =
         Common::FS::GetEdenPath(Common::FS::EdenPath::LosslessDir) / "debug";
     if (!Common::FS::CreateDirs(directory)) {
         return;
     }
 
-    const auto dump = [&](const std::string& name, LsfgImage& image) {
+    const auto dump = [&](const std::string& name, const LsfgImage& image) {
         const VkExtent2D extent = image.Extent();
         const VkFormat format = image.Format();
         const VkDeviceSize texel_size = BytesPerTexel(format);
@@ -338,25 +350,7 @@ void FrameGen::DumpDebugImages(u64 count) {
         }
     };
 
-    dump("in0", chain->Input(0));
-    dump("in1", chain->Input(1));
-
-    for (size_t level = 0; level < LSFG_MIP_LEVELS; ++level) {
-        dump("flow_mip" + std::to_string(level), chain->FlowLevel(level));
-    }
-    for (size_t index = 0; index < 2; ++index) {
-        dump("alpha0_" + std::to_string(index), chain->AlphaOutput(0, count, index));
-        dump("alpha6_" + std::to_string(index), chain->AlphaOutput(LSFG_MIP_LEVELS - 1, count,
-                                                                  index));
-    }
-    for (size_t level = 0; level < LSFG_BETA_OUTPUTS; ++level) {
-        dump("beta_" + std::to_string(level), chain->BetaOutput(level));
-    }
-
-    dump("gamma0", chain->GammaOutput(0));
-    dump("gamma6", chain->GammaOutput(LSFG_MIP_LEVELS - 1));
-    dump("delta2_out1", chain->DeltaOutput1(LSFG_DELTA_INSTANCES - 1));
-    dump("delta2_out2", chain->DeltaOutput2(LSFG_DELTA_INSTANCES - 1));
+    chain->VisitDebugImages(dump);
 }
 
 } // namespace Vulkan

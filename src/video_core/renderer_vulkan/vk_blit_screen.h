@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "video_core/host1x/gpu_device_memory_manager.h"
+#include "video_core/renderer_vulkan/present/frame_gen.h"
 #include "video_core/renderer_vulkan/present/layer.h"
 #include "video_core/vulkan_common/vulkan_memory_allocator.h"
 #include "video_core/vulkan_common/vulkan_wrapper.h"
@@ -57,6 +58,15 @@ public:
 
     void PrepareFrame(const Device& device, Frame* frame, const Layout::FramebufferLayout& layout);
 
+    void SetGenerationCount(size_t count);
+
+    [[nodiscard]] FrameGenSource GenerationSource() const;
+
+    [[nodiscard]] bool IsGenerationFree(size_t generation) const;
+
+    void DrawGenerated(const Device& device, Frame* frame, const Layout::FramebufferLayout& layout,
+                       size_t generation, const LsfgImage& image);
+
     /// Draws the overlay panels on top (the screen's pass only: never in a screenshot or the
     /// applets' capture)
     void DrawOverlayPanels(bool draw) {
@@ -80,6 +90,7 @@ private:
     const PresentFilters& filters;
     std::size_t image_count{};
     std::size_t image_index{};
+    std::size_t generation_count{};
     VkFormat swapchain_view_format{};
 
     Settings::ScalingFilter scaling_filter{};

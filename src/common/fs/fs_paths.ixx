@@ -42,7 +42,6 @@ inline constexpr const char *RYUJINX_DIR = "Ryujinx";
 
 // Eden-specific files
 inline constexpr const char *LOG_FILE = "eden_log.txt";
-inline constexpr const char *LOSSLESS_DLL_FILE = "Lossless.dll";
-inline constexpr const char *LOSSLESS_CACHE_FILE = "lsfg_spirv.cache";
+inline constexpr const char *LOSSLESS_DLL_FILE = "lsfg-vk.dll";
 
 }

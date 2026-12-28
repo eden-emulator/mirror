@@ -4,7 +4,10 @@
 // SPDX-FileCopyrightText: Copyright 2024 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
+#include <cmath>
 #include <variant>
+
 #include "video_core/present.h"
 #include "video_core/renderer_vulkan/present/anti_alias_pass.h"
 /* X11 defines */
@@ -59,27 +62,52 @@ VkFormat GetFormat(const Tegra::FramebufferConfig& framebuffer) {
     }
 }
 
+VkRect2D GetCropRegion(const Common::Rectangle<f32>& crop, VkExtent2D extent) {
+    const auto [left, right] = std::minmax(crop.left, crop.right);
+    const auto [top, bottom] = std::minmax(crop.top, crop.bottom);
+    const auto to_texels = [](f32 position, u32 size) {
+        return static_cast<u32>(std::lround(std::clamp(position, 0.0f, 1.0f) * f32(size)));
+    };
+    const u32 x = to_texels(left, extent.width);
+    const u32 y = to_texels(top, extent.height);
+    const u32 width = to_texels(right, extent.width) - x;
+    const u32 height = to_texels(bottom, extent.height) - y;
+    if (width == 0 || height == 0) {
+        return VkRect2D{.offset = {0, 0}, .extent = extent};
+    }
+    return VkRect2D{
+        .offset = {static_cast<s32>(x), static_cast<s32>(y)},
+        .extent = {width, height},
+    };
+}
+
 } // Anonymous namespace
 
-Layer::Layer(const Device& device, MemoryAllocator& memory_allocator_, Scheduler& scheduler_, Tegra::MaxwellDeviceMemoryManager& device_memory_, size_t image_count_, VkExtent2D output_size, VkDescriptorSetLayout layout, const PresentFilters& filters_)
+Layer::Layer(const Device& device, MemoryAllocator& memory_allocator_, Scheduler& scheduler_, Tegra::MaxwellDeviceMemoryManager& device_memory_, size_t image_count_, size_t generation_count_, VkExtent2D output_size, VkDescriptorSetLayout layout, const PresentFilters& filters_)
     : memory_allocator(memory_allocator_)
     , scheduler(scheduler_)
     , device_memory(device_memory_)
     , filters(filters_)
     , image_count(image_count_)
+    , generation_count(generation_count_)
+    , generation_ticks(generation_count_)
 {
     CreateDescriptorPool(device);
     CreateDescriptorSets(device, layout);
+    const size_t slot_count = image_count + generation_count;
     if (filters.get_scaling_filter() == Settings::ScalingFilter::Fsr) {
-        sr_filter.emplace<FSR>(device, memory_allocator, image_count, output_size);
+        sr_filter.emplace<FSR>(device, memory_allocator, slot_count, output_size);
     } else if (filters.get_scaling_filter() == Settings::ScalingFilter::Sgsr) {
-        sr_filter.emplace<SGSR>(device, memory_allocator, image_count, output_size, false);
+        sr_filter.emplace<SGSR>(device, memory_allocator, slot_count, output_size, false);
     } else if (filters.get_scaling_filter() == Settings::ScalingFilter::SgsrEdge) {
-        sr_filter.emplace<SGSR>(device, memory_allocator, image_count, output_size, true);
+        sr_filter.emplace<SGSR>(device, memory_allocator, slot_count, output_size, true);
     }
 }
 
 Layer::~Layer() {
+    for (const u64 tick : generation_ticks) {
+        scheduler.Wait(tick);
+    }
     ReleaseRawImages();
 }
 
@@ -119,24 +147,42 @@ void Layer::ConfigureDraw(const Device& device, PresentPushConstants* out_push_c
     VkImage source_image = texture_info ? texture_info->image : *raw_images[image_index];
     VkImageView source_image_view =
         texture_info ? texture_info->image_view : *raw_image_views[image_index];
+    const VkExtent2D render_extent{
+        .width = scaled_width,
+        .height = scaled_height,
+    };
+    const VkExtent2D processed_extent{
+        .width = Settings::values.resolution_info.ScaleUp(raw_width),
+        .height = Settings::values.resolution_info.ScaleUp(raw_height),
+    };
+    generation_extent = render_extent;
 
     if (auto* fxaa = std::get_if<FXAA>(&anti_alias)) {
         fxaa->Draw(device, scheduler, image_index, &source_image, &source_image_view);
+        generation_extent = processed_extent;
     } else if (auto* smaa = std::get_if<SMAA>(&anti_alias)) {
         smaa->Draw(device, scheduler, image_index, &source_image, &source_image_view);
+        generation_extent = processed_extent;
     }
 
 #ifdef HAS_RESHADE
     if (post_process.has_value()) {
         post_process->Draw(device, scheduler, image_index, &source_image, &source_image_view);
+        generation_extent = processed_extent;
     }
 #endif
 
     auto crop_rect = Tegra::NormalizeCrop(framebuffer, texture_width, texture_height);
-    const VkExtent2D render_extent{
-        .width = scaled_width,
-        .height = scaled_height,
+    generation_source = source_image_view;
+    generation_region = GetCropRegion(crop_rect, generation_extent);
+    generation_crop = {
+        crop_rect.left > crop_rect.right ? 1.0f : 0.0f,
+        crop_rect.top > crop_rect.bottom ? 1.0f : 0.0f,
+        crop_rect.left > crop_rect.right ? 0.0f : 1.0f,
+        crop_rect.top > crop_rect.bottom ? 0.0f : 1.0f,
     };
+    generation_upscaled = std::holds_alternative<FSR>(sr_filter) ||
+                          (std::holds_alternative<SGSR>(sr_filter) && !is_applet);
 
     if (auto* fsr = std::get_if<FSR>(&sr_filter)) {
         source_image_view = fsr->Draw(device, scheduler, image_index, source_image, source_image_view, render_extent, crop_rect);
@@ -156,12 +202,52 @@ void Layer::ConfigureDraw(const Device& device, PresentPushConstants* out_push_c
     *out_descriptor_set = descriptor_sets[image_index];
 }
 
+void Layer::ConfigureGenerated(const Device& device, PresentPushConstants* out_push_constants,
+                               VkDescriptorSet* out_descriptor_set, VkSampler sampler,
+                               size_t generation, VkImage image, VkImageView view,
+                               VkExtent2D extent, const Layout::FramebufferLayout& layout) {
+    const size_t slot = image_count + generation;
+    const bool descriptor_free = scheduler.IsFree(generation_ticks[generation]);
+    generation_ticks[generation] = scheduler.CurrentTick();
+
+    VkImageView source_image_view = view;
+    Common::Rectangle<f32> crop_rect = generation_crop;
+    if (generation_upscaled) {
+        if (auto* fsr = std::get_if<FSR>(&sr_filter)) {
+            source_image_view =
+                fsr->Draw(device, scheduler, slot, image, view, extent, crop_rect);
+        } else if (auto* sgsr = std::get_if<SGSR>(&sr_filter)) {
+            source_image_view =
+                sgsr->Draw(device, scheduler, slot, image, view, extent, crop_rect);
+        }
+        crop_rect = {0, 0, 1, 1};
+    }
+
+    SetMatrixData(device, *out_push_constants, layout);
+    SetVertexData(device, *out_push_constants, layout, crop_rect);
+
+    if (descriptor_free) {
+        UpdateDescriptorSet(device, source_image_view, sampler, slot);
+    }
+    *out_descriptor_set = descriptor_sets[slot];
+}
+
+void Layer::KeepAlive(size_t image_index) {
+    resource_ticks[image_index] = scheduler.CurrentTick();
+}
+
+bool Layer::IsGenerationFree(size_t generation) const {
+    return generation < generation_count &&
+           (!generation_upscaled || scheduler.IsFree(generation_ticks[generation]));
+}
+
 void Layer::CreateDescriptorPool(const Device& device) {
-    descriptor_pool = CreateWrappedDescriptorPool(device, image_count, image_count);
+    const size_t slot_count = image_count + generation_count;
+    descriptor_pool = CreateWrappedDescriptorPool(device, slot_count, slot_count);
 }
 
 void Layer::CreateDescriptorSets(const Device& device, VkDescriptorSetLayout layout) {
-    const std::vector layouts(image_count, layout);
+    const std::vector layouts(image_count + generation_count, layout);
     descriptor_sets = CreateWrappedDescriptorSets(descriptor_pool, layouts);
 }
 

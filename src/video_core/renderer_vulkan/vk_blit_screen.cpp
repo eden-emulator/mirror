@@ -34,8 +34,8 @@ BlitScreen::BlitScreen(Tegra::MaxwellDeviceMemoryManager& device_memory_, const 
 BlitScreen::~BlitScreen() = default;
 
 void BlitScreen::WaitIdle(const Device& device) {
-    present_manager.WaitPresent();
     scheduler.Finish();
+    present_manager.WaitPresent();
     device.GetLogical().WaitIdle();
 }
 
@@ -93,14 +93,42 @@ void BlitScreen::PrepareFrame(const Device& device, Frame* frame,
         return;
     }
 
-    if (frame->width != layout.width || frame->height != layout.height) {
-        WaitIdle(device);
-    } else if (!present_manager.NeedsStorage(frame, true)) {
+    if (frame->width == layout.width && frame->height == layout.height) {
         return;
     }
 
+    WaitIdle(device);
     present_manager.RecreateFrame(frame, layout.width, layout.height, swapchain_view_format,
-                                  window_adapt->GetRenderPass(), true);
+                                  window_adapt->GetRenderPass());
+}
+
+void BlitScreen::SetGenerationCount(size_t count) {
+    if (generation_count != count) {
+        generation_count = count;
+        layers.clear();
+    }
+}
+
+FrameGenSource BlitScreen::GenerationSource() const {
+    if (layers.empty()) {
+        return {};
+    }
+    return FrameGenSource{
+        .view = layers.front().GenerationSource(),
+        .extent = layers.front().GenerationExtent(),
+        .region = layers.front().GenerationRegion(),
+    };
+}
+
+bool BlitScreen::IsGenerationFree(size_t generation) const {
+    return !layers.empty() && layers.front().IsGenerationFree(generation);
+}
+
+void BlitScreen::DrawGenerated(const Device& device, Frame* frame,
+                               const Layout::FramebufferLayout& layout, size_t generation,
+                               const LsfgImage& image) {
+    window_adapt->DrawGenerated(device, scheduler, layers, generation, image.Handle(), image.View(),
+                                image.Extent(), layout, frame);
 }
 
 void BlitScreen::DrawToFrame(const Device& device, RasterizerVulkan& rasterizer, Frame* frame,
@@ -127,20 +155,16 @@ void BlitScreen::DrawToFrame(const Device& device, RasterizerVulkan& rasterizer,
         swapchain_view_format = current_swapchain_view_format;
     }
 
-    const bool storage_required = Settings::values.frame_gen.GetValue();
     if (resource_update_required) {
         WaitIdle(device);
         SetWindowAdaptPass(device);
 
         if (presentation_recreate_required) {
             present_manager.RecreateFrame(frame, layout.width, layout.height, swapchain_view_format,
-                                          window_adapt->GetRenderPass(), storage_required);
+                                          window_adapt->GetRenderPass());
         }
 
         image_index = 0;
-    } else if (present_manager.NeedsStorage(frame, storage_required)) {
-        present_manager.RecreateFrame(frame, layout.width, layout.height, swapchain_view_format,
-                                      window_adapt->GetRenderPass(), true);
     }
 
     const VkExtent2D window_size{
@@ -152,7 +176,7 @@ void BlitScreen::DrawToFrame(const Device& device, RasterizerVulkan& rasterizer,
         layers.clear();
         for (size_t i = 0; i < framebuffers.size(); ++i) {
             layers.emplace_back(device, memory_allocator, scheduler, device_memory, image_count,
-                                window_size, window_adapt->GetDescriptorSetLayout(), filters);
+                                generation_count, window_size, window_adapt->GetDescriptorSetLayout(), filters);
         }
     }
 

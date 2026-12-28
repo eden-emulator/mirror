@@ -50,6 +50,7 @@ object LosslessScalingHelper {
     fun install(source: Uri): Int {
         val destination = File(NativeLibrary.getLosslessDllPath())
         destination.parentFile?.mkdirs()
+        NativeLibrary.removeLosslessDll()
 
         val copied = FileUtil.copyUriToInternalStorage(
             source,
@@ -61,7 +62,7 @@ object LosslessScalingHelper {
             return RESULT_NOT_INSTALLED
         }
 
-        val result = NativeLibrary.prepareLosslessDll()
+        val result = NativeLibrary.validateLosslessDll()
         if (result != RESULT_OK) {
             NativeLibrary.removeLosslessDll()
         }

@@ -676,8 +676,6 @@
         <item>@string/error_lossless_unreadable</item>
         <item>@string/error_lossless_not_pe</item>
         <item>@string/error_lossless_missing_shaders</item>
-        <item>@string/error_lossless_translation_failed</item>
-        <item>@string/error_lossless_cache_failed</item>
     </string-array>
 
     <!-- GPU Logging Arrays -->

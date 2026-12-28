@@ -306,8 +306,8 @@
     <string name="frame_gen_queue_target_1">Equilibrado (1 fotograma)</string>
     <string name="frame_gen_queue_target_2">Más suave (2 fotogramas)</string>
     <string name="frame_gen_unsupported">Generación de fotogramas no disponbile</string>
-    <string name="lossless_scaling_install">Instalar Lossless.dll</string>
-    <string name="lossless_scaling_replace_description">Seleccionar una copia diferente de Lossless.dll</string>
+    <string name="lossless_scaling_install">Instalar lsfg-vk.dll</string>
+    <string name="lossless_scaling_replace_description">Seleccionar una copia diferente de lsfg-vk.dll</string>
     <string name="frame_generation_support">Generación de fotograma</string>
     <string name="frame_generation_supported">Soportado</string>
     <string name="lossless_scaling">Escalado sin pérdidas</string>
@@ -315,12 +315,12 @@
     <string name="lossless_scaling_not_installed">No instalado</string>
     <string name="lossless_scaling_replace">Reemplazar</string>
     <string name="lossless_scaling_remove">Borrar</string>
-    <string name="lossless_scaling_remove_description">Borrar Lossless.dll instalado y sus sombreadores preparados</string>
-    <string name="lossless_scaling_missing">Lossless.dll no instalado</string>
+    <string name="lossless_scaling_remove_description">Borrar lsfg-vk.dll instalado y sus sombreadores preparados</string>
+    <string name="lossless_scaling_missing">lsfg-vk.dll no instalado</string>
     <string name="lossless_scaling_locked">Primero cierra el juego</string>
     <string name="lossless_scaling_remove_unavailable">Nada que borrar</string>
-    <string name="lossless_scaling_install_success">Lossless.dll instalado correctamente</string>
-    <string name="lossless_scaling_install_failed">No se pudo instalar Lossless.dll</string>
+    <string name="lossless_scaling_install_success">lsfg-vk.dll instalado correctamente</string>
+    <string name="lossless_scaling_install_failed">No se pudo instalar lsfg-vk.dll</string>
     <string name="error_lossless_copy_failed">No se pudo copiar el archivo seleccionado.</string>
     <string name="error_lossless_unreadable">No se pudo leer el archivo seleccionado.</string>
     <string name="advanced_settings">Ajustes avanzados</string>

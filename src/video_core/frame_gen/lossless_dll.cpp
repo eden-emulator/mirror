@@ -2,15 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
+#include <array>
 #include <cstring>
 #include <optional>
 #include <span>
 
 #include "video_core/frame_gen/lossless_dll.h"
-#include "video_core/frame_gen/lsfg_translate.h"
 
 import common.fs;
-import common.hash;
 import common;
 
 namespace VideoCore::FrameGen {
@@ -38,21 +37,10 @@ constexpr size_t RESOURCE_ENTRY_SIZE = 8;
 constexpr u32 RESOURCE_SUBDIRECTORY_FLAG = 0x80000000;
 constexpr u32 RESOURCE_TYPE_RCDATA = 10;
 
-constexpr u32 MIPMAPS_SHADER_ID = 255;
-constexpr u32 GENERATE_SHADER_ID = 256;
-constexpr u32 PERFORMANCE_SHADER_ID_FIRST = 280;
-constexpr u32 PERFORMANCE_SHADER_ID_LAST = 302;
+constexpr u32 SPIRV_MAGIC = 0x07230203;
+constexpr size_t SPIRV_HEADER_SIZE = 5 * sizeof(u32);
 
-constexpr u32 CACHE_MAGIC = 0x4746534C;
-constexpr u32 CACHE_VERSION = 3;
-
-struct CacheHeader {
-    u32 magic;
-    u32 version;
-    u64 source_size;
-    u64 source_hash;
-    u32 module_count;
-};
+constexpr std::array LEGACY_FILES{"Lossless.dll", "lsfg_spirv.cache"};
 
 struct Section {
     u32 virtual_address;
@@ -234,9 +222,10 @@ using ResourceSpans = std::map<u32, std::span<const u8>>;
         }
 
         for (const ResourceEntry& name_entry : name_entries) {
-            if (name_entry.is_named || !name_entry.is_directory) {
+            if (!name_entry.is_directory) {
                 continue;
             }
+            const u32 id = name_entry.is_named ? PerformanceShader::MIPMAPS : name_entry.id;
 
             std::vector<ResourceEntry> language_entries;
             if (!ReadResourceEntries(reader, resource_base + name_entry.offset, language_entries)) {
@@ -252,7 +241,7 @@ using ResourceSpans = std::map<u32, std::span<const u8>>;
                                       data)) {
                     continue;
                 }
-                out_resources.insert_or_assign(name_entry.id, data);
+                out_resources.insert_or_assign(id, data);
                 break;
             }
         }
@@ -262,95 +251,28 @@ using ResourceSpans = std::map<u32, std::span<const u8>>;
 }
 
 [[nodiscard]] std::vector<u32> PerformanceShaderIds() {
-    std::vector<u32> ids{MIPMAPS_SHADER_ID, GENERATE_SHADER_ID};
-    for (u32 id = PERFORMANCE_SHADER_ID_FIRST; id <= PERFORMANCE_SHADER_ID_LAST; ++id) {
-        ids.push_back(id);
+    using namespace PerformanceShader;
+    std::vector<u32> ids{MIPMAPS, GENERATE};
+    for (const std::span<const u32> stage :
+         {std::span<const u32>{GAMMA}, std::span<const u32>{DELTA_MOTION},
+          std::span<const u32>{ALPHA}, std::span<const u32>{DELTA_DETAIL},
+          std::span<const u32>{BETA}}) {
+        ids.insert(ids.end(), stage.begin(), stage.end());
     }
     return ids;
 }
 
-template <typename Map>
-[[nodiscard]] bool HasPerformanceShaders(const Map& resources) {
-    const std::vector<u32> ids = PerformanceShaderIds();
-    return std::ranges::all_of(ids, [&](u32 id) { return resources.contains(id); });
+[[nodiscard]] bool IsSpirvModule(std::span<const u8> blob) {
+    u32 magic{};
+    return blob.size() > SPIRV_HEADER_SIZE && blob.size() % sizeof(u32) == 0 &&
+           ImageReader{blob}.Read(0, magic) && magic == SPIRV_MAGIC;
 }
 
-template <typename Map>
-[[nodiscard]] bool HasNativeShaders(const Map& resources) {
+[[nodiscard]] bool HasPerformanceShaders(const ResourceSpans& resources) {
     return std::ranges::all_of(PerformanceShaderIds(), [&](u32 id) {
-        const auto hit = resources.find(id + PerformanceShader::NATIVE_FP16_OFFSET);
+        const auto hit = resources.find(id);
         return hit != resources.end() && IsSpirvModule(hit->second);
     });
-}
-
-[[nodiscard]] LosslessStatus TranslateAll(const ResourceSpans& resources,
-                                          ShaderModules& out_modules) {
-    out_modules.clear();
-    for (const u32 id : PerformanceShaderIds()) {
-        const auto hit = resources.find(id + PerformanceShader::NATIVE_FP16_OFFSET);
-        if (hit == resources.end()) {
-            return LosslessStatus::MissingShaders;
-        }
-        std::vector<u32> adopted = AdoptSpirvModule(hit->second);
-        if (adopted.empty()) {
-            return LosslessStatus::TranslationFailed;
-        }
-        out_modules.emplace(id, std::move(adopted));
-    }
-    return LosslessStatus::Ok;
-}
-
-[[nodiscard]] bool WriteShaderCache(const std::filesystem::path& path, const CacheHeader& header,
-                                    const ShaderModules& modules) {
-    Common::FS::IOFile file{path, Common::FS::FileAccessMode::Write,
-                            Common::FS::FileType::BinaryFile};
-    if (!file.IsOpen() || file.Write(header) != 1) {
-        return false;
-    }
-
-    for (const auto& [id, words] : modules) {
-        const u32 word_count = static_cast<u32>(words.size());
-        if (file.Write(id) != 1 || file.Write(word_count) != 1 ||
-            file.Write(words) != words.size()) {
-            return false;
-        }
-    }
-    return file.Flush();
-}
-
-[[nodiscard]] bool ReadShaderCache(const std::filesystem::path& path, u64 source_size,
-                                   u64 source_hash, ShaderModules& out_modules) {
-    if (!Common::FS::Exists(path)) {
-        return false;
-    }
-
-    Common::FS::IOFile file{path, Common::FS::FileAccessMode::Read,
-                            Common::FS::FileType::BinaryFile};
-    CacheHeader header{};
-    if (!file.IsOpen() || file.Read(header) != 1) {
-        return false;
-    }
-    if (header.magic != CACHE_MAGIC || header.version != CACHE_VERSION ||
-        header.source_size != source_size || header.source_hash != source_hash) {
-        return false;
-    }
-
-    out_modules.clear();
-    for (u32 i = 0; i < header.module_count; ++i) {
-        u32 id{};
-        u32 word_count{};
-        if (file.Read(id) != 1 || file.Read(word_count) != 1 || word_count == 0) {
-            return false;
-        }
-
-        std::vector<u32> words(word_count);
-        if (file.Read(words) != words.size()) {
-            return false;
-        }
-        out_modules.emplace(id, std::move(words));
-    }
-
-    return HasPerformanceShaders(out_modules);
 }
 
 [[nodiscard]] LosslessStatus ReadImageFile(const std::filesystem::path& path,
@@ -408,7 +330,7 @@ template <typename Map>
         return LosslessStatus::MissingShaders;
     }
 
-    if (!HasNativeShaders(out_resources)) {
+    if (!HasPerformanceShaders(out_resources)) {
         return LosslessStatus::MissingShaders;
     }
     return LosslessStatus::Ok;
@@ -418,31 +340,6 @@ template <typename Map>
 
 std::filesystem::path GetLosslessDllPath() {
     return Common::FS::GetEdenPath(Common::FS::EdenPath::LosslessDir) / LOSSLESS_DLL_FILE;
-}
-
-std::filesystem::path GetShaderCachePath() {
-    return Common::FS::GetEdenPath(Common::FS::EdenPath::LosslessDir) / LOSSLESS_CACHE_FILE;
-}
-
-LosslessStatus ReadShaderResources(const std::filesystem::path& path,
-                                   ShaderResources& out_resources) {
-    std::vector<u8> image;
-    const LosslessStatus read_status = ReadImageFile(path, image);
-    if (read_status != LosslessStatus::Ok) {
-        return read_status;
-    }
-
-    ResourceSpans spans;
-    const LosslessStatus parse_status = ParseShaderSpans(image, spans);
-    if (parse_status != LosslessStatus::Ok) {
-        return parse_status;
-    }
-
-    out_resources.clear();
-    for (const auto& [id, data] : spans) {
-        out_resources.emplace(id, std::vector<u8>{data.begin(), data.end()});
-    }
-    return LosslessStatus::Ok;
 }
 
 LosslessStatus ValidateLosslessDll(const std::filesystem::path& path) {
@@ -467,57 +364,31 @@ LosslessStatus LoadShaderModules(ShaderModules& out_modules) {
         return read_status;
     }
 
-    const u64 source_size = image.size();
-    const u64 source_hash =
-        Common::CityHash64(reinterpret_cast<const char*>(image.data()), image.size());
-    const std::filesystem::path cache_path = GetShaderCachePath();
-
     ResourceSpans spans;
     const LosslessStatus parse_status = ParseShaderSpans(image, spans);
     if (parse_status != LosslessStatus::Ok) {
         return parse_status;
     }
 
-    if (ReadShaderCache(cache_path, source_size, source_hash, out_modules)) {
-        return LosslessStatus::Ok;
+    out_modules.clear();
+    for (const u32 id : PerformanceShaderIds()) {
+        const std::span<const u8> blob = spans.at(id);
+        std::vector<u32> words(blob.size() / sizeof(u32));
+        std::memcpy(words.data(), blob.data(), blob.size());
+        out_modules.emplace(id, std::move(words));
     }
-
-    const LosslessStatus translate_status = TranslateAll(spans, out_modules);
-    if (translate_status != LosslessStatus::Ok) {
-        return translate_status;
-    }
-
-    const CacheHeader header{
-        .magic = CACHE_MAGIC,
-        .version = CACHE_VERSION,
-        .source_size = source_size,
-        .source_hash = source_hash,
-        .module_count = static_cast<u32>(out_modules.size()),
-    };
-    if (!WriteShaderCache(cache_path, header, out_modules)) {
-        void(Common::FS::RemoveFile(cache_path));
-        return LosslessStatus::CacheUnusable;
-    }
-
     return LosslessStatus::Ok;
 }
 
-LosslessStatus BuildShaderCache() {
-    ShaderModules modules;
-    return LoadShaderModules(modules);
-}
-
 bool RemoveInstalledLosslessDll() {
-    const std::filesystem::path cache_path = GetShaderCachePath();
-    if (Common::FS::Exists(cache_path)) {
-        void(Common::FS::RemoveFile(cache_path));
-    }
-
     const std::filesystem::path path = GetLosslessDllPath();
-    if (!Common::FS::Exists(path)) {
-        return true;
+    for (const char* const name : LEGACY_FILES) {
+        const std::filesystem::path legacy = path.parent_path() / name;
+        if (Common::FS::Exists(legacy)) {
+            void(Common::FS::RemoveFile(legacy));
+        }
     }
-    return Common::FS::RemoveFile(path);
+    return !Common::FS::Exists(path) || Common::FS::RemoveFile(path);
 }
 
 } // namespace VideoCore::FrameGen

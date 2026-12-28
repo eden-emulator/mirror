@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cstring>
 #include <memory>
 #include <optional>
@@ -53,23 +54,6 @@ constexpr VkExtent2D CaptureImageSize{
     .height = VideoCore::Capture::LinearHeight,
 };
 
-#ifdef HAS_LSFG
-[[nodiscard]] VkExtent2D GuestExtent(std::span<const Tegra::FramebufferConfig> framebuffers) {
-    if (framebuffers.empty()) {
-        return VkExtent2D{};
-    }
-
-    const auto& framebuffer = framebuffers.front();
-    if (framebuffer.crop_rect.IsEmpty()) {
-        return VkExtent2D{.width = framebuffer.width, .height = framebuffer.height};
-    }
-    return VkExtent2D{
-        .width = static_cast<u32>(framebuffer.crop_rect.GetWidth()),
-        .height = static_cast<u32>(framebuffer.crop_rect.GetHeight()),
-    };
-}
-#endif
-
 constexpr VkExtent3D CaptureImageExtent{
     .width = VideoCore::Capture::LinearWidth,
     .height = VideoCore::Capture::LinearHeight,
@@ -77,6 +61,8 @@ constexpr VkExtent3D CaptureImageExtent{
 };
 
 constexpr VkFormat CaptureFormat = VK_FORMAT_A8B8G8R8_UNORM_PACK32;
+
+constexpr std::chrono::milliseconds AppletCaptureInterval{100};
 
 std::string GetReadableVersion(u32 version) {
     return std::format("{}.{}.{}", VK_VERSION_MAJOR(version), VK_VERSION_MINOR(version),
@@ -227,31 +213,46 @@ void RendererVulkan::Composite(std::span<const Tegra::FramebufferConfig> framebu
     RenderScreenshot(framebuffers);
     Frame* frame = present_manager.GetRenderFrame();
 
+#ifdef HAS_LSFG
+    blit_swapchain.SetGenerationCount(Settings::FrameGenMaxGenerations());
+#endif
     scheduler.RequestOutsideRenderPassOperationContext();
     blit_swapchain.DrawToFrame(device, rasterizer, frame, framebuffers,
                                render_window.GetFramebufferLayout(),
                                present_manager.SwapchainImageCount(),
                                swapchain.GetImageViewFormat());
 
+    u32 pace_index = 0;
+    std::chrono::nanoseconds pace_step{};
 #ifdef HAS_LSFG
     void(frame_gen.WantedGenerations(present_manager.MaxExtraFrames()));
 
-    frame_gen.Process(device, frame, present_manager.SwapchainImageFormat(),
-                      GuestExtent(framebuffers));
+    frame_gen.Process(device, blit_swapchain.GenerationSource());
 
+    const Layout::FramebufferLayout layout = render_window.GetFramebufferLayout();
     const size_t generated_frames = frame_gen.GeneratedFrameCount();
+    const std::chrono::nanoseconds generated_step = frame_gen.PaceStep();
     for (size_t generation = 0; generation < generated_frames; ++generation) {
-        Frame* generated = present_manager.GetRenderFrame();
-        blit_swapchain.PrepareFrame(device, generated, render_window.GetFramebufferLayout());
-        frame_gen.GenerateInto(device, generated, generation);
+        if (!blit_swapchain.IsGenerationFree(generation)) {
+            break;
+        }
+        Frame* const generated = present_manager.TryGetRenderFrame();
+        if (generated == nullptr) {
+            break;
+        }
+        blit_swapchain.PrepareFrame(device, generated, layout);
+        const LsfgImage& output = frame_gen.Generate(generation);
+        blit_swapchain.DrawGenerated(device, generated, layout, generation, output);
         scheduler.Flush(*generated->render_ready);
-        present_manager.Present(generated);
+        present_manager.Present(generated, static_cast<u32>(generation), generated_step);
+        pace_index = static_cast<u32>(generation + 1);
+        pace_step = generated_step;
     }
 #endif
 
     scheduler.Flush(*frame->render_ready);
 
-    present_manager.Present(frame);
+    present_manager.Present(frame, pace_index, pace_step);
 #ifdef HAS_LSFG
     scheduler.DispatchWork();
 #endif
@@ -363,6 +364,12 @@ void RendererVulkan::RenderAppletCaptureLayer(
 
     if (capture_layers.empty())
         return;
+
+    const auto now = std::chrono::steady_clock::now();
+    if (applet_frame.image && now - applet_capture_time < AppletCaptureInterval) {
+        return;
+    }
+    applet_capture_time = now;
 
     if (!applet_frame.image) {
         applet_frame.image = CreateWrappedImage(memory_allocator, CaptureImageSize, CaptureFormat);

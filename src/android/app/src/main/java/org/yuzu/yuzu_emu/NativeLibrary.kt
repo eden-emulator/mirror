@@ -597,14 +597,6 @@ object NativeLibrary {
     external fun validateLosslessDll(): Int
 
     /**
-     * Translates the frame generation shaders out of the installed Lossless Scaling library
-     * and writes them to the SPIR-V cache. Slow, so call it off the main thread.
-     *
-     * @return The result code, matching the losslessDllResults array.
-     */
-    external fun prepareLosslessDll(): Int
-
-    /**
      * Deletes the installed Lossless Scaling library.
      *
      * @return Whether the library is gone after the call.

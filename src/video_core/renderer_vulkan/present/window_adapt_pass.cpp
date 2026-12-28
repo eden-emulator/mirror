@@ -53,45 +53,35 @@ void WindowAdaptPass::Draw(const Device& device, RasterizerVulkan& rasterizer, S
                            std::span<const Tegra::FramebufferConfig> configs,
                            const Layout::FramebufferLayout& layout, Frame* dst,
                            bool overlay_panels) {
-
-    const VkFramebuffer host_framebuffer{*dst->framebuffer};
-    const VkRenderPass renderpass{*render_pass};
-    const VkPipelineLayout graphics_pipeline_layout{*pipeline_layout};
-    const VkExtent2D render_area{
-        .width = dst->width,
-        .height = dst->height,
-    };
-
     const size_t layer_count = configs.size();
-    std::vector<PresentPushConstants> push_constants(layer_count);
-    std::vector<VkDescriptorSet> descriptor_sets(layer_count);
-    std::vector<VkPipeline> graphics_pipelines(layer_count);
+    layer_push_constants.resize(layer_count);
+    layer_descriptor_sets.resize(layer_count);
+    layer_pipelines.resize(layer_count);
+    layer_image_index = image_index;
 
     auto layer_it = layers.begin();
     for (size_t i = 0; i < layer_count; i++) {
         switch (configs[i].blending) {
         case Tegra::BlendMode::Opaque:
         default:
-            graphics_pipelines[i] = *opaque_pipeline;
+            layer_pipelines[i] = *opaque_pipeline;
             break;
         case Tegra::BlendMode::Premultiplied:
-            graphics_pipelines[i] = *premultiplied_pipeline;
+            layer_pipelines[i] = *premultiplied_pipeline;
             break;
         case Tegra::BlendMode::Coverage:
-            graphics_pipelines[i] = *coverage_pipeline;
+            layer_pipelines[i] = *coverage_pipeline;
             break;
         }
 
-        layer_it->ConfigureDraw(device, &push_constants[i], &descriptor_sets[i], rasterizer, *sampler,
-                                image_index, configs[i], layout);
+        layer_it->ConfigureDraw(device, &layer_push_constants[i], &layer_descriptor_sets[i],
+                                rasterizer, *sampler, image_index, configs[i], layout);
         layer_it++;
     }
 
     // The overlay panels (see common/overlay_panels.ixx): one more quad each, straight-alpha,
     // drawn last.
-    std::array<bool, Common::OverlayPanelCount> overlay_draw{};
-    std::array<PresentPushConstants, Common::OverlayPanelCount> overlay_push{};
-    std::array<VkDescriptorSet, Common::OverlayPanelCount> overlay_set{};
+    overlay_draw = {};
     auto& panels = Common::GetOverlayPanels();
     for (size_t o = 0; overlay_panels && o < panels.size(); ++o) {
         auto& overlay_frame = panels[o];
@@ -210,7 +200,44 @@ void WindowAdaptPass::Draw(const Device& device, RasterizerVulkan& rasterizer, S
         }
     }
 
-    scheduler.Record([=, this](vk::CommandBuffer cmdbuf) {
+    Record(scheduler, dst, layer_push_constants, layer_descriptor_sets);
+}
+
+void WindowAdaptPass::DrawGenerated(const Device& device, Scheduler& scheduler,
+                                    std::list<Layer>& layers, size_t generation, VkImage image,
+                                    VkImageView view, VkExtent2D extent,
+                                    const Layout::FramebufferLayout& layout, Frame* dst) {
+    std::vector<PresentPushConstants> push_constants = layer_push_constants;
+    std::vector<VkDescriptorSet> descriptor_sets = layer_descriptor_sets;
+    layers.front().ConfigureGenerated(device, &push_constants.front(), &descriptor_sets.front(),
+                                      *sampler, generation, image, view, extent, layout);
+    for (Layer& layer : layers) {
+        layer.KeepAlive(layer_image_index);
+    }
+    for (size_t o = 0; o < overlays.size(); ++o) {
+        if (overlay_draw[o]) {
+            overlays[o].used_tick = scheduler.CurrentTick();
+        }
+    }
+    Record(scheduler, dst, std::move(push_constants), std::move(descriptor_sets));
+}
+
+void WindowAdaptPass::Record(Scheduler& scheduler, Frame* dst,
+                             std::vector<PresentPushConstants> push_constants,
+                             std::vector<VkDescriptorSet> descriptor_sets) const {
+    const VkFramebuffer host_framebuffer{*dst->framebuffer};
+    const VkRenderPass renderpass{*render_pass};
+    const VkPipelineLayout graphics_pipeline_layout{*pipeline_layout};
+    const VkExtent2D render_area{
+        .width = dst->width,
+        .height = dst->height,
+    };
+    scheduler.Record([host_framebuffer, renderpass, graphics_pipeline_layout, render_area,
+                      overlay_pipeline_handle = *overlay_pipeline, overlay_draw = overlay_draw,
+                      overlay_push = overlay_push, overlay_set = overlay_set,
+                      graphics_pipelines = layer_pipelines,
+                      push_constants = std::move(push_constants),
+                      descriptor_sets = std::move(descriptor_sets)](vk::CommandBuffer cmdbuf) {
         const f32 bg_red = Settings::values.bg_red.GetValue() / 255.0f;
         const f32 bg_green = Settings::values.bg_green.GetValue() / 255.0f;
         const f32 bg_blue = Settings::values.bg_blue.GetValue() / 255.0f;
@@ -235,7 +262,7 @@ void WindowAdaptPass::Draw(const Device& device, RasterizerVulkan& rasterizer, S
         BeginRenderPass(cmdbuf, renderpass, host_framebuffer, render_area);
         cmdbuf.ClearAttachments({clear_attachment}, {clear_rect});
 
-        for (size_t i = 0; i < layer_count; i++) {
+        for (size_t i = 0; i < graphics_pipelines.size(); i++) {
             cmdbuf.BindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, graphics_pipelines[i]);
             cmdbuf.PushConstants(graphics_pipeline_layout, VK_SHADER_STAGE_VERTEX_BIT,
                                  push_constants[i]);
@@ -248,7 +275,7 @@ void WindowAdaptPass::Draw(const Device& device, RasterizerVulkan& rasterizer, S
             if (!overlay_draw[o]) {
                 continue;
             }
-            cmdbuf.BindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, *overlay_pipeline);
+            cmdbuf.BindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, overlay_pipeline_handle);
             cmdbuf.PushConstants(graphics_pipeline_layout, VK_SHADER_STAGE_VERTEX_BIT,
                                  overlay_push[o]);
             cmdbuf.BindDescriptorSets(VK_PIPELINE_BIND_POINT_GRAPHICS, graphics_pipeline_layout,
