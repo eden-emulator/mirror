@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package org.yuzu.yuzu_emu.utils
@@ -50,10 +50,10 @@ object DriverResolver {
 
     // Driver repository paths - (from DriverFetcherFragment) might extract these to a config file later
     private val repositories = listOf(
+        "CamilleLaVey/BioSensor-Turnip",
         "MrPurple666/purple-turnip",
         "crueter/GameHub-8Elite-Drivers",
-        "K11MCH1/AdrenoToolsDrivers",
-        "Weab-chan/freedreno_turnip-CI"
+        "StevenMXZ/Adreno-Tools-Drivers"
     )
 
     private val urlCache = ConcurrentHashMap<String, ResolvedDriver>()
@@ -262,15 +262,7 @@ object DriverResolver {
                     val body = response.body?.string()
                         ?: throw IOException("Empty response from $repoPath")
 
-                    // Determine if this repo uses tag names (from DriverFetcherFragment logic)
-                    val useTagName = repoPath.contains("K11MCH1")
-                    val sortMode = if (useTagName) {
-                        DriverFetcherFragment.SortMode.PublishTime
-                    } else {
-                        DriverFetcherFragment.SortMode.Default
-                    }
-
-                    DriverFetcherFragment.Release.fromJsonArray(body, useTagName, sortMode)
+                    DriverFetcherFragment.Release.fromJsonArray(body)
                 }
             } catch (e: IOException) {
                 lastException = e

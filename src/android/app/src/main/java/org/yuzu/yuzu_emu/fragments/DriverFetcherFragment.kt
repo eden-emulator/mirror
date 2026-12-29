@@ -3,6 +3,7 @@
 
 package org.yuzu.yuzu_emu.fragments
 
+import android.os.Build
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -53,40 +54,36 @@ class DriverFetcherFragment : Fragment() {
     private val recommendedDriver: String
         get() = driverMap.firstOrNull { adrenoModel in it.first }?.second ?: "Unsupported"
 
-    enum class SortMode {
-        Default, PublishTime,
-    }
-
     private data class DriverRepo(
         val name: String = "",
         val path: String = "",
-        val sort: Int = 0,
-        val useTagName: Boolean = false,
-        val sortMode: SortMode = SortMode.Default
+        val sort: Int = 0
     )
 
     private val repoList: List<DriverRepo> = listOf(
-        DriverRepo("Mr. Purple Turnip", "MrPurple666/purple-turnip", 0),
-        DriverRepo("GameHub Adreno 8xx", "crueter/GameHub-8Elite-Drivers", 1),
-        DriverRepo("KIMCHI Turnip", "K11MCH1/AdrenoToolsDrivers", 2, true, SortMode.PublishTime),
-        DriverRepo("Weab-Chan Freedreno", "Weab-chan/freedreno_turnip-CI", 3),
-        DriverRepo("Whitebelyash Turnip", "whitebelyash/freedreno_turnip-CI", sort=4, false, SortMode.PublishTime),
+        DriverRepo("BioSensor Turnip", "CamilleLaVey/BioSensor-Turnip", 0),
+        DriverRepo("Mr. Purple Turnip", "MrPurple666/purple-turnip", 1),
+        DriverRepo("GameHub Adreno 8xx", "crueter/GameHub-8Elite-Drivers", 2),
+        DriverRepo("StevenMX Drivers", "StevenMXZ/Adreno-Tools-Drivers", 3),
     )
 
     private val driverMap = listOf(
         IntRange(Integer.MIN_VALUE, 9) to "Unsupported",
-        IntRange(10, 99) to "KIMCHI Latest", // Special case for Adreno Axx
+        IntRange(10, 99) to bioSensorOr("Mr. Purple T31v2"), // Special case for Adreno Axx
         IntRange(100, 599) to "Unsupported",
         IntRange(600, 639) to "Mr. Purple EOL-24.3.4",
         IntRange(640, 699) to "Mr. Purple T19",
-        IntRange(700, 710) to "Mr. Purple T29",
-        IntRange(711, 899) to "Mr. Purple T30",
+        IntRange(700, 710) to bioSensorOr("Mr. Purple T29"),
+        IntRange(711, 899) to bioSensorOr("Mr. Purple T31v2"),
         IntRange(900, Int.MAX_VALUE) to "Unsupported"
     )
 
     private lateinit var driverGroupAdapter: DriverGroupAdapter
     private val driverViewModel: DriverViewModel by activityViewModels()
     private val homeViewModel: HomeViewModel by activityViewModels()
+
+    private fun bioSensorOr(fallback: String): String =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) "BioSensor MK-V" else fallback
 
     private fun parseAdrenoModel(): Int {
         if (gpuModel == null) {
@@ -160,8 +157,6 @@ class DriverFetcherFragment : Fragment() {
         repoList.forEach { driver ->
             val name = driver.name
             val path = driver.path
-            val useTagName = driver.useTagName
-            val sortMode = driver.sortMode
             val sort = driver.sort
 
             CoroutineScope(Dispatchers.Main).launch {
@@ -177,7 +172,7 @@ class DriverFetcherFragment : Fragment() {
                             }
 
                             val body = response.body?.string() ?: return@withContext
-                            releases = Release.fromJsonArray(body, useTagName, sortMode)
+                            releases = Release.fromJsonArray(body)
                         }
                     } catch (e: Exception) {
                         withContext(Dispatchers.Main) {
@@ -253,11 +248,7 @@ class DriverFetcherFragment : Fragment() {
         var publishTime: LocalDateTime = LocalDateTime.now()
     ) {
         companion object {
-            fun fromJsonArray(
-                jsonString: String,
-                useTagName: Boolean,
-                sortMode: SortMode
-            ): ArrayList<Release> {
+            fun fromJsonArray(jsonString: String): ArrayList<Release> {
                 val mapper = jacksonObjectMapper()
 
                 try {
@@ -269,7 +260,7 @@ class DriverFetcherFragment : Fragment() {
 
                     if (rootNode.isArray) {
                         rootNode.forEach { node ->
-                            val release = fromJson(node, useTagName)
+                            val release = fromJson(node)
 
                             if (latestRelease == null && !release.prerelease) {
                                 latestRelease = release
@@ -280,14 +271,6 @@ class DriverFetcherFragment : Fragment() {
                         }
                     }
 
-                    when (sortMode) {
-                        SortMode.PublishTime -> releases.sortByDescending {
-                            it.publishTime
-                        }
-
-                        else -> {}
-                    }
-
                     return releases
                 } catch (e: Exception) {
                     e.printStackTrace()
@@ -295,7 +278,7 @@ class DriverFetcherFragment : Fragment() {
                 }
             }
 
-            private fun fromJson(node: JsonNode, useTagName: Boolean): Release {
+            private fun fromJson(node: JsonNode): Release {
                 try {
                     val tagName = node.get("tag_name").toString().removeSurrounding("\"")
                     val body = node.get("body").toString().removeSurrounding("\"")
@@ -305,8 +288,6 @@ class DriverFetcherFragment : Fragment() {
                     val published = node.get("published_at").toString().removeSurrounding("\"")
                     val instantTime: Instant? = Instant.parse(published)
                     val localTime = instantTime?.atZone(ZoneId.systemDefault())?.toLocalDateTime() ?: LocalDateTime.now()
-
-                    val title = if (useTagName) tagName else titleName
 
                     val assets = node.get("assets")
                     val artifacts = ArrayList<Artifact>()
@@ -326,7 +307,7 @@ class DriverFetcherFragment : Fragment() {
                     return Release(
                         tagName,
                         titleName,
-                        title,
+                        titleName,
                         body,
                         artifacts,
                         prerelease,
