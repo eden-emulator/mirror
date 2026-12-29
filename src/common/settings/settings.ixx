@@ -174,6 +174,8 @@ struct Values {
     SwitchableSetting<bool> enable_overlay{linkage, false, "enable_overlay", Category::LibraryApplet};
 
     // Audio
+    SwitchableSetting<bool> hwopus_software_fallback{linkage, false, "hwopus_software_fallback",
+                                                    Category::Audio};
     SwitchableSetting<AudioEngine> sink_id{linkage,
 #ifdef __ANDROID__
                                            AudioEngine::Sdl3,
