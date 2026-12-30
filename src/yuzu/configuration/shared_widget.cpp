@@ -6,6 +6,7 @@
 
 #include "yuzu/configuration/shared_widget.h"
 
+#include <algorithm>
 #include <functional>
 #include <limits>
 #include <typeindex>
@@ -392,9 +393,15 @@ QWidget* Widget::CreateSpinBox(const QString& given_suffix,
                                std::function<std::string()>& serializer,
                                std::function<void()>& restore_func,
                                const std::function<void()>& touch) {
-    const auto min_val = std::strtol(setting.MinVal().c_str(), nullptr, 0);
-    const auto max_val = std::strtol(setting.MaxVal().c_str(), nullptr, 0);
-    const auto default_val = std::strtol(setting.ToString().c_str(), nullptr, 0);
+    // QSpinBox is limited to int, but settings may have a wider (e.g. s64) range
+    const auto to_int = [](const std::string& str) {
+        return static_cast<int>(std::clamp<long long>(std::strtoll(str.c_str(), nullptr, 0),
+                                                      (std::numeric_limits<int>::min)(),
+                                                      (std::numeric_limits<int>::max)()));
+    };
+    const auto min_val = to_int(setting.MinVal());
+    const auto max_val = to_int(setting.MaxVal());
+    const auto default_val = to_int(setting.ToString());
 
     QString suffix = given_suffix == default_suffix ? DefaultSuffix(this, setting) : given_suffix;
 
