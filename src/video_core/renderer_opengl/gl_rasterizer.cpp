@@ -225,13 +225,14 @@ void RasterizerOpenGL::Clear(u32 layer_count) {
 }
 
 template <typename Func>
-void RasterizerOpenGL::PrepareDraw(bool is_indexed, Func&& draw_func) {
+void RasterizerOpenGL::PrepareDraw(bool is_indexed, bool is_indirect, Func&& draw_func) {
     SCOPE_EXIT {
         gpu.TickWork();
     };
     gpu_memory->FlushCaching();
 
-    GraphicsPipeline* const pipeline{shader_cache.CurrentGraphicsPipeline()};
+    GraphicsPipeline* const pipeline{
+        shader_cache.CurrentGraphicsPipeline(is_indexed, is_indirect)};
     if (!pipeline) {
         return;
     }
@@ -262,7 +263,7 @@ void RasterizerOpenGL::PrepareDraw(bool is_indexed, Func&& draw_func) {
 }
 
 void RasterizerOpenGL::Draw(bool is_indexed, u32 instance_count) {
-    PrepareDraw(is_indexed, [this, is_indexed, instance_count](GLenum primitive_mode) {
+    PrepareDraw(is_indexed, false, [this, is_indexed, instance_count](GLenum primitive_mode) {
         const auto& draw_state = maxwell3d->draw_manager.draw_state;
         const GLuint base_instance = GLuint(draw_state.base_instance);
         const GLsizei num_instances = GLsizei(instance_count);
@@ -307,7 +308,7 @@ void RasterizerOpenGL::Draw(bool is_indexed, u32 instance_count) {
 void RasterizerOpenGL::DrawIndirect() {
     const auto& params = maxwell3d->draw_manager.indirect_state;
     buffer_cache.SetDrawIndirect(&params);
-    PrepareDraw(params.is_indexed, [this, &params](GLenum primitive_mode) {
+    PrepareDraw(params.is_indexed, true, [this, &params](GLenum primitive_mode) {
         if (params.is_byte_count) {
             const GPUVAddr tfb_object_base_addr = params.indirect_start_address - 4U;
             const GLuint tfb_object =

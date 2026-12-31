@@ -238,7 +238,7 @@ RasterizerVulkan::~RasterizerVulkan() {
 }
 
 template <typename Func>
-void RasterizerVulkan::PrepareDraw(bool is_indexed, Func&& draw_func) {
+void RasterizerVulkan::PrepareDraw(bool is_indexed, bool is_indirect, Func&& draw_func) {
 
     SCOPE_EXIT {
         gpu.TickWork();
@@ -246,7 +246,8 @@ void RasterizerVulkan::PrepareDraw(bool is_indexed, Func&& draw_func) {
     FlushWork();
     gpu_memory->FlushCaching();
 
-    GraphicsPipeline* const pipeline{pipeline_cache.CurrentGraphicsPipeline()};
+    GraphicsPipeline* const pipeline{
+        pipeline_cache.CurrentGraphicsPipeline(is_indexed, is_indirect)};
     if (!pipeline) {
         return;
     }
@@ -265,7 +266,7 @@ void RasterizerVulkan::PrepareDraw(bool is_indexed, Func&& draw_func) {
     if (!pipeline->Configure(is_indexed))
         return;
 
-    UpdateDynamicStates(pipeline->DepthRangeScale());
+    UpdateDynamicStates(pipeline);
 
     query_cache.NotifySegment(true);
     HandleTransformFeedback();
@@ -338,7 +339,7 @@ void RasterizerVulkan::Draw(bool is_indexed, u32 instance_count) {
     SCOPE_EXIT {
         split_attribute_handles = false;
     };
-    PrepareDraw(is_indexed, [this, is_indexed, instance_count] {
+    PrepareDraw(is_indexed, false, [this, is_indexed, instance_count] {
         const auto& draw_state = maxwell3d->draw_manager.draw_state;
         const u32 num_instances{instance_count};
         const DrawParams draw_params{MakeDrawParams(draw_state, num_instances, is_indexed)};
@@ -397,7 +398,7 @@ void RasterizerVulkan::Draw(bool is_indexed, u32 instance_count) {
 void RasterizerVulkan::DrawIndirect() {
     const auto& params = maxwell3d->draw_manager.indirect_state;
     buffer_cache.SetDrawIndirect(&params);
-    PrepareDraw(params.is_indexed, [this, &params] {
+    PrepareDraw(params.is_indexed, true, [this, &params] {
         const auto indirect_buffer = buffer_cache.GetDrawIndirectBuffer();
         const auto& buffer = indirect_buffer.first;
         const auto& offset = indirect_buffer.second;
@@ -538,7 +539,7 @@ bool RasterizerVulkan::DrawMultiIndirectCount(GPUVAddr count, GPUVAddr records, 
         effective_topology == Maxwell::PrimitiveTopology::Polygon) {
         return false;
     }
-    const auto pipeline = pipeline_cache.CurrentGraphicsPipeline();
+    const auto pipeline = pipeline_cache.CurrentGraphicsPipeline(indexed, true);
     if (!pipeline || !pipeline->SupportsIndirectParameters()) {
         return false;
     }
@@ -624,7 +625,7 @@ bool RasterizerVulkan::DrawMultiIndirectCount(GPUVAddr count, GPUVAddr records, 
     buffer_cache.SetDrawIndirect(&manager.indirect_state);
     if (maxwell3d->ShouldExecute()) {
         PrepareDraw(
-            indexed, [this, buffer = snapshot->commands.buffer, end, indexed, command_size] {
+            indexed, true, [this, buffer = snapshot->commands.buffer, end, indexed, command_size] {
                 scheduler.Record([buffer, end, indexed, command_size](vk::CommandBuffer cmdbuf) {
                     if (indexed) {
                         cmdbuf.DrawIndexedIndirectCount(buffer, 32, buffer, 0, end, command_size);
@@ -1423,7 +1424,7 @@ bool AccelerateDMA::BufferToImage(const Tegra::DMA::ImageCopy& copy_info,
     return DmaBufferImageCopy<true>(copy_info, buffer_operand, image_operand);
 }
 
-void RasterizerVulkan::UpdateDynamicStates(float depth_range_scale) {
+void RasterizerVulkan::UpdateDynamicStates(const GraphicsPipeline* pipeline) {
     auto& regs = maxwell3d->regs;
     auto& flags = maxwell3d->dirty.flags;
     const auto topology = maxwell3d->draw_manager.draw_state.topology;
@@ -1435,7 +1436,7 @@ void RasterizerVulkan::UpdateDynamicStates(float depth_range_scale) {
 
     UpdateViewportsState(regs);
     UpdateScissorsState(regs);
-    UpdateDepthBias(regs, depth_range_scale);
+    UpdateDepthBias(regs, pipeline ? pipeline->DepthRangeScale() : 1.0f);
     UpdateBlendConstants(regs);
     UpdateDepthBounds(regs);
     UpdateStencilFaces(regs);
@@ -1490,8 +1491,8 @@ void RasterizerVulkan::UpdateDynamicStates(float depth_range_scale) {
         UpdateLineRasterizationMode(regs);
         UpdateLineStippleEnable(regs);
         UpdateConservativeRasterizationMode(regs);
-        UpdateAlphaToCoverageEnable(regs);
-        UpdateAlphaToOneEnable(regs);
+        UpdateAlphaToCoverageEnable(regs, pipeline);
+        UpdateAlphaToOneEnable(regs, pipeline);
     }
 
     if (device.IsExtExtendedDynamicState3BlendingSupported()) {
@@ -1501,7 +1502,7 @@ void RasterizerVulkan::UpdateDynamicStates(float depth_range_scale) {
     }
 
     if (device.IsExtVertexInputDynamicStateSupported()) {
-        if (auto* gp = pipeline_cache.CurrentGraphicsPipeline(); gp && gp->HasDynamicVertexInput()) {
+        if (pipeline && pipeline->HasDynamicVertexInput()) {
             UpdateVertexInput(regs);
         }
     }
@@ -2028,22 +2029,29 @@ void RasterizerVulkan::UpdateDepthClampEnable(Tegra::Engines::Maxwell3D::Regs& r
         [is_enabled](vk::CommandBuffer cmdbuf) { cmdbuf.SetDepthClampEnableEXT(is_enabled); });
 }
 
-void RasterizerVulkan::UpdateAlphaToCoverageEnable(Tegra::Engines::Maxwell3D::Regs& regs) {
+void RasterizerVulkan::UpdateAlphaToCoverageEnable(Tegra::Engines::Maxwell3D::Regs& regs,
+                                                   const GraphicsPipeline* pipeline) {
+    if (!pipeline) {
+        return;
+    }
     if (!state_tracker.TouchAlphaToCoverageEnable()) {
         return;
     }
     if (!device.SupportsDynamicState3AlphaToCoverageEnable()) {
         return;
     }
-    GraphicsPipeline* const pipeline = pipeline_cache.CurrentGraphicsPipeline();
-    const bool enable = pipeline != nullptr && pipeline->SupportsAlphaToCoverage() &&
+    const bool enable = pipeline->SupportsAlphaToCoverage() &&
                         regs.anti_alias_alpha_control.alpha_to_coverage != 0;
     scheduler.Record([enable](vk::CommandBuffer cmdbuf) {
         cmdbuf.SetAlphaToCoverageEnableEXT(enable ? VK_TRUE : VK_FALSE);
     });
 }
 
-void RasterizerVulkan::UpdateAlphaToOneEnable(Tegra::Engines::Maxwell3D::Regs& regs) {
+void RasterizerVulkan::UpdateAlphaToOneEnable(Tegra::Engines::Maxwell3D::Regs& regs,
+                                              const GraphicsPipeline* pipeline) {
+    if (!pipeline) {
+        return;
+    }
     if (!state_tracker.TouchAlphaToOneEnable()) {
         return;
     }
@@ -2055,9 +2063,8 @@ void RasterizerVulkan::UpdateAlphaToOneEnable(Tegra::Engines::Maxwell3D::Regs& r
         });
         return;
     }
-    GraphicsPipeline* const pipeline = pipeline_cache.CurrentGraphicsPipeline();
-    const bool enable = pipeline != nullptr && pipeline->SupportsAlphaToOne() &&
-                        regs.anti_alias_alpha_control.alpha_to_one != 0;
+    const bool enable =
+        pipeline->SupportsAlphaToOne() && regs.anti_alias_alpha_control.alpha_to_one != 0;
     scheduler.Record([enable](vk::CommandBuffer cmdbuf) {
         cmdbuf.SetAlphaToOneEnableEXT(enable ? VK_TRUE : VK_FALSE);
     });

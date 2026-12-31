@@ -590,7 +590,7 @@ PipelineCache::~PipelineCache() {
     }
 }
 
-GraphicsPipeline* PipelineCache::CurrentGraphicsPipeline() {
+GraphicsPipeline* PipelineCache::CurrentGraphicsPipeline(bool is_indexed, bool is_indirect) {
 
     if (!RefreshStages(graphics_key.unique_hashes)) {
         current_pipeline = nullptr;
@@ -634,13 +634,16 @@ GraphicsPipeline* PipelineCache::CurrentGraphicsPipeline() {
         GraphicsPipeline* const next{current_pipeline->Next(graphics_key)};
         if (next) {
             current_pipeline = next;
-            return LargeStorageVariant(BuiltPipeline(current_pipeline));
+            return LargeStorageVariant(BuiltPipeline(current_pipeline, is_indexed, is_indirect),
+                                       is_indexed, is_indirect);
         }
     }
-    return LargeStorageVariant(CurrentGraphicsPipelineSlowPath());
+    return LargeStorageVariant(CurrentGraphicsPipelineSlowPath(is_indexed, is_indirect), is_indexed,
+                               is_indirect);
 }
 
-GraphicsPipeline* PipelineCache::LargeStorageVariant(GraphicsPipeline* pipeline) {
+GraphicsPipeline* PipelineCache::LargeStorageVariant(GraphicsPipeline* pipeline, bool is_indexed,
+                                                     bool is_indirect) {
     if (!pipeline || !large_storage_capable || !pipeline->WantsLargeStorage()) {
         return pipeline;
     }
@@ -661,7 +664,7 @@ GraphicsPipeline* PipelineCache::LargeStorageVariant(GraphicsPipeline* pipeline)
             return pipeline;
         }
     }
-    GraphicsPipeline* const built{BuiltPipeline(variant.get())};
+    GraphicsPipeline* const built{BuiltPipeline(variant.get(), is_indexed, is_indirect)};
     return built ? built : pipeline;
 }
 
@@ -866,7 +869,8 @@ void PipelineCache::QueueVulkanPipelineCacheFlush() {
     });
 }
 
-GraphicsPipeline* PipelineCache::CurrentGraphicsPipelineSlowPath() {
+GraphicsPipeline* PipelineCache::CurrentGraphicsPipelineSlowPath(bool is_indexed,
+                                                                 bool is_indirect) {
     const auto [pair, is_new]{graphics_cache.try_emplace(graphics_key)};
     auto& pipeline{pair->second};
     if (is_new) {
@@ -879,10 +883,11 @@ GraphicsPipeline* PipelineCache::CurrentGraphicsPipelineSlowPath() {
         current_pipeline->AddTransition(pipeline.get());
     }
     current_pipeline = pipeline.get();
-    return BuiltPipeline(current_pipeline);
+    return BuiltPipeline(current_pipeline, is_indexed, is_indirect);
 }
 
-GraphicsPipeline* PipelineCache::BuiltPipeline(GraphicsPipeline* pipeline) const noexcept {
+GraphicsPipeline* PipelineCache::BuiltPipeline(GraphicsPipeline* pipeline, bool is_indexed,
+                                               bool is_indirect) const noexcept {
     if (pipeline->IsBuilt()) {
         return pipeline;
     }
@@ -910,11 +915,15 @@ GraphicsPipeline* PipelineCache::BuiltPipeline(GraphicsPipeline* pipeline) const
     if (regs.zeta_enable) {
         return nullptr;
     }
-    // If games are using a small index count, we can assume these are full screen quads.
+    if (is_indirect) {
+        return nullptr;
+    }
+    // If games are using a small vertex/index count, we can assume these are full screen quads.
     // Usually these shaders are only used once for building textures so we can assume they
-    // can't be built async
+    // can't be built async.
     const auto& draw_state = maxwell3d->draw_manager.draw_state;
-    if (draw_state.index_buffer.count <= 6 || draw_state.vertex_buffer.count <= 6) {
+    const u32 count = is_indexed ? draw_state.index_buffer.count : draw_state.vertex_buffer.count;
+    if (count <= 6) {
         return pipeline;
     }
     return nullptr;

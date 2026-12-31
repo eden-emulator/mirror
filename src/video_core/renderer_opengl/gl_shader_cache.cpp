@@ -369,7 +369,7 @@ void ShaderCache::LoadDiskResources(u64 title_id, std::stop_token stop_loading,
     }
 }
 
-GraphicsPipeline* ShaderCache::CurrentGraphicsPipeline() {
+GraphicsPipeline* ShaderCache::CurrentGraphicsPipeline(bool is_indexed, bool is_indirect) {
     if (!RefreshStages(graphics_key.unique_hashes)) {
         current_pipeline = nullptr;
         return nullptr;
@@ -389,12 +389,12 @@ GraphicsPipeline* ShaderCache::CurrentGraphicsPipeline() {
         SetXfbState(graphics_key.xfb_state, regs);
     }
     if (current_pipeline && graphics_key == current_pipeline->Key()) {
-        return BuiltPipeline(current_pipeline);
+        return BuiltPipeline(current_pipeline, is_indexed, is_indirect);
     }
-    return CurrentGraphicsPipelineSlowPath();
+    return CurrentGraphicsPipelineSlowPath(is_indexed, is_indirect);
 }
 
-GraphicsPipeline* ShaderCache::CurrentGraphicsPipelineSlowPath() {
+GraphicsPipeline* ShaderCache::CurrentGraphicsPipelineSlowPath(bool is_indexed, bool is_indirect) {
     const auto [pair, is_new]{graphics_cache.try_emplace(graphics_key)};
     auto& pipeline{pair->second};
     if (is_new) {
@@ -404,10 +404,11 @@ GraphicsPipeline* ShaderCache::CurrentGraphicsPipelineSlowPath() {
         return nullptr;
     }
     current_pipeline = pipeline.get();
-    return BuiltPipeline(current_pipeline);
+    return BuiltPipeline(current_pipeline, is_indexed, is_indirect);
 }
 
-GraphicsPipeline* ShaderCache::BuiltPipeline(GraphicsPipeline* pipeline) const noexcept {
+GraphicsPipeline* ShaderCache::BuiltPipeline(GraphicsPipeline* pipeline, bool is_indexed,
+                                             bool is_indirect) const noexcept {
     if (pipeline->IsBuilt()) {
         return pipeline;
     }
@@ -419,11 +420,15 @@ GraphicsPipeline* ShaderCache::BuiltPipeline(GraphicsPipeline* pipeline) const n
     if (maxwell3d->regs.zeta_enable) {
         return nullptr;
     }
-    // If games are using a small index count, we can assume these are full screen quads.
+    if (is_indirect) {
+        return nullptr;
+    }
+    // If games are using a small vertex/index count, we can assume these are full screen quads.
     // Usually these shaders are only used once for building textures so we can assume they
-    // can't be built async
+    // can't be built async.
     const auto& draw_state = maxwell3d->draw_manager.draw_state;
-    if (draw_state.index_buffer.count <= 6 || draw_state.vertex_buffer.count <= 6) {
+    const u32 count = is_indexed ? draw_state.index_buffer.count : draw_state.vertex_buffer.count;
+    if (count <= 6) {
         return pipeline;
     }
     return nullptr;

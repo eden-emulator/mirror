@@ -111,7 +111,7 @@ public:
                            TextureCache& texture_cache, VideoCore::ShaderNotify& shader_notify_);
     ~PipelineCache();
 
-    [[nodiscard]] GraphicsPipeline* CurrentGraphicsPipeline();
+    [[nodiscard]] GraphicsPipeline* CurrentGraphicsPipeline(bool is_indexed, bool is_indirect);
 
     [[nodiscard]] ComputePipeline* CurrentComputePipeline();
 
@@ -119,11 +119,14 @@ public:
                            const VideoCore::DiskResourceLoadCallback& callback);
 
 private:
-    [[nodiscard]] GraphicsPipeline* CurrentGraphicsPipelineSlowPath();
+    [[nodiscard]] GraphicsPipeline* CurrentGraphicsPipelineSlowPath(bool is_indexed,
+                                                                    bool is_indirect);
 
-    [[nodiscard]] GraphicsPipeline* BuiltPipeline(GraphicsPipeline* pipeline) const noexcept;
+    [[nodiscard]] GraphicsPipeline* BuiltPipeline(GraphicsPipeline* pipeline, bool is_indexed,
+                                                  bool is_indirect) const noexcept;
 
-    [[nodiscard]] GraphicsPipeline* LargeStorageVariant(GraphicsPipeline* pipeline);
+    [[nodiscard]] GraphicsPipeline* LargeStorageVariant(GraphicsPipeline* pipeline,
+                                                        bool is_indexed, bool is_indirect);
 
     std::unique_ptr<GraphicsPipeline> CreateGraphicsPipeline();
 
